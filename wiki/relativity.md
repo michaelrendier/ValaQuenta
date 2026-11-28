@@ -2,10 +2,11 @@
 
 **Module:** `modules/relativity/` (`maths.py`, `minkowski.py`, `curved.py`, `tangent.py`, `metric.py`, `crossings.py`, `bridge.py`, `checks.py`, `tools.py`, `manifest.json`)
 **Class:** `RelativityModule`
-**Version:** 0.1 (2026-11-19)
+**Version:** 0.2 (2026-11-28; Clean House pass)
 **Confidence floor:** ESTABLISHED (the bridge file labels its readings INTERPRETATION)
 **Notebook:** [notebooks/engines/26_relativity.ipynb](../notebooks/engines/26_relativity.ipynb) · **Proof locale:** `engine/proof_locale/relativity.json`
-**Tests:** `Testing/test_relativity.py` (31) · **Toolbox:** [toolbox/43_relativity.md](toolbox/43_relativity.md)
+**Tests:** `Testing/test_relativity.py` (32) · **Toolbox:** [toolbox/43_relativity.md](toolbox/43_relativity.md)
+**Gallery:** `gallery/relativity/` (four Canvas 2D pages: jurisdiction map, boosts and Thomas–Wigner, orbit and light ray, binary pulsar; port 8796; self-check 213 values against this engine) · **Paper:** `paper/` §11
 **Narrative:** `Ainulindale/wiki/143_relativity_four_spaces.md`
 **External packages:** `numpy`, `scipy`, `sympy`
 
@@ -21,7 +22,7 @@ The engine is organised by **space**, not by field content (contrast `lagrangian
 
 ## `curved.py` (general relativity)
 
-`curvature(g, coords)` → Christoffel, Riemann, Ricci, scalar and Einstein tensors of any sympy metric. `kretschmann`, `divergence_of_einstein` (the contracted Bianchi identity). Metrics: `schwarzschild`, `de_sitter_static`, `flrw_flat`, `flrw_curved`. `solution_checks()` → Ricci = 0, K = 48M²/r⁶, G = −Λg, FLRW G_tt, Bianchi. Numbers: `schwarzschild_radius`, `photon_sphere`, `isco`, `kerr_horizons`, `hawking_temperature`, `perihelion_advance_formula`, `mercury_arcsec_per_century` (42.98), `orbit_precession_numeric`, `light_deflection_numeric` (4M/b · (1 + 15πM/16b)), `solar_deflection_arcsec` (1.751), `clock_rate_offsets` (GPS +38.5 µs/day), `tidal_component_schwarzschild`, `geodesic_deviation_numeric`, `binary_pulsar_pdot` (−2.40×10⁻¹²), `gravitational_wave_vacuum_check` (first-order Ricci of a plane wave vanishes iff ω² = k²).
+`curvature(g, coords)` → Christoffel, Riemann, Ricci, scalar and Einstein tensors of any sympy metric. `kretschmann`, `divergence_of_einstein` (the contracted Bianchi identity). Metrics: `schwarzschild`, `de_sitter_static`, `flrw_flat`, `flrw_curved`. `solution_checks()` → Ricci = 0, K = 48M²/r⁶, G = −Λg, FLRW G_tt, Bianchi. Numbers: `schwarzschild_radius`, `photon_sphere`, `isco`, `kerr_horizons`, `hawking_temperature`, `perihelion_advance_formula`, `mercury_arcsec_per_century` (42.98), `orbit_precession_numeric`, `light_deflection_numeric` (4M/b · (1 + 15πM/16b)), `solar_deflection_arcsec` (1.751), `clock_rate_offsets` (GPS +38.5 µs/day), `tidal_component_schwarzschild`, `geodesic_deviation_numeric`, `binary_pulsar_pdot` (−2.40256×10⁻¹² from the Weisberg–Nice–Taylor 2010 elements; the paper's own GR value is −2.402531(14)×10⁻¹², the raw observed −2.423(1)×10⁻¹² and the Galactic-corrected −2.398(4)×10⁻¹², Weisberg–Huang 2016; `BINARY_PULSAR_REFERENCE`), `gravitational_wave_vacuum_check` (first-order Ricci of a plane wave vanishes iff ω² = k²).
 
 ## `tangent.py`, `metric.py`, `crossings.py`
 
@@ -36,6 +37,8 @@ The engine is organised by **space**, not by field content (contrast `lagrangian
 `RelativityModule` (37 formulary entries, grouped by space: `mink_*`, `curved_*`, `tangent_*`, `metric_*`, `cross_*`, `bridge_*`); `verify()` (18 numeric checks) and `verify_symbolic()` (7 symbolic checks).
 
 ## Findings recorded while building
+
+- **Clean House 2026-11-28 (the binary-pulsar numbers).** The orbital elements and the quoted observed value were "from memory" (flagged in the docstring). Read from the papers (Weisberg, Nice & Taylor 2010; Weisberg & Huang 2016): the elements in the code were right (e, Pb, masses), the note was wrong: the observed value is −2.423(1)×10⁻¹² raw and −2.398(4)×10⁻¹² after the Galactic correction, not "about 2.40". The prediction with the 2010 elements is −2.40256×10⁻¹², 2.1σ of the paper's own −2.402531(14)×10⁻¹² (the stated mass errors alone move it by 6×10⁻¹⁶: the gap is the rounding of the masses). With the 2016 elements (masses to three decimals) the prediction is −2.4021×10⁻¹². Kept as measured; nothing was adjusted. Test: `test_binary_pulsar_against_the_published_tables`.
 
 - Light deflection: the second-order coefficient is 15π/16 · (M/b), not 15π/4 (first draft of the docstring was wrong; the integrated geodesic agrees with 15π/16).
 - Thomas–Wigner: the stored boost has −γβ in its first column, so the velocity read from L e₀ is minus u_spatial/u₀.

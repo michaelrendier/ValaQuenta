@@ -203,3 +203,14 @@ def test_the_engine_is_registered_and_its_manifest_validates():
     assert len(names) == 37 and {"verify", "spaces", "jurisdiction", "mink_boost", "curved_solutions", "tangent_equivalence", "metric_friedmann", "cross_newton", "bridge_prime_boost"} <= names
     assert MF.validate("relativity", m) == []
     assert m.run("jurisdiction", {"space": "curved", "operation": "global_boost"})["result"]["violation"] is True
+
+
+def test_binary_pulsar_against_the_published_tables():
+    """Peters' formula with the Weisberg, Nice and Taylor (2010) elements gives -2.40256e-12; the paper's own GR value is -2.402531(14)e-12.  The 0.0012 % gap
+    is the rounding of the masses to four decimals (the stated mass errors alone move the result by 2e-16); the Galactic-corrected observed value of
+    Weisberg and Huang (2016), -2.398(4)e-12, agrees within 1.1 of its own sigma.  Nothing is fitted: the published elements go in as they are."""
+    r = Cv.binary_pulsar_pdot()
+    pub = Cv.BINARY_PULSAR_REFERENCE
+    assert abs(r["Pbdot"] - pub["WNT2010"]["Pbdot_GR"]) < 5e-17
+    assert abs(r["Pbdot"] - pub["WH2016"]["Pbdot_intr"]) < 1.2 * pub["WH2016"]["Pbdot_intr_error"]
+    assert abs(r["Pbdot"] / pub["WH2016"]["Pbdot_obs"] - 0.9916) < 0.001     # raw observed is 0.84 % above the prediction: the Galactic term

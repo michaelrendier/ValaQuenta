@@ -3,7 +3,7 @@ ValaQuenta.modules.relativity.tools
 ===================================
 EINSTEIN'S RELATIVITY: FOUR SPACES, EACH WITH ITS OWN JURISDICTION.  Module Tools (EquationModule registry contract: formulary(), run(), viewer_data(), shell_commands()).
 
-Version: 0.1
+Version: 0.2
 """
 from typing import Dict, List, Any
 from fractions import Fraction
@@ -29,7 +29,7 @@ class RelativityModule(EquationModule):
     def display_name(self): return "Relativity: Minkowski, curved, tangent and metric spaces"
 
     @property
-    def version(self): return "0.1"
+    def version(self): return "0.2"
 
     @property
     def description(self):
@@ -98,7 +98,7 @@ class RelativityModule(EquationModule):
                lambda solar_masses=1.0: {"r_s": Cv.schwarzschild_radius(solar_masses * R.GM_SUN), "photon_sphere": Cv.photon_sphere(solar_masses * R.GM_SUN), "isco": Cv.isco(solar_masses * R.GM_SUN),
                                          "hawking_T": Cv.hawking_temperature(solar_masses * R.GM_SUN / R.G)}, "Characteristic radii and the Hawking temperature."),
             eq("curved_kerr", "CURVED: Kerr horizons", "r+- = M +- sqrt(M^2 - a^2)", "geometric units", E, ["M", "a"], lambda M=1.0, a=0.9: Cv.kerr_horizons(M, a), "Horizons and ergosphere."),
-            eq("curved_binary_pulsar", "CURVED: orbital decay of a binary pulsar", "Peters (1964)", "Hulse-Taylor elements", E, [], lambda: Cv.binary_pulsar_pdot(), "Energy lost to gravitational waves."),
+            eq("curved_binary_pulsar", "CURVED: orbital decay of a binary pulsar", "Peters (1964)", "Hulse-Taylor elements (Weisberg, Nice and Taylor 2010)", E, [], lambda: Cv.binary_pulsar_pdot(), "Energy lost to gravitational waves; the elements are read from the paper and the published values are returned beside the prediction."),
             eq("curved_gw", "CURVED: gravitational waves in vacuum", "w^2 = k^2", "linearised Ricci of a TT plane wave", E, [], lambda: Cv.gravitational_wave_vacuum_check(), "The wave equation from the field equations."),
             # ---- tangent
             eq("tangent_equivalence", "TANGENT: the equivalence principle", "Gamma(p) -> 0, K(p) unchanged", "transformation law", E, ["r0"], lambda r0=10.0: Tg.equivalence_principle_report(r0), "The connection can be removed at a point; the curvature cannot."),

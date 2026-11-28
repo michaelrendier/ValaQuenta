@@ -58,3 +58,8 @@ Every downstream file ValaQuenta's tools changed or skipped. Working tree only; 
 
 ## 2026-11-28 · `ptycho_weak_lensing` 0.2 (pixels to shear)
 - Downstream users of the engine: `BulletCluster` (shear_measure.py still uses second moments without a PSF: the correction route is this module; not wired in, by design, until a real PSF is in hand). `Ainulindale/wiki/132_ptycho_weak_lensing.md` gains a pointer. The repository's own engine notebook 21 is unchanged (the new part is documented in the wiki and the tests).
+
+## 2026-11-28 · `relativity` 0.2 (Clean House engine 8)
+- Binary-pulsar elements and the observed Ṗb value read from the papers (WNT 2010, WH 2016; PDFs in `ContextPlease/claude/references/binary_pulsar_B1913/` and `Ainulindale/references/relativity/`); `BINARY_PULSAR_REFERENCE` added; test added (32 in `Testing/test_relativity.py`); notebook 26 re-executed clean (0 errors); wiki `relativity.md`, `toolbox/43_relativity.md` regenerated, `Ainulindale/wiki/143` (d* four-faces note, Clean House note) and the findings ledger row X-72 updated.
+- Downstream users: none beyond the documentation (propagate.py found 2 files; the other is the notebook generator in `ContextPlease/claude/scratchpad/2026-11-19_lagrangian_sm/`, unchanged and still valid).
+- Test run 2026-11-28 (explicit order `pytest tests Testing`): 384 passed, 3 skipped, 1 failed: `Testing/test_lagrangian_sm.py::test_engine_is_registered_and_its_manifest_validates`, an order-dependent test (registry already populated; see findings ledger X-73). Passes alone and in CI order. Not caused by the relativity changes; left as recorded.

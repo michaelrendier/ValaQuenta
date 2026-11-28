@@ -253,20 +253,39 @@ def geodesic_deviation_numeric(r0: float = 20.0, dr0: float = 1e-5, M: float = 1
     return {"xi_second_derivative": xipp, "prediction_2M_over_r3_xi": pred, "ratio": xipp / pred}
 
 
-def binary_pulsar_pdot(Pb: float = 27906.98, e: float = 0.6171334, m1: float = 1.4398, m2: float = 1.3886) -> dict:
+# PSR B1913+16 (Hulse-Taylor), values read from the two papers' tables on 2026-11-28 (Literature Download Protocol; PDFs in ContextPlease/claude/references/):
+#   WNT2010 = Weisberg, Nice and Taylor, ApJ 722, 1030 (2010), arXiv:1011.0718:  e = 0.6171334(5), Pb = 0.322997448911(4) d,
+#             m1 = 1.4398(2), m2 = 1.3886(2) Msun, Pbdot_GR = -2.402531(14) x 10^-12.
+#   WH2016  = Weisberg and Huang, ApJ 829, 55 (2016), arXiv:1606.02744:  e = 0.6171340(4), Pb = 0.322997448918(3) d, m1 = 1.438(1), m2 = 1.390(1),
+#             Pbdot_obs = -2.423(1) x 10^-12 (raw), Pbdot_intr = -2.398(4) x 10^-12 (after the Galactic correction),
+#             Pbdot_GR = -2.40263(5) x 10^-12, observed/predicted = 0.9983 +- 0.0016.
+BINARY_PULSAR_REFERENCE = {
+    "source": "Weisberg, Nice and Taylor 2010 (arXiv:1011.0718); Weisberg and Huang 2016 (arXiv:1606.02744)",
+    "WNT2010": {"e": 0.6171334, "Pb_days": 0.322997448911, "m1": 1.4398, "m2": 1.3886, "Pbdot_GR": -2.402531e-12, "Pbdot_GR_error": 1.4e-17},
+    "WH2016": {"e": 0.6171340, "Pb_days": 0.322997448918, "m1": 1.438, "m2": 1.390, "Pbdot_GR": -2.40263e-12, "Pbdot_obs": -2.423e-12,
+               "Pbdot_intr": -2.398e-12, "Pbdot_intr_error": 4e-15, "ratio_obs_over_GR": 0.9983, "ratio_error": 0.0016},
+}
+
+
+def binary_pulsar_pdot(Pb: float = 0.322997448911 * 86400.0, e: float = 0.6171334, m1: float = 1.4398, m2: float = 1.3886) -> dict:
     """Peters (1964): dPb/dt = -(192 pi / 5) (G^{5/3}/c^5) (Pb/2pi)^{-5/3} f(e) m1 m2 (m1+m2)^{-1/3}, f(e) = (1 + 73/24 e^2 + 37/96 e^4)/(1-e^2)^{7/2}.
-    Masses in solar masses; Hulse-Taylor orbital elements from memory (to verify under the Literature Download Protocol).
+    Masses in solar masses.  The defaults are the Weisberg, Nice and Taylor (2010) elements, checked against the paper on 2026-11-28
+    (see ``BINARY_PULSAR_REFERENCE``); nothing is fitted.
 
     :param Pb: orbital period in seconds
     :param e: orbital eccentricity
     :param m1: mass of the pulsar in solar masses
     :param m2: mass of the companion in solar masses
-    :returns: dict with the predicted period derivative and the enhancement factor f(e)
+    :returns: dict with the predicted period derivative, the enhancement factor f(e), and the published values it is compared with
     """
     Msun = R.GM_SUN / R.G
     fe = (1 + 73 / 24 * e ** 2 + 37 / 96 * e ** 4) / (1 - e ** 2) ** 3.5
     pdot = -(192 * math.pi / 5) * (R.G ** (5 / 3) / R.C ** 5) * (Pb / (2 * math.pi)) ** (-5 / 3) * fe * (m1 * m2) * (m1 + m2) ** (-1 / 3) * Msun ** (5 / 3)
-    return {"Pbdot": pdot, "f_e": fe, "note": "observed magnitude about 2.40e-12 (Weisberg and Huang 2016, from memory)"}
+    ref = BINARY_PULSAR_REFERENCE
+    return {"Pbdot": pdot, "f_e": fe,
+            "published_GR_WNT2010": ref["WNT2010"]["Pbdot_GR"], "published_observed_raw_WH2016": ref["WH2016"]["Pbdot_obs"],
+            "published_observed_intrinsic_WH2016": ref["WH2016"]["Pbdot_intr"],
+            "note": "The raw observed value is -2.423e-12 and the Galactic-corrected one -2.398e-12 (Weisberg and Huang 2016); the first draft of this note said 'about 2.40e-12 from memory', which was neither."}
 
 
 def gravitational_wave_vacuum_check() -> dict:

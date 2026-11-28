@@ -6,7 +6,7 @@
 
 ---
 
-`relativity` · v0.1 · confidence floor **ESTABLISHED**
+`relativity` · v0.2 · confidence floor **ESTABLISHED**
 
 Einstein's special and general relativity organised as four spaces with their own jurisdictions: Minkowski space (boosts, rapidity, the Lorentz algebra, Thomas-Wigner rotation, invariant mass, hyperbolic motion), curved spacetime (curvature from any metric, the standard solutions, perihelion, light deflection, clocks, tides, the binary pulsar, gravitational waves), the tangent space where the equivalence principle holds, and the space of metrics where the Einstein equations live (the lapse constraint, gauge invariance). Each space declares what operations are legal in it; the crossings between them are measured.
 
@@ -186,7 +186,7 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
   params: —  ·  confidence: `ESTABLISHED`  ·  signature: `()`
 ```python
 >>> module.run('curved_binary_pulsar', {})['result']
-{'Pbdot': -2.4025601760976238e-12, 'f_e': 11.85677382594044, 'note': 'observed magnitude about 2.40e-12 (Weisberg and Huang 2016, from memory)'}
+{'Pbdot': -2.402560235513774e-12, 'f_e': 11.85677382594044, 'published_GR_WNT2010': -2.402531e-12, 'published_observed_raw_WH2016': -2.423e-12, 'published_observed_intrin ...
 ```
 
 **`curved_gw`** — CURVED: gravitational waves in vacuum
@@ -239,7 +239,7 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 ```
 
 **`cross_conversion_field`** — CROSSING: the conversion field of the Witch's Hat as a 1+1 spacetime
-  params: —  ·  confidence: `INTERPRETATION`  ·  signature: `()`
+  params: —  ·  confidence: `THEORETICAL`  ·  signature: `()`
 ```python
 >>> module.run('cross_conversion_field', {})['result']
 {'kappa_at_hilltop': '1', 'curvature': '4*(3 - x**2)/(x**4 - 4*x**2 + 4)', 'exponent_at_turning_circle': '1/2', 'zero_at_turning_circle': 'square-root (mirror)'}
@@ -253,21 +253,21 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 ```
 
 **`bridge_prime_boost`** — BRIDGE: the boost with Doppler factor p
-  params: `p`  ·  confidence: `INTERPRETATION`  ·  signature: `(p=2)`
+  params: `p`  ·  confidence: `THEORETICAL`  ·  signature: `(p=2)`
 ```python
 >>> module.run('bridge_prime_boost', {})['result']
 {'p': '2', 'beta': '3/5', 'gamma': '5/4', 'gamma_beta': '3/4', 'rapidity': '0.6931471805599453', 'triple': '(3, 4, 5)', 'triple_ok': 'True', 'doppler_factor_check': '0.0' ...
 ```
 
 **`bridge_compose`** — BRIDGE: composing prime boosts
-  params: `p`, `q`  ·  confidence: `INTERPRETATION`  ·  signature: `(p=2, q=3)`
+  params: `p`, `q`  ·  confidence: `THEORETICAL`  ·  signature: `(p=2, q=3)`
 ```python
 >>> module.run('bridge_compose', {})['result']
 {'beta_sum': '35/37', 'beta_of_pq': '35/37', 'equal': 'True'}
 ```
 
 **`bridge_factorise`** — BRIDGE: factor a boost into prime boosts
-  params: `num`, `den`  ·  confidence: `INTERPRETATION`  ·  signature: `(num=12, den=5)`
+  params: `num`, `den`  ·  confidence: `THEORETICAL`  ·  signature: `(num=12, den=5)`
 ```python
 >>> module.run('bridge_factorise', {})['result']
 {'doppler_factor': '12/5', 'exponents': '{2: 2, 3: 1, 5: -1}', 'rapidity': '0.8754687373539001', 'rapidity_direct': '0.8754687373538999', 'residual': '2.220446049250313e- ...
