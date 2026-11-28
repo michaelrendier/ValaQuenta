@@ -13,7 +13,7 @@ Version **0.159** · Python ≥ 3.9 · License **GPL-3.0-only** ([LICENSE](LICEN
 ValaQuenta is a Python package of exact mathematical engines. Each engine is a
 module you can import and call, and each is also a plugin of the ValaQuenta
 Format ([FORMAT.md](FORMAT.md)) that the derivation browser lists and runs.
-46 engines are registered (461 equations, counted 2026-11-28); 52 module directories in all.
+46 engines are registered (463 equations, counted 2026-11-28; tier8_sedenion 0.2 added two); 52 module directories in all.
 
 ## Current Repo Focus
 

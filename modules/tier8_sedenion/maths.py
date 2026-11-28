@@ -17,7 +17,21 @@ Engines::
                                    as Lagrangian phase offset. 196,560 backward x-affinities.
 
 Author:  O Captain My Captain
-Version: 0.110 — Third Age: Tier 8 D-CS + Leech divergence-inversion (E-8-6)
+Version: 0.2 — Clean House 2026-11-28 (was 0.110, Third Age: Tier 8 D-CS + Leech divergence-inversion, E-8-6)
+
+Oops: (claude.ai-era claims, re-run 2026-11-28, kept below as written; ``claim_census()`` measures each one)::
+
+    sedenion_self_organisation  "σ self-organises to ½, zero free parameters": FAILS.  σ = hash/(10^9+7) of a short name is about 1e-5 (mean 1.2e-5),
+                                10 of 16 dimensions are hit, and d* is the hard-coded 0.246.
+    gnarl_validation            "|ab| <= |a||b| in 𝕊, the gnarl is where g < 1, mean g = A_PI": FAILS.  The sedenions are not normed: max_{|b|=1}|ab| is
+                                above 1 for every unit a (mean 1.32, minimum 1.13), so that locus is empty; the zero divisors are where the MINIMUM gain is 0
+                                (its mean is 0.47).  Neither equals A_PI.
+    omega_zs_6_family           six "independent appearances" of A_PI: only W(1) = Ω is a computation.  The mean of |ζ(½+it)|² grows like ln T (Ingham
+                                1926; no limit), the de Sitter attractor has Ω_Λ → 1, A_PI² is 1.9σ above the Planck Ω_m, and the other entries are
+                                written values, not results.
+    hermite_timing_wheel        "scaled zeros on the unit circle" and "CMB peaks at l = n(n+1)": FAIL (the zeros are real numbers inside the unit interval;
+                                l = 2, 6, 12, 20 are on the plateau, the acoustic scale is l_A = π/θ* = 301.8).  "H_n has n real zeros" HOLDS.
+    The arithmetic and the lattice facts (196,560 = 1104 + 97152 + 98304, 1104/196560 = 23/4095, the Golay code [24, 12, 8]) HOLD.
 """
 
 import math
@@ -296,6 +310,8 @@ def gnarl_validation() -> Dict[str, Any]:
 
         For division algebras (ℝ,ℂ,ℍ,𝕆): |a·b| = |a|·|b| ALWAYS.
         For 𝕊: |a·b| ≤ |a|·|b| with equality iff a or b is a zero-divisor.
+        Oops: (2026-11-28) that line is wrong.  The sedenions are not a normed algebra: |ab| can be larger than |a||b| (the largest gain over
+        unit a is 1.41, its mean 1.32) and smaller (the smallest gain is 0 on a zero divisor).  See gnarl_exact().
 
         The GNARL is the locus in sedenion space where |a·b|/|a|·|b| < 1.
         This locus IS the zero-divisor boundary.
@@ -723,9 +739,15 @@ def hermite_timing_wheel() -> Dict[str, Any]:
             if ys[i]*ys[i+1] < 0:
                 # Bisection
                 a, b = float(xs[i]), float(xs[i+1])
-                for _ in range(50):
+                # X-74 (2026-11-28): the test used to be `f(m)*f(a) < 0 -> b = m, else a = m`.  When m is itself a zero (x = 0 for every odd n) the
+                # product is 0, the else branch moved a to m, and the root then slid to b: H_1 reported 0.004089 and H_3 0.003165 instead of 0.
+                for _ in range(60):
                     m = (a+b)/2
-                    if eval_hermite(n, m)*eval_hermite(n, a) < 0:
+                    fm = eval_hermite(n, m)
+                    if fm == 0.0:
+                        a = b = m
+                        break
+                    if fm*eval_hermite(n, a) < 0:
                         b = m
                     else:
                         a = m
@@ -906,9 +928,13 @@ def orbit_trap_address() -> Dict[str, Any]:
 
     # ── Orbit trap at zero-divisor pairs ─────────────────────────────────
     # For a zero-divisor pair (a,b) in 𝕊 with a·b=0:
-    # Use a = (e1+e10)/√2, b = (e4+e7)/√2 (from tier7 verification)
+    # X-75 (2026-11-28): this was b = (e4+e7)/√2 "from tier7 verification", with the claim a·b = 0.  The product has norm 1.0 (the code itself printed it
+    # as ab_norm), so that pair is not a zero-divisor pair in this algebra.  a = (e1+e10)/√2 annihilates (e4−e15)/√2, (e5+e14)/√2, (e6−e13)/√2 and
+    # (e7+e12)/√2 (de Marrais's pair (e1+e10)(e4−e15) = 0 is the first).  The corrected pair is used; the original is kept in the output as claimed_pair.
     a_zd = (e_k(1) + e_k(10)) / math.sqrt(2)
-    b_zd = (e_k(4) + e_k(7))  / math.sqrt(2)
+    b_claimed = (e_k(4) + e_k(7)) / math.sqrt(2)
+    claimed_norm = float(np.linalg.norm(cd_mul(a_zd, b_claimed)))
+    b_zd = (e_k(4) - e_k(15)) / math.sqrt(2)
     prod_zd = cd_mul(a_zd, b_zd)
     trap_depth = float(np.linalg.norm(prod_zd))
 
@@ -965,8 +991,10 @@ def orbit_trap_address() -> Dict[str, Any]:
         },
         'zero_divisor_trap' : {
             'a'             : '(e₁+e₁₀)/√2',
-            'b'             : '(e₄+e₇)/√2',
+            'b'             : '(e₄−e₁₅)/√2',
             'ab_norm'       : round(trap_depth, 10),
+            'claimed_pair'  : {'b': '(e₄+e₇)/√2', 'ab_norm': round(claimed_norm, 10),
+                               'oops': 'Oops: the pair first written is not a zero-divisor pair (|ab| = 1); see X-75'},
             'c_a_iters'     : iter_a,
             'c_b_iters'     : iter_b,
             'reading'       : 'Zero-divisor pair → orbit trap point. a·b=0 = trapped orbit.',
@@ -975,7 +1003,7 @@ def orbit_trap_address() -> Dict[str, Any]:
         'misiurewicz'       : {
             'c'             : '-3/4',
             'n_iters'       : n_mis,
-            'reading'       : 'c=-3/4 is the σ=½ Mandelbrot equivalent. Quasi-periodic. Boundary.',
+            'reading'       : 'c=-3/4 is the σ=½ Mandelbrot equivalent. Quasi-periodic. Boundary.  Oops: c = -3/4 is the parabolic point where the main cardioid meets the period-2 bulb, not a Misiurewicz point; and hd_bk is an assigned value (1 + d*), not a measured dimension.',
             'hd_bk_pred'    : hd_bk,
             'hd_formula'    : 'HD(J_{-3/4}) = 1 + d* = 1.246 (BK prediction)',
         },
@@ -1446,6 +1474,131 @@ def causality_lattice_packing() -> Dict[str, Any]:
 # ══════════════════════════════════════════════════════════════════════════════
 # MASTER FUNCTION
 # ══════════════════════════════════════════════════════════════════════════════
+
+# ══════════════════════════════════════════════════════════════════════════════
+# CLEAN HOUSE 2026-11-28: the claims of this paper, measured.
+# The eight engines above were written in claude.ai sessions (June–July 2026) as "zero-free-parameter" demonstrations.  Re-running them shows that several of
+# their headline claims are not what the code computes.  Nothing above is deleted (Prime Directive 2); the functions below measure each claim independently
+# and ``claim_census`` records the outcome.  Labels: HOLDS, FAILS (recorded retraction), DEFINITIONAL (true by construction, not evidence), UNRUNNABLE.
+# ══════════════════════════════════════════════════════════════════════════════
+
+def _left_matrix(a):
+    """The matrix of x -> a*x in the Cayley-Dickson algebra of dimension len(a) (column k is a * e_k)."""
+    n = len(a)
+    return np.array([cd_mul(np.asarray(a, float), e_k(k, n)) for k in range(n)]).T
+
+
+def gnarl_exact(n: int = 16, samples: int = 400, seed: int = 20260601) -> Dict[str, Any]:
+    """The gnarl function measured exactly.  For a unit a, max_{|b|=1} |ab| is the largest singular value of the left-multiplication matrix L_a and
+    min_{|b|=1} |ab| the smallest (the earlier code estimated the maximum from 20 random b, which under-samples it).
+
+    :param n: algebra dimension (8 octonions, 16 sedenions)
+    :param samples: number of random unit a
+    :param seed: seed of the random unit vectors
+    :returns: dict with the statistics of both singular values
+    """
+    rng = np.random.default_rng(seed)
+    smax, smin = [], []
+    for _ in range(samples):
+        a = rng.standard_normal(n); a /= np.linalg.norm(a)
+        sv = np.linalg.svd(_left_matrix(a), compute_uv=False)
+        smax.append(float(sv[0])); smin.append(float(sv[-1]))
+    return {"n": n, "samples": samples, "seed": seed,
+            "max_gain": {"mean": float(np.mean(smax)), "std": float(np.std(smax)), "min": float(np.min(smax)), "max": float(np.max(smax))},
+            "min_gain": {"mean": float(np.mean(smin)), "std": float(np.std(smin)), "min": float(np.min(smin)), "max": float(np.max(smin))},
+            "A_PI": A_PI}
+
+
+def zeta_mean_square(T: float, steps_per_unit: int = 8) -> float:
+    """(1/T) * integral_0^T |zeta(1/2 + it)|^2 dt by the trapezoid rule on mpmath's zeta.  This grows like ln(T/2pi) + 2 gamma - 1 (Ingham 1926), so it has no limit.
+
+    :param T: upper limit of the integral
+    :param steps_per_unit: trapezoid steps per unit of t
+    :returns: the mean of |zeta(1/2 + it)|^2 over [0, T]
+    """
+    import mpmath as mp
+    n = max(2, int(T * steps_per_unit)); h = T / n
+    f = [abs(mp.zeta(mp.mpf(1) / 2 + 1j * (i * h))) ** 2 for i in range(n + 1)]
+    return float(sum((f[i] + f[i + 1]) / 2 * h for i in range(n)) / T)
+
+
+def desitter_omega_lambda(a: float, omega_l0: float = 0.6889, omega_m0: float = 0.3111) -> float:
+    """Omega_Lambda(a) = O_L / (O_L + O_m a^-3) for flat Lambda-CDM (radiation neglected).  It tends to 1 as a -> infinity: the de Sitter attractor.
+
+    :param a: scale factor (1 today)
+    :param omega_l0: dark-energy fraction today (Planck 2018 VI, TT,TE,EE+lowE+lensing+BAO: 0.6889 +- 0.0056)
+    :param omega_m0: matter fraction today (same table: 0.3111 +- 0.0056)
+    :returns: the dark-energy fraction at scale factor a
+    """
+    return omega_l0 / (omega_l0 + omega_m0 * a ** -3)
+
+
+def acoustic_scale(hundred_theta_star: float = 1.0411) -> float:
+    """l_A = pi / theta_* with 100 theta_* = 1.0411 +- 0.0003 (Planck 2018 VI, abstract): the multipole scale of the acoustic peaks.
+
+    :param hundred_theta_star: 100 times the angular size of the sound horizon at last scattering
+    :returns: the acoustic multipole scale, about 301.8
+    """
+    return math.pi / (hundred_theta_star / 100.0)
+
+
+def claim_census() -> List[Dict[str, Any]]:
+    """Each headline claim of the Tier 8 paper against an independent measurement, with its outcome (computed now, not stored).
+
+    :returns: list of dicts: id, claim, measured, reference, outcome
+    """
+    out = []
+    so = sedenion_self_organisation()
+    out.append({"id": "C1", "claim": "16 operators self-organise to sigma = 1/2 by prime hash alone, zero free parameters",
+                "measured": {"sigma_mean": so["sigma_mean"], "sigma_std": so["sigma_std"], "dimensions_covered": so["dimensional_distribution"]["coverage"]},
+                "reference": "sigma = hash / (10^9 + 7) of a short name is of order 1e-5; the d* used is the hard-coded 0.246",
+                "outcome": "FAILS" if abs(so["sigma_mean"] - 0.5) > 0.4 else "HOLDS"})
+    g = gnarl_exact()
+    out.append({"id": "C2", "claim": "the gnarl {a : max_{|b|=1} |ab| < 1} is the zero-divisor locus and its mean g equals A_PI",
+                "measured": {"max_gain_mean": g["max_gain"]["mean"], "max_gain_min": g["max_gain"]["min"], "min_gain_mean": g["min_gain"]["mean"]},
+                "reference": f"A_PI = {A_PI:.6f}; the maximum gain of a unit sedenion is always above 1 (so the locus as defined is empty); the minimum gain, which is 0 on a zero divisor, has mean {g['min_gain']['mean']:.4f}",
+                "outcome": "FAILS" if g["max_gain"]["min"] > 1.0 and abs(g["max_gain"]["mean"] - A_PI) > 0.1 else "HOLDS"})
+    z = [zeta_mean_square(50.0), zeta_mean_square(200.0)]
+    out.append({"id": "C3a", "claim": "lim (1/T) int_0^T |zeta(1/2+it)|^2 dt = A_PI", "measured": {"T=50": z[0], "T=200": z[1]},
+                "reference": "grows like ln(T/2pi) + 2 gamma - 1 (Ingham 1926); no limit exists", "outcome": "FAILS" if z[1] > z[0] + 0.5 else "HOLDS"})
+    d = [desitter_omega_lambda(a) for a in (1.0, 10.0, 100.0)]
+    out.append({"id": "C3b", "claim": "Omega_Lambda tends to A_PI in the far de Sitter future", "measured": {"a=1": d[0], "a=10": d[1], "a=100": d[2]},
+                "reference": "flat Lambda-CDM, Planck 2018 parameters: Omega_Lambda -> 1", "outcome": "FAILS" if d[2] > 0.99 else "HOLDS"})
+    out.append({"id": "C3c", "claim": "A_PI^2 equals the Planck matter density Omega_m", "measured": {"A_PI_squared": A_PI ** 2, "omega_m_planck": 0.3111, "sigma": (A_PI ** 2 - 0.3111) / 0.0056},
+                "reference": "Planck 2018 VI: Omega_m = 0.3111 +- 0.0056 (TT,TE,EE+lowE+lensing+BAO); 0.315 +- 0.007 without BAO",
+                "outcome": "OPEN: %.1f sigma from Planck+BAO, no mechanism" % ((A_PI ** 2 - 0.3111) / 0.0056)})
+    w = hermite_timing_wheel()
+    out.append({"id": "C4a", "claim": "H_n has exactly n real zeros", "measured": {"all_n_1_to_8": all(r["correct_count"] for r in w["wheel_data"])},
+                "reference": "a theorem (H_n has n simple real zeros)", "outcome": "HOLDS"})
+    out.append({"id": "C4b", "claim": "the scaled zeros of H_n lie on the unit circle (a regular n-gon)", "measured": {"n=2 scaled zeros": w["wheel_data"][1]["scaled_zeros"]},
+                "reference": "the scaled zeros of H_2 are +-0.316: real numbers inside the unit interval, not points on a circle", "outcome": "FAILS"})
+    l = [r["l_peak"] for r in w["cmb_peaks"][:4]]
+    out.append({"id": "C4c", "claim": "the CMB acoustic peaks sit at l = n(n+1)", "measured": {"l_n=1..4": l, "acoustic_scale_l_A": acoustic_scale()},
+                "reference": "Planck 2018 VI: 100 theta_* = 1.0411, so l_A = pi/theta_* = 301.8; l = 2, 6, 12, 20 lie on the Sachs-Wolfe plateau", "outcome": "FAILS"})
+    out.append({"id": "C5", "claim": "GAP = A_PI - d* ln 10 = 0.000707", "measured": {"GAP": A_PI - D_STAR * math.log(10.0)},
+                "reference": "arithmetic with the hard-coded working value d* = 0.246; with d*_taut = A_PI/ln 10 the same expression is exactly 0",
+                "outcome": "DEFINITIONAL"})
+    lv = leech_divergence_inversion(); cl = causality_lattice_packing()
+    out.append({"id": "C6", "claim": "the 196,560 Leech roots split 1104 + 97152 + 98304, and 1104/196560 = 23/4095",
+                "measured": {"split_sum": 1104 + 97152 + 98304, "fraction": 1104 / 196560, "23/4095": 23 / 4095},
+                "reference": "Conway and Sloane, Sphere Packings, Lattices and Groups, ch. 4 (the roots of the Leech lattice); the identity is arithmetic",
+                "outcome": "HOLDS" if 1104 + 97152 + 98304 == 196560 and 1104 * 4095 == 23 * 196560 else "FAILS"})
+    out.append({"id": "C7", "claim": "the Golay code is [24, 12, 8] with 4096 codewords", "measured": cl["golay_code"], "reference": "the extended binary Golay code (Golay 1949)",
+                "outcome": "HOLDS" if (cl["golay_code"]["n"], cl["golay_code"]["k"], cl["golay_code"]["d"]) == (24, 12, 8) else "FAILS"})
+    out.append({"id": "C8", "claim": "backward x-affinities, the zero-divisor phase gate exp(i(V_24 - V_16)), causality as 23/4095 of the packing",
+                "measured": {"phi_ZD": lv["key_phases"]["phi_ZD"]}, "reference": "an interpretation: the numbers are arithmetic, the reading is not tested here",
+                "outcome": "UNRUNNABLE"})
+    ot = orbit_trap_address()["zero_divisor_trap"]
+    out.append({"id": "C9", "claim": "a = (e1+e10)/sqrt2 and b = (e4+e7)/sqrt2 are a zero-divisor pair, a b = 0",
+                "measured": {"claimed_pair_ab_norm": ot["claimed_pair"]["ab_norm"], "corrected_pair_ab_norm": ot["ab_norm"]},
+                "reference": "|ab| = 1 for the pair first written; a annihilates (e4-e15)/sqrt2, (e5+e14)/sqrt2, (e6-e13)/sqrt2, (e7+e12)/sqrt2 (de Marrais 2000)",
+                "outcome": "FAILS" if ot["claimed_pair"]["ab_norm"] > 0.5 else "HOLDS"})
+    out.append({"id": "C10", "claim": "c = -3/4 is a Misiurewicz point and HD(J_{-3/4}) = 1 + d* = 1.246", "measured": {"hd_bk_assigned": 1.0 + D_STAR},
+                "reference": "c = -3/4 is the parabolic point between the main cardioid and the period-2 bulb; the dimension is assigned in the code, never computed",
+                "outcome": "UNRUNNABLE"})
+    return out
+
+
 
 def full_sedenion() -> Dict[str, Any]:
     """Run all 7 Tier 8 D-CS engines."""

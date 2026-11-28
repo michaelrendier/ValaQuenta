@@ -1,13 +1,13 @@
 """
 ValaQuenta.modules.tier8_sedenion.tools
-Version: 0.100
+Version: 0.2
 """
 from typing import Dict, List, Any
 from ...engine.registry import EquationModule, Equation, CONFIDENCE
 from .maths import (
     sedenion_self_organisation, gnarl_validation, omega_zs_6_family,
     hermite_timing_wheel, orbit_trap_address, leech_divergence_inversion,
-    causality_lattice_packing, full_sedenion,
+    causality_lattice_packing, full_sedenion, gnarl_exact, claim_census,
 )
 
 
@@ -27,7 +27,7 @@ class Tier8SedenionModule(EquationModule):
     @property
     def display_name(self): return 'Tier 8 — D-CS: Sedenion Self-Organisation Paper'
     @property
-    def version(self): return '0.100'
+    def version(self): return '0.2'
     @property
     def description(self):
         return (
@@ -88,6 +88,18 @@ class Tier8SedenionModule(EquationModule):
                      'Lattice packing is atemporal. Causality = H_BK trajectory through 23/4095.',
                      'ESTABLISHED+THEORETICAL', True, [], causality_lattice_packing, [],
                      process='Causal/total = 23/4095. Golay d=8 = octonion dim = time.'),
+            Equation('gnarl_exact',
+                     'The gnarl function measured exactly (largest and smallest gain of a unit sedenion)',
+                     r'g_{\max}(a)=\sigma_{\max}(L_a),\;g_{\min}(a)=\sigma_{\min}(L_a)',
+                     'Exact singular values of the left-multiplication matrix; octonions give 1, sedenions do not.',
+                     'ESTABLISHED', True, [], gnarl_exact, [],
+                     process='SVD of L_a over random unit a, n = 16 (and 8 for comparison).'),
+            Equation('claim_census',
+                     'Each headline claim of the Tier 8 paper against an independent measurement',
+                     r'\text{HOLDS}\mid\text{FAILS}\mid\text{DEFINITIONAL}\mid\text{UNRUNNABLE}',
+                     'The Clean House census of the claude.ai-era claims, computed on each call.',
+                     'ESTABLISHED', True, [], claim_census, [],
+                     process='Runs every measurement (exact gnarl, zeta mean square, de Sitter attractor, acoustic scale) and records the outcome.'),
         ]
 
     def run(self, equation_name: str, params: Dict[str, Any]) -> Dict[str, Any]:

@@ -93,7 +93,7 @@ The engines README leads with. Notebooks: [notebooks/engines/](../notebooks/engi
 |------|--------|-------|-----------|
 | [tier6_physics.md](tier6_physics.md) | `modules/tier6_physics/` | THEORETICAL | QM + SM; gauge from ℂ×ℍ×𝕆 (Dixon) |
 | [tier7_cosmos.md](tier7_cosmos.md) | `modules/tier7_cosmos/` | THEORETICAL | ΛCDM, dark matter, Balmer Hα 656.3nm |
-| [tier8_sedenion.md](tier8_sedenion.md) | `modules/tier8_sedenion/` | THEORETICAL | A_PI in 6 independent domains |
+| [tier8_sedenion.md](tier8_sedenion.md) | `modules/tier8_sedenion/` | THEORETICAL | the claude.ai-era D-CS claims, measured (most fail; see the page) |
 | [tier9_chem.md](tier9_chem.md) | `modules/tier9_chem/` | THEORETICAL | cancer = ZD; **no clinical data loaded** |
 | [jwst.md](jwst.md) | `modules/jwst/` | THEORETICAL | pixel → octonion; **synthetic spectra only** |
 | [sigma_cavitation.md](sigma_cavitation.md) | `modules/sigma_cavitation/` | renderer | σ-cavitation → SVG; not a registered engine |

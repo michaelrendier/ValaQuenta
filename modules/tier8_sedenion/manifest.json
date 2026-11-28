@@ -5,7 +5,7 @@
   "type": "engine",
   "name": "tier8_sedenion",
   "display": "Tier 8 — D-CS: Sedenion Self-Organisation Paper",
-  "version": "0.100",
+  "version": "0.2",
   "summary": "D-CS first paper: sedenion engine as zero-free-parameter prime-hash architecture.",
   "confidence_floor": "THEORETICAL",
   "license": "GPL-3.0-only",
