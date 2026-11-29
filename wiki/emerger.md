@@ -113,7 +113,7 @@ FRAGMENT. The subalgebra bracketings are rare — most groupings make fragments.
 - **A σ_RB phase can select a non-dependency-legal firing order**
   (`phased_is_legal = False` for `e1+e10`). The clock picks the entry phase; the
   engine reports the illegality rather than snapping to the nearest legal order.
-- The toy semiprime embedding (`TuringStack/the_emerger.py`) is illustrative only.
+- The toy semiprime embedding (`TuringStack/references/the_emerger.py`) is illustrative only.
 - `on_zd_equator` is the sufficient basis-pair condition, not the full
   42-assessor locus.
 

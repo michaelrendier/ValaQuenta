@@ -335,7 +335,7 @@ The result lies on the sigma_riemann = ½ facet. The string / M-theory route rec
 
 ### 4.7 The hypercomplex Laplacian (TuringStack) — Convention A
 
-The left-multiplication matrix L_w of the T₃₂/GF(2) algebra is the hypercomplex Laplacian; the trace-Laplacian Δ(w) = w·0xFFFFFFFF is zero exactly when w is nilpotent (`TuringStack/hypercomplex_laplacian.py`, `trace_laplacian`). SHA-1's five IV constants have spectral distance 0, its four round constants 32. The 496 composite bonds e_i + e_j of T₃₂ were regenerated from the engine: 7936 of 246,016 ordered pairs have product 0 (the figure legend of `sha1_chladni_stability.png` reports 7,440; the difference is not traced). Figures D1–D3. Method 2 of `TuringStack/udeo_crypto/RSA_DEMO.py` reads Ĥ_RB and Ĥ_BR as left- and right-multiplication by an element of T₂₅₆ and Δ = L − R as the J₂ asymmetry operator; it is an exploratory reading, scored at chance as a key-recovery method.
+The left-multiplication matrix L_w of the T₃₂/GF(2) algebra is the hypercomplex Laplacian; the trace-Laplacian Δ(w) = w·0xFFFFFFFF is zero exactly when w is nilpotent (`TuringStack/udeo_crypto/hypercomplex_laplacian.py`, `trace_laplacian`). SHA-1's five IV constants have spectral distance 0, its four round constants 32. The 496 composite bonds e_i + e_j of T₃₂ were regenerated from the engine: 7936 of 246,016 ordered pairs have product 0 (the figure legend of `sha1_chladni_stability.png` reports 7,440; the difference is not traced). Figures D1–D3. Method 2 of `TuringStack/RSA/RSA_DEMO.py` reads Ĥ_RB and Ĥ_BR as left- and right-multiplication by an element of T₂₅₆ and Δ = L − R as the J₂ asymmetry operator; it is an exploratory reading, scored at chance as a key-recovery method.
 
 ### 4.8 Exploratory lifts (`sigma16.py`) — what they are and what they found
 
@@ -605,7 +605,7 @@ Reading, `:CALCULATED`: from three digits up, primes and composites are both nil
 
 | id | finding | status |
 |---|---|---|
-| copies | two transcription bugs in a first copy of this code (a placeholder `hw_to_t32` claimed to match; a character table retyped from memory), caught only by raw-number mismatches | closed: one implementation, imported; the origin `TuringStack/fermat_sedenion_test.py` now points here |
+| copies | two transcription bugs in a first copy of this code (a placeholder `hw_to_t32` claimed to match; a character table retyped from memory), caught only by raw-number mismatches | closed: one implementation, imported; the origin `TuringStack/RSA/fermat_sedenion_test.py` now points here |
 | baseline | the 70 % chance baseline for the gap primes was an observed rate | withdrawn; ledger X-60; control in §6.4 |
 | lemma | 𝟏 a global annihilator; the SHA-1 IVs a "closed zero-ideal" | retracted; the two `sha1_demonstration.md` copies still carried it until 2026-11-26 (ledger X-61) |
 | name | GenerationalLineage's `t32_nilpotency` toolset means a different "nilpotent" (an address ending in a zero digit) | note added in both places (ledger X-62) |

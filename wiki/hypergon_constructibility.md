@@ -50,7 +50,7 @@ If the mechanism tracked genuine factoring structure, far-apart real factor pair
 
 Not hidden, flagged directly in `maths.py`'s comments:
 
-1. A first draft of `hw_to_t32` was a placeholder (`n & 0xFFFFFFFF`) with a docstring claiming it "matches TuringStack/fermat_sedenion_test.py's hw_to_t32 exactly" — a claim made without checking. It did not match. Caught by a raw-number discrepancy between this module's first run and an earlier standalone verification in the same session.
+1. A first draft of `hw_to_t32` was a placeholder (`n & 0xFFFFFFFF`) with a docstring claiming it "matches TuringStack/RSA/fermat_sedenion_test.py's hw_to_t32 exactly" — a claim made without checking. It did not match. Caught by a raw-number discrepancy between this module's first run and an earlier standalone verification in the same session.
 2. The fix attempt then hand-transcribed `_HW_CHARS` (the base-97 Hyperwebster character set) from a vague recollection of a docstring fragment seen earlier — a fabricated 120-character alphabetical string, when the real one is a 97-character QWERTY-keyboard-row mapping. Caught the same way: numbers still didn't match, so the string itself was diffed character-by-character against the real source rather than assumed correct.
 
 Final fix: the real `_HW_CHARS` was pulled via `repr()` and pasted verbatim, then verified byte-for-byte and numerically identical to the original across 21 test values before trusting any further output.

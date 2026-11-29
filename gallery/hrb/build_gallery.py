@@ -216,18 +216,18 @@ L.lines($('c1'),[{name:'|β(τ)| / max',x:P.tau,y:b.map(v=>v/m)},{name:'referenc
 
 # ───────────────────────────── D. Chladni / hypercomplex Laplacian ─────────────────────────────
 P.append(page("stability_496", "D1", "The 496-bond stability map of T₃₂ (regenerated from the engine)",
-    "Each of the C(32,2) = 496 composite elements e_i+e_j is multiplied by every other in T₃₂/GF(2); the colour is the popcount of the product, the distance from the zero-divisor locus (0 = exact zero divisor). Reproduced from TuringStack/hypercomplex_laplacian.py.",
+    "Each of the C(32,2) = 496 composite elements e_i+e_j is multiplied by every other in T₃₂/GF(2); the colour is the popcount of the product, the distance from the zero-divisor locus (0 = exact zero divisor). Reproduced from TuringStack/udeo_crypto/hypercomplex_laplacian.py.",
     fig("c1", "D1") + '<p class="note" id="n1"></p>',
     """const Z=D.chladni_496.popcount;let zc=0;Z.forEach(r=>r.forEach(v=>{if(v===0)zc++;}));$('n1').textContent='Exact zero-divisor bonds: '+zc+' of '+(Z.length*Z.length)+' (the TuringStack figure legend reports 7,440; this regeneration counts every ordered pair with product 0, the diagonal included, and the difference has not been traced).';
 L.heat($('c1'),Z,{xmin:0,xmax:496,ymin:0,ymax:496,xlabel:'composite index b',ylabel:'composite index a',title:'popcount of e_a·e_b in T₃₂/GF(2)',aspect:1,zmin:0,zmax:4});""",
-    [("../TuringStack/sha1_chladni_stability.py", "the original figure"), ("../TuringStack/hypercomplex_laplacian.py", "t32_mul, trace_laplacian")]))
+    [("../TuringStack/udeo_crypto/sha1_chladni_stability.py", "the original figure"), ("../TuringStack/udeo_crypto/hypercomplex_laplacian.py", "t32_mul, trace_laplacian")]))
 
 P.append(page("chladni_scales", "D2", "The Laplacian across Cayley–Dickson scales",
     "Null-space dimension of L_w and the nilpotent fraction at each CD scale (4, 8, 16, 32), with the n-ball volume V(n). Sample: all elements for dim ≤ 16 where feasible, random for 32.",
     fig("c1", "D2") + '<div class="fig"><span class="imgno">D2b</span><div id="t1"></div></div>',
     """const S=D.chladni_scales;L.lines($('c1'),[{name:'mean nullity / dim',x:S.map(s=>s.dim),y:S.map(s=>s.mean_nullity/s.dim)},{name:'nilpotent fraction',x:S.map(s=>s.dim),y:S.map(s=>s.nilpotent_fraction),dash:[5,4]}],{xlabel:'CD dimension',ylabel:'fraction',title:'zero-divisor access with scale',aspect:0.5,xmin:4,xmax:32});
 L.table($('t1'),['dim','mean nullity of L_w','nilpotent fraction','V(n)=π^(n/2)/Γ(n/2+1)'],S.map(s=>[s.dim,s.mean_nullity.toFixed(3),s.nilpotent_fraction.toFixed(3),s.V_n.toExponential(3)]));""",
-    [("../TuringStack/hypercomplex_laplacian.py", "spectral_profile, multiscale_spectrum")]))
+    [("../TuringStack/udeo_crypto/hypercomplex_laplacian.py", "spectral_profile, multiscale_spectrum")]))
 
 P.append(page("trace_laplacian_sha1", "D3", "Trace-Laplacian of the SHA-1 constants",
     "Δ(w) = w·0xFFFFFFFF is zero exactly when w is nilpotent. The five IV constants have spectral distance 0; the four round constants have distance 32.",
@@ -236,7 +236,7 @@ P.append(page("trace_laplacian_sha1", "D3", "Trace-Laplacian of the SHA-1 consta
 function draw(){const cv=$('c1'),w=cv.parentElement.clientWidth,h=R.length*26+20,dpr=window.devicePixelRatio||1;cv.style.width=w+'px';cv.style.height=h+'px';cv.width=w*dpr;cv.height=h*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=L.css('--card');g.fillRect(0,0,w,h);
 R.forEach((r,i)=>{const bw=(w-180)/32;g.fillStyle=L.css('--fg');g.font='13px monospace';g.fillText(r.name,10,i*26+20);r.bits.slice().reverse().forEach((b,k)=>{g.fillStyle=b?L.css(r.dist===0?'--c2':'--c1'):L.css('--line');g.fillRect(50+k*bw,i*26+6,bw-1,18);});g.fillStyle=L.css('--fg');g.fillText('dist '+r.dist,50+32*bw+8,i*26+20);});}
 draw();window.addEventListener('resize',draw);""",
-    [("../TuringStack/hypercomplex_laplacian.py", "trace_laplacian"), ("../TuringStack/UDEO_Cryptographic_Vulnerability.md", "the white paper")], ["Stevens, M. et al. (2017). The first collision for full SHA-1. CRYPTO 2017, LNCS 10401, 570–596."]))
+    [("../TuringStack/udeo_crypto/hypercomplex_laplacian.py", "trace_laplacian"), ("../TuringStack/udeo_crypto/UDEO_Cryptographic_Vulnerability.md", "the white paper")], ["Stevens, M. et al. (2017). The first collision for full SHA-1. CRYPTO 2017, LNCS 10401, 570–596."]))
 
 # ───────────────────────────── E. monad / oblique gear ─────────────────────────────
 P.append(page("tilt_axis", "R1", "The documented map: sigma_rb[k] = ψ[k]·conj ψ[k⊕4], tilt and axis",

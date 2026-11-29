@@ -14,7 +14,7 @@ imports from here rather than duplicating.
 Origin of that "verified-correct" qualifier, worth keeping attached to
 this module rather than only in hypergon_constructibility's history: a
 first attempt at hw_to_t32 was a placeholder that silently didn't match
-TuringStack/fermat_sedenion_test.py's real implementation; the fix attempt
+TuringStack/RSA/fermat_sedenion_test.py's real implementation; the fix attempt
 then hand-transcribed a fabricated _HW_CHARS from memory and got that
 wrong too. Both caught by raw-number mismatches, not by inspection. The
 _HW_CHARS literal below was pulled via repr() from the real source and
@@ -50,7 +50,7 @@ Version: 0.130
 
 from typing import List
 
-# Pulled via repr() directly from TuringStack/fermat_sedenion_test.py's
+# Pulled via repr() directly from TuringStack/RSA/fermat_sedenion_test.py's
 # real _HW_CHARS (2026-07-11) -- a QWERTY-keyboard-row mapping, not
 # alphabetical. Verified byte-for-byte against the source.
 _HW_CHARS = '`1234567890-=\tqwertyuiop[]\\asdfghjkl;\'\nzxcvbnm,./ ~!@#$%^&*()_+QWERTYUIOP{}|ASDFGHJKL:"ZXCVBNM<>?'

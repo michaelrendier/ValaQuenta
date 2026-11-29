@@ -45,8 +45,8 @@ Cross-references (this engine sits among)::
     modules/archimedes_screw -- Ordinal / Zeta-Index / Digits / Spaces as
                               four coordinates on u = ln x; delta = 1/2 ln(q/p)
     modules/scale          -- decompositional analysis; RSA CRT as control
-    TuringStack/the_emerger.py -- the first-pass numpy prototype
-    TuringStack/wiki/ZD-locus-equatorial-geodesic-2026-09-01.md
+    TuringStack/references/the_emerger.py -- the first-pass numpy prototype
+    TuringStack/wiki/shared/ZD-locus-equatorial-geodesic-2026-09-01.md
 """
 from __future__ import annotations
 

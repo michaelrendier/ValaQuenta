@@ -19,7 +19,7 @@ LIFT A — scalar energies (the lift ``maths.sigma_rb_term`` already implies).
     The energies are real, so each term lies in the plane span(e₀, û). The output is a 2-plane and the direction û is
     a gauge: A depends on (σ_ζ, τ) only. (`lift_a_equivariance` checks this.)
 
-LIFT B — operators on 𝕊 (the reading used in TuringStack/udeo_crypto/RSA_DEMO.py, method 2).
+LIFT B — operators on 𝕊 (the reading used in TuringStack/RSA/RSA_DEMO.py, method 2).
     C(σ_RB) = Σ_p p^(−σ_RB)            ∈ 𝕊            (the coupling element)
     Ĥ_RB(σ_RB) = L_C   (x ↦ C·x)      Ĥ_BR(σ_RB) = R_C   (x ↦ x·C)           16×16 real matrices
     Ĥ_RB − Ĥ_BR = L_C − R_C = ad_C = J_red + J_blue  (the author's current balance; the commutator map)
