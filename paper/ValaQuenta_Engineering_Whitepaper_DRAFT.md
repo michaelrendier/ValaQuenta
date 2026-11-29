@@ -1481,6 +1481,10 @@ J_N∘J_N(z) = −z, so r closes after two strokes but θ has moved by π: J_N h
 
 The honest status of φ = π/2 is an assigned input (the quarter turn). Four more statements fail the same way: "H/4 = (π/2)ħ_NN confirmed" is an identity of the definition ħ = H/2π; "gradient flow with a Noether action" is the recursion r → 1 + 1/r; the classifier `coordinate_regime` had two unreachable labels; the "fixed set r = 1 is the critical line, Wiles closed" row has no code and a mechanism that is false for J_N as defined. The recursion's convergence to φ holds and is tested. Every function stays, labelled; originals are in `ContextPlease/INFRACTIONS.md`; the record is ACA-006.
 
+### 15.3 Pictures
+
+`gallery/inversion/` (four pages, raw Canvas 2D; the self-check compares 29 values with the Python engine): a circle becoming an exactly flat line, the four strokes of J_N beside the pure inversion, the Smith chart as the home of the flat boundary and of the inside-out map, and the curvature at a horizon as a number.
+
 ### 15.3 Shape of the exploration
 
 Dynamics and algebra of one map: its order, invariant set and attractor. The physical readings (four horizons) are a table of claims; the one that is standard GR (the exchange of t and r inside the Schwarzschild horizon) is computed in `relativity`, not here.

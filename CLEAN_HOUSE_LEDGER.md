@@ -64,3 +64,4 @@ The viewport rows below are generated from the engine (`python3 -c "…M.atlas()
 | `four_horizons`: "fixed set r = 1 is the critical line; Eichler–Shimura = Wiles (CLOSED)" | FAILS as stated (no fixed set) and NO-MACHINERY for the rest | same | 2026-11-29 |
 | the engine itself: tests | NO-MACHINERY → 14 tests added | `tests/test_inversion.py` | 2026-11-29 |
 
+| `gallery/inversion/` About-panel numbers (my first draft) | FAILS then HOLDS-WITH-CHANGE: the image radii for d = 2 and d = 1.05 and a Γ value were written before they were computed (wrong: 0.5…, 10.25 / 0.098, 0.0725); corrected to 1/|d² − 1| = 0.3333 and 9.7561 (curvature 3 and 0.1025) and Γ = 0.25 − 0.25j, found by computing them while checking the page | `gallery/inversion/build_pages.py`; self-check 29 of 29 | 2026-11-29 |

@@ -52,6 +52,7 @@ jobs:
           cp -r gallery/tier8_sedenion docs/_build/html/gallery/
           cp -r gallery/pi_derivations docs/_build/html/gallery/
           cp -r gallery/circle_atlas docs/_build/html/gallery/
+          cp -r gallery/inversion docs/_build/html/gallery/
           cp -r docs/flowcharts docs/_build/html/docs/
       - uses: actions/upload-pages-artifact@v3
         with:
