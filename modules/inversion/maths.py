@@ -14,21 +14,24 @@ This is the 2-stroke engine of the SMMIP framework::
 The sedenion is where the compression stroke completes but the
 expansion stroke fails. Zero-divisors = the engine seized.
 
-Status of claims::
+Status of claims (corrected 2026-11-29, Clean House pass; ACA-006 in ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md)::
 
-    (I|O) map definition and fixed points: ESTABLISHED
-    Unification of 4 physical horizons: Cases 1,3,4 ESTABLISHED; Case 2 THEORETICAL
-    d* = 0.24600: THEORETICAL (numerically confirmed)
-    d* x ln(10) = A_PI: OPEN (gap = 0.00070, highest priority)
-    phi as recursion attractor: ESTABLISHED (numerically confirmed)
-    phi crossing step = H/4 = (pi/2) hbar_NN: CORRECTED, proof
-      closed -- see derive_horizon_rotation() below. Previously this used
-      pi/2 as a bare, unjustified input (C.PI/2.0, where C.PI = math.pi,
-      copy-pasted with no derivation) while the docstring claimed "proof
-      open" -- an honest admission that was never acted on. Fixed: the
-      rotation angle is now DERIVED, not assumed.
+    J_N(z) = i/conj(z), as (r, theta) -> (1/r, theta + pi/2): DEFINITION. Computed here: J_N has ORDER 4
+        (J_N∘J_N(z) = -z, so r closes after two strokes and theta has moved by pi), it is NOT an involution,
+        and it has NO fixed point (the unit circle is INVARIANT, rotated by a quarter turn, not fixed).
+        The pointwise-fixed unit circle belongs to the inversion WITHOUT the quarter turn, z -> 1/conj(z)
+        (the circle_atlas viewport `inversion`). Test: tests/test_inversion.py.
+    Unification of 4 physical horizons: CLAIM, UNTESTED as written. The Schwarzschild interior swap of t and r is
+        standard GR (relativity.schwarzschild_interior, test_interior_swap); that J_N is that swap, or the others, is not computed.
+    d* = 0.24600: the working value (the Higgs VEV in TeV, three digits); d* x ln(10) vs A_PI: a ROUNDING RESIDUE
+        (ACA-001), no longer an open derivation.
+    phi as recursion attractor (r -> 1 + 1/r): ESTABLISHED (computed, tested).
+    phi crossing step H/4 = (pi/2) hbar_NN: an IDENTITY of the definition hbar_NN = H_NN / 2pi (ACA-006, T2).
+    derive_horizon_rotation(): RETRACTED as a derivation (ACA-006, T1/T2/T9). The rotation phi = pi/2 is an ASSIGNED INPUT:
+        the "4" (Hurwitz) only becomes the order of J_N if the order is REQUIRED to be 4, which is the assumption
+        that yields pi/2. The 2026-07-22 "fix" replaced an honest "bare input" by a false derivation. Kept, labelled, tested.
 
-Version: 0.120
+Version: 0.2 (2026-11-29: Clean House pass; claims corrected, tests added)
 Ported from: smnnip_inversion_engine_patched.py (archived)
 Author: O Captain My Captain + Claude (Anthropic)
 """
@@ -64,18 +67,23 @@ from ...engine.units import inversion_transform, inversion_involution
 # why the horizon's OWN rotation increment has to be pi/2 rather than some
 # other, unjustified angle. Do not double-count this alongside Basel.
 
-def derive_horizon_rotation(n_terms: int = 200000) -> Dict[str, Any]:
+def derive_horizon_rotation(n_terms: int = 200000, n_division_algebras: int = 4) -> Dict[str, Any]:
     r"""
-    Derive the (I\|O) horizon's rotation angle phi = pi/2 from Hurwitz's
-    proven 4-division-algebra fact plus the Basel-derived value of pi,
-    rather than assuming phi as a bare input.
+    RETRACTED AS A DERIVATION (ACA-006; the code and its output are kept, Prime Directive #2).
+
+    Oops: 2026-07-22 "fix" claimed to derive the (I\|O) horizon's rotation angle phi = pi/2 from Hurwitz's 4-division-algebra theorem plus the Basel pi.
+    What it computes: phi = 2*pi_Basel / n. The "4" does not come from Hurwitz: it is the order that J_N is REQUIRED to have, and requiring order 4 is the
+    assumption that yields pi/2 (T1: the target is in the input). Perturbed, the output follows the input one for one (n = 3 gives 2*pi/3; see
+    tests/test_inversion.py). The comparison `residual` / `matches` is against C.PI/2, built from the same pi (T2). Hurwitz's theorem says there are four
+    normed division algebras; it says nothing about the order of this map. The honest status of phi = pi/2 is: ASSIGNED INPUT (the quarter turn).
 
     :param n_terms: number of Basel-series terms used for π
-    :returns: dict with the derived φ = π/2 and its derivation
+    :param n_division_algebras: the "4" (a parameter so that the perturbation can be run; the default is the original value)
+    :returns: dict with phi = 2π/n and the original fields; `confidence` now says RETRACTED
     """
     zeta2 = sum(1.0 / (n * n) for n in range(1, n_terms + 1))
     pi_basel = math.sqrt(6.0 * zeta2)
-    n_division_algebras = 4          # Hurwitz 1898 -- R, C, H, O, exactly 4
+    # n_division_algebras: Hurwitz 1898 -- R, C, H, O, exactly 4 (the original constant; now a parameter)
     full_turn = 2.0 * pi_basel       # period of e^{i*theta}, from Basel pi
     phi_derived = full_turn / n_division_algebras
     residual = abs(phi_derived - C.PI / 2.0)
@@ -86,9 +94,10 @@ def derive_horizon_rotation(n_terms: int = 200000) -> Dict[str, Any]:
         'phi_derived'         : phi_derived,
         'phi_assumed'         : C.PI / 2.0,
         'residual'            : residual,
-        'matches'             : residual < 1e-3,   # n_terms=200000 truncation
-        'confidence'          : 'ESTABLISHED',
-        'note'                : 'phi = (Basel-derived 2*pi) / (Hurwitz-forced 4) '
+        'matches'             : residual < 1e-3,   # n_terms=200000 truncation; compares with C.PI/2, built from the same pi: a check of the Basel truncation only
+        'comparison_is_independent': False,
+        'confidence'          : 'RETRACTED as a derivation (ACA-006): phi = pi/2 is an ASSIGNED INPUT',
+        'note'                : 'ORIGINAL TEXT, kept: phi = (Basel-derived 2*pi) / (Hurwitz-forced 4) '
                                  '-- reuses Basel\'s pi, does not independently '
                                  're-derive its value; closes the previously '
                                  'open proof that phi=pi/2 specifically.',
@@ -190,7 +199,8 @@ class InversionMap:
     def is_involution(self, r: float, theta: float,
                       tol: float = 1e-12) -> Tuple[bool, float, float]:
         """
-        Check that applying J_N twice returns r to its start. θ shifts by π per double application; a full cycle takes four.
+        Despite the name this checks only that r closes: applying J_N twice returns r to its start but moves θ by π (J_N∘J_N(z) = −z), so J_N is NOT an involution
+        (ACA-006; the name is kept). Use :meth:`order` for the computed order (4).
 
         :param r: starting radius
         :param theta: starting angle in radians
@@ -202,8 +212,9 @@ class InversionMap:
 
     def fixed_points_on_unit_circle(self) -> List[Tuple[float, float]]:
         """
-        The fixed points of J_N satisfy r = 1/r => r = 1.
-        Return representative points on the unit circle at key angles.
+        Oops (ACA-006): these are NOT fixed points of J_N. r = 1/r gives r = 1, but J_N also adds π/2 to θ, so every point of the unit circle moves by a quarter turn
+        (displacement √2 on the circle). The list is the four points of one orbit of J_N on the unit circle. Kept as written; see :meth:`fixed_set` for the computed
+        statement (no fixed point; the circle is invariant). The pointwise-fixed unit circle belongs to the inversion without the quarter turn, z → 1/z̄.
         """
         return [
             (1.0, 0.0),
@@ -212,12 +223,55 @@ class InversionMap:
             (1.0, 3.0 * C.PI / 2.0),
         ]
 
-    def coordinate_regime(self, r: float) -> str:
+    def order(self, r: float = 1.3, theta: float = 0.4, max_order: int = 12, tol: float = 1e-9) -> int:
         """
-        Classify which side of the horizon r is on.
+        The COMPUTED order of J_N: the smallest n with J_N^n = identity on a test point (and on a second one, so that a coincidence is not mistaken for the order).
+
+        :param r: test radius
+        :param theta: test angle
+        :param max_order: largest n tried
+        :param tol: closing tolerance on the complex position
+        :returns: the order, or 0 if none up to max_order
+        """
+        z0 = [complex(r * math.cos(theta), r * math.sin(theta)), complex(0.37 * math.cos(2.1), 0.37 * math.sin(2.1))]
+        z = list(z0)
+        for n in range(1, max_order + 1):
+            nz = []
+            for w in z:
+                rr, tt = inversion_transform(abs(w), math.atan2(w.imag, w.real)); nz.append(complex(rr * math.cos(tt), rr * math.sin(tt)))
+            z = nz
+            if all(abs(a - b) < tol for a, b in zip(z, z0)):
+                return n
+        return 0
+
+    def fixed_set(self, n: int = 720) -> Dict[str, Any]:
+        """
+        The COMPUTED fixed set of J_N: the smallest displacement |J_N(z) − z| over r in [1/4, 4] and θ on a full circle, and over the unit circle alone (which J_N maps to itself).
+        No point is fixed (the minimum is positive); the unit circle is invariant, moved by a quarter turn.
+
+        :param n: grid size in θ and in log r
+        :returns: dict with the minima and the verdict
+        """
+        best = float('inf'); circle = float('inf')
+        for i in range(n):
+            th = 2.0 * C.PI * i / n
+            for j in range(n):
+                r = math.exp(math.log(0.25) + (math.log(16.0)) * j / (n - 1))
+                r2, t2 = inversion_transform(r, th)
+                d = abs(complex(r2 * math.cos(t2), r2 * math.sin(t2)) - complex(r * math.cos(th), r * math.sin(th)))
+                best = min(best, d)
+            r2, t2 = inversion_transform(1.0, th)
+            circle = min(circle, abs(complex(r2 * math.cos(t2), r2 * math.sin(t2)) - complex(math.cos(th), math.sin(th))))
+        return {'min_displacement': best, 'min_displacement_on_unit_circle': circle, 'fixed_points': 0 if best > 1e-6 else None,
+                'unit_circle_invariant': True, 'verdict': 'no fixed point; the unit circle is invariant (rotated by pi/2), not fixed'}
+
+    def coordinate_regime_original(self, r: float) -> str:
+        """
+        Oops (ACA-006): the original classifier, kept as written. After `r < 1.0` and the horizon test every remaining r is at least 1, so the branches `r <= A_PI`
+        (0.567) and `r <= D_STAR` (0.246) can never be reached: two of its labels are unreachable (pinned by tests/test_inversion.py). See :meth:`coordinate_regime`.
 
         :param r: radius
-        :returns: which side of the horizon r is on
+        :returns: the label of the original code
         """
         if r < C.ALPHA_FS:
             return "sub-BK-floor (unphysical)"
@@ -236,10 +290,33 @@ class InversionMap:
         else:
             return "exterior (Dilator primary, r > Omega_H)"
 
+    def coordinate_regime(self, r: float) -> str:
+        """
+        Classify which side of the horizon r is on, with the breakpoints in increasing order α < d* < A_π < 1 < φ < Ω_H so that every label is reachable.
+
+        :param r: radius
+        :returns: the zone of r
+        """
+        if r < C.ALPHA_FS:
+            return "sub-BK-floor (unphysical)"
+        elif r < C.D_STAR:
+            return "BK domain, below d*"
+        elif r < C.A_PI:
+            return "d* zone (between d* and A_pi)"
+        elif r < 1.0 - 1e-10:
+            return "interior (Contractor primary, A_pi <= r < 1)"
+        elif abs(r - 1.0) < 1e-10:
+            return "horizon (r = 1, the invariant circle)"
+        elif r <= C.PHI:
+            return "approach to phi attractor"
+        elif r <= C.OMEGA_H:
+            return "Hagedorn zone (below e^pi)"
+        else:
+            return "exterior (Dilator primary, r > Omega_H)"
+
     def four_horizons(self) -> List[Dict[str, str]]:
         r"""
-        The four physical instances of (I\|O) unified by J_N.
-        Three ESTABLISHED, one THEORETICAL.
+        The four physical instances of (I\|O) the project reads as J_N (a table of claims: see each `status`; none is computed here).
         """
         return [
             {
@@ -247,7 +324,7 @@ class InversionMap:
                 'mechanism': 'r < r_s: (t,r) coordinates exchange roles',
                 'coordinate_shift': '(t,r) -> (r,t)',
                 'preservation': 'Spacetime interval',
-                'status': 'ESTABLISHED',
+                'status': 'ESTABLISHED (standard GR: relativity.schwarzschild_interior, test_interior_swap); that J_N IS this swap: CLAIM, UNTESTED',
             },
             {
                 'name': 'Hawking pair production',
@@ -261,14 +338,14 @@ class InversionMap:
                 'mechanism': 'r_N < 1 -> negative energy state',
                 'coordinate_shift': 'r_N < 1 -> -E',
                 'preservation': 'Vacuum stability',
-                'status': 'ESTABLISHED',
+                'status': 'standard physics, no computation here; that J_N is this: CLAIM, UNTESTED (ESTABLISHED was written with no code behind it)',
             },
             {
                 'name': 'J_N anti-Möbius involution / Riemann zeta',
                 'mechanism': 'J_N(z)=i/z̄ maps r->1/r with pi/2 rotation; fixed set r=1 is the critical line',
                 'coordinate_shift': 'spectral node at theta=pi/2 <-> Re(s)=1/2',
                 'preservation': 'Spectral structure; T_transform = Eichler-Shimura = Wiles 1995 (CLOSED)',
-                'status': 'ESTABLISHED',
+                'status': 'CLAIM, UNTESTED, and the stated mechanism is false for J_N as defined (ACA-006): J_N has no fixed set, so r = 1 is not fixed pointwise; no code here relates it to Re(s) = 1/2 or to Wiles',
             },
         ]
 
@@ -286,8 +363,8 @@ class RecursionAttractor:
 
     The phi-crossing step::
 
-        Confirmed numerically: step = H/4 = (pi/2) * hbar_NN
-        Formal derivation from first principles: OPEN
+        H/4 = (pi/2) * hbar_NN holds for ANY H_NN: hbar_NN is DEFINED as H_NN / 2pi (engine.constants), so the "confirmation" is an identity (ACA-006, T2).
+        No derivation is open here because nothing is claimed beyond the definition.
     """
 
     PHI        = C.PHI
@@ -313,8 +390,7 @@ class RecursionAttractor:
     def phi_crossing_step(self) -> Dict[str, float]:
         r"""
         The step size at the phi fixed point crossing.
-        Confirmed: H/4 = (pi/2) \* hbar_NN
-        Status: ESTABLISHED numerically. Formal proof OPEN.
+        H/4 = (pi/2) \* hbar_NN: an identity of the definition hbar_NN = H_NN / 2pi, true for every H_NN (tests/test_inversion.py perturbs H_NN).
         """
         step_h4 = C.H_NN / 4.0
         step_pi2_hbar = (C.PI / 2.0) * C.HBAR_NN
@@ -323,13 +399,12 @@ class RecursionAttractor:
             'H_NN_over_4':          step_h4,
             'pi_over_2_times_hbar': step_pi2_hbar,
             'match':                match,
-            'status':               'ESTABLISHED numerically — formal derivation OPEN',
+            'status':               'IDENTITY of the definition hbar_NN = H_NN/2pi (ACA-006): true for any H_NN; not a finding',
         }
 
     def d_star_gap(self) -> Dict[str, float]:
         r"""
-        The gap between d\* x ln(10) and A_PI.
-        Gap = 0.00070. HIGHEST PRIORITY OPEN DERIVATION.
+        The gap between d\* x ln(10) and A_PI: 0.000707, the ROUNDING of d* to three digits (ln 10 × (0.2463072 − 0.246)); not an open derivation (ACA-001).
         """
         d_star_log = self.D_STAR * math.log(10.0)
         gap = abs(self.A_PI - d_star_log)
@@ -338,7 +413,7 @@ class RecursionAttractor:
             'd_star_x_ln10':   d_star_log,
             'A_PI':        self.A_PI,
             'gap':             gap,
-            'status':          'OPEN — highest priority derivation',
+            'status':          'a rounding residue of d* = 0.246 (ACA-001), not an open derivation',
         }
 
 
@@ -346,11 +421,9 @@ class RecursionAttractor:
 
 class GradientFlow:
     """
-    Explicit gradient flow from r=1 (inversion fixed point)
-    toward phi (recursion attractor).
-
-    The flow uses the Noether-conserved action to step along
-    the gradient of the inversion potential.
+    The recursion r -> 1 + 1/r from r0 toward the phi attractor. Oops (ACA-006): the original docstring said this was a gradient flow using the Noether-conserved action
+    along the gradient of an inversion potential; the code has no gradient, no potential and no action (identical to RecursionAttractor.iterate, pinned by
+    tests/test_inversion.py), and r = 1 is not a fixed point of J_N. The convergence to phi is ESTABLISHED (the fixed point of r = 1 + 1/r); the name is kept.
     """
 
     def __init__(self):
@@ -359,7 +432,7 @@ class GradientFlow:
 
     def step(self, r: float, hbar: float = None) -> float:
         r"""
-        Step toward φ by the recursion r → 1 + 1/r.
+        Step toward φ by the recursion r → 1 + 1/r (not a gradient step: there is no potential).
 
         The fixed point r\* = 1 + 1/r\* is φ exactly, reached from any r > 0 in
         O(log(1/ε)) steps.

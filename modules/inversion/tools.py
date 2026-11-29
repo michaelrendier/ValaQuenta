@@ -12,7 +12,7 @@ Display modes supported::
     3d_cartesian    — 3D flow from r=1 to phi attractor
     text            — structured text output (always available)
 
-Version: 0.111
+Version: 0.2 (2026-11-29)
 """
 
 import math
@@ -46,7 +46,7 @@ class InversionModule(EquationModule):
 
     @property
     def version(self):
-        return "0.111"
+        return "0.2"
 
     @property
     def description(self):
@@ -55,14 +55,15 @@ class InversionModule(EquationModule):
             "The 2-stroke engine of the SMNNIP framework: compression stroke "
             "(r -> 1/r) and expansion stroke (1/r -> r). Unifies Schwarzschild, "
             "Hawking, Dirac sea, and Ptolemy inversion as the same map at "
-            "different recursion depths. Fixed point r=1 is the horizon. "
+            "different recursion depths (a table of CLAIMS, untested as written). "
+            "J_N has order 4 and no fixed point; the unit circle is invariant (a quarter turn per stroke), not fixed (ACA-006). "
             "Recursion attractor is phi. The sedenion is where the expansion "
             "stroke fails: top dead center, one-way ratchet."
         )
 
     @property
     def confidence_floor(self):
-        return "ESTABLISHED"
+        return "THEORETICAL"
 
     # ── Formulary ─────────────────────────────────────────────────────────────
 
@@ -82,10 +83,10 @@ class InversionModule(EquationModule):
             ),
             Equation(
                 name='derive_horizon_rotation',
-                display='Horizon rotation pi/2, derived not assumed',
-                latex=r'\phi = \frac{2\pi_{\mathrm{Basel}}}{4} = \frac{\pi}{2}',
-                radian_form='phi = (2 * pi_basel) / n_division_algebras(=4, Hurwitz)',
-                confidence='ESTABLISHED',
+                display='Horizon rotation pi/2: ASSIGNED, not derived (RETRACTED derivation, ACA-006)',
+                latex=r'\phi = \frac{2\pi_{\mathrm{Basel}}}{n}\ (n = 4 \text{ is the order required of } J_N)',
+                radian_form='phi = (2 * pi_basel) / n; n = 4 is the assumed order, not forced by Hurwitz (output follows n one for one)',
+                confidence='OPEN',
                 code_verified=True,
                 params=[],
                 compute=lambda: derive_horizon_rotation(),
@@ -94,9 +95,9 @@ class InversionModule(EquationModule):
             ),
             Equation(
                 name='involution_check',
-                display='(I|O) Involution: J_N applied twice',
-                latex=r'J_N \circ J_N:\; r \mapsto r \quad (\theta \mapsto \theta + \pi)',
-                radian_form='J_N(J_N(r, theta)) -> (r, theta + pi)',
+                display='J_N applied twice: r closes, theta moves by pi (J_N has order 4: NOT an involution)',
+                latex=r'J_N \circ J_N:\; r \mapsto r \quad (\theta \mapsto \theta + \pi),\quad J_N^4 = \mathrm{id}',
+                radian_form='J_N(J_N(r, theta)) -> (r, theta + pi); InversionMap().order() = 4',
                 confidence='ESTABLISHED',
                 code_verified=True,
                 params=['r', 'theta_rad'],
@@ -106,9 +107,9 @@ class InversionModule(EquationModule):
             ),
             Equation(
                 name='gradient_flow',
-                display='Gradient flow: r=1 to phi attractor',
-                latex=r'r_{n+1} = r_n - \hbar_{NN} \cdot \nabla V(r_n)',
-                radian_form='r_{n+1} = r_n - hbar_NN * (r_n - 1/r_n)',
+                display='Recursion r -> 1 + 1/r to the phi attractor (named a gradient flow; it is not one)',
+                latex=r'r_{n+1} = 1 + 1/r_n \ \to\ \varphi',
+                radian_form='r_{n+1} = 1 + 1/r_n  [the original text r_n - hbar_NN (r_n - 1/r_n) was not the code: ACA-006]',
                 confidence='ESTABLISHED',
                 code_verified=True,
                 params=['r0', 'max_steps'],
@@ -118,10 +119,10 @@ class InversionModule(EquationModule):
             ),
             Equation(
                 name='phi_crossing_step',
-                display='phi-crossing step = H/4 = (pi/2) hbar_NN',
+                display='H/4 = (pi/2) hbar_NN: an identity of the definition hbar_NN = H_NN/2pi (ACA-006)',
                 latex=r'\Delta r|_\phi = H_{NN}/4 = (\pi/2)\,\hbar_{NN}',
-                radian_form='step = (pi/2) * hbar_NN  [radian-primary form is exact]',
-                confidence='ESTABLISHED',
+                radian_form='step = (pi/2) * hbar_NN  [true for every H_NN: an identity, not a finding]',
+                confidence='THEORETICAL',
                 code_verified=True,
                 params=[],
                 compute=lambda: RecursionAttractor().phi_crossing_step(),
@@ -130,10 +131,10 @@ class InversionModule(EquationModule):
             ),
             Equation(
                 name='d_star_gap',
-                display='d* x ln(10) vs A_PI  [OPEN — gap = 0.00070]',
+                display='d* x ln(10) vs A_PI: gap = 0.000707, the rounding of d* (ACA-001)',
                 latex=r'd^* \times \ln(10) \approx \Omega_{\zeta\Sigma} \quad \text{gap: } 0.00070',
                 radian_form='d* x ln(10) = 0.56644  vs  A_PI = 0.56714',
-                confidence='OPEN',
+                confidence='ESTABLISHED',
                 code_verified=True,
                 params=[],
                 compute=lambda: RecursionAttractor().d_star_gap(),
@@ -142,7 +143,7 @@ class InversionModule(EquationModule):
             ),
             Equation(
                 name='four_horizons',
-                display='(I|O) unifies four physical horizons',
+                display='(I|O) read as four physical horizons: a table of CLAIMS (untested as written)',
                 latex=r'J_N \text{ at depth } d: \text{Schwarzschild, Hawking, Dirac, Ptolemy}',
                 radian_form='Four instances of J_N at different recursion depths',
                 confidence='THEORETICAL',

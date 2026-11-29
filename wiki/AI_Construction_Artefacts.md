@@ -13,21 +13,26 @@
 - **ACA-001** `bao_mass_gap`: archived in `archive/ACA-001_bao_mass_gap/` with its autopsy and specimen tests (`tests/test_aca_001_bao_mass_gap.py`); the Clay, tier-6/7/8 and constants wording is corrected (see the list below).
 - **ACA-002** `tier8_sedenion`: seven of fourteen D-CS claims fail when measured; `claim_census()`, wiki `tier8_sedenion.md`, findings X-74 to X-77.
 - **ACA-003** `constants.derive_pi`: 'two independent derivations, no circle' ran on `math.pi`; CORRECTED 2026-11-28 in the `pi_derivations` pass (the identity is labelled as one, the emergent π is computed; original wording in `INFRACTIONS.md`).
+- **ACA-006** `inversion`: `derive_horizon_rotation` (φ = π/2 'derived' from the assumed order 4: T1/T2/T9), J_N called an involution with a fixed set (it has order 4 and no fixed point), `phi_crossing_step` an identity, `GradientFlow` not a gradient; found 2026-11-29, tests added, originals in `INFRACTIONS.md`.
 - **ACA-004** `relativity` binary-pulsar note: numbers from memory, corrected and pinned (X-72).
 - **ACA-005** caught in process (2026-11-28): numbers in gallery About panels that had not been computed, and a wrong constant in the zeta law, found by running the code before publication.
 
-## Statements changed here (16 lines in 8 files)
+## Statements changed here (20 lines in 12 files)
 
 The original text of every line is kept in the [changelog](https://github.com/michaelrendier/ContextPlease/blob/main/INFRACTIONS.md).
 
+- `ValaQuenta/modules/circle_atlas/maths.py` (1)
 - `ValaQuenta/modules/clay_millennium/maths.py` (6)
 - `ValaQuenta/modules/clay_millennium/tools.py` (2)
 - `ValaQuenta/modules/constants/tools.py` (1)
 - `ValaQuenta/modules/inductive_onset_residual/maths.py` (1)
+- `ValaQuenta/modules/pi_derivations/maths.py` (1)
 - `ValaQuenta/modules/tier6_physics/maths.py` (3)
 - `ValaQuenta/modules/tier7_cosmos/maths.py` (1)
 - `ValaQuenta/modules/tier8_sedenion/maths.py` (1)
 - `ValaQuenta/wiki/inductive_onset_residual.md` (1)
+- `ValaQuenta/wiki/inversion.md` (1)
+- `ValaQuenta/wiki/pi_derivations.md` (1)
 
 <!-- aca-generated:end -->
 

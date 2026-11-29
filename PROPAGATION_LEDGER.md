@@ -75,3 +75,12 @@ Every downstream file ValaQuenta's tools changed or skipped. Working tree only; 
 | `FourthAgePapers/TheInterface/README.md` | "18 close on the circle" (re-measured: 24 of 25; Berry–Keating raw is the exception); "28 routes" (now 43) | numbers corrected in §K–M with the date |
 | `FourthAgePapers/BoxkiteHyperGyroscope` (`ask_holcus.py`, README) | imports `circle_atlas.maths` viewports `sedenion`, `kite_spectrum`, `anchored_readings` | unchanged: the entries still exist and run (their TO/FROM keys are as before; FROM now has `checked`) |
 | `Ainulindale/wiki/137`, `138`, `135` | engine pass notes | updated 2026-11-28 / 29 |
+
+## 2026-11-29 · inversion 0.2 (ACA-006)
+
+| downstream | what was stale | change |
+|---|---|---|
+| `PtolemyDesktop/wiki/*.md` (12 pages: AndrewWiles, ShimuraTaniyamaEichler, Langlands, Deligne, Selberg, Dirac, Tesla, Cymatics, IEEE519, UF_Formulary_Index, UF_JoukowskyTransform, WatsonCrickFranklin) | "the J_N boundary r = 1 is fixed", "J_N is an involution", "J_N is Wiles' T_transform / the critical line" | retraction banner added under each title (text kept as written) |
+| `UniversalSynth/docs/CANONICAL_MATHS.md` | says J_N "fixes the unit circle setwise" and applies it four times to return | correct as written (order 4, invariant circle); no change |
+| `~/.clauderc_ValaQuenta` (`CTX_INVERSION`, injected every session) | described InversionMap/GradientFlow/four_horizons as ESTABLISHED and 'verified' | block replaced; mirrored to `ContextPlease/claude/clauderc/`; original logged in `INFRACTIONS.md` |
+| `Ainulindale/wiki/03_inversion_engine.md`, `ValaQuenta/wiki/inversion.md`, `wiki/toolbox/07_inversion.md`, notebook `core/03_inversion` | the claims | banner + corrected statuses; toolbox regenerated; notebook re-run with new cells |

@@ -46,3 +46,21 @@ The viewport rows below are generated from the engine (`python3 -c "…M.atlas()
 | photon_sphere "drift" test (equilibrium orbit, could not fail) | FAILS (T2): replaced by a measured critical orbit (5.196152423) and controls | `v_photon_sphere` | 2026-11-28 |
 | native_units: "ln 10/π transcendental (Baker, after Gelfond)" | HOLDS-WITH-CHANGE (attribution corrected to Gelfond–Schneider, argument written out) | `_from_native_units` | 2026-11-29 |
 | pi_derivations `zero_density` read sibling-repo data, failed on CI | FAILS then HOLDS-WITH-CHANGE (data bundled, test) | `modules/pi_derivations/data/`; `test_zero_density_uses_the_bundled_zeros_not_a_fallback` | 2026-11-29 |
+
+## inversion (pass of 2026-11-29; ACA-006)
+
+| where | outcome | evidence | date |
+|---|---|---|---|
+| manifest, wiki, docstrings: "J_N is an involution" | FAILS (J∘J = −z; order exactly 4) | `tests/test_inversion.py::test_J_is_i_over_conjugate_and_has_order_four`, `::test_J_is_not_an_involution_and_r_closes_only` | 2026-11-29 |
+| "fixed point r = 1 / `fixed_points_on_unit_circle`" | FAILS (no fixed point; the unit circle is invariant, rotated by a quarter turn; the listed points move by √2) | `::test_J_has_no_fixed_point_…`, `::test_specimen_the_listed_fixed_points_all_move`; the pointwise-fixed circle is z → 1/z̄ | 2026-11-29 |
+| `derive_horizon_rotation`: φ = π/2 "derived, not assumed" (Hurwitz + Basel), ESTABLISHED | FAILS (T1, T2, T9): φ = 2π/n with n the required order; the output follows n; the check compares with C.PI/2 from the same π. φ = π/2 is an assigned input | `::test_specimen_derive_horizon_rotation_follows_its_input`, `::test_specimen_the_comparison_…` | 2026-11-29 |
+| `phi_crossing_step`: "H/4 = (π/2)ħ_NN confirmed numerically; derivation OPEN" | HOLDS-WITH-CHANGE (an identity of the definition ħ = H/2π, true for every H_NN) | `::test_specimen_phi_crossing_step_is_an_identity_for_any_H` | 2026-11-29 |
+| `d_star_gap`: "OPEN, highest priority derivation" | HOLDS-WITH-CHANGE (the rounding of d* to three digits, ACA-001; 0.000707357) | `::test_d_star_gap_is_the_rounding_of_d_star` | 2026-11-29 |
+| `GradientFlow`: "gradient flow using the Noether-conserved action"; tool text r − ħ∇V | FAILS (T5): the code is r → 1 + 1/r, no gradient, potential or action | `::test_specimen_the_gradient_flow_is_the_recursion` | 2026-11-29 |
+| r → 1 + 1/r converges to φ from every positive start | HOLDS | `::test_recursion_converges_to_phi_from_any_positive_start` | 2026-11-29 |
+| `coordinate_regime` zones (BK domain, d* zone) | FAILS (two labels unreachable): corrected, original kept | `::test_coordinate_regime_reaches_every_label_and_the_original_does_not` | 2026-11-29 |
+| `four_horizons`: Schwarzschild "ESTABLISHED" | HOLDS-WITH-CHANGE (the swap of t and r is standard GR, tested in `relativity`; that J_N is that swap: NO-MACHINERY, a claim) | `relativity.schwarzschild_interior`; `::test_four_horizons_are_claims_not_results` | 2026-11-29 |
+| `four_horizons`: Hawking pairs, Dirac sea | NO-MACHINERY (labels with no code; Dirac's ESTABLISHED removed) | same | 2026-11-29 |
+| `four_horizons`: "fixed set r = 1 is the critical line; Eichler–Shimura = Wiles (CLOSED)" | FAILS as stated (no fixed set) and NO-MACHINERY for the rest | same | 2026-11-29 |
+| the engine itself: tests | NO-MACHINERY → 14 tests added | `tests/test_inversion.py` | 2026-11-29 |
+

@@ -1,10 +1,13 @@
 # Engine: Inside-Out Inversion Engine  (I|O)
 
+> **Retraction banner (2026-11-29, ACA-006).** The claims below that J_N is an involution with fixed point r = 1, that the rotation π/2 is *derived* (Hurwitz + Basel), that H/4 = (π/2)ħ_NN is a confirmed result, and that GradientFlow is a gradient flow with a Noether action are retracted. Computed instead (`ValaQuenta/tests/test_inversion.py`): J_N(z) = i/z̄ has **order 4** (J∘J = −z), **no fixed point** (the unit circle is invariant, rotated by a quarter turn, not fixed), H/4 = (π/2)ħ_NN is an identity of the definition ħ = H/2π, and φ = π/2 is an **assigned input**. Record: `ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md` ACA-006, `ContextPlease/INFRACTIONS.md`. The text below is kept as written.
+
+
 **Module:** `modules/inversion/`  
 **Version:** 0.111  
-**Confidence floor:** ESTABLISHED  
+**Confidence floor:** THEORETICAL (was ESTABLISHED until 2026-11-29)  
 **Notebooks:** [core/03_inversion.ipynb](../notebooks/core/03_inversion.ipynb)  
-**Claim:** The map J_N: (r,θ) → (1/r, θ+π/2) is an involution whose fixed point r=1 is simultaneously four physical horizons.
+**Claim as recorded (RETRACTED 2026-11-29, ACA-006):** The map J_N: (r,θ) → (1/r, θ+π/2) is an involution whose fixed point r=1 is simultaneously four physical horizons. **Computed:** J_N has order 4, no fixed point, and the four horizons are a table of claims.
 
 
 **Reference:** every equation with its parameters — [toolbox](toolbox/07_inversion.md) · API — [inversion](https://michaelrendier.github.io/ValaQuenta/api/modules/inversion.html). This page is the record; it holds no API.
@@ -51,3 +54,12 @@ Decomposed by `SedenionFactoralRelativity/engine/valaquenta_calibration.py` (`py
 
 
 Calibration: this verdict agrees with the page's stated status (**ESTABLISHED**).
+
+
+## Clean House 2026-11-29 (version 0.2)
+
+- **Computed (new functions, 14 tests):** `InversionMap().order()` = 4; `fixed_set()`: minimum displacement √2, so no fixed point, the unit circle is invariant; the pointwise-fixed circle belongs to z → 1/z̄ (viewport `inversion` of `circle_atlas`). `coordinate_regime` now reaches all 8 labels; the original is kept as `coordinate_regime_original` (two unreachable labels, pinned by a test).
+- **Retracted (kept, labelled):** `derive_horizon_rotation` (φ = 2π/n with n the *required* order: perturbed to n = 3 the output is 2π/3; its check compares with `C.PI/2` from the same π); `phi_crossing_step` (an identity for every H_NN); `fixed_points_on_unit_circle` (they move by √2); `GradientFlow` (the recursion r → 1 + 1/r, no gradient, potential or action); the tool text r − ħ∇V (not the code).
+- **Corrected status:** `d_star_gap` is the rounding of d* to three digits (ACA-001), no longer 'OPEN — highest priority'; `four_horizons`: Schwarzschild's swap of t and r is standard GR (`relativity.schwarzschild_interior`, `test_interior_swap`) and that J_N *is* that swap is an untested claim; the Dirac-sea and Riemann/Wiles rows are claims, the latter's mechanism false for J_N as defined.
+- **Confirmed (computed, tested):** the recursion r → 1 + 1/r converges to φ from every positive start.
+- **The engine had no tests** before this pass; `tests/test_inversion.py` (14) now pins both the true statements and the artefacts.

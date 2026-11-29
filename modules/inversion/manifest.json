@@ -5,9 +5,9 @@
   "type": "engine",
   "name": "inversion",
   "display": "Inside-Out Inversion Engine  (I|O)",
-  "version": "0.111",
-  "summary": "The (I|O) inversion map J_N: (r, theta) -> (1/r, theta + pi/2).",
-  "confidence_floor": "ESTABLISHED",
+  "version": "0.2",
+  "summary": "The (I|O) inversion map J_N: (r, theta) -> (1/r, theta + pi/2). Corrected 2026-11-29 (ACA-006): J_N has order 4 and no fixed point; phi = pi/2 is an assigned input.",
+  "confidence_floor": "THEORETICAL",
   "license": "GPL-3.0-only",
   "entry": {
     "module": "ValaQuenta.modules.inversion",
@@ -16,12 +16,12 @@
   "permissions": [],
   "dependencies": {},
   "provenance": {
-    "origin": "First committed to this repository on 2026-06-28. Claim as recorded in the wiki: The map J_N: (r,θ) → (1/r, θ+π/2) is an involution whose fixed point r=1 is simultaneously four physical horizons.",
+    "origin": "First committed to this repository on 2026-06-28. Claim as recorded in the wiki: The map J_N: (r,θ) → (1/r, θ+π/2) is an involution whose fixed point r=1 is simultaneously four physical horizons. [Retraction, 2026-11-29 (ACA-006): J_N is not an involution (order 4) and has no fixed point; the claim is kept above as recorded.]",
     "authors": [
       "Cody Michael Allison"
     ],
     "created": "2026-06-28",
-    "status_label": "ESTABLISHED",
+    "status_label": "THEORETICAL:CALCULATED",
     "predecessors": [],
     "citations": [],
     "wiki": {
