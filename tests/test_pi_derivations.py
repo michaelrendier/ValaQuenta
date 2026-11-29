@@ -104,3 +104,10 @@ def test_zeta_even_bernoulli_two_independent_computations():
 
 def test_non_routes_are_recorded_with_reasons():
     assert set(M.NON_ROUTES) >= {"euclidean_horizon_period", "apollonian_area", "bao_ring", "retraction"} and all(M.NON_ROUTES.values())
+
+
+def test_zero_density_uses_the_bundled_zeros_not_a_fallback():
+    """CI has no sibling repositories: the 3,066 zeros must come from the file beside the module (a fallback to 60 zeros misses the tolerance)."""
+    z = M._zero_heights(3066)
+    assert len(z) == 3066 and abs(z[0] - 14.134725141735) < 1e-9 and abs(M.zero_density() - math.pi) < 1e-5
+

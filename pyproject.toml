@@ -88,5 +88,5 @@ version = { attr = "ValaQuenta.__version__" }
 [tool.setuptools.package-data]
 "ValaQuenta" = ["schema/*.json"]
 "ValaQuenta.engine" = ["proof_locale/*.json"]
-"ValaQuenta.modules" = ["*/manifest.json"]
+"ValaQuenta.modules" = ["*/manifest.json", "*/data/*.csv", "*/data/*.json", "*/data/*.md"]
 "ValaQuenta.examples.hello_lens" = ["manifest.json"]

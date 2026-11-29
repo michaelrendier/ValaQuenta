@@ -5,7 +5,7 @@
 **Version:** 0.2 (2026-11-28; 0.1 was 2026-11-16)
 **Confidence floor:** THEORETICAL (status label `THEORETICAL:CALCULATED`; each viewport's closure is ESTABLISHED numerics)
 **Notebook:** [notebooks/engines/22_circle_atlas.ipynb](../notebooks/engines/22_circle_atlas.ipynb) · **Proof locale:** `engine/proof_locale/circle_atlas.json` · **Ainulindale:** `wiki/137_the_circle_atlas.md`
-**Tests:** `tests/test_circle_atlas.py` (25)
+**Tests:** `tests/test_circle_atlas.py` (33)
 **Atlas name:** The Circle Atlas (sixth row of `ContextPlease/claude/ATLAS_REGISTRY.md`).
 
 ## API
@@ -117,7 +117,7 @@ Independent constructions meet: the next circle **by geometry** (reflection in t
 | sphere | ball3_lattice | `ball_slices_sphere` | slices; FROM measured: one great circle through two non-antipodal points (rank 2), a family through antipodal ones (rank 1), Gr(2,3) of dimension 2 |
 | hypersphere | ball3_lattice | `ball_slices_even` | the volume curve by slices; FROM measured: Gr(2, N) has dimension 2(N−2) = 4, 12, 28 for N = 4, 8, 16 |
 
-`entry()` now returns `pi_why`, `pi_kind`, `pi_measured`. Tests: 25 (was 10).
+`entry()` now returns `pi_why`, `pi_kind`, `pi_measured`. Tests: 33 (the page said 10; the file held 19 before this pass).
 
 ### Gallery
 The gasket, the strip and the Smith chart are animated on `gallery/pi_derivations/canvas2d_unwrapping.html` (two Möbius maps, stage slider, the Smith grid over the gasket's images); the ray sweeps and the photon sphere on `canvas2d_sweeps.html`. See `wiki/pi_derivations.md` for the whole gallery.

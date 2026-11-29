@@ -5,7 +5,7 @@
 **Version:** 0.2 (2026-11-28; 0.1 was 2026-11-16)
 **Confidence floor:** ESTABLISHED (status label `ESTABLISHED:CALCULATED`)
 **Notebook:** [notebooks/engines/23_pi_derivations.ipynb](../notebooks/engines/23_pi_derivations.ipynb) · **Proof locale:** `engine/proof_locale/pi_derivations.json` · **Ainulindale:** `wiki/138_the_pi_derivation_toolset.md`
-**Tests:** `tests/test_pi_derivations.py` (22)
+**Tests:** `tests/test_pi_derivations.py` (19)
 Kept beside the 0_RB toolset (`modules/h_rb_hat`).
 
 ## API
@@ -99,7 +99,7 @@ Gamma appears in this engine (see the code for where). It is also the bookkeepin
 - **The (2/π)·π = 2 route** stays `identity`; `constants.derive_pi` was corrected (ACA-003, see `INFRACTIONS.md`).
 - **`zero_density`** is the only route whose result is solved from data; it is flagged `measured` and its docstring says why it is not a derivation.
 - **Two routes are the same series as an older one** and say so: `gauss_circle_divisors` is Gregory–Leibniz, `straight_line_sweep` is `oscillator_period` with the physical reading of the angle.
-- **Tests:** 22 for 43 routes (was 8 for 28): one tolerance each, plus the kind rule, the face table, the perturbation test, the `NON_ROUTES` reasons, and the internal checks above.
+- **Tests:** 19 for 43 routes (was 8 for 28): one tolerance each, plus the kind rule, the face table, the perturbation test, the `NON_ROUTES` reasons, and the internal checks above.
 
 ### Gallery (2026-11-28)
 `gallery/pi_derivations/` (index and seven pages, raw Canvas 2D, no libraries, no network; serve with `gallery/pi_derivations/serve_gallery.sh`, port 8798): the map of all 43 routes by kind, series and products animated, constructed routes (polygons, lattice points, balls from slices), emergent orbits (oscillator, Hopf fibre, zero-divisor circle, Sign), ray sweeps past a mass, integrals and the zero count, and the gasket unwrapped into the Smith chart. Each page carries an About panel, a favicon, cited sources, and a self-check: **98 of 98 JavaScript values equal the Python engine's** (data baked by `build_data.py`, pages by `build_pages.py`). Routes that are only a number (Heegner, Chudnovsky, Ramanujan, BBP) are on the map page only. The contact bar shows the author's address only when `PD_CONTACT_EMAIL` is set at build time; it is not stored in the generator.

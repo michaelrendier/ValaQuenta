@@ -629,13 +629,12 @@ def jacobi_four_squares(M: int = 200000) -> float:
 def _zero_heights(n: int) -> List[float]:
     import os
     here = os.path.dirname(os.path.abspath(__file__))
-    for rel in ("RiemannHypothesisProof/data/zeros_1_to_3600.csv", "../RiemannHypothesisProof/data/zeros_1_to_3600.csv"):
-        path = os.path.abspath(os.path.join(here, "..", "..", "..", rel))
-        if os.path.exists(path):
-            vals = [float(l) for l in open(path) if l.strip() and not l.startswith("#")]
-            return vals[:n]
+    path = os.path.join(here, "data", "zeros_1_to_3600.csv")           # byte-identical copy of RiemannHypothesisProof/data/zeros_1_to_3600.csv (data/README.md)
+    if os.path.exists(path):
+        vals = [float(l) for l in open(path) if l.strip() and not l.startswith("#")]
+        return vals[:n]
     import mpmath as mp
-    return [float(mp.zetazero(k).imag) for k in range(1, min(n, 60) + 1)]
+    return [float(mp.zetazero(k).imag) for k in range(1, min(n, 60) + 1)]      # fallback only if the data file is missing: about 1e-3, so verify() would flag it
 
 
 def zero_density(n_zeros: int = 3000) -> float:
@@ -643,7 +642,7 @@ def zero_density(n_zeros: int = 3000) -> float:
     MEASURED, not derived. The Riemann–von Mangoldt count N(T) = (T/c)(ln(T/c) − 1) + 7/8 + S(T) has one scale c. For each zero γₙ solve N(γₙ) = n − ½ for c,
     average over the second half of the zeros (S(T) oscillates about 0), and return c/2. The functional form of the law is ASSUMED (it contains 2π in three
     places), so this checks that the data's density scale is 2π; it does not derive π (Prime Directive #1: one scale solved from data).
-    Zeros: RiemannHypothesisProof/data/zeros_1_to_3600.csv (mpmath siegelz, 12 digits) when present, else the first 60 from mpmath.
+    Zeros: `data/zeros_1_to_3600.csv` beside this module (3,066 zeros, mpmath siegelz, 12 digits; a byte-identical copy of the RiemannHypothesisProof file, see data/README.md), else the first 60 from mpmath.
 
     :param n_zeros: how many zeros
     :type n_zeros: int

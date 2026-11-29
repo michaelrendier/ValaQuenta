@@ -1341,7 +1341,7 @@ The arithmetic and the cited theorems: the Cayley–Dickson product, W(1) = Ω a
 
 ## 13. Engine 10 · `pi_derivations` — every route to π, emergent or constructed `ESTABLISHED` (the routes) · `INTERPRETATION` (the faces)
 
-Module [`modules/pi_derivations/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/pi_derivations/) (0.2): `maths.py` (43 routes, `KIND`, `FACE`, `NON_ROUTES`), `tools.py` (`PiDerivationsModule`), tests `tests/test_pi_derivations.py` (22). Written 2026-11-16 with 28 routes; this section is the record of the 2026-11-28 pass. Rule from the author: there are two kinds of π. **Emergent** π arrives with no circle drawn (a period, a zero, an exponent, an integral). **Constructed** π is built from a circle, a polygon, a ball or squares. Both are kept; the constructed routes are labelled, not discarded.
+Module [`modules/pi_derivations/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/pi_derivations/) (0.2): `maths.py` (43 routes, `KIND`, `FACE`, `NON_ROUTES`), `tools.py` (`PiDerivationsModule`), tests `tests/test_pi_derivations.py` (19). Written 2026-11-16 with 28 routes; this section is the record of the 2026-11-28 pass. Rule from the author: there are two kinds of π. **Emergent** π arrives with no circle drawn (a period, a zero, an exponent, an integral). **Constructed** π is built from a circle, a polygon, a ball or squares. Both are kept; the constructed routes are labelled, not discarded.
 
 ### 13.1 The two kinds, mechanically
 
