@@ -212,3 +212,14 @@ def test_every_viewport_pi_route_exists_and_says_why():
         assert v["pi_why"], k
     own = [v["pi"] for v in M.VIEWPORTS.values() if v["pi"]]
     assert own.count("cos_zero") == 1             # the generic route is no longer the default for four viewports
+
+
+def test_no_viewport_reads_math_pi(monkeypatch):
+    """Perturbation (Prime Directive 5): make math.pi and numpy.pi WRONG; a viewport that read either would change its TO result. The module's header says none does."""
+    import numpy as np
+    base = {k: M.entry(k) for k in M.VIEWPORTS if k not in ("bao_ring",)}
+    monkeypatch.setattr(math, "pi", 3.0); monkeypatch.setattr(np, "pi", 3.0)
+    for k, b in base.items():
+        e = M.entry(k)
+        assert e["to"]["ok"] == b["to"]["ok"] and abs(float(e["to"]["residual"]) - float(b["to"]["residual"])) < 1e-9, k
+

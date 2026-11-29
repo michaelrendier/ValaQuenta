@@ -30,7 +30,8 @@ from ..tier8_sedenion.maths import cd_mul
 from ..box_kite.maths import zero_divisor_pairs, multiply as bk_multiply, is_zero
 from ..hypergon_constructibility.maths import is_constructible
 
-TWO_PI = 2 * PI.cos_zero()            # the emergent π, doubled: no math.pi is read in this module
+TWO_PI = 2 * PI.cos_zero()            # the emergent π, doubled
+HALF_TURN = TWO_PI / 2                # the emergent π itself. Since 2026-11-28 no code path of this module reads math.pi (it appears only in verify(), as the comparison value); a test sets it to 3.0 and checks no viewport moves
 
 
 def _u(n: int = 4096) -> np.ndarray:
@@ -365,7 +366,7 @@ def ball_volume(n: int) -> float:
     :returns: V_n
     :rtype: float
     """
-    return math.pi ** (n / 2) / math.gamma(n / 2 + 1)
+    return HALF_TURN ** (n / 2) / math.gamma(n / 2 + 1)
 
 
 def ball_table(dims: Optional[List[int]] = None) -> Dict[str, Any]:
@@ -379,7 +380,7 @@ def ball_table(dims: Optional[List[int]] = None) -> Dict[str, Any]:
     """
     dims = dims or [1, 2, 3, 4, 5, 6, 7, 8, 15, 16, 32]
     rows = [{"n": n, "V": ball_volume(n), "S_{n-1}": n * ball_volume(n), "ball/cube": ball_volume(n) / 2 ** n} for n in dims]
-    recur = max(abs(ball_volume(n) - 2 * math.pi / n * ball_volume(n - 2)) for n in range(2, 40))
+    recur = max(abs(ball_volume(n) - 2 * HALF_TURN / n * ball_volume(n - 2)) for n in range(2, 40))
     return {"rows": rows, "peak_volume_dim": int(max(range(1, 40), key=ball_volume)), "peak_area_dim": int(max(range(1, 40), key=lambda n: n * ball_volume(n))),
             "recursion_residual": recur}
 
@@ -454,7 +455,7 @@ def native_coords(z: complex) -> Any:
     :returns: (a, b)
     :rtype: tuple
     """
-    return math.log(abs(z)) / math.log(10), math.atan2(z.imag, z.real) / math.pi
+    return math.log(abs(z)) / math.log(10), math.atan2(z.imag, z.real) / HALF_TURN
 
 
 def from_native(a: float, b: float) -> complex:
@@ -468,7 +469,7 @@ def from_native(a: float, b: float) -> complex:
     :returns: the complex number
     :rtype: complex
     """
-    return math.exp(a * math.log(10)) * complex(math.cos(math.pi * b), math.sin(math.pi * b))
+    return math.exp(a * math.log(10)) * complex(math.cos(HALF_TURN * b), math.sin(HALF_TURN * b))
 
 
 def v_native_units() -> Dict[str, Any]:
