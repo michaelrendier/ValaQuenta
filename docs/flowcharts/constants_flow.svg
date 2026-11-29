@@ -79,7 +79,7 @@
 <rect x="664.0" y="779.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
 <text x="790.0" y="801.6" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">derive_pi</text>
 <text x="790.0" y="817.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Derivation of π — the circle</text>
-<text x="790.0" y="830.1" font-size="10.8" fill="#16202c" text-anchor="middle">constant.</text>
+<text x="790.0" y="830.1" font-size="10.8" fill="#16202c" text-anchor="middle">constant.   [corrected 2026-11-28…</text>
 <rect x="664.0" y="863.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
 <text x="790.0" y="885.6" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">derive_sqrt</text>
 <text x="790.0" y="901.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Derivation of √ — the square root</text>

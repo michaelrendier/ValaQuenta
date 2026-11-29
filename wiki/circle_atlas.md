@@ -120,4 +120,6 @@ Independent constructions meet: the next circle **by geometry** (reflection in t
 `entry()` now returns `pi_why`, `pi_kind`, `pi_measured`. Tests: 35 (the page said 10; the file held 19 before this pass).
 
 ### Gallery
+`gallery/circle_atlas/` (index and five pages, raw Canvas 2D, no libraries, no network; `serve_gallery.sh`, port 8799; 54-value self-check against the Python engine): the map of all 25 viewports with a guided tour (TO, FROM computed or stated, negative controls, π route), the count of choices out of a circle (great circles through two points, the family through an antipodal pair, Gr(2, N) of dimension 2(N − 2)), the Hopf fibres rotating with dots running along them, inversion as the definition of inside and outside (draggable point, the r → 1/r morph, the winding that is π inside and 0 outside), and the photon-sphere ray, the cosh φ instability and the BAO ring. Animated wherever the motion shows the way in or out. The gravastar and boundary-crossing work belongs to the Witch's Hat paper (galactic-cavity portion), not to this gallery. Also:
+
 The gasket, the strip and the Smith chart are animated on `gallery/pi_derivations/canvas2d_unwrapping.html` (two Möbius maps, stage slider, the Smith grid over the gasket's images); the ray sweeps and the photon sphere on `canvas2d_sweeps.html`. See `wiki/pi_derivations.md` for the whole gallery.
