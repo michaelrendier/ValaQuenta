@@ -223,3 +223,16 @@ def test_no_viewport_reads_math_pi(monkeypatch):
         e = M.entry(k)
         assert e["to"]["ok"] == b["to"]["ok"] and abs(float(e["to"]["residual"]) - float(b["to"]["residual"])) < 1e-9, k
 
+
+def test_computed_from_results_of_the_clean_house_pass():
+    c = M.entry("cardioid")["from"]
+    assert c["ok"] and c["preimages_per_point"] == 2 and c["exactly_one_on_the_circle"] and c["fourier_terms"] == 2
+    assert M.entry("ring")["from"]["residual"] < 1e-8
+    p = M.entry("polygon")["from"]
+    assert p["agree_with_is_constructible"] and p["rotation_family_rank"] == 1 and p["constructible_n_le_200"] == 31
+    assert all(v > 0.2 for v in M.entry("winding")["from"]["min_abs_along_homotopy"].values())
+    assert M.entry("field_axis")["from"]["jacobian_rank"] == 14
+    n = M.entry("native_units")["from"]
+    assert n["round_trip_residual"] < 1e-12 and n["period_2_residual"] < 1e-12
+    assert set(M.gaps()["from_stated_not_computed"]) == {"berry_keating", "photon_sphere"}
+

@@ -160,3 +160,21 @@ Value sphere, t < 400, 19,975 samples: Re ζ > 0 for 81.9% (76% at 25,000 zeros 
 | `𝟏` | the all-ones word 2^d − 1 | `ones(dim)` | NOT an annihilator (e₀·𝟏 = 𝟏); the "global annihilator" statement is retracted everywhere (TuringStack and FourthAgePapers/CryptoVulnerability `sha1_demonstration.md` corrected 2026-11-26) |
 | "null subalgebra" / "zero-ideal" | the SHA-1 IVs have all mutual products 0; the algebra is non-associative, so "ideal" is not used | `sha1_demonstration.md`, UDEO paper | "zero-ideal" removed from the two `sha1_demonstration.md` copies and the SHA-256 demo comments |
 | baseline | for the nilpotency of primes, 50 % (random word) or the prime-matched control, never the observed 70 % | `matched_prime_control` | wiki 78 §6, ledger X-60 |
+
+
+## `pi_derivations` and `circle_atlas` (engines 10 and 11, 2026-11-28 / 29)
+
+| name | meaning here | where | not to be confused with |
+|---|---|---|---|
+| `face` (a route field) | the sorting of PiFromAbove §5: F Fermat, R Riemann, N Noether and combinations (RFN), recorded as that paper states it; only routes the paper names carry one | `pi_derivations.FACE` | the **four faces of d\*** (The Boundary, The Stability, The Flow, The Translator; `engine.constants.dstar_comment_block()`): a different use of the word |
+| `kind` | emergent (π arrives with no circle drawn) or constructed (a circle, polygon, ball or squares first); mechanical map from `circle_in` | `pi_derivations.KIND` | `circle_in`, the older finer label (none, orbit, path, dual, constructed, library, identity) |
+| `TO` / `FROM` | TO: the road from a viewport into fixed-point space (a circle); FROM: the road out. FROM is a relation (the fibre is measured), not the inverse function | `circle_atlas` | "to" and "from" in the Python sense; a FROM that was not computed says `STATED, not computed` |
+| `measured` | a route that solves one scale from data with the form of the law assumed (`zero_density`) | `pi_derivations` | a derivation |
+| `NON_ROUTES` | routes considered and refused, with the reason (euclidean horizon, the gasket's area, the BAO ring, the retraction) | `pi_derivations` | a to-do list |
+| `ring` | the periodic second difference on a ring (viewport `ring`) | `circle_atlas.v_ring` | the **BAO ring** (viewport `bao_ring`, a sphere of radius r_s in real space) and the ring *operators* of wiki 130 |
+| `retraction` | z → z/\|z\|, the TO operator into fixed-point space | `circle_atlas.v_retraction` | a deformation retraction in general topology (it is one, for the punctured plane) |
+| `NOW` | the tangency point of the two bend-2 circles of the Apollonian gasket, in the author's annotated image (Future above, Past below) | `FourthAgePapers/PiFromAbove/NOTES_2026-11-28_horizon_unwrapping.md` (claim HC-10) | a coordinate time |
+| `HC-n` | the author's claims about the horizon and the unwrapping, each with a refutation condition and a status | same notes file | the Hamiltonian constraint |
+| `unwrapping` | the Möbius map w = 1/z that sends the gasket's NOW point to infinity (then Γ = w/(w+2), the Smith chart) | `circle_atlas.gasket_smith_chart` | anything in the claims HC-6 or HC-9 beyond the maps themselves |
+
+**Shape of the explorations.** `pi_derivations`: numbers and analysis (series, products, integrals, flows, counts): one constant reached by many roads, classified by what of the circle each road already holds. `circle_atlas`: geometry and topology (Möbius maps, fibrations, Grassmannians, spectra of the circle) plus a thin layer of measured physics (rays past a mass, the BAO sound horizon): where every other structure of the project meets a circle, with the way in and the way out measured.

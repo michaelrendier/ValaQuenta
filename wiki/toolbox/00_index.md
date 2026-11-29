@@ -88,6 +88,8 @@ in the order found.
 | [45_aizawa_attractor.md](45_aizawa_attractor.md) | The Aizawa Attractor (rotation with a radial driver) | 2026-11-24 | `modules/aizawa_attractor/` |
 | [46_zeta_uns_path.md](46_zeta_uns_path.md) | The Zeta Pathway in Universal Native Space (rotation, spring, primes) | 2026-11-24 | `modules/zeta_uns_path/` |
 | [47_ptycho_weak_lensing.md](47_ptycho_weak_lensing.md) | Ptycho-Weak-Lensing (shear, mass map, pointings, polarization) | 2026-11-28 | `modules/ptycho_weak_lensing/` |
+| [48_pi_derivations.md](48_pi_derivations.md) | Pi Derivations (every route to π, labelled by what of the circle it already holds) | 2026-11-28 | `modules/pi_derivations/` |
+| [49_circle_atlas.md](49_circle_atlas.md) | The Circle Atlas (H_hat_RB and the Complete Shape of Mathematics) | 2026-11-28 | `modules/circle_atlas/` |
 
 **Not carried here** (no `tools.py`, so no tool-level API to document —
 see each one's own theory page for the maths): `hamiltonian.py`,

@@ -67,3 +67,11 @@ Every downstream file ValaQuenta's tools changed or skipped. Working tree only; 
 ## 2026-11-28 · `tier8_sedenion` 0.2 (Clean House engine 9)
 - The claude.ai-era D-CS claims re-measured (`claim_census`, 14 entries; findings X-74…X-77); failures kept as `Oops:` retractions in the code, the wiki and the Ainulindale documents that carry them (`AgeThird/D-CS_Paper.md`, wiki 27); `Tuning-the-Engine` and the archives are not edited (standing rule).
 - Downstream: `modules/tier6_physics/maths.py:287` carries the same wrong zero-divisor pair (left for that engine's pass); `modules/circle_atlas` imports `cd_mul` (unchanged); six other generated notebooks carry the unfixed setup cell (X-77).
+
+## 2026-11-29 · circle_atlas 0.2 / pi_derivations 0.2 (Clean House pass)
+
+| downstream | what was stale | change |
+|---|---|---|
+| `FourthAgePapers/TheInterface/README.md` | "18 close on the circle" (re-measured: 24 of 25; Berry–Keating raw is the exception); "28 routes" (now 43) | numbers corrected in §K–M with the date |
+| `FourthAgePapers/BoxkiteHyperGyroscope` (`ask_holcus.py`, README) | imports `circle_atlas.maths` viewports `sedenion`, `kite_spectrum`, `anchored_readings` | unchanged: the entries still exist and run (their TO/FROM keys are as before; FROM now has `checked`) |
+| `Ainulindale/wiki/137`, `138`, `135` | engine pass notes | updated 2026-11-28 / 29 |

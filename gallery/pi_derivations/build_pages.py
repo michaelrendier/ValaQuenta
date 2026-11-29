@@ -14,7 +14,7 @@ SOURCES = [
     (f"{GH}/ValaQuenta/blob/main/modules/circle_atlas/maths.py", "ValaQuenta/modules/circle_atlas/maths.py", "the Circle Atlas: gasket, Smith chart, inversion, photon sphere, BAO ring"),
     (f"{GH}/ValaQuenta/blob/main/wiki/circle_atlas.md", "ValaQuenta/wiki/circle_atlas.md", "the record page for the atlas pass of 2026-11-28"),
     (f"{GH}/ValaQuenta/blob/main/tests/test_pi_derivations.py", "ValaQuenta/tests/test_pi_derivations.py", "the tests (19), among them the one that makes math.pi wrong"),
-    (f"{GH}/ValaQuenta/blob/main/tests/test_circle_atlas.py", "ValaQuenta/tests/test_circle_atlas.py", "the atlas tests (33), negative controls included"),
+    (f"{GH}/ValaQuenta/blob/main/tests/test_circle_atlas.py", "ValaQuenta/tests/test_circle_atlas.py", "the atlas tests (35), negative controls included"),
     (f"{GH}/FourthAgePapers/blob/main/PiFromAbove/paper_draft.md", "FourthAgePapers/PiFromAbove/paper_draft.md", "section 5, the faces; and the notes file beside it"),
     (f"{GH}/ContextPlease/blob/main/INFRACTIONS.md", "ContextPlease/INFRACTIONS.md", "every statement replaced in this pass, with its original text"),
 ]

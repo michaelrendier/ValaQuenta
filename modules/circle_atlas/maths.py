@@ -150,7 +150,7 @@ def v_cardioid() -> Dict[str, Any]:
     zf = (1 - np.sqrt(1 - 4 * inside + 0j)) / 2; att = float(np.max(np.abs(2 * zf)))
     return {"to": {"ok": to_res < 1e-12, "residual": to_res, "interior_multiplier_max": att,
                    "transform": "the cardioid is not a circle; its fixed-point multiplier μ = 1 − √(1−4c) lies on |μ| = 1 exactly: the circle is the multiplier, the cardioid its image"},
-            "from": {"ok": None, "checked": False, "residual": None, "fibre": "STATED, not computed: the 2-term Fourier curve μ/2 − μ²/4 (two epicycles, ratio −½); one parameter ε turns a circle into the limaçon family r = 1 + ε cos θ, ε = 1 the cardioid"}}
+            "from": _from_cardioid()}
 
 
 def v_epicycles() -> Dict[str, Any]:
@@ -195,7 +195,7 @@ def v_roots_of_unity() -> Dict[str, Any]:
         z = np.exp(1j * TWO_PI * np.arange(n) / n); res = max(res, float(np.max(np.abs(np.abs(z) - 1))), float(abs(np.sum(z))) if n > 1 else 0.0)
     cons = [n for n in range(3, 65) if is_constructible(n)]
     return {"to": {"ok": res < 1e-10, "residual": res, "transform": "z = exp(2πik/n): the roots sum to zero and have |z| = 1"},
-            "from": {"ok": None, "checked": False, "residual": None, "constructible_n_le_64": cons, "fibre": "STATED, not computed: a circle yields the n-gon by ruler and compass only for the listed n; otherwise a different construction (neusis, origami) is the choice"}}
+            "from": {**_from_polygon(), "constructible_n_le_64": cons}}
 
 
 def v_sedenion() -> Dict[str, Any]:
@@ -300,7 +300,7 @@ def v_ring() -> Dict[str, Any]:
     ratios = [lam[2 * m - 1] / l1 for m in range(1, 6)]; err = max(abs(r - m * m) / (m * m) for m, r in zip(range(1, 6), ratios))
     deg = max(abs(lam[2 * m - 1] - lam[2 * m]) / lam[2 * m] for m in range(1, 6))
     return {"to": {"ok": err < 2e-3 and deg < 1e-9, "residual": err, "degeneracy_residual": deg, "transform": "impose periodic boundary conditions: the circle is the domain, eigenvalues go as m²"},
-            "from": {"ok": None, "checked": False, "residual": None, "fibre": "STATED, not computed: the pair (cos mθ, sin mθ) per m: the circle returns as the 2-fold degenerate eigenspace; orbital rings / de Broglie condition 2πr = nλ is the same statement"}}
+            "from": _from_ring()}
 
 def v_polygon() -> Dict[str, Any]:
     """
@@ -314,7 +314,7 @@ def v_polygon() -> Dict[str, Any]:
         gaps.append(1 - math.sqrt(1 - s * s / 4)); s = s / math.sqrt(2 + math.sqrt(4 - s * s)); n *= 2
     mono = all(g2 < g1 for g1, g2 in zip(gaps, gaps[1:])); rate = gaps[-2] / gaps[-1]
     return {"to": {"ok": mono and gaps[-1] < 1e-6, "residual": gaps[-1], "ratio_of_last_gaps": rate, "transform": "limit of inscribed 6·2ᵏ-gons (the single construction method)"},
-            "from": {"ok": None, "checked": False, "residual": None, "fibre": "STATED, not computed: a polygon is a choice of n and of a starting vertex; ruler-and-compass reaches only the Gauss–Wantzel n"}}
+            "from": _from_polygon()}
 
 
 def v_retraction() -> Dict[str, Any]:
@@ -352,7 +352,7 @@ def v_winding() -> Dict[str, Any]:
     w = {k: winding(np.append(v, v[0])) for k, v in loops.items() if k != "cardioid"}
     return {"to": {"ok": all(abs(x - 1) < 1e-9 for x in w.values()), "residual": max(abs(x - 1) for x in w.values()), "windings": w,
                    "transform": "retract the loop radially onto |z| = 1; the integer winding number survives"},
-            "from": {"ok": None, "checked": False, "residual": None, "fibre": "STATED, not computed: any loop of the same class; the circle is the canonical representative (π enters as the residue of dz/z, route residue_square)"}}
+            "from": _from_winding()}
 
 
 # ───────────────────── sphere, hypersphere, field axis, native units, kite spectrum (added 2026-11-16, second pass) ─────────────────────
@@ -418,7 +418,7 @@ def v_field_axis() -> Dict[str, Any]:
     ax_worst = max(float(np.max(np.abs(cd_mul(p, p) + np.eye(16)[0]))) for p in path)
     return {"to": {"ok": worst < 1e-11 and ax_worst < 1e-12, "residual": max(worst, ax_worst), "random_axes_tested": 200,
                    "transform": "none: any u ∈ S^14 with u² = −1 gives the circle exp(θu); the axis can itself move along a circle of axes (a torus of circles)"},
-            "from": {"ok": None, "checked": False, "residual": None, "fibre": "STATED, not computed: the axis is a point of S^14: a circle in the sedenion's imaginary part needs a choice from a 14-dimensional field of axes; 15 axes are the discrete basis picked out of it"}}
+            "from": _from_field_axis()}
 
 
 def real_component_effect(theta: float = 0.7) -> Dict[str, Any]:
@@ -486,8 +486,7 @@ def v_native_units() -> Dict[str, Any]:
         worst = max(worst, abs(a3 - (a1 + a2)), abs(((b3 - (b1 + b2) + 1) % 2) - 1), abs(from_native(a1, b1) - z) / abs(z))
     on_circle = max(abs(native_coords(complex(math.cos(t), math.sin(t)))[0]) for t in _u(360))
     return {"to": {"ok": worst < 1e-12 and on_circle < 1e-12, "residual": max(worst, on_circle), "transform": "z → (log₁₀|z|, arg z/π): the unit circle is a = 0; one full turn is b = 2; product = sum of coordinates (ADD:SCALE:SIGN)"},
-            "from": {"ok": None, "checked": False, "residual": None, "fibre": "STATED, not computed: (a = 0, b) → e^{iπb}; the period 2 in half-turns is the only length in the angular unit. In these units the unit circle has circumference 2 and the unit disc area 1: an identity of the unit choice, not a derivation of π",
-                     "independence": "ln 10 / π is transcendental (Baker, after Gelfond: the ratio of two logarithms of algebraic numbers, here ln 10 and ln(−1) = iπ, is rational or transcendental, and it is not rational): the two native units cannot be reduced to each other by any algebraic relation of that kind"}}
+            "from": _from_native_units()}
 
 
 def _lines(M: np.ndarray, tol: float = 1e-9) -> Dict[float, int]:
@@ -977,6 +976,85 @@ def v_photon_sphere() -> Dict[str, Any]:
                    "gravastar_shell_a_over_M": a, "de_sitter_horizon_radius_1_over_H": 1 / H, "photon_sphere_over_shell": 3 / a},
             "from": {"ok": None, "checked": False, "residual": None, "fibre": "STATED, not computed: a circular photon orbit is a choice of orbital plane through the centre (a point of S²) and a starting angle; it is unstable, so it is a boundary between inward and outward rays, not an orbit anything stays on. The ray equation is symmetric in φ, so 'captured' and 'escaped' swap under time reversal (a black hole's capture is a white hole's emergence) and b_c = 3√3 M is the same in both readings (computed). CLAIMS HC-1 and HC-2 (Cody, 2026-11-28; UNTESTED; register in FourthAgePapers/PiFromAbove/NOTES_2026-11-28_horizon_unwrapping.md): we are inside the white-hole side and the exit is a sphere into the far future when the black hole evaporates; the photon sphere that rays stream onto without end becomes the gravastar's photon sphere. Reading 'the interior de Sitter space of a gravastar is our universe' is also INTERPRETATION"}}
 
+
+
+# ───────────────────── computed FROM results (Clean House pass of circle_atlas, 2026-11-29) ─────────────────────
+def _from_cardioid() -> Dict[str, Any]:
+    """FROM the cardioid: the preimages of each boundary point under c(μ) = μ/2 − μ²/4 are the two roots of μ² − 2μ + 4c = 0 (they sum to 2); exactly one lies on |μ| = 1 except at the cusp (a double root)."""
+    mu = np.exp(1j * _u(720)); c = mu / 2 - mu ** 2 / 4; d = np.sqrt(1 - 4 * c + 0j); r1, r2 = 1 - d, 1 + d       # a full period, so the FFT has no leakage
+    on1 = np.abs(np.abs(r1) - 1) < 1e-9; on2 = np.abs(np.abs(r2) - 1) < 1e-9; one = bool(np.all((on1 ^ on2)[1:]) and (on1[0] and on2[0]))       # the cusp (t = 0) is the double root
+    nz = int(np.sum(np.abs(np.fft.fft(c) / len(c)) > 1e-10))
+    return {"ok": bool(one and nz == 2), "checked": True, "residual": float(np.max(np.abs(r1 + r2 - 2))), "preimages_per_point": 2, "exactly_one_on_the_circle": one, "fourier_terms": nz,
+            "fibre": "each boundary point of the cardioid has two preimages under c (they sum to 2); exactly one is on the unit circle (the cusp μ = 1 is the double root); the boundary curve has exactly 2 Fourier terms (two epicycles)"}
+
+
+def _from_ring() -> Dict[str, Any]:
+    """FROM the ring's spectrum: the 2-fold degenerate eigenspace of the periodic second difference is span{cos mθ, sin mθ}; the distance of those two functions from the eigenspace is measured."""
+    n = 256; h = 1.0 / n
+    A = 2 * np.eye(n) - np.eye(n, k=1) - np.eye(n, k=-1); A[0, -1] = A[-1, 0] = -1
+    lam, V = np.linalg.eigh(A / h ** 2); th = np.arange(n) * TWO_PI / n; worst = 0.0
+    for m in (1, 2, 3, 4):
+        E = V[:, 2 * m - 1:2 * m + 1]
+        for f in (np.cos(m * th), np.sin(m * th)):
+            f = f / np.linalg.norm(f); worst = max(worst, float(np.linalg.norm(f - E @ (E.T @ f))))
+    return {"ok": worst < 1e-8, "checked": True, "residual": worst, "fibre": "the circle returns from the spectrum as the 2-fold degenerate eigenspace of each m, which is span{cos mθ, sin mθ} (distance of those two functions from it, m = 1…4, above); orbital rings and the de Broglie condition are the same statement"}
+
+
+def _phi(n: int) -> int:
+    r, m, p = n, n, 2
+    while p * p <= m:
+        if m % p == 0:
+            while m % p == 0: m //= p
+            r -= r // p
+        p += 1
+    if m > 1: r -= r // m
+    return r
+
+
+def _from_polygon() -> Dict[str, Any]:
+    """FROM the circle to a polygon: the regular n-gon is constructible by ruler and compass iff φ(n) is a power of 2 (Gauss–Wantzel), computed here independently of the engine's `is_constructible` and compared for n ≤ 200; inscribed regular n-gons form a 1-parameter family (rotation), rank measured."""
+    pw = lambda m: m & (m - 1) == 0
+    mine = [n for n in range(3, 201) if pw(_phi(n))]; eng = [n for n in range(3, 201) if is_constructible(n)]
+    def verts(a, n=7): return np.concatenate([[math.cos(a + TWO_PI * k / n), math.sin(a + TWO_PI * k / n)] for k in range(n)])
+    eps = 1e-6; J = (verts(0.3 + eps) - verts(0.3 - eps)) / (2 * eps)
+    return {"ok": mine == eng, "checked": True, "residual": 0.0 if mine == eng else 1.0, "constructible_n_le_200": len(mine), "agree_with_is_constructible": mine == eng, "rotation_family_rank": int(np.linalg.matrix_rank(J.reshape(-1, 1))),
+            "fibre": "a polygon is a choice of n and of a rotation (a 1-parameter family: rank 1 measured); ruler-and-compass reaches exactly the n with φ(n) a power of 2, computed independently of the engine's is_constructible and found to agree for n ≤ 200"}
+
+
+def _from_winding() -> Dict[str, Any]:
+    """FROM the winding class back to the circle: the straight-line homotopy h_s = (1 − s)γ + s γ/|γ| of a loop of winding number 1 never passes through 0 (minimum |h_s| measured)."""
+    s = _u(2000)[:-1]; sq = np.concatenate([np.linspace(1 + 1j, -1 + 1j, 500, endpoint=False), np.linspace(-1 + 1j, -1 - 1j, 500, endpoint=False), np.linspace(-1 - 1j, 1 - 1j, 500, endpoint=False), np.linspace(1 - 1j, 1 + 1j, 500, endpoint=False)])
+    loops = {"ellipse": 3 * np.cos(s) + 1j * np.sin(s), "limaçon r = 2 + cos θ": (2 + np.cos(s)) * np.exp(1j * s), "square": sq}
+    mins = {k: min(float(np.min(np.abs((1 - a) * g + a * g / np.abs(g)))) for a in np.linspace(0, 1, 101)) for k, g in loops.items()}
+    ok = all(v > 0.2 for v in mins.values())
+    return {"ok": ok, "checked": True, "residual": 0.0 if ok else 1.0, "min_abs_along_homotopy": mins,
+            "fibre": "a loop of winding number 1 deforms to the circle by the straight-line homotopy to its radial projection without crossing 0 (minimum |h_s| measured above for an ellipse, a limaçon and a square); the circle is the canonical representative; π enters as the residue of dz/z (route residue_square)"}
+
+
+def _from_field_axis() -> Dict[str, Any]:
+    """FROM a circle to its axis: the map u ↦ exp(θu) = cos θ + u sin θ from the unit imaginary sphere S^14 has Jacobian rank 14 on the tangent space (θ = 1): the axis is read back from the circle."""
+    rng = np.random.default_rng(3); u0 = _unit_axis(rng.normal(size=15)); th = 1.0
+    def ex(u):
+        term = np.eye(16)[0].copy(); tot = term.copy()
+        for j in range(1, 45): term = cd_mul(term, th * u) / j; tot = tot + term
+        return tot
+    eps = 1e-6; tan = np.linalg.svd(np.eye(15) - np.outer(u0[1:], u0[1:]))[0][:, :14]; cols = []
+    for k in range(14):
+        d = np.zeros(16); d[1:] = tan[:, k]; cols.append((ex(u0 + eps * d) - ex(u0 - eps * d)) / (2 * eps))
+    rk = int(np.sum(np.linalg.svd(np.stack(cols, 1), compute_uv=False) > 1e-6))
+    return {"ok": rk == 14, "checked": True, "residual": 0.0 if rk == 14 else 1.0, "jacobian_rank": rk, "axis_sphere_dimension": 14,
+            "fibre": "the axis is a point of S^14: the map from axes to circles exp(θu) has rank 14 (measured), so a circle in the sedenion's imaginary part is read back to a unique axis; the 15 basis axes are the discrete set picked out of that 14-dimensional field"}
+
+
+def _from_native_units() -> Dict[str, Any]:
+    """FROM native coordinates: z → (log₁₀|z|, arg z/π) and back; the round trip, the period 2 in half-turns, and that (a = 0, b) lies on the unit circle."""
+    rng = np.random.default_rng(8); rt = per = circ = 0.0
+    for _ in range(300):
+        z = complex(*rng.normal(size=2)); a, b = native_coords(z); rt = max(rt, abs(from_native(a, b) - z) / abs(z))
+        b0 = rng.uniform(-1, 1); per = max(per, abs(from_native(0.0, b0 + 2) - from_native(0.0, b0))); circ = max(circ, abs(abs(from_native(0.0, b0)) - 1))
+    return {"ok": max(rt, per, circ) < 1e-12, "checked": True, "residual": max(rt, per, circ), "round_trip_residual": rt, "period_2_residual": per,
+            "fibre": "(a = 0, b) → e^{iπb} (round trip, the period 2 in half-turns, and |.| = 1 measured above); in these units the unit circle has circumference 2: an identity of the unit choice, not a derivation of π",
+            "independence": "ln 10 / π is transcendental (Gelfond–Schneider: if ln 10/(iπ) = β were algebraic and irrational, (−1)^β = 10 would be transcendental; β rational would make 10 a root of unity): the two native units are not related by any algebraic relation"}
 
 
 VIEWPORTS: Dict[str, Dict[str, Any]] = {

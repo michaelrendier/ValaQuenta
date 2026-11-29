@@ -5,7 +5,7 @@
 **Version:** 0.2 (2026-11-28; 0.1 was 2026-11-16)
 **Confidence floor:** THEORETICAL (status label `THEORETICAL:CALCULATED`; each viewport's closure is ESTABLISHED numerics)
 **Notebook:** [notebooks/engines/22_circle_atlas.ipynb](../notebooks/engines/22_circle_atlas.ipynb) · **Proof locale:** `engine/proof_locale/circle_atlas.json` · **Ainulindale:** `wiki/137_the_circle_atlas.md`
-**Tests:** `tests/test_circle_atlas.py` (33)
+**Tests:** `tests/test_circle_atlas.py` (35)
 **Atlas name:** The Circle Atlas (sixth row of `ContextPlease/claude/ATLAS_REGISTRY.md`).
 
 ## API
@@ -91,7 +91,7 @@ Gamma appears in this engine (see the code for where). It is also the bookkeepin
 
 **What was wrong in 0.1 (recorded, not deleted).** 14 FROM results were the literal `"ok": True, "residual": 0.0` plus a sentence: code that cannot give a wrong answer. Four viewports (`hopf`, `berry_keating`, `add_scale_sign`, `native_units`) pointed at the generic `cos_zero`, and `kite_spectrum` and `field_axis` at the one sedenion route; `sphere` and `hypersphere` shared the least accurate route in the engine. The photon-sphere "drift" test integrated from u = 1/3, an equilibrium of u″ + u = 3u², so it was zero for any end angle.
 
-**Rules now enforced (tests).** (1) A FROM that has not been computed says `"ok": None, "checked": False` and its fibre text begins `STATED, not computed`; `gaps()["from_stated_not_computed"]` lists them (9 remain). (2) Every rewritten TO has a **negative control** that must fail. (3) Fibres are **measured** (a rank of a Jacobian, a count) not asserted. (4) Every viewport carries `pi_why`: why that route belongs to that circle. (5) A constructed route is labelled `constructed` (`pi_kind` in `entry`).
+**Rules now enforced (tests).** (1) A FROM that has not been computed says `"ok": None, "checked": False` and its fibre text begins `STATED, not computed`; `gaps()["from_stated_not_computed"]` lists them (2 remain after the Clean House pass of 2026-11-29, `berry_keating` and `photon_sphere`; the other seven are now computed: the cardioid's two preimages, the ring's eigenspace, the polygon / Gauss–Wantzel agreement, the winding homotopy, the field-axis Jacobian rank 14, the native-units round trip). (2) Every rewritten TO has a **negative control** that must fail. (3) Fibres are **measured** (a rank of a Jacobian, a count) not asserted. (4) Every viewport carries `pi_why`: why that route belongs to that circle. (5) A constructed route is labelled `constructed` (`pi_kind` in `entry`).
 
 ### The five rings with no π route in 0.1
 - **photon_sphere → `schwarzschild_sweep_limit`.** TO (independent of the closed forms): the critical impact parameter is *measured* by bisection on capture/escape of rays u″ + u = 3u² from infinity (5.196152423 against 3√3 = 5.196152423), the circle's radius as the turning radius just above it (3.001 M), the instability against the linearisation δ″ = δ at φ = 0.5, 1, 2 (ratio to cosh φ within 1e-7; no turn of 2π is used). Control: a circular orbit started at 4M does not stay on a circle. The ray equation is symmetric in φ, so *captured* and *escaped* swap under time reversal (a black hole's capture is a white hole's emergence) and b_c is the same in both readings. **CLAIMS HC-1, HC-2, HC-4 (Cody, 2026-11-28; UNTESTED; register and refutation conditions in `FourthAgePapers/PiFromAbove/NOTES_2026-11-28_horizon_unwrapping.md`):** we are inside the white-hole side; the exit is a sphere into the far future when the black hole evaporates; the photon sphere that rays stream onto without end becomes the gravastar's photon sphere; the event horizon is a shape of time. FROM stays STATED.
@@ -117,7 +117,7 @@ Independent constructions meet: the next circle **by geometry** (reflection in t
 | sphere | ball3_lattice | `ball_slices_sphere` | slices; FROM measured: one great circle through two non-antipodal points (rank 2), a family through antipodal ones (rank 1), Gr(2,3) of dimension 2 |
 | hypersphere | ball3_lattice | `ball_slices_even` | the volume curve by slices; FROM measured: Gr(2, N) has dimension 2(N−2) = 4, 12, 28 for N = 4, 8, 16 |
 
-`entry()` now returns `pi_why`, `pi_kind`, `pi_measured`. Tests: 33 (the page said 10; the file held 19 before this pass).
+`entry()` now returns `pi_why`, `pi_kind`, `pi_measured`. Tests: 35 (the page said 10; the file held 19 before this pass).
 
 ### Gallery
 The gasket, the strip and the Smith chart are animated on `gallery/pi_derivations/canvas2d_unwrapping.html` (two Möbius maps, stage slider, the Smith grid over the gasket's images); the ray sweeps and the photon sphere on `canvas2d_sweeps.html`. See `wiki/pi_derivations.md` for the whole gallery.
