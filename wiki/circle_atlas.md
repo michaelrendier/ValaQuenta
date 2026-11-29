@@ -118,3 +118,6 @@ Independent constructions meet: the next circle **by geometry** (reflection in t
 | hypersphere | ball3_lattice | `ball_slices_even` | the volume curve by slices; FROM measured: Gr(2, N) has dimension 2(N−2) = 4, 12, 28 for N = 4, 8, 16 |
 
 `entry()` now returns `pi_why`, `pi_kind`, `pi_measured`. Tests: 25 (was 10).
+
+### Gallery
+The gasket, the strip and the Smith chart are animated on `gallery/pi_derivations/canvas2d_unwrapping.html` (two Möbius maps, stage slider, the Smith grid over the gasket's images); the ray sweeps and the photon sphere on `canvas2d_sweeps.html`. See `wiki/pi_derivations.md` for the whole gallery.
