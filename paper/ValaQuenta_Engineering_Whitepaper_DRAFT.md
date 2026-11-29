@@ -1545,11 +1545,59 @@ Under the Cayley map z = (u − 1)/(u + 1), u = s − ½, the reflection s → 1
 
 Spectra and counting: an operator's spectrum on a box, and a phase-space area over 2πħ against a smooth count. The author's readings (the clock built in, the cymatic nodal line) are claims, kept in the wiki as written and not computed here.
 
-## 17. Engines to come (dependency order)
+## 17. Engine 14 · `derivation_chain` — the author's chain of claims, what was computed and what failed `CONJECTURE:CALCULATED` · retractions recorded (ACA-008)
 
-`derivation_chain`, `oblique_gear`, `angular_rank`, `inductive_onset_residual`, `clay_millennium` · the remaining engines and the top-level files. Order and rationale: `RESTRUCTURE_CHANGELOG.md`.
+Module [`modules/derivation_chain/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/derivation_chain/) (0.2): `maths.py`, `tools.py` (25 equations), tests `tests/test_derivation_chain.py` (31; the engine had none), notebook `notebooks/core/02_derivation_chain.ipynb` (re-executed), ledger `CLEAN_HOUSE_LEDGER.md`, record `ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md` (ACA-008). The engine holds the author's Tiers 1–5 as written; the interpretive statements are claims DC-1 … DC-14 (`maths.CLAIMS`), none with machinery here. It does not decide the Riemann hypothesis, the Yang–Mills mass gap, Navier–Stokes regularity, Langlands or BSD.
 
-## 18. Measurements and where they live
+### 17.1 What it computes
+
+**the functional equations, computed independently**
+
+```
+>>> from ValaQuenta.modules.derivation_chain import maths as DC
+>>> fe = DC.functional_equation_census()
+>>> print(fe['xi_residual'] < 1e-15, fe['conjugate_symmetry'], round(fe['truncated_euler_at_gamma1'], 4))
+>>> print(fe['pari']['zeta']['centre'], fe['pari']['E_x3_minus_x']['centre'])
+True 0.0 0.1026
+0.5 1.0
+```
+
+ξ(s) = ξ(1−s) holds to 9e-20 (mpmath). The engine's own check compared |E(½+iγ)| with |E(½−iγ)|, a complex number with its conjugate, which holds for every Dirichlet series with real coefficients (0.0 for a series built from sin n). PARI gives the symmetry of ζ about ½ and of the L-function of y² = x³ − x about 1: the same kind of symmetry, not the same equation.
+
+**the rounding of d*, and the ranks**
+
+```
+>>> from ValaQuenta.modules.derivation_chain import maths as DC
+>>> for r in DC.d_star_rounding()['rows']:
+    print(round(r['d_star'], 7), '%+.3e' % r['gap'])
+>>> for r in DC.bsd_curve_table()['rows']:
+    print(r['curve'], r['conductor'], r['rank_lower'], r['analytic_rank'], r['typed_rank'])
+0.246 +7.074e-04
+0.2461 +4.771e-04
+0.24631 -6.444e-06
+0.2463072 +0.000e+00
+0.2464 -2.137e-04
+y²=x³−x 32 0 0 0
+y²+y=x³−x 37 1 1 1
+y²+y=x³−7x+6 5077 3 3 3
+y²=x³−x²−2x 96 0 0 1
+```
+
+The "mass gap" A_PI − d*·ln 10 equals ln 10 times the rounding of the typed d* = 0.246 (ACA-001) and is 0 at d* = Ω/ln 10. Ranks come from PARI (cypari): y² = x³ − x (conductor 32) rank 0, y² + y = x³ − x (37) rank 1, y² + y = x³ − 7x + 6 (5077) rank 3, each equal to its analytic rank; the curve typed as rank 1, y² = x³ − x² − 2x, has conductor 96 and rank 0. The explicit formula for ψ(x) with the 3,066 bundled zeros agrees with Σ ln p to within 0.07 at x ≤ 300.5. A look-elsewhere count over thirteen simple weight functions gives a closest distance of 0.157 from ln 10, and 59% of random targets in [1, 4] are reached as closely: the d* tower sum equal to ln 10 stays an open claim (DC-13) with no evidence from the search.
+
+### 17.2 What was claimed, and why it fails (Prime Directive 5)
+
+Six "drop-outs" were labelled ESTABLISHED or THEORETICAL, with `code_verified=True` on all 14 equations. The gap is a rounding; H = xp is one of many scale-invariant functions (any function of the product xp is); the Noether balance is zero because J_G is defined as −(J_R + J_B), and the claimed minimum at σ = ½ does not exist; the Navier–Stokes "standing wave" is a phase wave with |ψ| = 1 and no node; the Langlands flag is a literal `True`; the BSD curve rank was typed wrongly; the observer's "spectrum {γ_n}" is the list handed to the function. In the last tier "one decade = one Hubble time" is false by the code's own equation (a decade is ln 10 time units), the printed residuals contradicted "linear dimension is closest", and ħ/d* divides J·s by a number. Each is kept, labelled RETRACTED with a `retracted` key, and pinned by a specimen test; five statements false by their own arithmetic were corrected in place, with the originals in `ContextPlease/INFRACTIONS.md`.
+
+### 17.3 Shape of the exploration
+
+A chain of claims over many kinds of mathematics (functional equations, scale symmetry, elliptic curves, a sum over strata), held together by one operator, H_RB, written down as a definition. What the code can test is each link taken alone; the tests show which links carry a number and which carry a label.
+
+## 18. Engines to come (dependency order)
+
+`oblique_gear`, `angular_rank`, `inductive_onset_residual`, `clay_millennium` · the remaining engines and the top-level files. Order and rationale: `RESTRUCTURE_CHANGELOG.md`.
+
+## 19. Measurements and where they live
 
 | what | where |
 |---|---|
@@ -1566,7 +1614,7 @@ Spectra and counting: an operator's spectrum on a box, and a phase-space area ov
 | symbol disambiguation | `wiki/DISAMBIGUATION_NOTES.md` |
 | change record | `RESTRUCTURE_CHANGELOG.md`, `PROPAGATION_LEDGER.md` |
 
-## 19. Related work
+## 20. Related work
 
 | work | relation |
 |---|---|
@@ -1576,7 +1624,7 @@ Spectra and counting: an operator's spectrum on a box, and a phase-space area ov
 | Berry & Keating (1999), H = xp and the Riemann zeros | the red operator R̂ = xp |
 | Stevens et al. (2017), the first SHA-1 collision | the SHA-1 retrospective of the hypercomplex Laplacian |
 
-## 19. Conclusion
+## 21. Conclusion
 
 Engine 0 fixes the constants once; engine 1 documents Ĥ_RB through the sigma_rb map (ψ in, sigma_rb out), its tests, its flow and its failure modes; engine 2 reads the Tier 0 constants at their σ-facets and withdraws what the record withdrew; engine 3 is the one implementation of the Hyperwebster address and the T32/GF(2) algebra, with its square law, its detector and, for the claim it once carried, the control it lacked; engine 4 proves the one finite theorem under the "N-shape" claim (the Niemeier gap) and records, with exact controls, what around it is only arithmetic; engine 5 derives the 42 assessors and seven box-kites from the Cayley–Dickson table alone, replaces a quoted group order by the enumerated one (1344 = 8 · 168, non-split), and shows five pictures that recompute their own numbers. Each later engine is added the same way and regenerated by `paper/make_paper.py`.
 

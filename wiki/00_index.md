@@ -51,7 +51,7 @@ The engines README leads with. Notebooks: [notebooks/engines/](../notebooks/engi
 |------|--------|-------|-----------|
 | [add_scale_sign.md](add_scale_sign.md) | `add_scale_sign.py` (VAPMIP) + `…/lineage.py` (SFR) | ESTABLISHED | tier-0 floor = ADD ⋊ (SCALE × SIGN); ZD spectrum {0,1,√2} measured; roll-down of any named op to its root |
 | [constants.md](constants.md) | `modules/constants/` | ESTABLISHED | π φ e √ i Λ as σ-facets; A_PI=W(1) |
-| [derivation_chain.md](derivation_chain.md) | `modules/derivation_chain/` | THEORETICAL | Tiers 1–5; the dropouts; **read this first** |
+| [derivation_chain.md](derivation_chain.md) | `modules/derivation_chain/` | OPEN | Tiers 1–5 as the author's claims DC-1…DC-14; computed checks; eleven lines retracted (ACA-008) |
 | [h_rb_hat.md](h_rb_hat.md) | `modules/h_rb_hat/` | THEORETICAL | GR σ=2, YM σ=1, QM σ=½, Riemann σ=½ |
 | [berry_keating.md](berry_keating.md) | `modules/berry_keating/` | OPEN | d*=0.24600; gap candidates enumerated |
 | [d_star_rg.md](d_star_rg.md) | `engine/d_star_rg.py` (deferred) | THEORETICAL | The CD doubling IS the Wilson RG step; fixed point d*_RG is dimensionally **8** (persistent octonion), numerically 0.24631, closed form OPEN. Flow is a σ=½ saddle (λ≈6) → approach on the stable manifold. **Renormalization is the machine, not a move** — the void is projected (exact resummation), never subtracted. Windows of order ARE renormalization (Feigenbaum). Full spec: `FourthAgePapers/DStarRG/` |

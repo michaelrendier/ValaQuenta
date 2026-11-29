@@ -95,36 +95,36 @@ every equation with its parameters, confidence and a worked call.
 | `lagrangian` | L_NN Ainulindale Lagrangian | 8 | THEORETICAL | [toolbox](wiki/toolbox/08_lagrangian.md) · [wiki](wiki/lagrangian.md) |
 | `noether` | Noether Currents ∂_μJ^μ = 0 | 6 | THEORETICAL | [toolbox](wiki/toolbox/09_noether.md) · [wiki](wiki/noether.md) |
 | `noether_information` | J_info Information Current | 4 | CONJECTURE | [toolbox](wiki/toolbox/10_noether_information.md) · [wiki](wiki/noether_information.md) |
-| `berry_keating` | H_NN Berry-Keating Operator | 6 | OPEN | [toolbox](wiki/toolbox/06_berry_keating.md) · [wiki](wiki/berry_keating.md) |
+| `berry_keating` | H_NN Berry-Keating Operator | 8 | OPEN | [toolbox](wiki/toolbox/06_berry_keating.md) · [wiki](wiki/berry_keating.md) |
 | `sonification` | Sonification ω = pitch | 19 | ESTABLISHED | [toolbox](wiki/toolbox/25_sonification.md) · [wiki](wiki/sonification.md) |
 | `hyperwebster` | HyperWebster Horner Bijection | 6 | THEORETICAL | [toolbox](wiki/toolbox/15_hyperwebster.md) · [wiki](wiki/hyperwebster.md) |
 | `jwst` | JWST Spectral Pixel → 𝕆 | 5 | THEORETICAL | [toolbox](wiki/toolbox/22_jwst.md) · [wiki](wiki/jwst.md) |
 | `turing_diagonal` | Turing Diagonal Engine — i²=-1 = Cantor = Gödel = Enigma = UDOE | 5 | ESTABLISHED | [toolbox](wiki/toolbox/13_turing_diagonal.md) · [wiki](wiki/turing_diagonal.md) |
 | `singularity_null` | Singularity-NULL Engine — The Singularity IS Identity. Tower Collapses. | 5 | THEORETICAL | [toolbox](wiki/toolbox/14_singularity_null.md) · [wiki](wiki/singularity_null.md) |
 | `sigma_expansion` | Sigma Expansion — J_red/J_blue Balance Curve | 4 | THEORETICAL | [toolbox](wiki/toolbox/36_sigma_expansion.md) · [wiki](wiki/sigma_expansion.md) |
-| `t32_nilpotency` | T32 Nilpotency — Hyperwebster Address Primitives | 1 | ESTABLISHED | [toolbox](wiki/toolbox/37_t32_nilpotency.md) · [wiki](wiki/t32_nilpotency.md) |
-| `hypergon_constructibility` | Hypergon Constructibility — Gauss-Wantzel + Factorization Test | 3 | OPEN | [toolbox](wiki/toolbox/33_hypergon_constructibility.md) · [wiki](wiki/hypergon_constructibility.md) |
+| `t32_nilpotency` | T32 Nilpotency — Hyperwebster Address Primitives | 3 | ESTABLISHED | [toolbox](wiki/toolbox/37_t32_nilpotency.md) · [wiki](wiki/t32_nilpotency.md) |
+| `hypergon_constructibility` | Hypergon Constructibility — Gauss-Wantzel + Factorization Test | 7 | OPEN | [toolbox](wiki/toolbox/33_hypergon_constructibility.md) · [wiki](wiki/hypergon_constructibility.md) |
 | `l_io_photon_path` | L_(I\|O) Photon Path Engine (GR) | 6 | THEORETICAL | [toolbox](wiki/toolbox/34_l_io_photon_path.md) · [wiki](wiki/l_io_photon_path.md) |
 | `archimedes_screw` | The Archimedes Screw (Prime Coordinate Engine) | 29 | THEORETICAL | [toolbox](wiki/toolbox/29_archimedes_screw.md) · [wiki](wiki/archimedes_screw.md) |
-| `box_kite` | The Box-Kite Debugger (ZD Geometry) | 18 | ESTABLISHED | [toolbox](wiki/toolbox/28_box_kite.md) · [wiki](wiki/box_kite.md) |
+| `box_kite` | The Box-Kite Debugger (ZD Geometry) | 20 | ESTABLISHED | [toolbox](wiki/toolbox/28_box_kite.md) · [wiki](wiki/box_kite.md) |
 | `angular_rank` | The 16D Oscilloscope (Angular Rank) | 12 | ESTABLISHED | [toolbox](wiki/toolbox/30_angular_rank.md) · [wiki](wiki/angular_rank.md) |
 | `scale` | The Scale (Decompositional Analysis, Forwards and Backwards) | 13 | ESTABLISHED | [toolbox](wiki/toolbox/31_scale.md) · [wiki](wiki/scale.md) |
 | `units` | Units (The Equation Index) | 4 | ESTABLISHED | [toolbox](wiki/toolbox/32_units.md) · [wiki](wiki/units.md) |
-| `add_scale_sign` | ADD:SCALE:SIGN (the tier-0 datatype) | 6 | ESTABLISHED | [toolbox](wiki/toolbox/02_add_scale_sign.md) · [wiki](wiki/add_scale_sign.md) |
+| `add_scale_sign` | ADD:SCALE:SIGN (the tier-0 datatype) | 7 | ESTABLISHED | [toolbox](wiki/toolbox/02_add_scale_sign.md) · [wiki](wiki/add_scale_sign.md) |
 | `desitter_cavitation` | De Sitter Cavitation Engine — No Singularity: the Abrikosov-Vortex Core | 8 | THEORETICAL | [toolbox](wiki/toolbox/23_desitter_cavitation.md) · [wiki](wiki/desitter_cavitation.md) |
 | `emerger` | The Emerger (Sedenion Bracketing & Firing Order) | 8 | THEORETICAL | [toolbox](wiki/toolbox/24_emerger.md) · [wiki](wiki/emerger.md) |
-| `constants` | Tier 0 Constants — π φ e √ i derived from H_RB | 11 | ESTABLISHED | [toolbox](wiki/toolbox/03_constants.md) · [wiki](wiki/constants.md) |
-| `derivation_chain` | Derivation Chain — Tiers 1–5 | 14 | THEORETICAL | [toolbox](wiki/toolbox/04_derivation_chain.md) · [wiki](wiki/derivation_chain.md) |
+| `constants` | Tier 0 Constants — π φ e √ i derived from H_RB | 11 | THEORETICAL | [toolbox](wiki/toolbox/03_constants.md) · [wiki](wiki/constants.md) |
+| `derivation_chain` | Derivation Chain — Tiers 1–5 | 25 | OPEN | [toolbox](wiki/toolbox/04_derivation_chain.md) · [wiki](wiki/derivation_chain.md) |
 | `h_rb_hat` | Σ_RB RedBlue Summed Integral | 16 | THEORETICAL | [toolbox](wiki/toolbox/05_h_rb_hat.md) · [wiki](wiki/h_rb_hat.md) |
 | `clay_millennium` | Clay Millennium Problems — Σ_RB derivations | 12 | THEORETICAL | [toolbox](wiki/toolbox/12_clay_millennium.md) · [wiki](wiki/clay_millennium.md) |
 | `tier6_physics` | Tier 6 — Full Physics: QM + Standard Model | 10 | THEORETICAL | [toolbox](wiki/toolbox/18_tier6_physics.md) · [wiki](wiki/tier6_physics.md) |
 | `tier7_cosmos` | Tier 7 — Cosmology + Mathematics + Standard Model from H_RB | 15 | THEORETICAL | [toolbox](wiki/toolbox/19_tier7_cosmos.md) · [wiki](wiki/tier7_cosmos.md) |
-| `tier8_sedenion` | Tier 8 — D-CS: Sedenion Self-Organisation Paper | 8 | THEORETICAL | [toolbox](wiki/toolbox/20_tier8_sedenion.md) · [wiki](wiki/tier8_sedenion.md) |
+| `tier8_sedenion` | Tier 8 — D-CS: Sedenion Self-Organisation Paper | 10 | THEORETICAL | [toolbox](wiki/toolbox/20_tier8_sedenion.md) · [wiki](wiki/tier8_sedenion.md) |
 | `tier9_chem` | Tier 9 — D-CHEM: Cancer Drugs from Algebraic Signature (Erika Schafer) | 6 | THEORETICAL | [toolbox](wiki/toolbox/21_tier9_chem.md) · [wiki](wiki/tier9_chem.md) |
 | `translator_discocat` | The Translator v1 — DisCoCat (pregroup . tensor) | 5 | OPEN | [toolbox](wiki/toolbox/26_translator_discocat.md) · [wiki](wiki/translator_discocat.md) |
 | `translator_vsa` | The Translator v2 — VSA / hyperdimensional (bind.bundle.permute) | 6 | OPEN | [toolbox](wiki/toolbox/27_translator_vsa.md) · [wiki](wiki/translator_vsa.md) |
 | `udeo_crypto` | UDEO RSA Key-Recovery — Five Candidate Mechanisms, Honestly Scored | 8 | OPEN | [toolbox](wiki/toolbox/38_udeo_crypto.md) · — |
-| `bracketing_firing_order` | Bracketing, Firing Order, and Set Membership | 7 | ESTABLISHED | [toolbox](wiki/toolbox/01_bracketing_firing_order.md) · [wiki](wiki/bracketing_firing_order.md) |
+| `bracketing_firing_order` | Bracketing, Firing Order, and Set Membership | 9 | ESTABLISHED | [toolbox](wiki/toolbox/01_bracketing_firing_order.md) · [wiki](wiki/bracketing_firing_order.md) |
 | `oblique_gear` | The Oblique Gear Across Scale (Black Hole / Galaxy) | 6 | OPEN | [toolbox](wiki/toolbox/16_oblique_gear.md) · — |
 | `prime_gauge_field` | The Prime Gauge Field | 5 | THEORETICAL | [toolbox](wiki/toolbox/35_prime_gauge_field.md) · [wiki](wiki/prime_gauge_field.md) |
 | `spectral_primes` | Spectral Representation of the Primes (Spin / Wobble) | 5 | OPEN | [toolbox](wiki/toolbox/17_spectral_primes.md) · — |

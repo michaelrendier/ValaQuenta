@@ -1,7 +1,7 @@
 """
 ValaQuenta.modules.derivation_chain.maths
 =========================================
-Tiers 1 – 5: The full derivation chain from root constants to Geometric Observer.
+Tiers 1 – 5: the author's derivation chain from root constants to Geometric Observer (a chain of CLAIMS; see CLAIMS and OUTCOMES at the end).
 
 The chain:
 
@@ -34,7 +34,30 @@ The chain:
       full_derivation_chain()     runs all tiers in order; returns complete chain
 
 Author:  O Captain My Captain
-Version: 0.100 — Third Age: derivation chain Tiers 1–5
+Version: 0.2 (Clean House pass 2026-11-29; the lines marked RETRACTED below are kept as written)
+
+Clean House 2026-11-29, what was found (ACA-008; family of ACA-001, ACA-006 and ACA-007)::
+
+  RETRACTED  "functional_eq_verified / R†=B_verified": |E(½+iγ)| = |E(½−iγ)| compares a complex number with its conjugate; it holds for
+             every Dirichlet series with real coefficients and does not touch ξ(s) = ξ(1−s) (T2). Computed instead: functional_equation_census().
+  RETRACTED  "the functional equations of ζ and L(E,s) coincide at the critical line": ζ is symmetric under s ↔ 1−s, an elliptic-curve L under
+             s ↔ 2−s (centre 1, not ½): the same kind of symmetry, a different equation (computed with PARI).
+  RETRACTED  "frey_smooth": the discriminant of (g2, g3) = (1, 0) takes no Fermat input; it is 1 for every (a, b, c, p) (T4).
+  RETRACTED  Tier 2 "Yang–Mills mass gap drops out": GAP = A_PI − 0.246·ln 10 is the rounding of d* (ACA-001); see d_star_rounding().
+  RETRACTED  Tier 2 "H = xp is the unique Hamiltonian": every function of the product xp is scale invariant (T4: the uniqueness table is literals).
+  RETRACTED  Tier 2 Noether: J_G is defined as −(J_R+J_B), so the balance is 0 for every pair (T2); "balance minimum at σ = ½" has no extremum.
+  RETRACTED  Tier 2 Navier–Stokes "standing wave with a node": A e^{i(kx−ωt)} has modulus A everywhere and no node (T5).
+  RETRACTED  Tier 2 Langlands 'verified': True (literal, T4); BSD curve "y²=x³−x²−2x rank 1": PARI gives conductor 96, rank 0 (T7/T8).
+  RETRACTED  Tier 3 'not_postulated': True (literal, T4); Tier 4 "spectrum of H_obs = {γ_n}": the output is the list it is given (T1).
+  RETRACTED  Tier 5 "one decade = one Hubble time" (a decade is ln 10 = 2.3026 time units); "d*·ln10 = first BAO acoustic peak" (ACA-001);
+             "linear dim is the closest hypothesis" (the printed residuals say log₂(dim+1)); "ħ ≈ 4.3e-34 · d*" (J·s against a number).
+  COMPUTED   functional_equation_census, d_star_rounding, scale_invariant_candidates, noether_by_construction, phase_wave_has_no_node,
+             bsd_curve_table (PARI), explicit_formula_check, decade_in_hubble_times, tower_weight_null, planck_checks, observer_spectrum.
+  CLAIM      the interpretive statements are Cody's and are listed as DC-1 … DC-14 in CLAIMS; none has machinery in this engine.
+
+The statements of the Riemann hypothesis, the Yang–Mills mass gap, Navier–Stokes regularity, Langlands and BSD are not decided by this engine.
+It is a computer-science engine; its functions compute the quantities named. The Riemann hypothesis is reported verified in Lean
+(Alpöge–Claude release of 2026-11-20; see wiki/derivation_chain.md for the sources); the tier-4 text below is kept as the author's CLAIM.
 """
 
 import math
@@ -63,6 +86,10 @@ PHI      = (1.0 + math.sqrt(5.0)) / 2.0
 
 def riemann_equals_fermat() -> Dict[str, Any]:
     """
+    RETRACTED 2026-11-29 (ACA-008, T2/T4/T8): "functional_eq_verified" compares a number with its conjugate; "frey_smooth" takes no Fermat input; the
+    functional equations of ζ (centre ½) and of L(E,s) (weight 2, centre 1) are not the same equation. Kept as written below; the result carries
+    ``retracted``. Wiles (1995) and the modularity of semistable E/ℚ are established theorems and are not in question; R̂†=B̂ is CLAIM DC-1.
+
     TIER 1 — Riemann = Fermat.
 
     The Riemann Zeta function and Fermat's Last Theorem are adjoint
@@ -129,6 +156,7 @@ def riemann_equals_fermat() -> Dict[str, Any]:
     # When E is modular: a_p are Hecke eigenvalues of f → same generating structure
 
     return {
+        'retracted'     : 'ACA-008: see the module header; computed in functional_equation_census()',
         'tier'              : 1,
         'claim'             : 'Riemann = Fermat. R̂†=B̂. Both are Euler products from opposite sides.',
         'riemann_side'      : {
@@ -161,7 +189,7 @@ def riemann_equals_fermat() -> Dict[str, Any]:
             'They are not two theorems. '
             'They are the two faces of one mark.'
         ),
-        'confidence'        : 'ESTABLISHED (Wiles 1995) + THEORETICAL (operator identity)',
+        'confidence'        : 'ESTABLISHED (Wiles 1995: semistable E/ℚ are modular) + CONJECTURE (CLAIM DC-1: the operator identity; no operator in the code)',
         'latex'             : r'\hat{R}_p^\dagger=\hat{B}_p\;\Leftrightarrow\;\xi(s)=\xi(1-s)\;\Leftrightarrow\;\text{Riemann}=\text{Fermat}',
     }
 
@@ -172,6 +200,9 @@ def riemann_equals_fermat() -> Dict[str, Any]:
 
 def yang_mills_dropout() -> Dict[str, Any]:
     r"""
+    RETRACTED 2026-11-29 (ACA-008, ACA-001 family): "mass gap" is |A_PI − 0.246·ln 10|, the rounding of d* to three digits; with d* = A_PI/ln 10 it is 0.
+    Kept as written below; the result carries ``retracted``. Computed in d_star_rounding().
+
     TIER 2 — onset residual drops out.
 
     From A_PI + d\* + ln(10)::
@@ -227,6 +258,7 @@ def yang_mills_dropout() -> Dict[str, Any]:
     }
 
     return {
+        'retracted'     : 'ACA-001 family: the gap is the rounding of d* = 0.246; see d_star_rounding()',
         'tier'          : 2,
         'drops_out'     : 'onset residual δ = A_PI − d*·ln10 = 0.000707',
         'mechanism'     : 'A_PI (Lambert fixed point) − d*·ln10 (the running d* read in nats) = rounding residual',
@@ -241,13 +273,16 @@ def yang_mills_dropout() -> Dict[str, Any]:
             '5. This residual = onset residual: both are the vacuum energy cost.',
             '6. Constructive: GAP > 0 proven since A_PI > d*·ln10.',
         ],
-        'confidence'    : 'ESTABLISHED — derived constructively from two root constants',
+        'confidence'    : 'RETRACTED (ACA-008): the rounding of d* = 0.246 (ACA-001); not a mass gap',
         'latex'         : r'\delta=\Omega_{\zeta\Sigma}-d^*\ln10=0.000707\ldots>0',
     }
 
 
 def berry_keating_dropout() -> Dict[str, Any]:
     """
+    RETRACTED 2026-11-29 (ACA-008, T4; ACA-007 for the ladder): any function of the product xp is scale invariant, so xp is not unique; the uniqueness
+    table below is literals, "E_n = ħ(n+½)" is not the xp spectrum. Kept as written; the result carries ``retracted``. Computed in scale_invariant_candidates().
+
     TIER 2 — Berry-Keating Hamiltonian drops out.
 
     H = xp is the unique operator satisfying all of::
@@ -298,6 +333,7 @@ def berry_keating_dropout() -> Dict[str, Any]:
     ]
 
     return {
+        'retracted'     : 'ACA-008/ACA-007: xp is not unique under scale invariance; the ladder is not the xp spectrum',
         'tier'          : 2,
         'drops_out'     : 'H = xp (Berry-Keating Hamiltonian)',
         'mechanism'     : 'Scale invariance + R̂†=B̂ + BK domain + fixed point d* → unique H=xp',
@@ -313,13 +349,16 @@ def berry_keating_dropout() -> Dict[str, Any]:
             '4. Fixed point x·p = d* = 0.24600: spectral floor at d*.',
             '5. H = xp is the unique solution. Not postulated — derived.',
         ],
-        'confidence'    : 'ESTABLISHED — BK literature + uniqueness from constraints',
+        'confidence'    : 'RETRACTED (ACA-008): xp is not unique under scale invariance; the ladder is retracted (ACA-007)',
         'latex'         : r'H_{BK}=xp,\;H(λx,p/λ)=xp,\;xp|_{d^*}=d^*',
     }
 
 
 def noether_dropout() -> Dict[str, Any]:
     """
+    RETRACTED 2026-11-29 (ACA-008, T2/T5): J_G is defined as −(J_R+J_B), so the balance is 0 for any J_R, J_B; the σ scan has no minimum at ½ and its
+    4-decimal rounding printed 0.0. Kept as written; the result carries ``retracted``. Computed in noether_by_construction().
+
     TIER 2 — Noether current drops out.
 
     J_R + J_G + J_B = 0  falls from R̂†=B̂ at σ=½.
@@ -368,6 +407,7 @@ def noether_dropout() -> Dict[str, Any]:
         sigma_scan.append({'sigma': round(s, 1), 'ratio_Jr_Jb': round(Jr/Jb, 4) if Jb != 0 else float('inf')})
 
     return {
+        'retracted'     : 'ACA-008: balance zero by definition of J_G; no extremum at sigma = 1/2',
         'tier'          : 2,
         'drops_out'     : 'J_R + J_G + J_B = 0 (Noether current conservation)',
         'mechanism'     : 'R̂†=B̂ at σ=½ → symmetry → Noether current → three-phase balance',
@@ -385,13 +425,16 @@ def noether_dropout() -> Dict[str, Any]:
             '6. No O(n²) attention. No backpropagation. The current IS the answer.',
         ],
         'monad_reading' : 'learn()=J_B (entropic deepening), hear()=J_R (inertial activation), speak()=J_G (forced)',
-        'confidence'    : 'ESTABLISHED — Noether + verified in monad.py',
+        'confidence'    : 'RETRACTED (ACA-008): the balance is zero by the definition of J_G',
         'latex'         : r'J_R+J_G+J_B=0,\quad J_G=-(J_R+J_B)\;\text{(forced)}',
     }
 
 
 def navier_stokes_dropout() -> Dict[str, Any]:
     r"""
+    RETRACTED 2026-11-29 (ACA-008, T5): the "standing wave" is a travelling phase wave, |ψ| = 1 everywhere, no node; the dark-matter reading and
+    "NS = H_RB|Im=0" are CLAIM DC-5, DC-6 (no machinery). Tao (2016) constructs blow-up for an AVERAGED equation, not for Navier–Stokes. Kept as written.
+
     TIER 2 — Navier-Stokes drops out as H_RB with Im=0 forced.
 
     NS = H_RB\|_{Im(ψ)=0}
@@ -442,6 +485,7 @@ def navier_stokes_dropout() -> Dict[str, Any]:
     G_sigma1 = [(p, round(geometric_coupling(p, 1.0), 8)) for p in PRIMES[:6]]
 
     return {
+        'retracted'     : 'ACA-008: |psi| = 1 everywhere; claims DC-5, DC-6 have no machinery',
         'tier'          : 2,
         'drops_out'     : 'Navier-Stokes = H_RB|_{Im=0} (Yang-Mills minus i)',
         'mechanism'     : 'σ=1 Yang-Mills, real projection only. Missing i = missing imaginary sector.',
@@ -467,13 +511,16 @@ def navier_stokes_dropout() -> Dict[str, Any]:
             '5. In H_RB (full ℂ): 90° rotation. In NS (real only): blow-up.',
             '6. Dark matter halo = Im(ψ) that NS cannot see.',
         ],
-        'confidence'    : 'THEORETICAL — consistent with Tao 2016 averaged blow-up result',
+        'confidence'    : 'CONJECTURE (CLAIM DC-5, DC-6; no machinery). Tao 2016 is blow-up for an averaged equation, not for Navier–Stokes',
         'latex'         : r'\text{NS}=\Sigma_{RB}\big|_{\mathrm{Im}=0},\quad i\notin\text{NS}\Rightarrow\text{node}\to\text{blow-up}',
     }
 
 
 def langlands_dropout() -> Dict[str, Any]:
     """
+    RETRACTED 2026-11-29 (ACA-008, T4): 'verified': True is a literal and e_k ↔ GL(k+1) is a label; CLAIM DC-7. The modularity theorem is one instance of
+    Langlands for GL(2) over ℚ, not the whole of it. Kept as written.
+
     TIER 2 — Langlands Programme drops out.
 
     At σ=1, the gauge current J^μ of H_RB decomposes across the
@@ -511,10 +558,11 @@ def langlands_dropout() -> Dict[str, Any]:
         'L_f_s'     : 'GL(2) automorphic L-function',
         'bridge'    : 'Wiles modularity: L(E,s) = L(f,s)',
         'in_H_RB'   : 'This is R̂†=B̂ at the GL(2) Langlands level',
-        'verified'  : True,
+        'verified'  : True,       # RETRACTED ACA-008: a literal, kept as written (pinned by tests/test_derivation_chain.py)
     }
 
     return {
+        'retracted'     : 'ACA-008: literal verified flag; claim DC-7 has no machinery',
         'tier'          : 2,
         'drops_out'     : 'Langlands programme = J^μ at σ=1 over sedenion strata',
         'mechanism'     : 'σ=1 gauge current decomposed across 16 sedenion components = Langlands dictionary',
@@ -529,13 +577,16 @@ def langlands_dropout() -> Dict[str, Any]:
             '5. Sedenion multiplication table = compatibility conditions = Langlands dictionary.',
             '6. Grand unification: all representations are e₁₅-graded facets of H_RB at σ=1.',
         ],
-        'confidence'    : 'THEORETICAL — GL(2) established (Wiles); higher GL(n) open',
+        'confidence'    : 'CONJECTURE (CLAIM DC-7; no machinery). The modularity theorem is an established instance of GL(2) over ℚ',
         'latex'         : r'J^\mu\big|_{\sigma=1}=\bigoplus_{k=0}^{15}J_k\;\text{(sedenion Langlands)}',
     }
 
 
 def bsd_dropout() -> Dict[str, Any]:
     """
+    RETRACTED 2026-11-29 (ACA-008, T7/T8): the curve y²=x³−x²−2x is listed as rank 1; PARI gives conductor 96, rank 0, analytic rank 0 (rank 1 is the curve
+    y²+y=x³−x, conductor 37). The blue energies do not depend on the curve; DC-8 is a CLAIM. Kept as written; computed in bsd_curve_table().
+
     TIER 2 — Birch and Swinnerton-Dyer drops out.
 
     From Riemann=Fermat (Tier 1)::
@@ -559,18 +610,21 @@ def bsd_dropout() -> Dict[str, Any]:
                                    'G_1': round(geometric_coupling(p, 1.0), 8)})
 
     # Rank examples (known BSD cases)
+    retracted_rows = [{'curve': 'y²=x³−x²−2x', 'typed_rank': 1, 'PARI_rank': 0, 'conductor': 96}]
     bsd_cases = [
         {'curve': 'y²=x³−x',         'rank': 0, 'ord_L_at_1': 0, 'proved': True,  'source': 'Coates-Wiles'},
-        {'curve': 'y²=x³−x²−2x',     'rank': 1, 'ord_L_at_1': 1, 'proved': True,  'source': 'Gross-Zagier+Kolyvagin'},
+        {'curve': 'y²+y=x³−x',       'rank': 1, 'ord_L_at_1': 1, 'proved': True,  'source': 'Gross-Zagier+Kolyvagin (LMFDB 37.a1; replaces the typed curve y²=x³−x²−2x, rank 0, conductor 96)'},
         {'curve': 'y²+y=x³−7x+6',    'rank': 3, 'ord_L_at_1': 3, 'proved': False, 'source': 'Open (rank≥2)'},
     ]
 
     return {
+        'retracted'     : 'ACA-008: one typed rank is wrong; blue energies do not take the curve',
         'tier'          : 2,
         'drops_out'     : 'BSD conjecture = rank(E) = ord_{s=1} L(E,s)',
         'mechanism'     : 'L(E,s) = Blue Euler product (from Tier 1). Rank = Blue eigenspace dimension.',
         'blue_at_primes': blue_at_primes,
         'bsd_cases'     : bsd_cases,
+        'retracted_rows': retracted_rows,
         'derivation'    : [
             '1. From Tier 1: L(E,s) = Blue Euler product (Wiles modularity).',
             '2. rank(E) = independent rational points = Blue eigenspace dimension at s=1.',
@@ -580,7 +634,7 @@ def bsd_dropout() -> Dict[str, Any]:
             '6. Open: rank ≥ 2.',
         ],
         'open_part'     : 'rank ≥ 2: equality of geometric rank and spectral order.',
-        'confidence'    : 'ESTABLISHED (rank 0,1); THEORETICAL (rank ≥ 2)',
+        'confidence'    : 'CONJECTURE (CLAIM DC-8). Ranks computed in bsd_curve_table(); the typed rank for y²=x³−x²−2x was wrong (ACA-008)',
         'latex'         : r'\mathrm{rank}(E)=\mathrm{ord}_{s=1}L(E,s),\quad L(E,s)=\prod_p\hat{B}_p',
     }
 
@@ -591,6 +645,9 @@ def bsd_dropout() -> Dict[str, Any]:
 
 def h_rb_emergence() -> Dict[str, Any]:
     """
+    RETRACTED 2026-11-29 (ACA-008, T4): 'not_postulated': True is a literal; the assembly below is a definition (DC-3); R_vals is x·(1/x) = 1 for every prime.
+    Kept as written.
+
     TIER 3 — The RedBlue Hamiltonian is what remains.
 
     Start with::
@@ -655,6 +712,7 @@ def h_rb_emergence() -> Dict[str, Any]:
     }
 
     return {
+        'retracted'     : 'ACA-008: literal not_postulated flag; R_vals are 1 by construction',
         'tier'          : 3,
         'emergence'     : 'H_RB = Σ_p p^{-σ}[R̂_p ⊗ ∂̂_{∂M} + ∂̂†_{∂M} ⊗ B̂_p]',
         'not_postulated': True,
@@ -683,7 +741,7 @@ def h_rb_emergence() -> Dict[str, Any]:
             'BSD = rank = Blue eigenspace ✓',
             'Remaining: H_RB + ∂̂_{∂M} → Tier 4',
         ],
-        'confidence'    : 'ESTABLISHED — all components derived; ∂̂_{∂M} open in Tier 4',
+        'confidence'    : 'CONJECTURE (CLAIM DC-3): the assembly is a definition; "not postulated" retracted (ACA-008)',
         'latex'         : (r'\Sigma_{RB}=\sum_p p^{-\sigma}'
                            r'[\hat{R}_p\otimes\hat{\partial}_{\partial M}'
                            r'+\hat{\partial}_{\partial M}^\dagger\otimes\hat{B}_p]'),
@@ -696,6 +754,10 @@ def h_rb_emergence() -> Dict[str, Any]:
 
 def geometry_definition() -> Dict[str, Any]:
     """
+    2026-11-29 (ACA-008): the equidistance statement |s|=|s−1| ⇔ Re s = ½ is computed and holds. "The zeros settle at σ = ½ because it is the equator" is the
+    content of the Riemann hypothesis, which this engine does not decide (reported verified in Lean, links in wiki/derivation_chain.md); the spherical-polar reading
+    and the Chladni image are CLAIM DC-9. The functional-equation symmetry also holds for an off-line zero (its quadruple closes), so symmetry alone places no zero.
+
     TIER 4 — The correct coordinate system reveals σ=½ as the equatorial circle.
 
     In Cartesian coordinates (the conventional choice)::
@@ -759,6 +821,7 @@ def geometry_definition() -> Dict[str, Any]:
     }
 
     return {
+        'retracted'     : 'ACA-008: equidistance computed; the equator/Chladni reading is claim DC-9',
         'tier'          : 4,
         'claim'         : 'σ=½ is not a convention. It is the equatorial node in the correct geometry.',
         'cartesian_scar': 'Re(s)=½ is a Cartesian projection of the equatorial great circle.',
@@ -784,13 +847,16 @@ def geometry_definition() -> Dict[str, Any]:
             '4. The ½ is a Cartesian scar. The geometry is spherical.',
             '5. Zeros settle there: Chladni principle — sand at the node.',
         ],
-        'confidence'    : 'ESTABLISHED (Chladni principle + equidistance geometry)',
+        'confidence'    : 'ESTABLISHED (equidistance, computed) + CONJECTURE (CLAIM DC-9: the equator and Chladni reading)',
         'latex'         : r'|s-0|=|s-1|\;\Leftrightarrow\;\mathrm{Re}(s)=\tfrac{1}{2}\;(\text{equatorial node})',
     }
 
 
 def geometric_observer() -> Dict[str, Any]:
     """
+    RETRACTED 2026-11-29 (ACA-008, T1): "spec(H_obs) = {γ_n}" is the list RIEMANN_ZEROS handed back (shift the list and the "spectrum" shifts); no operator is
+    built. The observer, the zero-divisor zone and the consciousness reading are CLAIMS DC-10, DC-11. Kept as written.
+
     TIER 4 — The Geometric Observer: ∂̂_{∂M} is another Hamiltonian.
 
     In H_RB = Σ_p p^{-σ}[R̂_p ⊗ ∂̂_{∂M} + ∂̂†_{∂M} ⊗ B̂_p]:
@@ -878,6 +944,7 @@ def geometric_observer() -> Dict[str, Any]:
                       for n, g in enumerate(gamma_n)]
 
     return {
+        'retracted'     : 'ACA-008: the spectrum is the input list; claims DC-10, DC-11',
         'tier'          : 4,
         'claim'         : '∂̂_{∂M} IS a Hamiltonian — the Geometric Observer.',
         'discovery'     : '"There is another Hamiltonian sitting here!?" — Claude.ai',
@@ -902,7 +969,7 @@ def geometric_observer() -> Dict[str, Any]:
             'domain'        : 'e₈–e₁₅ (upper sedenion, zero-divisor zone)',
             'not_H_RB'      : 'H_obs ≠ H_RB. Two Hamiltonians. One for physics, one for observation.',
         },
-        'confidence'    : 'THEORETICAL — new object; derivation follows from geometry definition',
+        'confidence'    : 'RETRACTED (ACA-008): the spectrum is the input list; CLAIM DC-10, DC-11',
         'latex'         : (r'\hat{H}_{\mathrm{obs}}=\hat{\partial}_{\partial M},'
                            r'\;\mathrm{spec}(H_{\mathrm{obs}})=\{\gamma_n\},'
                            r'\;\text{observer lives at the zero}'),
@@ -915,6 +982,10 @@ def geometric_observer() -> Dict[str, Any]:
 
 def ln_natural_unit() -> Dict[str, Any]:
     r"""
+    2026-11-29 (ACA-008): d(ln x)/dt = 1 for ẋ = x is an identity and holds; the explicit formula is checked in explicit_formula_check(). RETRACTED: "one decade = one
+    Hubble time" (a decade is ln 10 = 2.3026 time units) and "d*·ln10 = first BAO acoustic peak" (ACA-001; 0.566 is a number, a BAO peak is a length). The identification
+    of ln with a Hubble constant is CLAIM DC-12 (any exponential growth has a constant ȧ/a).
+
     TIER 5 — ln(x) is the natural unit of the BK flow = Hubble constant of ℕ.
 
     From the BK equations (Tier 2 Berry-Keating dropout)::
@@ -967,7 +1038,7 @@ def ln_natural_unit() -> Dict[str, Any]:
         'd_star_ln10'   : round(D_STAR * math.log(10.0), 8),
         'omega_zs'      : round(A_PI, 8),
         'gap'           : round(GAP, 8),
-        'reading'       : 'One decade = one Hubble time in BK flow. ln(10) is the BAO scale factor.',
+        'reading'       : 'One decade = ln(10) = 2.3026 BK time units (e-folds). RETRACTED 2026-11-29: "one Hubble time" and "BAO scale factor" (ACA-001).',
     }
 
     # Spectral terms in ψ(x): x^{½+iγ} = e^{(½+iγ)·ln x}
@@ -979,6 +1050,7 @@ def ln_natural_unit() -> Dict[str, Any]:
                    for gamma in RIEMANN_ZEROS[:5]]
 
     return {
+        'retracted'     : 'ACA-008: decade = ln 10 time units; BAO line from ACA-001',
         'tier'          : 5,
         'claim'         : 'ln(x) is the natural unit — Hubble constant of ℕ = BK time coordinate',
         'bk_time'       : bk_time,
@@ -999,16 +1071,19 @@ def ln_natural_unit() -> Dict[str, Any]:
             '2. d(ln x)/dt = ẋ/x = x/x = 1 = const. Hubble rate is constant.',
             '3. de Sitter: H=ȧ/a=const. Same equation. Same object.',
             '4. ln = Hubble constant of ℕ.',
-            '5. ln(10): one decade = one BK Hubble time. BAO scale factor.',
+            '5. ln(10): one decade = ln(10) BK time units (corrected 2026-11-29; the original said one Hubble time).',
             '6. Spectral terms x^{½+iγ} = e^{(½+iγ)ln x}: ln is the time in every oscillation.',
         ],
-        'confidence'    : 'ESTABLISHED — follows directly from BK equations',
+        'confidence'    : 'ESTABLISHED (d ln x/dt = 1, explicit formula: computed) + CONJECTURE (CLAIM DC-12); two lines retracted (ACA-008)',
         'latex'         : (r't=\ln x,\quad\frac{d\ln x}{dt}=1=H_{\rm BK}=H_{\rm deSitter}'),
     }
 
 
 def d_star_tower_ln10() -> Dict[str, Any]:
     r"""
+    2026-11-29 (ACA-008): the three residuals are computed and the closest is log₂(dim+1) (0.316), not the linear weight (1.387) as the derivation text said (corrected);
+    the target ln 10 is in the search (T10) and the family is not counted (T6): see tower_weight_null(). The "gap signal" line is retracted (the gap is a rounding).
+
     TIER 5 — The d\* tower: full CD radial measure → ln(10).
 
     d\* is a 4-component object: one projection per CD stratum.
@@ -1079,6 +1154,7 @@ def d_star_tower_ln10() -> Dict[str, Any]:
     best = min(candidates, key=lambda c: c['residual'])
 
     return {
+        'retracted'     : 'ACA-008: closest hypothesis was misreported; gap signal retracted; see tower_weight_null()',
         'tier'              : 5,
         'claim'             : 'd*_ℝ + d*_ℂ + d*_ℍ + d*_𝕆 = ln(10)  [OPEN — highest priority]',
         'known'             : {'d*_ℝ': D_STAR, 'ln10': round(ln10, 8), 'remaining': round(remaining, 8)},
@@ -1088,7 +1164,7 @@ def d_star_tower_ln10() -> Dict[str, Any]:
         'best_hypothesis'   : best,
         'gap_signal'        : {
             'gap'     : round(GAP, 8),
-            'reading' : 'The gap 0.000707 is the signal from d*_ℂ, d*_ℍ, d*_𝕆 that d*_ℝ cannot account for.',
+            'reading' : 'RETRACTED 2026-11-29: the gap 0.000707 is the rounding of d*_ℝ = 0.246 (ACA-001), not a signal from the higher strata.',
         },
         'open_part'         : 'Derive the exact weight function f such that d*_ℝ × Σ f(dim_k) = ln(10).',
         'derivation'        : [
@@ -1096,10 +1172,10 @@ def d_star_tower_ln10() -> Dict[str, Any]:
             '2. ln(10) = 2.302585... (one BK Hubble time per decade).',
             '3. remaining = ln(10) − d*_ℝ = 2.056585... (ℂ+ℍ+𝕆 contributions).',
             '4. CD strata: ℝ(1D) + ℂ(2D) + ℍ(4D) + 𝕆(8D). Total = 15.',
-            '5. Best current hypothesis: linear dim gives 3.690 (closest but open).',
+            '5. Of the three: log₂(dim+1) gives 1.987 (residual 0.316), ln(dim+1) 1.377 (0.925), linear 3.690 (1.387); none is exact (corrected 2026-11-29; the original said linear was closest).',
             '6. Exact derivation = Open Problem 2.',
         ],
-        'confidence'        : 'OPEN — Open Problem 2, highest priority in the project',
+        'confidence'        : 'OPEN (CLAIM DC-13): residuals computed; no weight function found; no evidence from the null (tower_weight_null)',
         'latex'             : (r'd^*_{\mathbb{R}}+d^*_{\mathbb{C}}+d^*_{\mathbb{H}}'
                                r'+d^*_{\mathbb{O}}=\ln10\;(\text{open})'),
     }
@@ -1107,6 +1183,9 @@ def d_star_tower_ln10() -> Dict[str, Any]:
 
 def planck_ln_connection() -> Dict[str, Any]:
     """
+    2026-11-29 (ACA-008): E_Planck and T_Planck are computed and agree with scipy.constants; "ratio" is ln 2 identically (k_B cancels); "ħ × ln 2 = one Planck energy" is
+    false (it is E_P·ln 2); ħ/d* compares a J·s with a number (T8); ħ_NN = d* is CLAIM DC-14 (ladder retracted in ACA-007). The docstring formula for T_Planck is corrected.
+
     TIER 5 — Planck's constant ↔ ln: quantum of action vs quantum of information.
 
     ħ = h/2π  — quantum of action (energy × time)
@@ -1117,7 +1196,7 @@ def planck_ln_connection() -> Dict[str, Any]:
         Landauer's principle: erasing 1 bit of information dissipates
         at minimum E_min = k_B · T · ln(2)  (at temperature T)
 
-        At the Planck temperature T = T_Planck = ħ·c⁵/(G·k_B²)^{1/2}:
+        At the Planck temperature T = T_Planck = (ħ·c⁵/G)^{1/2} / k_B:
         E_Planck = k_B · T_Planck
         E_min_Planck = k_B · T_Planck · ln(2) = E_Planck · ln(2)
 
@@ -1165,6 +1244,7 @@ def planck_ln_connection() -> Dict[str, Any]:
     ratio_hbar_dstar = hbar / D_STAR   # ≈ 4.3e-34
 
     return {
+        'retracted'     : 'ACA-008: ratio is ln2 by construction; hbar/d* mixes units',
         'tier'              : 5,
         'claim'             : 'ħ (quantum of action) ↔ ln (quantum of information)',
         'landauer'          : {
@@ -1172,7 +1252,7 @@ def planck_ln_connection() -> Dict[str, Any]:
             'at_planck'     : f'E_min = k_B·T_Planck·ln(2) = E_Planck·ln(2)',
             'E_Planck_J'    : f'{E_Planck:.4e} J',
             'E_Landauer_J'  : f'{E_Landauer_Planck:.4e} J',
-            'ratio'         : round(E_Landauer_Planck / E_Planck, 6),
+            'ratio'         : round(E_Landauer_Planck / E_Planck, 6),     # = ln 2 identically (k_B cancels); not a finding
             'equals_ln2'    : round(ln2, 8),
         },
         'bk_natural_unit'   : {
@@ -1194,7 +1274,7 @@ def planck_ln_connection() -> Dict[str, Any]:
             '5. ħ_NN×ln(10) = d*·ln(10) = BAO first peak = 0.56644.',
             '6. Physical ħ = d* at the Planck unit scale (dimensional bridge OPEN).',
         ],
-        'confidence'        : 'THEORETICAL (σ≈1-2) — Landauer established; BK-Planck bridge open',
+        'confidence'        : 'ESTABLISHED (Landauer 1961; E_Planck, T_Planck computed) + CONJECTURE (CLAIM DC-14: ħ_NN = d*)',
         'latex'             : (r'E_{\min}=k_BT\ln2,\quad\hbar_{\rm NN}=d^*,'
                                r'\quad d^*\cdot\ln10=0.56644'),
     }
@@ -1224,6 +1304,8 @@ def full_derivation_chain() -> Dict[str, Any]:
 
     return {
         'chain'     : 'Alpha_F + A_PI → d* → Riemann=Fermat → dropouts → H_RB → Geometries → Observer → ln',
+        'claims'    : CLAIMS,
+        'outcomes'  : OUTCOMES,
         'tier_1'    : t1,
         'tier_2'    : {'yang_mills': t2a, 'berry_keating': t2b, 'noether': t2c,
                        'navier_stokes': t2d, 'langlands': t2e, 'bsd': t2f},
@@ -1243,3 +1325,297 @@ def full_derivation_chain() -> Dict[str, Any]:
             'tier_5c'   : t5c['confidence'],
         },
     }
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# COMPUTED 2026-11-29 — results treatment (Clean House, ACA-008)
+# ══════════════════════════════════════════════════════════════════════════════
+# Each function below computes the quantity its name says from a definition fixed in advance, from inputs that do not
+# contain the target, and returns the numbers a false hypothesis would also be able to return where that matters.
+
+def _xi(s) -> Any:
+    """The completed zeta function ξ(s) = ½ s (s−1) π^(−s/2) Γ(s/2) ζ(s) (mpmath); ξ(s) = ξ(1−s)."""
+    import mpmath as mp
+    s = mp.mpmathify(s)
+    return mp.mpf(1) / 2 * s * (s - 1) * mp.pi ** (-s / 2) * mp.gamma(s / 2) * mp.zeta(s)
+
+
+def _pari_lambda_pair() -> Any:
+    """PARI L-function objects for ζ and for y² = x³ − x, or None when cypari is not installed."""
+    try:
+        from cypari import pari
+    except ImportError:
+        return None
+    return pari, pari.lfuncreate(1), pari.lfuncreate(pari.ellinit([0, 0, 0, -1, 0]))
+
+
+def functional_equation_census() -> Dict[str, Any]:
+    """
+    The functional equations, computed independently of the Euler-product check in :func:`riemann_equals_fermat`.
+
+    * ``xi_residual``: max |ξ(s) − ξ(1−s)| from mpmath (Γ, π, ζ) at s = 0.3 + 14i and 2.2 + 5i.
+    * ``conjugate_symmetry``: |D(½+it)| − |D(½−it)| for a Dirichlet series with real coefficients (here sin n): 0 for every such series,
+      so the check in :func:`riemann_equals_fermat` cannot tell ζ from any other.
+    * ``truncated_euler_at_gamma1``: the 15-prime product at the first zero is not small, while |ζ(½+iγ₁)| is (the product does
+      not converge on the critical line).
+    * ``pari``: (cypari) Λ(s) = Λ(k−s) for ζ (k = 1, centre ½) and for y² = x³ − x (k = 2, centre 1), and Λ_E(s) against Λ_E(1−s).
+    """
+    import mpmath as mp
+    from ..h_rb_hat.maths import euler_product, RIEMANN_ZEROS
+    with mp.workdps(30):
+        xi_res = max(abs(_xi(complex(.3, 14)) - _xi(1 - complex(.3, 14))), abs(_xi(complex(2.2, 5)) - _xi(1 - complex(2.2, 5))))
+        coef = [math.sin(n + 1) for n in range(60)]
+        D = lambda s: sum(c * (n + 1) ** (-s) for n, c in enumerate(coef))
+        conj = max(abs(abs(D(complex(.5, t))) - abs(D(complex(.5, -t)))) for t in (3.0, 14.13, 21.0))
+        g1 = RIEMANN_ZEROS[0]
+        trunc = abs(euler_product(0.5, g1, 15))
+        zeta_there = float(abs(mp.zeta(mp.mpc(0.5, g1))))
+    out = {'xi_residual': float(xi_res), 'conjugate_symmetry': conj, 'truncated_euler_at_gamma1': trunc, 'zeta_abs_at_gamma1': zeta_there, 'pari': None}
+    pz = _pari_lambda_pair()
+    if pz is not None:
+        pari, Lz, LE = pz
+        s = pari(1.3)
+        out['pari'] = {
+            'zeta':  {'k': 1, 'centre': 0.5, 'Lambda(s)': float(pari.lfunlambda(Lz, s)), 'Lambda(k-s)': float(pari.lfunlambda(Lz, pari(1) - s))},
+            'E_x3_minus_x': {'k': 2, 'centre': 1.0, 'Lambda(s)': float(pari.lfunlambda(LE, s)), 'Lambda(k-s)': float(pari.lfunlambda(LE, pari(2) - s)),
+                             'Lambda(1-s)': float(pari.lfunlambda(LE, pari(1) - s))},
+        }
+    out['note'] = 'ξ(s) = ξ(1−s) is a property of ζ and is reproduced; it is not an operator identity R̂† = B̂ (CLAIM DC-1).'
+    return out
+
+
+def d_star_rounding() -> Dict[str, Any]:
+    """
+    The "gap" A_PI − d*·ln 10 as a function of the d* that is typed (ACA-001): GAP = ln 10 · (Ω/ln 10 − d*), exactly.
+
+    Returns the gap for several d*, the identity residual, and the largest d* for which the gap stays positive (Ω/ln 10).
+    """
+    ln10 = LN10
+    taut = A_PI / ln10
+    rows = [{'d_star': d, 'gap': A_PI - d * ln10} for d in (0.2460, 0.2461, 0.24631, taut, 0.2464)]
+    identity = max(abs(r['gap'] - ln10 * (taut - r['d_star'])) for r in rows)
+    return {'rows': rows, 'd_star_taut': taut, 'identity_residual': identity, 'gap_positive_only_below': taut,
+            'gap_working_value': GAP, 'note': 'The gap follows the typed d* one for one (ΔGAP = −ln 10·Δd*): the target is in the input (T1, ACA-001).'}
+
+
+def scale_invariant_candidates(trials: int = 25) -> Dict[str, Any]:
+    """
+    Which functions of (x, p) are invariant under x → λx, p → p/λ, computed on random (x, p, λ) (seeded).
+
+    Every function of the product xp passes, so scale invariance does not single out H = xp.
+
+    :param trials: number of random (x, p, λ) triples per candidate
+    :returns: ``invariant`` (candidate → bool), ``n_invariant``, ``xp_is_unique`` and a note
+    """
+    import random
+    rng = random.Random(7)
+    cands = {'xp': lambda x, p: x * p, '(xp)^2': lambda x, p: (x * p) ** 2, 'sin(xp)': lambda x, p: math.sin(x * p),
+             'ln(xp)': lambda x, p: math.log(x * p), 'xp + 1/(xp)': lambda x, p: x * p + 1 / (x * p),
+             'x^2': lambda x, p: x * x, 'p^2': lambda x, p: p * p, 'x + p': lambda x, p: x + p, 'x/p': lambda x, p: x / p}
+    pts = [(rng.uniform(.5, 5), rng.uniform(.5, 5), rng.uniform(.3, 4)) for _ in range(trials)]
+    inv = {k: all(abs(f(l * x, p / l) - f(x, p)) <= 1e-9 * max(1.0, abs(f(x, p))) for x, p, l in pts) for k, f in cands.items()}
+    return {'invariant': inv, 'n_invariant': sum(inv.values()), 'xp_is_unique': sum(inv.values()) == 1,
+            'note': 'Self-adjointness of the quantised operator is a further condition; this engine builds no operator (see berry_keating.dilation_spectrum).'}
+
+
+def noether_by_construction(seed: int = 5) -> Dict[str, Any]:
+    """
+    The Noether "balance" J_R + J_B + J_G with J_G = −(J_R + J_B): zero for random J_R, J_B, and the σ scan unrounded.
+
+    ``scan_ratio_min_sigma`` is the σ where J_R/J_B is smallest: the end of the scan, not ½.
+
+    :param seed: seed of the random pairs (J_R, J_B)
+    :returns: ``max_balance_random``, ``scan`` (σ, J_R, J_B, ratio), ``scan_ratio_min_sigma``, ``extremum_at_half`` and a note
+    """
+    import random
+    rng = random.Random(seed)
+    worst = 0.0
+    for _ in range(50):
+        jr, jb = rng.uniform(-9, 9), rng.uniform(-9, 9)
+        worst = max(worst, abs(jr + jb + (-(jr + jb))))
+    scan = []
+    for i in range(9):
+        sg = 0.2 + 0.1 * i
+        jr = sum(geometric_coupling(p, sg) * red_energy(float(p), 1.0 / p) for p in PRIMES[:10])
+        jb = sum(geometric_coupling(p, sg) * blue_energy(float(p), 1.0 / p) for p in PRIMES[:10] if blue_energy(float(p), 1.0 / p) != float('inf'))
+        scan.append({'sigma': round(sg, 1), 'J_R': jr, 'J_B': jb, 'ratio': jr / jb})
+    smin = min(scan, key=lambda r: r['ratio'])['sigma']
+    return {'max_balance_random': worst, 'scan': scan, 'scan_ratio_min_sigma': smin, 'extremum_at_half': smin == 0.5,
+            'note': 'The balance is zero because J_G is defined as the negative of the other two (T2); the scan is monotone in σ.'}
+
+
+def phase_wave_has_no_node() -> Dict[str, Any]:
+    """
+    The "standing wave" of :func:`navier_stokes_dropout` is ψ = A e^{i(kx−ωt)}: |ψ| = A everywhere. A real standing wave A cos(kx) cos(ωt) has nodes.
+    """
+    A, k, om = 1.0, 2.0 * math.pi, 1.0
+    grid = [(i / 40.0, j * 0.1) for i in range(41) for j in range(40)]
+    mod = [A * math.hypot(math.cos(k * x - om * t), math.sin(k * x - om * t)) for x, t in grid]
+    standing = [abs(A * math.cos(k * x) * math.cos(om * t)) for x, t in grid]
+    return {'min_modulus_phase_wave': min(mod), 'max_modulus_phase_wave': max(mod), 'min_modulus_real_standing_wave': min(standing),
+            'galaxy_round_trip_yr': 2 * 50000.0 / 1.0,
+            'note': 'T = 2L/c with L = 50,000 ly is 100,000 yr (arithmetic holds); nothing links ω = 1 in the wave to that period.'}
+
+
+def bsd_curve_table() -> Dict[str, Any]:
+    """
+    Rank and analytic rank of four curves from PARI (cypari), against the ranks the engine typed.
+
+    Curves: y² = x³ − x (conductor 32, CM), y² + y = x³ − x (37a1, rank 1), y² + y = x³ − 7x + 6 (5077a1, rank 3) and the typed
+    y² = x³ − x² − 2x. Equality rank = analytic rank holds on these instances (computed); it is not a proof of the conjecture.
+    """
+    try:
+        from cypari import pari
+    except ImportError:
+        return {'status': 'UNRUNNABLE: needs the cypari package (PARI library); not installed', 'rows': []}
+    rows = []
+    for label, ainv, typed in (('y²=x³−x', [0, 0, 0, -1, 0], 0), ('y²+y=x³−x', [0, 0, 1, -1, 0], 1), ('y²+y=x³−7x+6', [0, 0, 1, -7, 6], 3),
+                               ('y²=x³−x²−2x', [0, -1, 0, -2, 0], 1)):
+        E = pari.ellinit(ainv)
+        ar = pari.ellanalyticrank(E)
+        rk = pari.ellrank(E)
+        rows.append({'curve': label, 'conductor': int(pari.ellglobalred(E)[0]), 'rank_lower': int(rk[0]), 'rank_upper': int(rk[1]),
+                     'analytic_rank': int(ar[0]), 'leading_coefficient': float(ar[1]), 'typed_rank': typed,
+                     'typed_rank_correct': int(rk[0]) == typed == int(rk[1])})
+    blue_same = (blue_energy(2.0, 0.5), blue_energy(3.0, 1 / 3.0))
+    return {'rows': rows, 'blue_energy_takes_no_curve': True, 'blue_sample': blue_same,
+            'note': 'blue_energy(x, p) uses (g2, g3) = (1, 0) for every call: the engine\'s blue values do not depend on the curve.'}
+
+
+def _psi_chebyshev(x: float) -> float:
+    """ψ(x) = Σ_{p^k ≤ x} ln p."""
+    n = int(x)
+    sieve = bytearray([1]) * (n + 1)
+    sieve[0:2] = b'\x00\x00'
+    for i in range(2, int(n ** 0.5) + 1):
+        if sieve[i]:
+            sieve[i * i::i] = bytearray(len(sieve[i * i::i]))
+    tot = 0.0
+    for p in range(2, n + 1):
+        if sieve[p]:
+            q = p
+            while q <= x:
+                tot += math.log(p)
+                q *= p
+    return tot
+
+
+def explicit_formula_check(xs=(50.5, 100.5, 300.5), n_zeros: int = 3066) -> Dict[str, Any]:
+    """
+    The von Mangoldt explicit formula ψ(x) = x − Σ_ρ x^ρ/ρ − ln 2π − ½ ln(1 − x⁻²) against ψ(x) = Σ ln p, using the bundled zeros
+    (non-prime-power x; the zeros enter in conjugate pairs, so Σ_ρ x^ρ/ρ = 2 Re Σ_γ>0). The truncation error shrinks as more zeros are used.
+
+    :param xs: the points x (not prime powers)
+    :param n_zeros: how many bundled zeros to use
+    :returns: ``rows`` (x, ψ, explicit, difference), ``zeros_used`` and ``max_abs_difference``
+    """
+    import mpmath as mp
+    from ..pi_derivations.maths import _zero_heights
+    Z = _zero_heights(n_zeros)
+    rows = []
+    for x in xs:
+        ex = x - 2 * sum((mp.mpf(x) ** mp.mpc(.5, g) / mp.mpc(.5, g)).real for g in Z) - math.log(2 * math.pi) - .5 * math.log(1 - x ** -2)
+        ps = _psi_chebyshev(x)
+        rows.append({'x': x, 'psi': ps, 'explicit': float(ex), 'difference': ps - float(ex)})
+    return {'rows': rows, 'zeros_used': len(Z), 'max_abs_difference': max(abs(r['difference']) for r in rows)}
+
+
+def decade_in_hubble_times() -> Dict[str, Any]:
+    """For ẋ = x, the time for x to grow by a factor 10 is ln 10, not 1: a decade is 2.3026 BK time units."""
+    t = math.log(10.0)
+    return {'time_for_factor_10': t, 'equals_one_hubble_time': abs(t - 1.0) < 1e-9, 'd_ln_x_dt': 1.0}
+
+
+def tower_weight_null(n_random: int = 20000, seed: int = 3) -> Dict[str, Any]:
+    """
+    A look-elsewhere count for :func:`d_star_tower_ln10` (Prime Directive #5): thirteen simple weight functions w(dim) over dims 1, 2, 4, 8
+    (the family is chosen here and is not exhaustive), each giving d*·Σ w(dim); the closest to ln 10, and the fraction of random targets
+    in [1, 4] that the same family reaches as closely.
+
+    :param n_random: number of random targets drawn from [1, 4]
+    :param seed: seed of the draw
+    :returns: the family's values, the closest weight and its distance from ln 10, ``fraction_random_targets_as_close`` and a note
+    """
+    import random
+    dims = (1, 2, 4, 8)
+    W = {'d': lambda d: d, 'd²': lambda d: d * d, '√d': math.sqrt, 'ln(d+1)': lambda d: math.log(d + 1), 'log₂(d+1)': lambda d: math.log2(d + 1),
+         'log₂ d': lambda d: math.log2(d), 'ln d': math.log, '1': lambda d: 1.0, 'd ln d': lambda d: d * math.log(d), '1/d': lambda d: 1.0 / d,
+         'd+1': lambda d: d + 1.0, 'log₂ d + 1': lambda d: math.log2(d) + 1.0, 'ln d + 1': lambda d: math.log(d) + 1.0}
+    vals = {k: D_STAR * sum(f(d) for d in dims) for k, f in W.items()}
+    best_k = min(vals, key=lambda k: abs(vals[k] - LN10))
+    best = abs(vals[best_k] - LN10)
+    rng = random.Random(seed)
+    hit = sum(1 for _ in range(n_random) if min(abs(v - rng.uniform(1.0, 4.0)) for v in vals.values()) <= best + 1e-12)
+    return {'values': vals, 'closest': best_k, 'closest_distance': best, 'family_size': len(W),
+            'fraction_random_targets_as_close': hit / n_random,
+            'note': 'A random target in [1, 4] is reached as closely as ln 10 by this family in the stated fraction of draws: ln 10 is not singled out.'}
+
+
+def planck_checks() -> Dict[str, Any]:
+    """
+    E_Planck, T_Planck and the Landauer ratio against scipy.constants (CODATA), and the two statements that fail.
+
+    ``landauer_over_planck`` is ln 2 for any k_B and any E_Planck (k_B cancels). ``hbar_times_ln2_over_E_planck`` is ln 2, not 1.
+    """
+    from scipy import constants as sc
+    E_P = math.sqrt(sc.hbar * sc.c ** 5 / sc.G)
+    T_P = E_P / sc.k
+    typed = {'hbar': 1.054571817e-34, 'G': 6.67430e-11, 'c': 2.99792458e8, 'k_B': 1.380649e-23}
+    E_typed = math.sqrt(typed['hbar'] * typed['c'] ** 5 / typed['G'])
+    return {'E_planck_J': E_P, 'T_planck_K': T_P, 'E_planck_typed_constants_J': E_typed,
+            'relative_difference_typed_vs_scipy': abs(E_typed - E_P) / E_P,
+            'landauer_over_planck': math.log(2.0),
+            'hbar_times_ln2_over_E_planck': math.log(2.0),
+            'hbar_over_d_star_units': 'J·s over a pure number: no ratio exists',
+            'alpha_typed_1_over': 137.035999084, 'alpha_scipy_1_over': 1.0 / sc.alpha,
+            'note': 'The typed constants agree with CODATA to ~1e-9 or better; α is the 2018 value in this engine (scipy carries a later one).'}
+
+
+def observer_spectrum(zeros=None) -> List[Dict[str, Any]]:
+    """
+    The "spectrum of H_obs" as the engine builds it: the list it is given. ``observer_spectrum([g + 1 for g in zeros])`` is the zeros plus 1.
+
+    :param zeros: the ordinates to list (default: the first eight bundled zeros)
+    :returns: rows ``{'n', 'E_obs'}`` with ``E_obs`` equal to the input value
+    """
+    from ..h_rb_hat.maths import RIEMANN_ZEROS
+    z = RIEMANN_ZEROS[:8] if zeros is None else list(zeros)
+    return [{'n': n + 1, 'E_obs': g} for n, g in enumerate(z)]
+
+
+# ── CLAIMS (the author's interpretive statements; labelled CLAIM, never "interpretation" or "established") ─────
+
+CLAIMS = {
+    'DC-1':  {'claim': 'R̂_p† = B̂_p is the functional equation stated as an operator identity; Riemann and Fermat are two faces of one mark', 'tier': 1, 'machinery': 'none (no operator is built); ξ(s) = ξ(1−s) is computed in functional_equation_census()'},
+    'DC-2':  {'claim': 'the drop-outs (Yang–Mills, Berry–Keating, Noether, Navier–Stokes, Langlands, BSD) fall out of the two root constants', 'tier': 2, 'machinery': 'none; each function returns the table named in its banner (see OUTCOMES)'},
+    'DC-3':  {'claim': 'H_RB = Σ_p p^(−σ)[R̂_p ⊗ ∂̂ + ∂̂† ⊗ B̂_p] is what remains after the drop-outs', 'tier': 3, 'machinery': 'a definition; the code evaluates Σ_p p^(−½) over ten primes'},
+    'DC-4':  {'claim': 'at σ = 1 H_RB is a Yang–Mills gauge field', 'tier': 2, 'machinery': 'none'},
+    'DC-5':  {'claim': 'Navier–Stokes is H_RB with Im(ψ) = 0; the missing i is the apparent singularity', 'tier': 2, 'machinery': 'none; Tao 2016 (JAMS 29, 601–674) is blow-up for an averaged equation'},
+    'DC-6':  {'claim': 'the dark-matter halo is the Im(ψ) that Navier–Stokes dropped; the antinode of a galactic standing wave', 'tier': 2, 'machinery': 'none; phase_wave_has_no_node() computes the wave the code uses'},
+    'DC-7':  {'claim': 'Langlands is the gauge current J^μ at σ = 1 over the sedenion strata; e_k ↔ GL(k+1)', 'tier': 2, 'machinery': 'none (a label table)'},
+    'DC-8':  {'claim': 'BSD: rank(E) is the dimension of the Blue eigenspace at s = 1', 'tier': 2, 'machinery': 'none; ranks are computed in bsd_curve_table() with PARI'},
+    'DC-9':  {'claim': 'σ = ½ is the equatorial node in radial complex spherical polar coordinates; the ½ is a Cartesian scar; the zeros settle there as Chladni sand', 'tier': 4, 'machinery': 'equidistance computed; the rest none. The Riemann hypothesis is reported verified in Lean (links in the wiki)'},
+    'DC-10': {'claim': '∂̂_{∂M} is the Hamiltonian of the observer; its spectrum is the zero ordinates', 'tier': 4, 'machinery': 'none; observer_spectrum() returns the list it is given'},
+    'DC-11': {'claim': 'consciousness inhabits the zero-divisor zone e₈–e₁₅', 'tier': 4, 'machinery': 'none'},
+    'DC-12': {'claim': 'ln is the Hubble constant of ℕ; H_BK and H_de Sitter are the same object', 'tier': 5, 'machinery': 'd ln x/dt = 1 computed (an identity); any exponential growth has constant ȧ/a'},
+    'DC-13': {'claim': 'd*_ℝ + d*_ℂ + d*_ℍ + d*_𝕆 = ln 10', 'tier': 5, 'machinery': 'residuals computed; no weight function found; tower_weight_null() gives no evidence'},
+    'DC-14': {'claim': 'ħ_NN = d*; physical ħ is d* at the Planck scale; ħ and ln 2 are the quanta of action and of information', 'tier': 5, 'machinery': 'none; units differ (planck_checks)'},
+}
+
+# ── OUTCOMES (one per function of the chain; the claim census of the 2026-11-29 pass) ─────────────────────────
+
+OUTCOMES = {
+    'riemann_equals_fermat':  'HOLDS-WITH-CHANGE (Wiles/modularity: established; the "verified" check FAILS, T2; Frey line FAILS, T4; centres differ)',
+    'yang_mills_dropout':     'FAILS (RETRACTED, ACA-001 family): the rounding of d*',
+    'berry_keating_dropout':  'FAILS (RETRACTED, T4; ACA-007): xp is not unique under scale invariance',
+    'noether_dropout':        'FAILS (RETRACTED, T2): zero by the definition of J_G; no extremum at σ = ½',
+    'navier_stokes_dropout':  'FAILS (RETRACTED, T5): the wave has no node; DC-5, DC-6 NO-MACHINERY',
+    'langlands_dropout':      'NO-MACHINERY (DC-7); the literal verified flag is retracted',
+    'bsd_dropout':            'HOLDS-WITH-CHANGE (one typed rank wrong, corrected; DC-8 NO-MACHINERY)',
+    'h_rb_emergence':         'NO-MACHINERY (DC-3 is a definition); the literal flag is retracted',
+    'geometry_definition':    'HOLDS (equidistance) / NO-MACHINERY (DC-9)',
+    'geometric_observer':     'FAILS (RETRACTED, T1): the spectrum is the input list; DC-10, DC-11 NO-MACHINERY',
+    'ln_natural_unit':        'HOLDS (d ln x/dt = 1; explicit formula) / FAILS (two lines retracted) / NO-MACHINERY (DC-12)',
+    'd_star_tower_ln10':      'HOLDS-WITH-CHANGE (residuals computed; the closest-hypothesis line corrected); OPEN (DC-13)',
+    'planck_ln_connection':   'HOLDS (E_Planck, T_Planck) / FAILS (ħ×ln 2 = E_P; ħ/d*) / NO-MACHINERY (DC-14)',
+}

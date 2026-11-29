@@ -2,125 +2,194 @@
 
 **Module:** `ValaQuenta.modules.derivation_chain`
 **Import:** `from ValaQuenta.modules.derivation_chain.tools import DerivationChainModule`
-**Theory page:** [`../derivation_chain.md`](../derivation_chain.md)
+**Theory page:** [derivation_chain.md](../derivation_chain.md)
 
 ---
 
-`derivation_chain` · v0.100 · confidence floor **THEORETICAL**
+`derivation_chain` · v0.2 · confidence floor **OPEN**
 
-Full derivation chain from root constants to Geometric Observer. T1: Riemann=Fermat (R̂†=B̂). T2: Yang-Mills, BK, Noether, NS, Langlands, BSD all drop out. T3: H_RB is what remains. T4: Geometries defined → Geometric Observer (another Hamiltonian). T5: ln = Hubble constant of ℕ, d* tower → ln(10) [OPEN], ħ↔ln.
+The author's derivation chain, Tiers 1–5, as a chain of claims (DC-1 … DC-14) with computed checks. T1: Riemann=Fermat (R̂†=B̂, a CLAIM; ξ(s)=ξ(1−s) computed). T2: Yang-Mills, BK, Noether, NS, Langlands, BSD "drop-outs": retracted or NO-MACHINERY, each labelled. T3: H_RB assembly (a definition). T4: geometries, Geometric Observer (CLAIMS). T5: ln unit, d* tower → ln(10) [OPEN], ħ↔ln. Computed 2026-11-29: functional equations, rounding of d*, scale invariants, PARI ranks, explicit formula, Planck constants, look-elsewhere count.
 
 ### Equations (`formulary()`)
 
 Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('<name>', {params}, 'text')` for a formatted string.
 
-**`full_derivation_chain`** — Full chain T1→T5: Riemann=Fermat → dropouts → H_RB → Observer → ln
-  params: `—`  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
+**`full_derivation_chain`** — Full chain T1→T5: the author's chain of claims, with the outcome of each tier (2026-11-29)
+  params: —  ·  confidence: `CONJECTURE`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('full_derivation_chain', {})['result']
-{'chain': 'Alpha_F + A_PI → d* → Riemann=Fermat → dropouts → H_RB → Geometries → Observer → ln', 'tier_1': {'tier': 1, 'claim': 'Riemann = Fermat. R̂†=B̂. Both are Euler products from opposite sides.', 'riemann_side': {'function': 'ζ(s) = Π_p (1−p^{-s})^{-1}', 'encodes': 'WHERE primes ARE — p...
+{'chain': 'Alpha_F + A_PI → d* → Riemann=Fermat → dropouts → H_RB → Geometries → Observer → ln', 'claims': {'DC-1': {'claim': 'R̂_p† = B̂_p is the functional equation sta ...
 ```
 
 **`riemann_equals_fermat`** — T1 — Riemann = Fermat: R̂†=B̂, both Euler products
-  params: `—`  ·  confidence: `ESTABLISHED (Wiles) + THEORETICAL (operator identity)`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `CONJECTURE`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('riemann_equals_fermat', {})['result']
-{'tier': 1, 'claim': 'Riemann = Fermat. R̂†=B̂. Both are Euler products from opposite sides.', 'riemann_side': {'function': 'ζ(s) = Π_p (1−p^{-s})^{-1}', 'encodes': 'WHERE primes ARE — positive space', 'channel': 'Red / R̂_p', 'functional_eq': 'ξ(s) = ξ(1−s)'}, 'fermat_side': {'function': 'L(E,s)...
+{'retracted': 'ACA-008: see the module header; computed in functional_equation_census()', 'tier': 1, 'claim': 'Riemann = Fermat. R̂†=B̂. Both are Euler products from oppo ...
 ```
 
-**`yang_mills_dropout`** — T2 — Yang-Mills: δ = A_PI − d*·ln10 = 0.000707
-  params: `—`  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+**`yang_mills_dropout`** — T2 — "Yang-Mills gap" δ = A_PI − d*·ln10: RETRACTED (ACA-008), the rounding of d*
+  params: —  ·  confidence: `CONJECTURE`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('yang_mills_dropout', {})['result']
-{'tier': 2, 'drops_out': 'onset residual δ = A_PI − d*·ln10 = 0.000707', 'mechanism': 'A_PI (Lambert fixed point) − d*·ln10 (the running d* read in nats) = rounding residual', 'bao': {'first_peak': 0.56643593, 'ceiling': 0.56714329, 'residual': 0.00070736, 'name': 'BAO acoustic residual'}, 'yang_mill...
+{'retracted': 'ACA-001 family: the gap is the rounding of d* = 0.246; see d_star_rounding()', 'tier': 2, 'drops_out': 'onset residual δ = A_PI − d*·ln10 = 0.000707', 'mec ...
 ```
 
-**`berry_keating_dropout`** — T2 — Berry-Keating: H=xp unique from scale inv + R̂†=B̂ + d*
-  params: `—`  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+**`berry_keating_dropout`** — T2 — Berry-Keating "unique H=xp": RETRACTED (ACA-008), any f(xp) is scale invariant
+  params: —  ·  confidence: `CONJECTURE`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('berry_keating_dropout', {})['result']
-{'tier': 2, 'drops_out': 'H = xp (Berry-Keating Hamiltonian)', 'mechanism': 'Scale invariance + R̂†=B̂ + BK domain + fixed point d* → unique H=xp', 'scale_invariance': {'H_orig': 5.18, 'H_scaled': 5.18, 'verified': True}, 'bk_spectrum': [{'n': 0, 'E_n': 0.123}, {'n': 1, 'E_n': 0.369}, {'n': 2, 'E...
+{'retracted': 'ACA-008/ACA-007: xp is not unique under scale invariance; the ladder is not the xp spectrum', 'tier': 2, 'drops_out': 'H = xp (Berry-Keating Hamiltonian)', ...
 ```
 
-**`noether_dropout`** — T2 — Noether: J_R + J_G + J_B = 0 from R̂†=B̂
-  params: `—`  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+**`noether_dropout`** — T2 — Noether balance: RETRACTED (ACA-008), zero by the definition of J_G
+  params: —  ·  confidence: `CONJECTURE`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('noether_dropout', {})['result']
-{'tier': 2, 'drops_out': 'J_R + J_G + J_B = 0 (Noether current conservation)', 'mechanism': 'R̂†=B̂ at σ=½ → symmetry → Noether current → three-phase balance', 'currents': {'J_R': 3.55465767, 'J_B': 133273.76808473, 'J_G': -133277.32274241}, 'balance': 0.0, 'balance_zero': True, 'j_g_is_forced': ...
+{'retracted': 'ACA-008: balance zero by definition of J_G; no extremum at sigma = 1/2', 'tier': 2, 'drops_out': 'J_R + J_G + J_B = 0 (Noether current conservation)', 'mec ...
 ```
 
 **`navier_stokes_dropout`** — T2 — NS: H_RB|_{Im=0}, missing i causes apparent singularity
-  params: `—`  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `CONJECTURE`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('navier_stokes_dropout', {})['result']
-{'tier': 2, 'drops_out': 'Navier-Stokes = H_RB|_{Im=0} (Yang-Mills minus i)', 'mechanism': 'σ=1 Yang-Mills, real projection only. Missing i = missing imaginary sector.', 'the_missing_i': 'NS cannot write e^{iθ}. Only cos(θ). Singularity = complex node projected onto ℝ.', 'yang_mills': 'Smooth on ...
+{'retracted': 'ACA-008: |psi| = 1 everywhere; claims DC-5, DC-6 have no machinery', 'tier': 2, 'drops_out': 'Navier-Stokes = H_RB|_{Im=0} (Yang-Mills minus i)', 'mechanis ...
 ```
 
 **`langlands_dropout`** — T2 — Langlands: J^μ at σ=1 = sedenion decomposition
-  params: `—`  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `CONJECTURE`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('langlands_dropout', {})['result']
-{'tier': 2, 'drops_out': 'Langlands programme = J^μ at σ=1 over sedenion strata', 'mechanism': 'σ=1 gauge current decomposed across 16 sedenion components = Langlands dictionary', 'G_sigma1': [(2, 0.5), (3, 0.33333333), (5, 0.2), (7, 0.14285714), (11, 0.09090909), (13, 0.07692308), (17, 0.0588235...
+{'retracted': 'ACA-008: literal verified flag; claim DC-7 has no machinery', 'tier': 2, 'drops_out': 'Langlands programme = J^μ at σ=1 over sedenion strata', 'mechanism': ...
 ```
 
 **`bsd_dropout`** — T2 — BSD: rank(E) = Blue eigenspace dim at s=1
-  params: `—`  ·  confidence: `ESTABLISHED (rank 0,1); THEORETICAL (rank≥2)`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `CONJECTURE`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('bsd_dropout', {})['result']
-{'tier': 2, 'drops_out': 'BSD conjecture = rank(E) = ord_{s=1} L(E,s)', 'mechanism': 'L(E,s) = Blue Euler product (from Tier 1). Rank = Blue eigenspace dimension.', 'blue_at_primes': [{'p': 2, 'E_blue': 0.62833333, 'G_1': 0.5}, {'p': 3, 'E_blue': 1.22416667, 'G_1': 0.33333333}, {'p': 5, 'E_blue':...
+{'retracted': 'ACA-008: one typed rank is wrong; blue energies do not take the curve', 'tier': 2, 'drops_out': 'BSD conjecture = rank(E) = ord_{s=1} L(E,s)', 'mechanism': ...
 ```
 
 **`h_rb_emergence`** — T3 — H_RB emergence: what remains after all drop-outs
-  params: `—`  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `CONJECTURE`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('h_rb_emergence', {})['result']
-{'tier': 3, 'emergence': 'H_RB = Σ_p p^{-σ}[R̂_p ⊗ ∂̂_{∂M} + ∂̂†_{∂M} ⊗ B̂_p]', 'not_postulated': True, 'what_it_is': 'What remains after all drop-outs from two root constants.', 'assembly': {'p^{-σ}': 'Geometric coupling — from d* structure', 'R̂_p': 'xp — from BK dropout (Tier 2)', 'B̂_p': '½p²...
+{'retracted': 'ACA-008: literal not_postulated flag; R_vals are 1 by construction', 'tier': 3, 'emergence': 'H_RB = Σ_p p^{-σ}[R̂_p ⊗ ∂̂_{∂M} + ∂̂†_{∂M} ⊗ B̂_p]', 'not_po ...
 ```
 
 **`geometry_definition`** — T4 — σ=½ is the equatorial node, not a convention
-  params: `—`  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `CONJECTURE`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('geometry_definition', {})['result']
-{'tier': 4, 'claim': 'σ=½ is not a convention. It is the equatorial node in the correct geometry.', 'cartesian_scar': 'Re(s)=½ is a Cartesian projection of the equatorial great circle.', 'correct_coords': 'Radial complex spherical polar — two counter-rotating vortices', 'functional_eq_geometry': ...
+{'retracted': 'ACA-008: equidistance computed; the equator/Chladni reading is claim DC-9', 'tier': 4, 'claim': 'σ=½ is not a convention. It is the equatorial node in the  ...
 ```
 
-**`geometric_observer`** — T4 — Geometric Observer: ∂̂_{∂M} is another Hamiltonian
-  params: `—`  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
+**`geometric_observer`** — T4 — Geometric Observer (CLAIM DC-10, DC-11); "spec = {γ_n}" RETRACTED (ACA-008)
+  params: —  ·  confidence: `CONJECTURE`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('geometric_observer', {})['result']
-{'tier': 4, 'claim': '∂̂_{∂M} IS a Hamiltonian — the Geometric Observer.', 'discovery': '"There is another Hamiltonian sitting here!?" — Claude.ai', 'h_rb_reading': 'H_RB = dynamics of what is observed. H_obs = dynamics of observation itself.', 'spencer_brown': {'axiom': '"A distinction is drawn....
+{'retracted': 'ACA-008: the spectrum is the input list; claims DC-10, DC-11', 'tier': 4, 'claim': '∂̂_{∂M} IS a Hamiltonian — the Geometric Observer.', 'discovery': '"The ...
 ```
 
 **`ln_natural_unit`** — T5 — ln = Hubble constant of ℕ = BK time coordinate
-  params: `—`  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `CONJECTURE`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('ln_natural_unit', {})['result']
-{'tier': 5, 'claim': 'ln(x) is the natural unit — Hubble constant of ℕ = BK time coordinate', 'bk_time': [{'x': 1, 't=ln(x)': 0.0, 'e^t=x': 1.0}, {'x': 2, 't=ln(x)': 0.693147, 'e^t=x': 2.0}, {'x': 5, 't=ln(x)': 1.609438, 'e^t=x': 5.0}, {'x': 10, 't=ln(x)': 2.302585, 'e^t=x': 10.0}, {'x': 100, 't=...
+{'retracted': 'ACA-008: decade = ln 10 time units; BAO line from ACA-001', 'tier': 5, 'claim': 'ln(x) is the natural unit — Hubble constant of ℕ = BK time coordinate', 'b ...
 ```
 
 **`d_star_tower_ln10`** — T5 — d* tower → ln(10)  [OPEN — highest priority]
-  params: `—`  ·  confidence: `OPEN`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `OPEN`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('d_star_tower_ln10', {})['result']
-{'tier': 5, 'claim': 'd*_ℝ + d*_ℂ + d*_ℍ + d*_𝕆 = ln(10)  [OPEN — highest priority]', 'known': {'d*_ℝ': 0.246, 'ln10': 2.30258509, 'remaining': 2.05658509}, 'strata_dims': {'ℝ': 1, 'ℂ': 2, 'ℍ': 4, '𝕆': 8}, 'required_weight': 9.360102, 'candidates': [{'hypothesis': 'linear dim', 'value': 3.69, 'vs...
+{'retracted': 'ACA-008: closest hypothesis was misreported; gap signal retracted; see tower_weight_null()', 'tier': 5, 'claim': 'd*_ℝ + d*_ℂ + d*_ℍ + d*_𝕆 = ln(10)  [OPEN ...
 ```
 
 **`planck_ln_connection`** — T5 — ħ ↔ ln: quantum of action vs quantum of information
-  params: `—`  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `CONJECTURE`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('planck_ln_connection', {})['result']
-{'tier': 5, 'claim': 'ħ (quantum of action) ↔ ln (quantum of information)', 'landauer': {'principle': 'Erasing 1 bit: E_min = k_B·T·ln(2)', 'at_planck': 'E_min = k_B·T_Planck·ln(2) = E_Planck·ln(2)', 'E_Planck_J': '1.9561e+09 J', 'E_Landauer_J': '1.3559e+09 J', 'ratio': 0.693147, 'equals_ln2': 0....
+{'retracted': 'ACA-008: ratio is ln2 by construction; hbar/d* mixes units', 'tier': 5, 'claim': 'ħ (quantum of action) ↔ ln (quantum of information)', 'landauer': {'princ ...
 ```
+
+**`functional_equation_census`** — Functional equations: ξ(s) = ξ(1−s), conjugate symmetry, PARI centres  [computed]
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+```python
+>>> module.run('functional_equation_census', {})['result']
+{'xi_residual': 9.013741080844683e-20, 'conjugate_symmetry': 0.0, 'truncated_euler_at_gamma1': 0.10257914068661238, 'zeta_abs_at_gamma1': 1.1241835020461372e-07, 'pari':  ...
+```
+
+**`d_star_rounding`** — The "gap" is the rounding of d*  [computed]
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+```python
+>>> module.run('d_star_rounding', {})['result']
+{'rows': [{'d_star': 0.246, 'gap': 0.000707357533248576}, {'d_star': 0.2461, 'gap': 0.0004770990239491013}, {'d_star': 0.24631, 'gap': -6.443845579573448e-06}, {'d_star': ...
+```
+
+**`scale_invariant_candidates`** — Scale-invariant functions of (x, p)  [computed]
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `(trials: int = 25) -> Dict[str, Any]`
+```python
+>>> module.run('scale_invariant_candidates', {})['result']
+{'invariant': {'xp': True, '(xp)^2': True, 'sin(xp)': True, 'ln(xp)': True, 'xp + 1/(xp)': True, 'x^2': False, 'p^2': False, 'x + p': False, 'x/p': False}, 'n_invariant': ...
+```
+
+**`noether_by_construction`** — Noether balance by construction, σ scan unrounded  [computed]
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `(seed: int = 5) -> Dict[str, Any]`
+```python
+>>> module.run('noether_by_construction', {})['result']
+{'max_balance_random': 0.0, 'scan': [{'sigma': 0.2, 'J_R': 6.4598816445595, 'J_B': 355298.930255007, 'ratio': 1.8181539809092812e-05}, {'sigma': 0.3, 'J_R': 5.25196907229 ...
+```
+
+**`phase_wave_has_no_node`** — The "standing wave" has no node  [computed]
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+```python
+>>> module.run('phase_wave_has_no_node', {})['result']
+{'min_modulus_phase_wave': 0.9999999999999999, 'max_modulus_phase_wave': 1.0, 'min_modulus_real_standing_wave': 1.7879550761452554e-18, 'galaxy_round_trip_yr': 100000.0,  ...
+```
+
+**`bsd_curve_table`** — Ranks of four curves from PARI  [computed]
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+```python
+>>> module.run('bsd_curve_table', {})['result']
+{'rows': [{'curve': 'y²=x³−x', 'conductor': 32, 'rank_lower': 0, 'rank_upper': 0, 'analytic_rank': 0, 'leading_coefficient': 0.6555143885730299, 'typed_rank': 0, 'typed_r ...
+```
+
+**`explicit_formula_check`** — Explicit formula for ψ(x) with the bundled zeros  [computed]
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `(xs=(50.5, 100.5, 300.5), n_zeros: int = 3066) -> Dict[str, Any]`
+```python
+>>> module.run('explicit_formula_check', {})['result']
+{'rows': [{'x': 50.5, 'psi': 49.48538079241837, 'explicit': 49.48477245320684, 'difference': 0.0006083392115314723}, {'x': 100.5, 'psi': 94.0453112293574, 'explicit': 94. ...
+```
+
+**`decade_in_hubble_times`** — A decade in BK time units  [computed]
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+```python
+>>> module.run('decade_in_hubble_times', {})['result']
+{'time_for_factor_10': 2.302585092994046, 'equals_one_hubble_time': False, 'd_ln_x_dt': 1.0}
+```
+
+**`tower_weight_null`** — d* tower: look-elsewhere count  [computed]
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `(n_random: int = 20000, seed: int = 3) -> Dict[str, Any]`
+```python
+>>> module.run('tower_weight_null', {})['result']
+{'values': {'d': 3.69, 'd²': 20.91, '√d': 1.7816896090313443, 'ln(d+1)': 1.3772118019136002, 'log₂(d+1)': 1.9868966368745042, 'log₂ d': 1.476, 'ln d': 1.0230852385064793, ...
+```
+
+**`planck_checks`** — Planck energy, temperature, Landauer ratio  [computed]
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+```python
+>>> module.run('planck_checks', {})['result']
+{'E_planck_J': 1956081636.698373, 'T_planck_K': 1.4167841621573426e+32, 'E_planck_typed_constants_J': 1956081636.0991087, 'relative_difference_typed_vs_scipy': 3.06359597 ...
+```
+
+**`observer_spectrum`** — "Spectrum of H_obs" is the list given  [computed]
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `(zeros=None) -> List[Dict[str, Any]]`
+```python
+>>> module.run('observer_spectrum', {})['result']
+[{'n': 1, 'E_obs': 14.134725}, {'n': 2, 'E_obs': 21.02204}, {'n': 3, 'E_obs': 25.010858}, {'n': 4, 'E_obs': 30.424876}, {'n': 5, 'E_obs': 32.935062}, {'n': 6, 'E_obs': 37 ...
+```
+
 
 ---
 
-### Running via the registry
-
-```python
-from ValaQuenta.modules.derivation_chain.tools import DerivationChainModule
-
-m = DerivationChainModule()
-m.formulary()                              # list every Equation this module exposes
-m.run('full_derivation_chain', {})                     # -> {'result': ..., 'equation': ..., 'params': ...}
-m.viewer_data('full_derivation_chain', {}, 'text')     # -> {'text': '...formatted...'}
-```
+*Theory page: [`derivation_chain.md`](../derivation_chain.md).*

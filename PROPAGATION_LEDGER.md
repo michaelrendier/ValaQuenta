@@ -91,3 +91,18 @@ Pointers of the form `TuringStack/<old path>` in living documents and code comme
 
 ## berry_keating (2026-11-29, ACA-007)
 Propagated by sweep (names and claims): `Ainulindale/wiki/07_berry_keating_engine.md` (banner above the text, text kept), `PtolemyDesktop/wiki/MontgomeryDyson.md` (one line labelled RETRACTED). Not touched, with reason: `ValaQuenta/modules/tier6_physics` and `tier7_cosmos` repeat "harmonic oscillator" phrases (their own passes); `ContextPlease/claude/hist_wiki/*`, the corpus lists and `zips-11-21-26/` are archives/mirrors; `_worktrees/FourthAgePapers_witches-hat/.../sources/` is a frozen copy for that paper. Live context `CTX_BERRY_KEATING` corrected and mirrored.
+
+## derivation_chain 0.2 (2026-11-29, ACA-008)
+
+| downstream | what was stale | change |
+|---|---|---|
+| `ValaQuenta/README.md`, `Ainulindale/wiki/01_overview.md` engine tables | 20 rows differed from the registry (version, equation count, floor), `derivation_chain` showing 14 / THEORETICAL / 0.100 | rewritten by `tools/sync_engine_tables.py` (new; registry is the source) |
+| `ValaQuenta/wiki/00_index.md` | "THEORETICAL; the dropouts; read this first" | row rewritten (OPEN; claims DC-1…DC-14; eleven lines retracted) |
+| `Ainulindale/wiki/105_the_millennium_problems_in_ainulindale.md` | the mass-gap bullet gave GAP as the Yang–Mills mass gap | one clarifying sentence (rounding of d*, ACA-001/ACA-008) |
+| `~/.clauderc_ValaQuenta` (`CTX_DERIVATION_CHAIN`, injected every session) | statuses ESTABLISHED for the retracted dropouts | block replaced; mirrored to `ContextPlease/claude/clauderc/`; original logged in `INFRACTIONS.md` |
+| `ContextPlease/claude/scripts/aca_repo_page.py` | no ACA-008 line | line added (pages regenerated) |
+| `requirements.txt`, `pyproject.toml` | PARI not listed | `cypari>=2.5` (tested 2.5.7, PARI 2.15.4), extras `elliptic` and `dev` |
+
+Not touched, with reason: `modules/tier6_physics/maths.py` (lines 332–475 cite "BK dropout, Tier 2" and the "Geometric Observer" as the measurement operator: their own pass); `modules/tier7_cosmos/maths.py:1624` (a key text, `derivation_chain` as a name); `FourthAgePapers/DStar/paper/dstar_paper.md:59` (says two weightings were tried; the code has three and its numbers 3.690 and 1.987 are right; the paper's own pass); `RiemannHypothesisProof/docs/standing_wave_check_2026-11-07.md` (a dated note listing Tier 1); `Ainulindale/wiki/127_names_of_the_null_operator.md` (provenance of the name "Geometric Observer", a historical record); `Ainulindale/AgeThird/*` drafts and `PtolemyDesktop/UnrefinedArchive` (archives); cross-engine: `h_rb_hat.euler_product` docstring says Σ_p G_p e^{it ln p} = ζ(σ+it) (ζ is a product; its own pass).
+
+Also not fixed (no generator in the repository): `NOTEBOOK_CATALOG.ipynb` cell counts and first-line claims for `02_derivation_chain` and `07_berry_keating` (it was last regenerated with the circle_atlas pass); `notebooks/00_index.ipynb` description for `02_derivation_chain` corrected by hand.

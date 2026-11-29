@@ -24,7 +24,8 @@ dependencies = ["numpy", "sympy", "mpmath", "scipy", "jsonschema", "particle", "
 plots = ["matplotlib"]
 gui = ["PyQt5", "vispy", "sounddevice"]
 docs = ["sphinx"]
-dev = ["pytest", "matplotlib", "nbformat", "nbconvert", "ipykernel", "scikit-learn"]
+dev = ["pytest", "matplotlib", "nbformat", "nbconvert", "ipykernel", "scikit-learn", "cypari"]
+elliptic = ["cypari"]
 
 [project.urls]
 Repository = "https://github.com/michaelrendier/ValaQuenta"
