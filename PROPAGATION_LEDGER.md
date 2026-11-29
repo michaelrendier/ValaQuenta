@@ -106,3 +106,16 @@ Propagated by sweep (names and claims): `Ainulindale/wiki/07_berry_keating_engin
 Not touched, with reason: `modules/tier6_physics/maths.py` (lines 332–475 cite "BK dropout, Tier 2" and the "Geometric Observer" as the measurement operator: their own pass); `modules/tier7_cosmos/maths.py:1624` (a key text, `derivation_chain` as a name); `FourthAgePapers/DStar/paper/dstar_paper.md:59` (says two weightings were tried; the code has three and its numbers 3.690 and 1.987 are right; the paper's own pass); `RiemannHypothesisProof/docs/standing_wave_check_2026-11-07.md` (a dated note listing Tier 1); `Ainulindale/wiki/127_names_of_the_null_operator.md` (provenance of the name "Geometric Observer", a historical record); `Ainulindale/AgeThird/*` drafts and `PtolemyDesktop/UnrefinedArchive` (archives); cross-engine: `h_rb_hat.euler_product` docstring says Σ_p G_p e^{it ln p} = ζ(σ+it) (ζ is a product; its own pass).
 
 Also not fixed (no generator in the repository): `NOTEBOOK_CATALOG.ipynb` cell counts and first-line claims for `02_derivation_chain` and `07_berry_keating` (it was last regenerated with the circle_atlas pass); `notebooks/00_index.ipynb` description for `02_derivation_chain` corrected by hand.
+
+## oblique_gear 0.2 (2026-11-29, ACA-009)
+
+| downstream | what was stale | change |
+|---|---|---|
+| `ValaQuenta/galactic_cavity.py` (two lines), `wiki/galactic_cavity.md`, `wiki/results_at_a_glance.md` | "confirmed against SPARC 97-galaxy sample", "mean 0.249 vs prediction 0.246, p=0.794" | RETRACTED labels added above the kept text |
+| `Ainulindale/wiki/CS_SIGMA_EVALUATION.md` | "p = 0.794 means fail to reject: high p is confirmation here" | note added before the cavity-vs-NFW section; the text is kept |
+| `~/.clauderc_ValaQuenta` (`CTX_OBLIQUE_GEAR`) | "REFUTED as stated … 6 equations" | block replaced; mirrored to `ContextPlease/claude/clauderc/`; original logged in `INFRACTIONS.md` |
+| README, Ainulindale `01_overview.md` | `oblique_gear` row 0.1 / 6 | rewritten by `tools/sync_engine_tables.py` (0.2 / 13) |
+| ACA pages | no ACA-009 line | `aca_repo_page.py` entries for ValaQuenta and Ainulindale |
+
+Not touched, with reason: `notebooks/engines/11_galactic_cavity.ipynb` (its own pass); `modules/tier7_cosmos/maths.py` (lines 559 and 642 cite the SPARC test and "175 galaxies": its own pass); `FourthAgePapers/TODO.md:241` ("d* confirmed twice P1/P2") and `UmbrellaNoether/SIGMA_VALUATION_SPARC_CASCADE.md` ("once SPARC confirms D_star at >20σ"): the Witch's Hat paper's pass (the re-measurement is in `ContextPlease/claude/scratchpad/2026-11-29_oblique_gear/`); `Ainulindale/AgeThird/*` drafts (archives); `NOTEBOOK_CATALOG.ipynb` and `notebooks/00_index.ipynb` (no generator; the index does not list `31_oblique_gear`).
+

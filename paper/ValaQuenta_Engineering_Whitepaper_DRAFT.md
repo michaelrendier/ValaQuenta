@@ -1649,11 +1649,61 @@ Six "drop-outs" were labelled ESTABLISHED or THEORETICAL, with `code_verified=Tr
 
 A chain of claims over many kinds of mathematics (functional equations, scale symmetry, elliptic curves, a sum over strata), held together by one operator, H_RB, written down as a definition. What the code can test is each link taken alone; the tests show which links carry a number and which carry a label.
 
-## 18. Engines to come (dependency order)
+## 18. Engine 15 · `oblique_gear` — one angle against another, with a real-world gauge `OPEN:CALCULATED` · retractions recorded (ACA-009)
 
-`oblique_gear`, `angular_rank`, `inductive_onset_residual`, `clay_millennium` · the remaining engines and the top-level files. Order and rationale: `RESTRUCTURE_CHANGELOG.md`.
+Module [`modules/oblique_gear/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/oblique_gear/) (0.2): `maths.py`, `tools.py` (13 equations), tests `tests/test_oblique_gear.py` (18; the engine had none), notebook `notebooks/engines/31_oblique_gear.ipynb` (new, executed), ledger `CLEAN_HOUSE_LEDGER.md`, record `ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md` (ACA-009). The engine compares two angles: a design angle set by the typed constant d* (θ_crank = arctan d*, 13.820°) and the tangent of the galaxy rotation curve (2/π) arctan(r/r_t) at r = r_t (arctan(1/π), 17.657°).
 
-## 19. Measurements and where they live
+### 18.1 What it computes
+
+**the two angles, and the comparison as a gauge**
+
+```
+>>> from ValaQuenta.modules.oblique_gear import maths as OG
+>>> c = OG.crank_vs_galaxy_tangent_check()
+>>> print(round(c['theta_crank_deg'], 4), round(c['theta_galaxy_at_rt_deg'], 4), round(c['difference_deg'], 4))
+>>> g = OG.engine_gauge_check()
+>>> print(round(g['tolerance_deg'], 4), round(g['ratio']), g['accept'])
+13.8203 17.6568 3.8364
+0.027 142 False
+```
+
+The angles differ by 3.836°, a data point; the tolerance that the three-digit rounding of d* alone allows is 0.027°, so the deviation is 142 times the tolerance and a gauge would reject. The comparison has the shape of a gear inspection, where a measured helix is compared with the design helix inside a tolerance class (ISO 1328). Listing 21 is the same inspection on a Wankel gear: an internal ring gear of pitch radius 3E on a fixed pinion of radius 2E gives one rotor turn for three shaft turns, and the ratio is checked by moving the mechanism, not by re-deriving it.
+
+**Listing 21 — the Wankel gear ratio, checked by moving the mechanism** (`modules/oblique_gear/maths.py: wankel_contact_speed`; extracted, 9 lines, executed cold)
+
+```python
+import math
+
+def wankel_contact_speed(ratio, r_ring=3.0, r_pinion=2.0, phi0=0.7, h=1e-06):
+    e = r_ring - r_pinion
+    th = lambda phi: ratio * phi
+    psi0 = phi0 + math.pi - th(phi0)
+    pt = lambda phi: (e * math.cos(phi) + r_ring * math.cos(psi0 + th(phi)), e * math.sin(phi) + r_ring * math.sin(psi0 + th(phi)))
+    p1, p0 = (pt(phi0 + h), pt(phi0 - h))
+    return math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / (2 * h)
+
+print(round(wankel_contact_speed(1/3), 9), round(wankel_contact_speed(0.5), 6))
+```
+
+```
+0.0 0.5
+```
+
+The point of the ring gear that touches the pinion is at rest (speed 1.6e-10) for the ratio 1/3 and moves (speed 0.5) for 1/2.
+
+### 18.2 What was claimed, and why it fails (Prime Directive 5)
+
+The galaxy side was labelled "ESTABLISHED, confirmed against SPARC: mean 0.249 against the prediction 0.246, p = 0.794, 175 galaxies". The number reproduces from the SPARC tables (N = 97, mean 0.24900, p = 0.794) and is the baryonic velocity fraction, not the transition radius. It follows the assumed stellar mass-to-light ratio almost linearly and equals 0.246 at M/L = 0.4905, its 95% interval [0.226, 0.272] also holds 1/4 and 1/φ³, the Q = 2 galaxies give 0.299, and the script records that the form of the prediction was changed after the data. The more careful tests of 2026-11-14 give median r_t/R200 = 0.028, outside the target. The arctan profile itself fits SPARC well (BIC against NFW in 153 of 175). Each retracted status is kept with a `retracted` key and a specimen test (the SPARC tests skip when the public tables are not on the machine).
+
+### 18.3 Shape of the exploration
+
+Geometry and measurement: an angle set by a constant against an angle measured from a curve, and the discipline of a tolerance. Both kinds of number depend on a typed input (d*, and the assumed stellar M/L), and the sensitivity to that input is the computed quantity.
+
+## 19. Engines to come (dependency order)
+
+`angular_rank`, `inductive_onset_residual`, `clay_millennium` · the remaining engines and the top-level files. Order and rationale: `RESTRUCTURE_CHANGELOG.md`.
+
+## 20. Measurements and where they live
 
 | what | where |
 |---|---|
@@ -1670,7 +1720,7 @@ A chain of claims over many kinds of mathematics (functional equations, scale sy
 | symbol disambiguation | `wiki/DISAMBIGUATION_NOTES.md` |
 | change record | `RESTRUCTURE_CHANGELOG.md`, `PROPAGATION_LEDGER.md` |
 
-## 20. Related work
+## 21. Related work
 
 | work | relation |
 |---|---|
@@ -1680,7 +1730,7 @@ A chain of claims over many kinds of mathematics (functional equations, scale sy
 | Berry & Keating (1999), H = xp and the Riemann zeros | the red operator R̂ = xp |
 | Stevens et al. (2017), the first SHA-1 collision | the SHA-1 retrospective of the hypercomplex Laplacian |
 
-## 21. Conclusion
+## 22. Conclusion
 
 Engine 0 fixes the constants once; engine 1 documents Ĥ_RB through the sigma_rb map (ψ in, sigma_rb out), its tests, its flow and its failure modes; engine 2 reads the Tier 0 constants at their σ-facets and withdraws what the record withdrew; engine 3 is the one implementation of the Hyperwebster address and the T32/GF(2) algebra, with its square law, its detector and, for the claim it once carried, the control it lacked; engine 4 proves the one finite theorem under the "N-shape" claim (the Niemeier gap) and records, with exact controls, what around it is only arithmetic; engine 5 derives the 42 assessors and seven box-kites from the Cayley–Dickson table alone, replaces a quoted group order by the enumerated one (1344 = 8 · 168, non-split), and shows five pictures that recompute their own numbers. Each later engine is added the same way and regenerated by `paper/make_paper.py`.
 

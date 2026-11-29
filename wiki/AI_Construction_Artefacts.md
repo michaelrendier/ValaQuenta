@@ -16,13 +16,15 @@
 - **ACA-006** `inversion`: `derive_horizon_rotation` (φ = π/2 'derived' from the assumed order 4: T1/T2/T9), J_N called an involution with a fixed set (it has order 4 and no fixed point), `phi_crossing_step` an identity, `GradientFlow` not a gradient; found 2026-11-29, tests added, originals in `INFRACTIONS.md`.
 - **ACA-007** `berry_keating`: the xp spectrum given as a harmonic-oscillator ladder (it is the dilation generator: spacing 2πħ/L, continuous in the limit), the 'open gap' that is the rounding of d* (ACA-001 family), a 'RESOLVED Wiles' label with no code (ACA-006 family); found 2026-11-29, computed replacements (cutoff count vs the smooth zero count) and 11 tests added, originals in `INFRACTIONS.md`.
 - **ACA-008** `derivation_chain`: a 'functional equation verified' that compares a number with its conjugate, six 'drop-outs' (a gap that is the rounding of d*, a 'unique' H = xp that is one of many scale invariants, a Noether balance zero by definition, a phase wave with no node, a literal Langlands flag, a BSD rank typed wrongly), an observer 'spectrum' that is the input list; found 2026-11-29, eleven computed replacements and 31 tests added, originals in `INFRACTIONS.md`.
+- **ACA-009** `oblique_gear`: 'SPARC-confirmed, mean 0.249 vs 0.246, p = 0.794, 175 galaxies' reproduces (N = 97, the baryonic fraction) but follows the assumed stellar M/L (0.246 at M/L = 0.4905), its interval holds 1/4 and 1/phi^3 and the prediction's form was changed after the data; the two ESTABLISHED statuses relabelled; found 2026-11-29, eight computed replacements and 18 tests added, originals in `INFRACTIONS.md`.
 - **ACA-004** `relativity` binary-pulsar note: numbers from memory, corrected and pinned (X-72).
 - **ACA-005** caught in process (2026-11-28): numbers in gallery About panels that had not been computed, and a wrong constant in the zeta law, found by running the code before publication.
 
-## Statements changed here (20 lines in 12 files)
+## Statements changed here (21 lines in 13 files)
 
 The original text of every line is kept in the [changelog](https://github.com/michaelrendier/ContextPlease/blob/main/INFRACTIONS.md).
 
+- `ValaQuenta/galactic_cavity.py` (1)
 - `ValaQuenta/modules/circle_atlas/maths.py` (1)
 - `ValaQuenta/modules/clay_millennium/maths.py` (6)
 - `ValaQuenta/modules/clay_millennium/tools.py` (2)

@@ -36,6 +36,7 @@ from ValaQuenta.modules.pi_derivations import maths as PD  # noqa: E402
 from ValaQuenta.modules.circle_atlas import maths as CA  # noqa: E402
 from ValaQuenta.modules.inversion import maths as IV  # noqa: E402
 from ValaQuenta.modules.derivation_chain import maths as DCM  # noqa: E402
+from ValaQuenta.modules.oblique_gear import maths as OGM  # noqa: E402
 
 GH = "https://github.com/michaelrendier/ValaQuenta/blob/main/"
 _listing = [0]
@@ -476,10 +477,22 @@ The approach is to make the repository the code root. ValaQuenta holds the singl
     a("`gallery/derivation_chain/` (index and five pages, raw Canvas 2D, no libraries; `serve_gallery.sh`, port 8801; the self-check compares 30 values with the Python engine on load): the check that cannot see a zero (|ξ| against the truncated Euler product), the \"gap\" as a straight line in the typed d*, the tower look-elsewhere count, ranks of four curves with the two functional-equation centres (PARI), and a first draft of ln 10 as a landscape in radial complex spherical polar coordinates: the four values of d* as the terrace run (Flow), the rise and slope (Translator), the equatorial ring (Boundary) and the centre (Stability, which has no number), with an isometric rotatable view. The landscape is the author's reading; the page computes only the identities among the four values and the spiral x^(1+i d*).\n")
     a("### 17.4 Shape of the exploration\n")
     a("A chain of claims over many kinds of mathematics (functional equations, scale symmetry, elliptic curves, a sum over strata), held together by one operator, H_RB, written down as a definition. What the code can test is each link taken alone; the tests show which links carry a number and which carry a label.\n")
+    # ── engine 15: oblique_gear (Clean House pass, 2026-11-29)
+    a("## 18. Engine 15 · `oblique_gear` — one angle against another, with a real-world gauge `OPEN:CALCULATED` · retractions recorded (ACA-009)\n")
+    a(f"Module [`modules/oblique_gear/`]({GH}modules/oblique_gear/) (0.2): `maths.py`, `tools.py` (13 equations), tests `tests/test_oblique_gear.py` (18; the engine had none), notebook `notebooks/engines/31_oblique_gear.ipynb` (new, executed), ledger `CLEAN_HOUSE_LEDGER.md`, record `ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md` (ACA-009). The engine compares two angles: a design angle set by the typed constant d* (θ_crank = arctan d*, 13.820°) and the tangent of the galaxy rotation curve (2/π) arctan(r/r_t) at r = r_t (arctan(1/π), 17.657°).\n")
+    a("### 18.1 What it computes\n")
+    a(transcript("the two angles, and the comparison as a gauge", "from ValaQuenta.modules.oblique_gear import maths as OG\nc = OG.crank_vs_galaxy_tangent_check()\nprint(round(c['theta_crank_deg'], 4), round(c['theta_galaxy_at_rt_deg'], 4), round(c['difference_deg'], 4))\ng = OG.engine_gauge_check()\nprint(round(g['tolerance_deg'], 4), round(g['ratio']), g['accept'])"))
+    a("The angles differ by 3.836°, a data point; the tolerance that the three-digit rounding of d* alone allows is 0.027°, so the deviation is 142 times the tolerance and a gauge would reject. The comparison has the shape of a gear inspection, where a measured helix is compared with the design helix inside a tolerance class (ISO 1328). Listing 21 is the same inspection on a Wankel gear: an internal ring gear of pitch radius 3E on a fixed pinion of radius 2E gives one rotor turn for three shaft turns, and the ratio is checked by moving the mechanism, not by re-deriving it.\n")
+    a(listing("the Wankel gear ratio, checked by moving the mechanism", "modules/oblique_gear/maths.py: wankel_contact_speed", [OGM.wankel_contact_speed], "import math", "print(round(wankel_contact_speed(1/3), 9), round(wankel_contact_speed(0.5), 6))"))
+    a("The point of the ring gear that touches the pinion is at rest (speed 1.6e-10) for the ratio 1/3 and moves (speed 0.5) for 1/2.\n")
+    a("### 18.2 What was claimed, and why it fails (Prime Directive 5)\n")
+    a("The galaxy side was labelled \"ESTABLISHED, confirmed against SPARC: mean 0.249 against the prediction 0.246, p = 0.794, 175 galaxies\". The number reproduces from the SPARC tables (N = 97, mean 0.24900, p = 0.794) and is the baryonic velocity fraction, not the transition radius. It follows the assumed stellar mass-to-light ratio almost linearly and equals 0.246 at M/L = 0.4905, its 95% interval [0.226, 0.272] also holds 1/4 and 1/φ³, the Q = 2 galaxies give 0.299, and the script records that the form of the prediction was changed after the data. The more careful tests of 2026-11-14 give median r_t/R200 = 0.028, outside the target. The arctan profile itself fits SPARC well (BIC against NFW in 153 of 175). Each retracted status is kept with a `retracted` key and a specimen test (the SPARC tests skip when the public tables are not on the machine).\n")
+    a("### 18.3 Shape of the exploration\n")
+    a("Geometry and measurement: an angle set by a constant against an angle measured from a curve, and the discipline of a tolerance. Both kinds of number depend on a typed input (d*, and the assumed stellar M/L), and the sensitivity to that input is the computed quantity.\n")
     # ── next engines + measurements
-    a("## 18. Engines to come (dependency order)\n")
-    a("`oblique_gear`, `angular_rank`, `inductive_onset_residual`, `clay_millennium` · the remaining engines and the top-level files. Order and rationale: `RESTRUCTURE_CHANGELOG.md`.\n")
-    a("## 19. Measurements and where they live\n")
+    a("## 19. Engines to come (dependency order)\n")
+    a("`angular_rank`, `inductive_onset_residual`, `clay_millennium` · the remaining engines and the top-level files. Order and rationale: `RESTRUCTURE_CHANGELOG.md`.\n")
+    a("## 20. Measurements and where they live\n")
     a("| what | where |\n|---|---|\n"
       "| tests for engines 0–9 | `tests/test_h_rb_hat.py` (5), `tests/test_h_rb_hat_sigma16.py` (8), `tests/test_h_rb_hat_oblique.py` (9), `tests/test_constants.py` (7), `tests/test_t32_nilpotency.py` (16), `tests/test_hypergon_constructibility.py` (9), `tests/test_nball.py` (5), `tests/test_box_kite.py` (9), `tests/test_add_scale_sign.py` (17), `tests/test_bracketing_firing_order.py` (17): 102 passing |\n"
       "| interactive pages (engine 3) | `gallery/t32_nilpotency/` (index, five pages, `build_data.py`, `build_pages.py`, `serve_gallery.sh`) |\n"
@@ -493,9 +506,9 @@ The approach is to make the repository the code root. ValaQuenta holds the singl
       "| reference census (1,064 files) | `docs/HRB_REFERENCE_CENSUS.md` |\n"
       "| symbol disambiguation | `wiki/DISAMBIGUATION_NOTES.md` |\n"
       "| change record | `RESTRUCTURE_CHANGELOG.md`, `PROPAGATION_LEDGER.md` |\n")
-    a("## 20. Related work\n")
+    a("## 21. Related work\n")
     a("| work | relation |\n|---|---|\n| Moreno (1998), zero divisors of the Cayley–Dickson algebras | the 84 zero-divisor directions of the sedenions; unit zero divisors homeomorphic to G₂ |\n| Baez (2002), The octonions | the Fano structure behind the ⊕4 and box-kite organisation |\n| Noether (1918), Invariante Variationsprobleme | the conserved-current balance J_red + J_blue |\n| Berry & Keating (1999), H = xp and the Riemann zeros | the red operator R̂ = xp |\n| Stevens et al. (2017), the first SHA-1 collision | the SHA-1 retrospective of the hypercomplex Laplacian |\n")
-    a("## 21. Conclusion\n")
+    a("## 22. Conclusion\n")
     a("Engine 0 fixes the constants once; engine 1 documents Ĥ_RB through the sigma_rb map (ψ in, sigma_rb out), its tests, its flow and its failure modes; engine 2 reads the Tier 0 constants at their σ-facets and withdraws what the record withdrew; engine 3 is the one implementation of the Hyperwebster address and the T32/GF(2) algebra, with its square law, its detector and, for the claim it once carried, the control it lacked; engine 4 proves the one finite theorem under the \"N-shape\" claim (the Niemeier gap) and records, with exact controls, what around it is only arithmetic; engine 5 derives the 42 assessors and seven box-kites from the Cayley–Dickson table alone, replaces a quoted group order by the enumerated one (1344 = 8 · 168, non-split), and shows five pictures that recompute their own numbers. Each later engine is added the same way and regenerated by `paper/make_paper.py`.\n")
     a("## References\n")
     for r in ["Berry, M. V., Keating, J. P. (1999). H = xp and the Riemann zeros. In Supersymmetry and Trace Formulae, Plenum, 355–367.",

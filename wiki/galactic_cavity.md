@@ -38,6 +38,8 @@ Rotation curve table (sample):
 
 P1 (r_t = d* × r_max_bar) confirmed against SPARC 97-galaxy sample. d* = 0.24600 emerges as the ratio of baryonic matter scale to total matter scale.
 
+> **RETRACTED 2026-11-29 (ACA-009), the sentence above kept as written.** The cited 97-galaxy result is the P2 baryonic fraction (mean 0.249, p = 0.794), not P1; it reproduces, follows the assumed stellar M/L (0.246 at M/L = 0.4905) and its 95% interval [0.226, 0.272] also holds 1/4. The operational tests of 2026-11-14 (witches-hat branch, `DM_GalacticCavity/results`) give median r_t/R200 = 0.028, outside the target 0.246. The arctan profile itself fits SPARC well (BIC against NFW, 153 of 175). See `wiki/oblique_gear.md`.
+
 ## Architecture
 
 The galactic cavity is a standing wave in the cosmic medium. The wave period (22.7 Gyr) exceeds the universe age (13.8 Gyr): the wave froze at the BAO acoustic horizon. What we call "dark matter" is the quantum potential Q of this frozen standing wave.

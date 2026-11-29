@@ -12,7 +12,7 @@ galaxy-scale rotation curve's own tangent angle at its transition radius,
 or merely the same constant appearing twice. See maths.py for the full
 account, including the negative result this module reports honestly.
 
-Version: 0.1
+Version: 0.2 (Clean House 2026-11-29, ACA-009)
 """
 
 from typing import Dict, List, Any
@@ -21,6 +21,8 @@ from ...engine.registry import EquationModule, Equation, CONFIDENCE
 from .maths import (
     crank_angle_deg, stokes_dimensionless, stokes_tangent_angle_deg,
     crank_vs_galaxy_tangent_check, find_matching_radius, full_report,
+    crank_angle_sensitivity, tangent_angle_check, matching_radius_sensitivity, engine_gauge_check,
+    wankel_gear_kinematics, sparc_baryonic_fraction, sparc_ml_sweep,
 )
 
 
@@ -38,25 +40,18 @@ class ObliqueGearModule(EquationModule):
 
     @property
     def version(self):
-        return "0.1"
+        return "0.2"
 
     @property
     def description(self):
         return (
-            "Tests FourthAgePapers/ChiralityBlackHole's second claim: is "
-            "the black-hole-scale crank angle theta_crank = arctan(d*) "
-            "(h_rb_hat's Witches Hat half-angle, ESTABLISHED 2026-06-17) "
-            "the same fact as the galaxy-scale Stokes-drift rotation "
-            "curve's own tangent angle at its transition radius r=r_t "
-            "(galactic_cavity.py, SPARC-confirmed p=0.794), or merely the "
-            "same constant d* appearing on both sides independently? "
-            "Computed directly (sympy-verified): REFUTED as stated -- a "
-            "real ~3.84 degree gap between 13.82 deg (crank) and 17.66 deg "
-            "(galaxy tangent at r_t), not a rounding artifact. The "
-            "shared-constant, shared-arctan-family kinship survives; the "
-            "stronger 'same mechanism' claim, in this specific formulation, "
-            "does not. Reported honestly per this framework's Chase Every "
-            "Anomaly rule -- a legal, computed result, not a failure."
+            "Tests FourthAgePapers/ChiralityBlackHole's second claim: is the black-hole-scale crank angle theta_crank = arctan(d*) "
+            "(arithmetic on the typed d*; the Witches Hat half-angle reading is the author's claim) the same fact as the galaxy-scale "
+            "Stokes-drift rotation curve's tangent angle at its transition radius r=r_t? Computed: 13.820 deg against 17.657 deg, a DATA POINT "
+            "3.836 deg apart (142 times the angle that the rounding of d* gives). Computed 2026-11-29: the sensitivity of both angles to d*, "
+            "the gauge-check form of the comparison (a measured angle against a design angle inside a tolerance, with a Wankel gear ratio and a "
+            "helix angle from lead as the real-world example), and a re-measurement of the SPARC baryonic fraction (N = 97, mean 0.249, p = 0.794) "
+            "whose mean follows the assumed stellar M/L and equals 0.246 at M/L = 0.4905 (ACA-009)."
         )
 
     @property
@@ -69,9 +64,9 @@ class ObliqueGearModule(EquationModule):
         return [
             Equation(
                 name='crank_angle_deg',
-                display='Black-hole side: theta_crank = arctan(d*)',
+                display='Black-hole side: theta_crank = arctan(d*)  [arithmetic on the typed d*]',
                 latex=r'\theta_{\rm crank} = \arctan(d^*) \approx 13.82^\circ',
-                radian_form='h_rb_hat.maths.oblique_crank() — ESTABLISHED, reused not re-derived',
+                radian_form='arctan of the typed d* (h_rb_hat.maths.oblique_crank()); the Witches Hat half-angle reading is a claim',
                 confidence='ESTABLISHED',
                 code_verified=True,
                 params=[],
@@ -107,7 +102,7 @@ class ObliqueGearModule(EquationModule):
                 name='crank_vs_galaxy_tangent_check',
                 display='THE CHECK: does the galaxy tangent angle at r=r_t equal theta_crank?',
                 latex=r'\left.\arctan\!\frac{dy}{dx}\right|_{x=1} \overset{?}{=} \arctan(d^*)',
-                radian_form='17.657 deg vs 13.820 deg — REFUTED, real ~3.84 deg gap',
+                radian_form='17.657 deg vs 13.820 deg — DATA POINT, 3.84 deg apart (was worded REFUTED)',
                 confidence='OPEN',
                 code_verified=True,
                 params=[],
@@ -138,6 +133,90 @@ class ObliqueGearModule(EquationModule):
                 compute=lambda: full_report(),
                 display_options=['text'],
                 process='Everything this module knows, in one call',
+            ),
+            Equation(
+                name='crank_angle_sensitivity',
+                display='theta_crank against the typed d*  [computed]',
+                latex=r'\partial\theta/\partial d^*=1/(1+d^{*2})',
+                radian_form='13.8203 deg at 0.246, 13.8369 at Ω/ln10; half a unit of the last digit moves it 0.027 deg.',
+                confidence='ESTABLISHED',
+                code_verified=True,
+                params=[],
+                compute=lambda: crank_angle_sensitivity(),
+                display_options=['text'],
+                process='13.8203 deg at 0.246, 13.8369 at Ω/ln10; half a unit of the last digit moves it 0.027 deg.',
+            ),
+            Equation(
+                name='tangent_angle_check',
+                display='Tangent of (2/π) atan x at x = 1, three routes  [computed]',
+                latex=r'\arctan(1/\pi)=17.657^\circ',
+                radian_form='closed form, sympy, central difference.',
+                confidence='ESTABLISHED',
+                code_verified=True,
+                params=[],
+                compute=lambda: tangent_angle_check(),
+                display_options=['text'],
+                process='closed form, sympy, central difference.',
+            ),
+            Equation(
+                name='matching_radius_sensitivity',
+                display='Matching radius and its sensitivity to d*  [computed]',
+                latex=r'x=\sqrt{2/(\pi d^*)-1},\ dx/dd^*=-1/(\pi x d^{*2})',
+                radian_form='the cbrt(2) near match is smaller than the movement of x under the rounding of d*.',
+                confidence='ESTABLISHED',
+                code_verified=True,
+                params=[],
+                compute=lambda: matching_radius_sensitivity(),
+                display_options=['text'],
+                process='the cbrt(2) near match is smaller than the movement of x under the rounding of d*.',
+            ),
+            Equation(
+                name='engine_gauge_check',
+                display='The comparison as a gauge check  [computed]',
+                latex=r'|\theta_{\rm meas}-\theta_{\rm design}|\le{\rm tol}',
+                radian_form='3.836 deg deviation against a 0.027 deg tolerance: ratio 142, reject.',
+                confidence='ESTABLISHED',
+                code_verified=True,
+                params=[],
+                compute=lambda: engine_gauge_check(),
+                display_options=['text'],
+                process='3.836 deg deviation against a 0.027 deg tolerance: ratio 142, reject.',
+            ),
+            Equation(
+                name='wankel_gear_kinematics',
+                display='Wankel gear: rotor turns per shaft turn  [computed]',
+                latex=r'\Delta\theta/\Delta\varphi=(R-r)/R=1/3',
+                radian_form='from equal arcs; checked by moving the mechanism (contact speed 1e-10 at 1/3, 0.5 at 1/2).',
+                confidence='ESTABLISHED',
+                code_verified=True,
+                params=[],
+                compute=lambda: wankel_gear_kinematics(),
+                display_options=['text'],
+                process='from equal arcs; checked by moving the mechanism (contact speed 1e-10 at 1/3, 0.5 at 1/2).',
+            ),
+            Equation(
+                name='sparc_baryonic_fraction',
+                display='SPARC baryonic fraction at the flat regime  [computed from data]',
+                latex=r'v_{\rm bar}^2/v^2',
+                radian_form='N = 97, mean 0.249, 95% interval [0.226, 0.272], p = 0.794 against 0.246.',
+                confidence='ESTABLISHED',
+                code_verified=True,
+                params=[],
+                compute=lambda: sparc_baryonic_fraction(),
+                display_options=['text'],
+                process='N = 97, mean 0.249, 95% interval [0.226, 0.272], p = 0.794 against 0.246.',
+            ),
+            Equation(
+                name='sparc_ml_sweep',
+                display='The fraction against the assumed stellar M/L  [computed from data]',
+                latex=r'\langle v_{\rm bar}^2/v^2\rangle(M/L)',
+                radian_form='near linear; equals 0.246 at M/L = 0.4905.',
+                confidence='ESTABLISHED',
+                code_verified=True,
+                params=[],
+                compute=lambda: sparc_ml_sweep(),
+                display_options=['text'],
+                process='near linear; equals 0.246 at M/L = 0.4905.',
             ),
         ]
 

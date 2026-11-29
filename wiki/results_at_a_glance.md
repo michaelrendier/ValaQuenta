@@ -77,6 +77,7 @@ r_t    = 0.738 kpc   (dark matter threshold, d* × r_max_bar)
 v_flat = 220.0 km/s  (flat rotation, confirmed)
 Period = 22.7 Gyr    (frozen — exceeds universe age 13.8 Gyr)
 P1 (r_t = d* × r_max_bar): confirmed against SPARC 97-galaxy sample 2026-05-30
+[RETRACTED 2026-11-29, ACA-009: not supported by the operational tests; see wiki/oblique_gear.md]
 ```
 
 See [wiki/galactic_cavity.md](galactic_cavity.md)

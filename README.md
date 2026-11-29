@@ -125,7 +125,7 @@ every equation with its parameters, confidence and a worked call.
 | `translator_vsa` | The Translator v2 — VSA / hyperdimensional (bind.bundle.permute) | 6 | OPEN | [toolbox](wiki/toolbox/27_translator_vsa.md) · [wiki](wiki/translator_vsa.md) |
 | `udeo_crypto` | UDEO RSA Key-Recovery — Five Candidate Mechanisms, Honestly Scored | 8 | OPEN | [toolbox](wiki/toolbox/38_udeo_crypto.md) · — |
 | `bracketing_firing_order` | Bracketing, Firing Order, and Set Membership | 9 | ESTABLISHED | [toolbox](wiki/toolbox/01_bracketing_firing_order.md) · [wiki](wiki/bracketing_firing_order.md) |
-| `oblique_gear` | The Oblique Gear Across Scale (Black Hole / Galaxy) | 6 | OPEN | [toolbox](wiki/toolbox/16_oblique_gear.md) · — |
+| `oblique_gear` | The Oblique Gear Across Scale (Black Hole / Galaxy) | 13 | OPEN | [toolbox](wiki/toolbox/16_oblique_gear.md) · — |
 | `prime_gauge_field` | The Prime Gauge Field | 5 | THEORETICAL | [toolbox](wiki/toolbox/35_prime_gauge_field.md) · [wiki](wiki/prime_gauge_field.md) |
 | `spectral_primes` | Spectral Representation of the Primes (Spin / Wobble) | 5 | OPEN | [toolbox](wiki/toolbox/17_spectral_primes.md) · — |
 | `basile` | Basile: Invertible Location Maps (Library of Babel / Babelia) | 17 | ESTABLISHED | [toolbox](wiki/toolbox/39_basile.md) · [wiki](wiki/basile.md) |

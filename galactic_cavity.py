@@ -26,6 +26,9 @@ SMMIP constants::
   d*       = 0.24600  — transition fraction (P1: r_t = d* × r_max_baryonic)
   A_PI = 0.5671432904097838  — VEV / flat velocity ceiling (P2: v_bar²/v² = d*)
 
+RETRACTED 2026-11-29 (ACA-009): the next line is kept as written. P2 reproduces as an arithmetic mean over 97 Q=1 galaxies (0.249, p = 0.794) but follows the
+assumed stellar mass-to-light ratio (0.246 at M/L = 0.4905) and its interval [0.226, 0.272] is not specific to d*; P1 is not supported by the operational tests
+(FourthAgePapers witches-hat branch, DM_GalacticCavity/results, 2026-11-14: median r_t/R200 = 0.028).
 Both confirmed against SPARC 97-galaxy high-quality sample.
 """
 
@@ -263,6 +266,8 @@ class CavityMode:
         Mexican Hat trough (fraction d\* of total energy). The DM wave lives in
         the Lichtenberg cone (fraction 1-d\*).
 
+        RETRACTED 2026-11-29 (ACA-009), kept as written below: the mean reproduces (N = 97) but follows the assumed stellar M/L; see
+        ValaQuenta/modules/oblique_gear (sparc_baryonic_fraction, sparc_ml_sweep).
         Confirmed against SPARC data: mean 0.249 vs prediction 0.246, p=0.794.
         """
         return D_STAR
