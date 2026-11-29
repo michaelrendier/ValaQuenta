@@ -1585,11 +1585,67 @@ y²=x³−x²−2x 96 0 0 1
 
 The "mass gap" A_PI − d*·ln 10 equals ln 10 times the rounding of the typed d* = 0.246 (ACA-001) and is 0 at d* = Ω/ln 10. Ranks come from PARI (cypari): y² = x³ − x (conductor 32) rank 0, y² + y = x³ − x (37) rank 1, y² + y = x³ − 7x + 6 (5077) rank 3, each equal to its analytic rank; the curve typed as rank 1, y² = x³ − x² − 2x, has conductor 96 and rank 0. The explicit formula for ψ(x) with the 3,066 bundled zeros agrees with Σ ln p to within 0.07 at x ≤ 300.5. A look-elsewhere count over thirteen simple weight functions gives a closest distance of 0.157 from ln 10, and 59% of random targets in [1, 4] are reached as closely: the d* tower sum equal to ln 10 stays an open claim (DC-13) with no evidence from the search.
 
+**Listing 19 — the rounding of d*, as a function** (`modules/derivation_chain/maths.py: d_star_rounding`; extracted, 11 lines, executed cold)
+
+```python
+import math
+A_PI = 0.5671432904097838
+LN10 = math.log(10.0)
+GAP = A_PI - 0.246 * LN10
+
+def d_star_rounding():
+    ln10 = LN10
+    taut = A_PI / ln10
+    rows = [{'d_star': d, 'gap': A_PI - d * ln10} for d in (0.246, 0.2461, 0.24631, taut, 0.2464)]
+    identity = max((abs(r['gap'] - ln10 * (taut - r['d_star'])) for r in rows))
+    return {'rows': rows, 'd_star_taut': taut, 'identity_residual': identity, 'gap_positive_only_below': taut, 'gap_working_value': GAP, 'note': 'The gap follows the typed d* one for one (ΔGAP = −ln 10·Δd*): the target is in the input (T1, ACA-001).'}
+
+r = d_star_rounding()
+print(round(GAP, 9), r['identity_residual'] < 1e-15, round(r['d_star_taut'], 10))
+print([round(x['gap'], 7) for x in r['rows']])
+```
+
+```
+0.000707358 True 0.2463072015
+[0.0007074, 0.0004771, -6.4e-06, 0.0, -0.0002137]
+```
+
+Listing 19 is the whole mechanism: one subtraction, taken as a function of the typed d*. It is a straight line of slope −ln 10 through zero at Ω/ln 10, so the sign of the "gap" is the sign of a rounding.
+
+**Listing 20 — scale invariance does not single out xp** (`modules/derivation_chain/maths.py: scale_invariant_candidates`; extracted, 9 lines, executed cold)
+
+```python
+import math
+
+def scale_invariant_candidates(trials=25):
+    import random
+    rng = random.Random(7)
+    cands = {'xp': lambda x, p: x * p, '(xp)^2': lambda x, p: (x * p) ** 2, 'sin(xp)': lambda x, p: math.sin(x * p), 'ln(xp)': lambda x, p: math.log(x * p), 'xp + 1/(xp)': lambda x, p: x * p + 1 / (x * p), 'x^2': lambda x, p: x * x, 'p^2': lambda x, p: p * p, 'x + p': lambda x, p: x + p, 'x/p': lambda x, p: x / p}
+    pts = [(rng.uniform(0.5, 5), rng.uniform(0.5, 5), rng.uniform(0.3, 4)) for _ in range(trials)]
+    inv = {k: all((abs(f(l * x, p / l) - f(x, p)) <= 1e-09 * max(1.0, abs(f(x, p))) for x, p, l in pts)) for k, f in cands.items()}
+    return {'invariant': inv, 'n_invariant': sum(inv.values()), 'xp_is_unique': sum(inv.values()) == 1, 'note': 'Self-adjointness of the quantised operator is a further condition; this engine builds no operator (see berry_keating.dilation_spectrum).'}
+
+r = scale_invariant_candidates()
+print(r['n_invariant'], r['xp_is_unique'])
+print({k: v for k, v in r['invariant'].items()})
+```
+
+```
+5 False
+{'xp': True, '(xp)^2': True, 'sin(xp)': True, 'ln(xp)': True, 'xp + 1/(xp)': True, 'x^2': False, 'p^2': False, 'x + p': False, 'x/p': False}
+```
+
+Listing 20 runs the test: five of the nine functions of (x, p) tested are invariant under x → λx, p → p/λ; every function of the product xp is. The old uniqueness table was a list of literals.
+
 ### 17.2 What was claimed, and why it fails (Prime Directive 5)
 
 Six "drop-outs" were labelled ESTABLISHED or THEORETICAL, with `code_verified=True` on all 14 equations. The gap is a rounding; H = xp is one of many scale-invariant functions (any function of the product xp is); the Noether balance is zero because J_G is defined as −(J_R + J_B), and the claimed minimum at σ = ½ does not exist; the Navier–Stokes "standing wave" is a phase wave with |ψ| = 1 and no node; the Langlands flag is a literal `True`; the BSD curve rank was typed wrongly; the observer's "spectrum {γ_n}" is the list handed to the function. In the last tier "one decade = one Hubble time" is false by the code's own equation (a decade is ln 10 time units), the printed residuals contradicted "linear dimension is closest", and ħ/d* divides J·s by a number. Each is kept, labelled RETRACTED with a `retracted` key, and pinned by a specimen test; five statements false by their own arithmetic were corrected in place, with the originals in `ContextPlease/INFRACTIONS.md`.
 
-### 17.3 Shape of the exploration
+### 17.3 Pictures
+
+`gallery/derivation_chain/` (index and five pages, raw Canvas 2D, no libraries; `serve_gallery.sh`, port 8801; the self-check compares 30 values with the Python engine on load): the check that cannot see a zero (|ξ| against the truncated Euler product), the "gap" as a straight line in the typed d*, the tower look-elsewhere count, ranks of four curves with the two functional-equation centres (PARI), and a first draft of ln 10 as a landscape in radial complex spherical polar coordinates: the four values of d* as the terrace run (Flow), the rise and slope (Translator), the equatorial ring (Boundary) and the centre (Stability, which has no number), with an isometric rotatable view. The landscape is the author's reading; the page computes only the identities among the four values and the spiral x^(1+i d*).
+
+### 17.4 Shape of the exploration
 
 A chain of claims over many kinds of mathematics (functional equations, scale symmetry, elliptic curves, a sum over strata), held together by one operator, H_RB, written down as a definition. What the code can test is each link taken alone; the tests show which links carry a number and which carry a label.
 

@@ -104,6 +104,10 @@ The d* tower (`tower_weight_null`): of three weights the engine tried, log₂(di
 - Cross-engine note for the `h_rb_hat` pass: its `euler_product` docstring says Σ_p G_p(σ) e^{it ln p} = ζ(σ + it); the Euler product is a product, and Σ_p p^(−s) is not ζ(s).
 - Two lines that carried over from the claude.ai-era attribution (`"There is another Hamiltonian sitting here!?" — Claude.ai`) are kept as quoted; the date of that remark is not recorded.
 
+## Gallery
+
+`gallery/derivation_chain/` (index and five pages, raw Canvas 2D, no libraries, no network; `serve_gallery.sh`, port 8801; a 30-value self-check compares the JavaScript with `dc_data.js`, baked by `build_data.py` from this engine, mpmath and PARI): `canvas2d_conjugate_blind.html` (|ξ| against the truncated Euler product; the conjugate check), `canvas2d_gap_rounding.html` (the "gap" as a line in the typed d*), `canvas2d_tower_null.html` (thirteen weights, the look-elsewhere count), `canvas2d_curve_ranks.html` (four curves, ranks, the two functional-equation centres), `canvas2d_ln10_landscape.html` (ln 10 as a terraced cone in radial complex spherical polar coordinates, the four values of d*, an isometric rotatable view; the author's reading, a first draft; URL options `?view=top|side|iso&wk=1&ex=N&n=K&sp=0`).
+
 ---
 
 ## Generational Lineage — calibration (2026-08-28)
