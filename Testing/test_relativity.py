@@ -200,7 +200,7 @@ def test_the_engine_is_registered_and_its_manifest_validates():
     try: reg = _register_all()
     except ValueError: reg = get_registry()
     m = reg.get_module("relativity"); names = {e.name for e in m.formulary()}
-    assert len(names) == 37 and {"verify", "spaces", "jurisdiction", "mink_boost", "curved_solutions", "tangent_equivalence", "metric_friedmann", "cross_newton", "bridge_prime_boost"} <= names
+    assert len(names) == 38 and {"verify", "spaces", "jurisdiction", "mink_boost", "curved_solutions", "tangent_equivalence", "metric_friedmann", "cross_newton", "bridge_prime_boost"} <= names
     assert MF.validate("relativity", m) == []
     assert m.run("jurisdiction", {"space": "curved", "operation": "global_boost"})["result"]["violation"] is True
 
@@ -214,3 +214,16 @@ def test_binary_pulsar_against_the_published_tables():
     assert abs(r["Pbdot"] - pub["WNT2010"]["Pbdot_GR"]) < 5e-17
     assert abs(r["Pbdot"] - pub["WH2016"]["Pbdot_intr"]) < 1.2 * pub["WH2016"]["Pbdot_intr_error"]
     assert abs(r["Pbdot"] / pub["WH2016"]["Pbdot_obs"] - 0.9916) < 0.001     # raw observed is 0.84 % above the prediction: the Galactic term
+
+
+def test_interior_swap():
+    """HC-3 (FourthAgePapers/PiFromAbove/NOTES_2026-11-28_horizon_unwrapping.md): inside r < 2M, t is spacelike and r timelike; r cannot stay constant; the infall takes 4M/3 (E = 1)."""
+    from ValaQuenta.modules.relativity import curved as Cv
+    d = Cv.schwarzschild_interior(1.0, 1.0, 20000)
+    for r, s in d["signs"].items():
+        inside = r < 2.0
+        assert (s["t_displacement"] == "spacelike") == inside and (s["r_displacement"] == "timelike") == inside, r
+    assert d["r_cannot_be_constant"] and d["min_abs_drdtau_inside"] > 0.99
+    assert abs(d["proper_time_horizon_to_r0"] - d["comparison_4M_over_3_for_E_1"]) < 1e-4
+    assert d["fall"][0]["r_squared"] > d["fall"][1]["r_squared"] > d["fall"][2]["r_squared"] and d["fall"][0]["tau_from_horizon"] < d["fall"][1]["tau_from_horizon"] < d["fall"][2]["tau_from_horizon"]
+

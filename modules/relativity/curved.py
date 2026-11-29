@@ -288,6 +288,49 @@ def binary_pulsar_pdot(Pb: float = 0.322997448911 * 86400.0, e: float = 0.617133
             "note": "The raw observed value is -2.423e-12 and the Galactic-corrected one -2.398e-12 (Weisberg and Huang 2016); the first draft of this note said 'about 2.40e-12 from memory', which was neither."}
 
 
+def schwarzschild_interior(M: float = 1.0, E: float = 1.0, steps: int = 200000) -> dict:
+    """Inside the horizon (r < 2M) the roles of t and r swap: r is the timelike coordinate and a surface of constant r is spacelike (claim HC-3 of
+    FourthAgePapers/PiFromAbove/NOTES_2026-11-28_horizon_unwrapping.md, tested by Testing/test_relativity.py::test_interior_swap).
+
+    Computed, in G = c = 1: (1) the signs of g_tt = -(1 - 2M/r) and g_rr = 1/(1 - 2M/r) at radii inside and outside the horizon, and the sign of ds^2 for a displacement
+    along t only (spacelike inside, timelike outside) and along r only (timelike inside, spacelike outside); (2) a radial infaller of energy E per unit mass:
+    (dr/dtau)^2 = E^2 - (1 - 2M/r) is positive for every r < 2M, so r cannot stay constant and decreases monotonically; its proper time from the horizon to r = 0 by Simpson's
+    rule (closed form for E = 1, 4M/3, returned as the comparison value); (3) r^2 along the fall: the area of a constant-r sphere is 4 pi r^2, so the size of the slice is a
+    function of the infaller's proper time. Nothing here says time is emergent: it says the coordinate called r is the time coordinate inside, which is standard GR.
+
+    :param M: mass in geometric units
+    :param E: energy per unit mass of the radial infaller
+    :param steps: Simpson intervals for the proper time
+    :returns: dict of signs, the proper time, the comparison value, and r^2 at a few fractions of the fall
+    """
+    f = lambda r: 1.0 - 2.0 * M / r
+    signs = {}
+    for r in (0.5 * M, 1.0 * M, 1.5 * M, 3.0 * M, 10.0 * M):
+        signs[r / M] = {"g_tt": -f(r), "g_rr": 1.0 / f(r), "ds2_dt_only": -f(r), "ds2_dr_only": 1.0 / f(r),
+                        "t_displacement": "spacelike" if -f(r) > 0 else "timelike", "r_displacement": "timelike" if 1.0 / f(r) < 0 else "spacelike"}
+    rate = lambda r: math.sqrt(E * E - f(r))                      # |dr/dtau| inside the horizon
+    min_rate = min(rate(2.0 * M * (k + 0.5) / 1000.0) for k in range(1000))
+    h = 2.0 * M / steps; tau = 0.0
+    g = lambda r: 1.0 / rate(r) if r > 0 else 0.0
+    # tau = integral from 0 to 2M of dr / |dr/dtau| ; the integrand is finite at r = 0 (sqrt(r/2M)), Simpson on the midpoints of 2*steps panels
+    tot = 0.0
+    for i in range(steps):
+        a = i * h; b = a + h
+        tot += (h / 6.0) * (g(a + 1e-300) + 4.0 * g((a + b) / 2.0) + g(b))
+    tau = tot
+    fall = []
+    for frac in (0.9, 0.5, 0.1):
+        r = 2.0 * M * frac
+        lo, hi = 0.0, r
+        t = 0.0; n = 4000; hh = (2.0 * M - r) / n
+        for i in range(n):
+            a = r + i * hh; b = a + hh
+            t += (hh / 6.0) * (g(a) + 4.0 * g((a + b) / 2.0) + g(b))
+        fall.append({"r_over_2M": frac, "tau_from_horizon": t, "r_squared": r * r})
+    return {"signs": signs, "min_abs_drdtau_inside": min_rate, "r_cannot_be_constant": min_rate > 0, "proper_time_horizon_to_r0": tau,
+            "comparison_4M_over_3_for_E_1": 4.0 * M / 3.0, "fall": fall}
+
+
 def gravitational_wave_vacuum_check() -> dict:
     """Linearised vacuum Einstein equations for a plane transverse-traceless wave h_xx = -h_yy = cos(w t - k z) (c = 1): the first-order Ricci
     tensor vanishes iff w^2 = k^2.  Returns the first-order Ricci for general (w, k)."""
