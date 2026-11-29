@@ -22,7 +22,7 @@ from .maths import (
     crank_angle_deg, stokes_dimensionless, stokes_tangent_angle_deg,
     crank_vs_galaxy_tangent_check, find_matching_radius, full_report,
     crank_angle_sensitivity, tangent_angle_check, matching_radius_sensitivity, engine_gauge_check,
-    wankel_gear_kinematics, sparc_baryonic_fraction, sparc_ml_sweep,
+    wankel_gear_kinematics, sparc_baryonic_fraction, sparc_ml_sweep, wankel_swept_area,
 )
 
 
@@ -217,6 +217,18 @@ class ObliqueGearModule(EquationModule):
                 compute=lambda: sparc_ml_sweep(),
                 display_options=['text'],
                 process='near linear; equals 0.246 at M/L = 0.4905.',
+            ),
+            Equation(
+                name='wankel_swept_area',
+                display='Wankel chamber: swept area against 3·sqrt(3)·R·E, three chambers sum to a constant  [computed]',
+                latex=r'A_{\max}-A_{\min}=3\sqrt3\,R\,E',
+                radian_form='flat-flank rotor on the epitrochoid housing; extrema every 270 deg (four strokes in 1080 deg); pressure waveforms are a model with assumed inputs',
+                confidence='ESTABLISHED',
+                code_verified=True,
+                params=[],
+                compute=lambda: wankel_swept_area(),
+                display_options=['text'],
+                process='Wankel chamber volume from the geometry; the waveform at a fixed port is in the gallery.',
             ),
         ]
 

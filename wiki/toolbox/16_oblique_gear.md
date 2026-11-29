@@ -103,6 +103,13 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 {'rows': [{'ml': 0.2, 'N': 97, 'mean': 0.15395050605942887}, {'ml': 0.3, 'N': 97, 'mean': 0.18564634336419333}, {'ml': 0.4, 'N': 97, 'mean': 0.21732965931608653}, {'ml':  ...
 ```
 
+**`wankel_swept_area`** — Wankel chamber: swept area against 3·sqrt(3)·R·E, three chambers sum to a constant  [computed]
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `()`
+```python
+>>> module.run('wankel_swept_area', {})['result']
+{'area_min': 0.30714244221791265, 'area_max': 1.0494452203544786, 'swept': 0.742302778136566, 'closed_form': 0.7423074889580903, 'relative_difference': 6.3461861753867746 ...
+```
+
 ### Shell commands
 
 `crank` · `stokes` · `tangent` · `check` · `probe` · `report`

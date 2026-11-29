@@ -64,6 +64,41 @@ def test_helix_angle_from_lead_round_trip():
     assert M.helix_angle_from_lead(d, lead) == pytest.approx(beta, rel=1e-12)
 
 
+# ---- the Wankel waveform: geometry computed, pressure a model ----------------------------------------
+
+def test_the_swept_area_of_a_chamber_matches_the_standard_displacement_formula():
+    r = M.wankel_swept_area()
+    assert r['relative_difference'] < 2e-5 and r['swept'] == pytest.approx(3 * math.sqrt(3) * (1 / 7.0), rel=2e-5)
+
+
+def test_the_three_chambers_always_sum_to_the_same_area():
+    # an independent identity: housing area minus the (constant) rotor triangle
+    assert M.wankel_swept_area()['sum_of_three_spread'] < 1e-9
+
+
+def test_the_extrema_of_a_chamber_are_270_degrees_apart_the_four_strokes():
+    ext = [d for d, _ in M.wankel_swept_area()['extrema_deg']]
+    assert len(ext) == 4 and all(b - a == pytest.approx(270.0, abs=0.5) for a, b in zip(ext, ext[1:]))
+
+
+def test_the_sensor_waveform_has_period_one_shaft_revolution_and_the_compression_pressure_follows_the_ratio():
+    for psi in (2.0, 3.7, 5.1):
+        for phi in (0.3, 1.9, 4.4):
+            assert M.wankel_port_trace(phi, psi) == pytest.approx(M.wankel_port_trace(phi + 2 * math.pi, psi), rel=1e-12)
+    cr, n = 9.0, 1.3
+    t2 = M._wankel_cycle(1.0, 1 / 7.0)[2] - M._wankel_cycle(1.0, 1 / 7.0)[0]
+    assert M.wankel_pressure_model(t2 - 1e-6, cr, n, 3.5) == pytest.approx(cr ** n, rel=1e-3)      # end of compression: p_in·CR^n (a property of the model)
+
+
+def test_one_pressure_pulse_per_shaft_revolution_per_chamber_firing_every_360_degrees():
+    # a port at the firing position: the model's three chambers give a peak every 360° of shaft angle
+    t2 = M._wankel_cycle(1.0, 1 / 7.0)[2] - M._wankel_cycle(1.0, 1 / 7.0)[0]
+    psi = t2 + M._wankel_cycle(1.0, 1 / 7.0)[0]
+    tr = [M.wankel_port_trace(2 * math.pi * i / 720, psi) for i in range(720)]
+    peaks = [i for i in range(1, 719) if tr[i] > 20 and tr[i] >= tr[i - 1] and tr[i] >= tr[i + 1]]
+    assert len(peaks) == 1                                                                              # one pulse in a 360° window
+
+
 # ---- SPARC (data on this machine) ---------------------------------------------------------------------
 
 @needs_sparc
@@ -112,5 +147,5 @@ def test_the_report_carries_the_retractions_and_the_old_verdict():
 def test_module_registers_the_computed_equations():
     m = ObliqueGearModule()
     names = {e.name for e in m.formulary()}
-    assert m.version == '0.2' and m.confidence_floor == 'OPEN' and len(names) == 13
-    assert {'crank_angle_sensitivity', 'engine_gauge_check', 'wankel_gear_kinematics', 'sparc_baryonic_fraction', 'sparc_ml_sweep'} <= names
+    assert m.version == '0.2' and m.confidence_floor == 'OPEN' and len(names) == 14
+    assert {'crank_angle_sensitivity', 'engine_gauge_check', 'wankel_gear_kinematics', 'sparc_baryonic_fraction', 'sparc_ml_sweep', 'wankel_swept_area'} <= names

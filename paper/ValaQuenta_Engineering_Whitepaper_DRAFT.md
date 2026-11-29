@@ -1651,7 +1651,7 @@ A chain of claims over many kinds of mathematics (functional equations, scale sy
 
 ## 18. Engine 15 · `oblique_gear` — one angle against another, with a real-world gauge `OPEN:CALCULATED` · retractions recorded (ACA-009)
 
-Module [`modules/oblique_gear/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/oblique_gear/) (0.2): `maths.py`, `tools.py` (13 equations), tests `tests/test_oblique_gear.py` (18; the engine had none), notebook `notebooks/engines/31_oblique_gear.ipynb` (new, executed), ledger `CLEAN_HOUSE_LEDGER.md`, record `ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md` (ACA-009). The engine compares two angles: a design angle set by the typed constant d* (θ_crank = arctan d*, 13.820°) and the tangent of the galaxy rotation curve (2/π) arctan(r/r_t) at r = r_t (arctan(1/π), 17.657°).
+Module [`modules/oblique_gear/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/oblique_gear/) (0.2): `maths.py`, `tools.py` (14 equations), tests `tests/test_oblique_gear.py` (23; the engine had none), notebook `notebooks/engines/31_oblique_gear.ipynb` (new, executed), ledger `CLEAN_HOUSE_LEDGER.md`, record `ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md` (ACA-009). The engine compares two angles: a design angle set by the typed constant d* (θ_crank = arctan d*, 13.820°) and the tangent of the galaxy rotation curve (2/π) arctan(r/r_t) at r = r_t (arctan(1/π), 17.657°).
 
 ### 18.1 What it computes
 
@@ -1695,7 +1695,11 @@ The point of the ring gear that touches the pinion is at rest (speed 1.6e-10) fo
 
 The galaxy side was labelled "ESTABLISHED, confirmed against SPARC: mean 0.249 against the prediction 0.246, p = 0.794, 175 galaxies". The number reproduces from the SPARC tables (N = 97, mean 0.24900, p = 0.794) and is the baryonic velocity fraction, not the transition radius. It follows the assumed stellar mass-to-light ratio almost linearly and equals 0.246 at M/L = 0.4905, its 95% interval [0.226, 0.272] also holds 1/4 and 1/φ³, the Q = 2 galaxies give 0.299, and the script records that the form of the prediction was changed after the data. The more careful tests of 2026-11-14 give median r_t/R200 = 0.028, outside the target. The arctan profile itself fits SPARC well (BIC against NFW in 153 of 175). Each retracted status is kept with a `retracted` key and a specimen test (the SPARC tests skip when the public tables are not on the machine).
 
-### 18.3 Shape of the exploration
+### 18.3 Pictures
+
+`gallery/oblique_gear/` (index and five pages, raw Canvas 2D, no libraries; `serve_gallery.sh`, port 8802; the self-check compares 20 values with the Python engine on load): a Wankel rotor with its 3:2 gear and three chambers (shaft speed in rpm with a slow-motion divisor, and a gear-ratio slider that makes the contact point slip); the waveform a fixed sensor would see on an oscilloscope, with the chamber volume computed from the geometry and the pressure a labelled ideal-cycle model (a four-stroke cycle in each chamber, one pulse per shaft revolution; speed, timebase and sensor controls); the two angles on a gauge; the SPARC fraction against the assumed mass-to-light ratio; and a helical gear with a probe trace and a tolerance. No oscilloscope capture of a real engine is shown, and the pressure is not a measurement.
+
+### 18.4 Shape of the exploration
 
 Geometry and measurement: an angle set by a constant against an angle measured from a curve, and the discipline of a tolerance. Both kinds of number depend on a typed input (d*, and the assumed stellar M/L), and the sensitivity to that input is the computed quantity.
 

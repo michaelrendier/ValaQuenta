@@ -72,6 +72,7 @@ The statements of the Riemann hypothesis and of any Clay problem are not decided
 
 from __future__ import annotations
 
+import functools
 import math
 import os
 from typing import Any, Dict, Optional
@@ -421,3 +422,149 @@ def sparc_ml_sweep(ml_values=(0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.0)) -> Dict[s
     slope = (rows[-1]['mean'] - rows[0]['mean']) / (rows[-1]['ml'] - rows[0]['ml'])
     return {'rows': rows, 'ml_at_d_star': 0.5 * (lo + hi), 'slope_mean_per_ml': slope,
             'note': 'The mean fraction follows the assumed stellar M/L; it equals 0.246 at M/L = 0.4905, so the "agreement" is a choice of M/L (T1).'}
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# The Wankel waveform (Clean House 2026-11-29): chamber volume from the geometry; pressure from an assumed ideal cycle
+# ══════════════════════════════════════════════════════════════════════════════
+# Geometry (computed): a three-apex rotor of apex radius R turns θ = φ/3 about its centre while the centre orbits the shaft axis at radius E (E = R/K).
+# The apexes trace the two-lobe epitrochoid housing; the three chambers are the regions between the housing and the rotor flanks. Here the flank is
+# the straight chord between two apexes (a "flat-flank" rotor: a real rotor has a recess, which sets the compression ratio; that is an INPUT below).
+# Pressure (a MODEL): an ideal cycle with an assumed compression ratio, polytropic exponent and constant-volume pressure rise. It is not a measurement.
+
+WANKEL_K = 7.0                                  # R/E: an illustrative input, not a measurement of any engine
+
+
+def wankel_apex(phi: float, R: float = 1.0, e: float = 1.0 / WANKEL_K, k: int = 0):
+    """
+    Position of apex ``k`` of the rotor at eccentric-shaft angle ``phi``: E(cos φ, sin φ) + R(cos(φ/3 + 2πk/3), sin(φ/3 + 2πk/3)).
+
+    :param phi: shaft angle in radians
+    :param R: rotor centre-to-apex distance
+    :param e: eccentricity E
+    :param k: apex index 0, 1, 2
+    :returns: (x, y)
+    """
+    th = phi / 3.0 + 2.0 * math.pi * k / 3.0
+    return (e * math.cos(phi) + R * math.cos(th), e * math.sin(phi) + R * math.sin(th))
+
+
+def wankel_chamber_area(phi: float, R: float = 1.0, e: float = 1.0 / WANKEL_K, k: int = 0, n: int = 480) -> float:
+    """
+    Area of chamber ``k`` (per unit rotor width): the region between the housing arc from apex k to apex k+1 and the chord joining them. The housing arc
+    is the path of apex 0 over the shaft angles φ + 2πk … φ + 2π(k+1) (all three apexes trace the same curve, 2π apart).
+
+    :param phi: shaft angle in radians
+    :param R: rotor centre-to-apex distance
+    :param e: eccentricity E
+    :param k: chamber index 0, 1, 2
+    :param n: number of segments of the arc
+    :returns: the area (shoelace formula)
+    """
+    a, b = phi + 2.0 * math.pi * k, phi + 2.0 * math.pi * (k + 1)
+    pts = [wankel_apex(a + (b - a) * i / n, R, e, 0) for i in range(n + 1)]
+    s = 0.0
+    for i in range(n + 1):
+        x0, y0 = pts[i]
+        x1, y1 = pts[(i + 1) % (n + 1)]
+        s += x0 * y1 - x1 * y0
+    return abs(0.5 * s)
+
+
+def wankel_swept_area(R: float = 1.0, e: float = 1.0 / WANKEL_K, samples: int = 1081) -> Dict[str, Any]:
+    """
+    The area of one chamber over a full cycle (6π of shaft angle): its minimum and maximum, the swept area (their difference) against 3√3·R·E, the
+    standard single-chamber displacement per unit width (recalled from the Wankel literature, not read from a source here; the agreement is the check),
+    the sum of the three chambers (constant) and the shaft angles of the extrema.
+
+    :param R: rotor centre-to-apex distance
+    :param e: eccentricity E
+    :param samples: number of shaft angles over the cycle
+    :returns: ``area_min``, ``area_max``, ``swept``, ``closed_form``, ``relative_difference``, ``sum_of_three_spread`` and the extrema in degrees
+    """
+    phis = [6.0 * math.pi * i / (samples - 1) for i in range(samples)]
+    A = [wankel_chamber_area(p, R, e) for p in phis]
+    swept = max(A) - min(A)
+    closed = 3.0 * math.sqrt(3.0) * R * e
+    sums = [wankel_chamber_area(p, R, e, 0) + wankel_chamber_area(p, R, e, 1) + wankel_chamber_area(p, R, e, 2) for p in phis[::36]]
+    ext = []
+    for i in range(1, samples - 1):
+        if (A[i] - A[i - 1]) * (A[i + 1] - A[i]) < 0:
+            ext.append((math.degrees(phis[i]), 'min' if A[i] < A[i - 1] else 'max'))
+    return {'area_min': min(A), 'area_max': max(A), 'swept': swept, 'closed_form': closed, 'relative_difference': abs(swept - closed) / closed,
+            'sum_of_three_spread': max(sums) - min(sums), 'extrema_deg': ext, 'K': R / e}
+
+
+@functools.lru_cache(maxsize=16)
+def _wankel_cycle(R: float, e: float, samples: int = 2161):
+    """Stroke boundaries of one chamber: shaft phases (radians, from the first area minimum) of BDC1, TDC2, BDC2 and the cycle start phase."""
+    phis = [6.0 * math.pi * i / (samples - 1) for i in range(samples)]
+    A = [wankel_chamber_area(p, R, e) for p in phis]
+    ext = [(phis[i], 'min' if A[i] < A[i - 1] else 'max') for i in range(1, samples - 1) if (A[i] - A[i - 1]) * (A[i + 1] - A[i]) < 0]
+    # rotate so that the cycle starts at a minimum followed by max, min, max
+    i0 = next(i for i, x in enumerate(ext) if x[1] == 'min')
+    seq = ext[i0:] + [(x[0] + 6.0 * math.pi, x[1]) for x in ext[:i0]]
+    return seq[0][0], seq[1][0], seq[2][0], seq[3][0], min(A), max(A)
+
+
+def wankel_chamber_volume(u: float, cr: float = 9.0, R: float = 1.0, e: float = 1.0 / WANKEL_K) -> float:
+    """
+    Chamber volume at cycle phase ``u`` (radians of shaft angle from the start of the intake stroke), in units of the swept volume: 1/(cr − 1) +
+    (A − A_min)/(A_max − A_min). The shape is the computed geometry; the clearance volume 1/(cr − 1) is set by the INPUT compression ratio ``cr``.
+
+    :param u: phase in radians, 0 to 6π
+    :param cr: compression ratio (V_max/V_min); an assumption
+    :param R: rotor centre-to-apex distance
+    :param e: eccentricity E
+    :returns: V in units of the swept volume
+    """
+    p0, _, _, _, amin, amax = _wankel_cycle(R, e)
+    return 1.0 / (cr - 1.0) + (wankel_chamber_area(p0 + u, R, e) - amin) / (amax - amin)
+
+
+def wankel_pressure_model(u: float, cr: float = 9.0, n: float = 1.3, rise: float = 3.5, p_in: float = 1.0, R: float = 1.0, e: float = 1.0 / WANKEL_K) -> float:
+    """
+    Pressure of one chamber at cycle phase ``u`` for an ideal cycle (a MODEL with assumed inputs, not a measurement): intake at p_in; polytropic
+    compression p_in (V_bdc/V)^n; an instantaneous pressure rise by the factor ``rise`` at top dead centre (heat release); polytropic expansion;
+    blow-down to p_in at the end of expansion; exhaust at p_in.
+
+    :param u: phase in radians, 0 to 6π (the intake stroke starts at 0)
+    :param cr: compression ratio
+    :param n: polytropic exponent
+    :param rise: ratio of pressure after to before the heat release
+    :param p_in: intake and exhaust pressure
+    :param R: rotor centre-to-apex distance
+    :param e: eccentricity E
+    :returns: the pressure in units of p_in (times p_in)
+    """
+    p0, b1, t2, b2, _, _ = _wankel_cycle(R, e)
+    u1, u2, u3 = b1 - p0, t2 - p0, b2 - p0
+    u = u % (6.0 * math.pi)
+    v = wankel_chamber_volume(u, cr, R, e)
+    if u < u1:
+        return p_in                                                    # intake
+    vb, vt = wankel_chamber_volume(u1, cr, R, e), wankel_chamber_volume(u2, cr, R, e)
+    if u < u2:
+        return p_in * (vb / v) ** n                                    # compression
+    if u < u3:
+        return p_in * (vb / vt) ** n * rise * (vt / v) ** n            # expansion, after the rise at TDC
+    return p_in                                                        # exhaust
+
+
+def wankel_port_trace(phi: float, psi_port: float, cr: float = 9.0, n: float = 1.3, rise: float = 3.5, R: float = 1.0, e: float = 1.0 / WANKEL_K) -> float:
+    """
+    What a pressure sensor fixed in the housing sees: the three chambers tile the housing, so one chamber is under the port at any time, and its phase
+    is P = ψ_port − ((ψ_port − φ) mod 2π). The signal has period 2π of shaft angle (one pulse per shaft revolution), and switches chamber each time an
+    apex passes the port.
+
+    :param phi: shaft angle in radians
+    :param psi_port: the cycle phase (radians of shaft angle from the start of the intake stroke) at which a chamber leaves the port; the sensor sees the phases (ψ − 2π, ψ] of each chamber
+    :param cr: compression ratio
+    :param n: polytropic exponent
+    :param rise: pressure rise at top dead centre
+    :param R: rotor centre-to-apex distance
+    :param e: eccentricity E
+    :returns: the pressure under the port, in units of the intake pressure
+    """
+    P = psi_port - ((psi_port - phi) % (2.0 * math.pi))
+    return wankel_pressure_model(P, cr, n, rise, 1.0, R, e)

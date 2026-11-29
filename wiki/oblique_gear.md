@@ -2,7 +2,7 @@
 
 **Module:** `modules/oblique_gear/` (`maths.py`, `tools.py`)
 **Class:** `ObliqueGearModule`
-**Version:** 0.2 · **Status:** `OPEN:CALCULATED` · **Tests:** `tests/test_oblique_gear.py` (18) · **Notebook:** [engines/31_oblique_gear.ipynb](../notebooks/engines/31_oblique_gear.ipynb)
+**Version:** 0.2 · **Status:** `OPEN:CALCULATED` · **Tests:** `tests/test_oblique_gear.py` (23) · **Notebook:** [engines/31_oblique_gear.ipynb](../notebooks/engines/31_oblique_gear.ipynb)
 **Claim tested:** the black-hole crank angle θ_crank = arctan(d*) is the same fact as the tangent angle of the galaxy Stokes-drift rotation curve at its transition radius r_t.
 
 > **Clean House 2026-11-29 (ACA-009): read this first.** The check itself computes and holds: the two angles are 13.820° and 17.657°, a **data point** 3.836° apart (this page used to word it "refuted"; the old verdict is kept in the result as `verdict_before_2026_11_29`). What was retracted is the **premise on the galaxy side**: "ESTABLISHED, confirmed against SPARC, mean 0.249 against the prediction 0.246, p = 0.794, 175 galaxies". The number reproduces and is a different quantity (below); it follows the assumed stellar mass-to-light ratio; and the prediction's form was changed after the data. The black-hole side θ_crank = arctan(d*) is arithmetic on the typed d*; "the Witches Hat half-angle" is the author's CLAIM. Original wording: `ContextPlease/INFRACTIONS.md`. The engine does not decide any Clay problem.
@@ -60,6 +60,14 @@ The check of this engine has the shape of an inspection: a **design** angle (θ_
 Used on the engine: design 13.820°, measured 17.657°, tolerance 0.027° (what the rounding of d* alone allows): deviation 142 times the tolerance, **reject**. And the near match of the matching radius to cbrt 2 is a measurement inside its own noise: it could not distinguish the candidate from its neighbours. The searches behind this section returned nothing citable on how worn or out-of-tolerance gears are repaired or replaced, so this page says nothing about repair; that is an open gap, not an omission of a finding.
 
 Sources (search summaries of these pages; the pages themselves were not downloaded): [Wankel engine, Wikipedia](https://en.wikipedia.org/wiki/Wankel_engine); the gear radii 3E and 2E in the patent [Inverted Wankel, US 7,281,513](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7281513); [Wolfram Demonstrations, Wankel epitrochoidal envelopes](https://demonstrations.wolfram.com/WankelRotaryEngineEpitrochoidalEnvelopes/); helix and lead inspection and ISO 1328: [Gear Technology](https://geartechnology.com/articles/topic/280) and [AGMA, ANSI/AGMA/ISO 1328](https://ik.imagekit.io/agmamedia/gt/issues/0916x/standard.pdf).
+
+## Gallery
+
+`gallery/oblique_gear/` (index and five pages, raw Canvas 2D, no libraries, no network; `serve_gallery.sh`, port 8802; a 20-value self-check compares the JavaScript with `og_data.js`, baked by `build_data.py` from this engine and the public SPARC tables): `canvas2d_wankel_rotor.html` (the rotor, the 3:2 gear, three chambers; speed control in rpm with a slow-motion divisor; a gear-ratio slider that makes the contact point slip), `canvas2d_wankel_scope.html` (an oscilloscope view: what a pressure sensor fixed in the housing sees, one pulse per shaft revolution; chamber volume computed, pressure a labelled model; rpm, playback speed, timebase, sensor position and model inputs), `canvas2d_two_angles_gauge.html` (the comparison as an inspection), `canvas2d_sparc_ml.html` (the fraction against the assumed M/L), `canvas2d_helix_lead.html` (a helix from lead, a probe trace, a tolerance; probe-speed control). URL options on the animated pages: `?play=0&rpm=&slow=&ratio=&phi=` (rotor), `?rpm=&ps=&cr=&play=0` (scope).
+
+### The Wankel waveform
+
+A fixed sensor in the housing sees one chamber at a time, because the three chambers tile the housing. Every chamber has the same cycle shifted by 360° of shaft angle, so the signal repeats every 360°: a **four-stroke cycle in each chamber (1080° of shaft angle, strokes of 270°), one pulse per shaft revolution** (the firing rate of a two-stroke). Computed here: the chamber volume (swept area 0.742303 against 3√3·R·E = 0.742307 for K = 7, the three chambers always sum to a constant, the extrema are 270° apart). **Not measured:** the pressure is an ideal cycle (polytropic compression and expansion with an assumed compression ratio, exponent and instantaneous rise at top dead centre); a real trace has heat release over a crank-angle interval, apex-seal leakage, port flow and a transducer response. No oscilloscope capture of a Wankel is shown.
 
 ## What survives
 
