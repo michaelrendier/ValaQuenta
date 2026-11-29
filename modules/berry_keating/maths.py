@@ -25,7 +25,22 @@ T coordinate map::
 
   T: x → x·e^{i·d*·ln(x)}   (scaffolded — formal definition open)
 
-Version: 0.111
+Version: 0.2 (Clean House pass 2026-11-29; the lines marked RETRACTED below are kept as written)
+
+Clean House 2026-11-29, what was found (ACA-007; family of ACA-001 and ACA-006)::
+
+  RETRACTED  "RESOLVED — T_transform = Eichler-Shimura = Wiles 1995 (CLOSED Second Age)":
+             no code in this engine relates T to Eichler-Shimura or Wiles; the status was written above the evidence (T9).
+  RETRACTED  "H_NN ... Eigenvalues: E_n = hbar_NN (n + 1/2) (harmonic oscillator spectrum)": the dilation generator has a
+             continuous spectrum; see dilation_spectrum() (computed: the spacing is 2π/L and goes to 0 as the box grows).
+  RETRACTED  "d* = 0.24600 (from xp Hamiltonian literature)" and the gap 0.000707 as "OPEN, no closed form known":
+             the gap is the rounding of 0.246 (ACA-001); nothing in this module derives 0.246 from xp.
+  COMPUTED   xp_cutoff_count() and count_comparison(): the phase-space area under xp < E with cutoffs, divided by 2πħ,
+             against the Riemann-von Mangoldt smooth count (from θ(T), mpmath) and against the zeros in the bundled data.
+             The difference of the first two tends to 1/8 (measured, not assumed).
+
+The statement of the Riemann hypothesis is not decided by this engine. It is a computer-science engine; its functions
+compute the quantities named, and the 3,066 zeros it reads are a data file (pi_derivations/data/zeros_1_to_3600.csv).
 """
 
 import math
@@ -48,6 +63,9 @@ PI           = math.pi
 
 def d_star_gap_report() -> Dict[str, Any]:
     r"""
+    RETRACTED 2026-11-29 (ACA-001 family): the "gap" is |Ω − 0.246·ln 10|, the rounding of d*; it is not an open problem
+    of this engine. Kept as written below; its result dict carries ``retracted``.
+
     Complete d\* gap workbench.
 
     TWO d\* VALUES — do not conflate::
@@ -68,6 +86,7 @@ def d_star_gap_report() -> Dict[str, Any]:
         'gap'              : GAP,
         'gap_taut'         : 0.0,
         'status'           : 'OPEN — algebraic derivation needed',
+        'retracted'        : 'ACA-001 family: the gap is the rounding of d*_spec = 0.246 (the Higgs VEV in TeV), see ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md',
         'candidate_1_W'    : 1.0 / lambert_W_approx(math.e**3),  # rejected: off by ~643
         'candidate_1_phi'  : 1.0 / (PHI * LN10),
         'candidate_notes'  : '1/W(e^3) rejected. 1/(phi*ln10) = 0.2418 — close but gap remains.',
@@ -95,6 +114,9 @@ def two_loop_mass_gap_candidate(alpha_floor: float = 1.0 / 137.035999,
                                 omega: float = A_PI,
                                 p: float = 4.0 / 3.0) -> Dict[str, Any]:
     """
+    RETRACTED 2026-11-29 (ACA-001 family): aimed at the 0.000707 "gap", which is a rounding; the cited source (a Gemini
+    synthesis, "Addendum IV §VI") was not read. Kept as written below.
+
     Lambert W two-loop beta function path for mass gap m.
 
     From SF-QFT (Scale Factorized QFT), the two-loop running coupling in
@@ -176,6 +198,9 @@ def two_loop_mass_gap_candidate(alpha_floor: float = 1.0 / 137.035999,
 def lambert_tsallis_Wq_candidate(q: float = 1.1,
                                  z: float = None) -> Dict[str, Any]:
     """
+    RETRACTED 2026-11-29 (ACA-001 family): aimed at the 0.000707 "gap", which is a rounding; the first-order correction is
+    a placeholder, not a derivation. Kept as written below.
+
     Lambert-Tsallis W_q function candidate for the 0.00070 gap.
 
     The W_q function is the solution to  W_q(z) ⊗_q exp_q(W_q(z)) = z,
@@ -230,6 +255,9 @@ def lambert_tsallis_Wq_candidate(q: float = 1.1,
 
 def gap_candidates(d_star: float = D_STAR_SPEC) -> List[Dict[str, Any]]:
     r"""
+    RETRACTED 2026-11-29 (T6, no look-elsewhere count): eleven elementary expressions tried against a target that is itself
+    a rounding; "better" only says an expression is nearer to it. Kept as written below.
+
     Generate candidate expressions for d\* from elementary constants.
     Each candidate is evaluated and gap from Ω computed.
 
@@ -275,6 +303,10 @@ def gap_candidates(d_star: float = D_STAR_SPEC) -> List[Dict[str, Any]]:
 
 def h_nn_eigenvalues(hbar_nn: float, n_max: int = 10) -> Dict[str, Any]:
     """
+    RETRACTED 2026-11-29 (ACA-007): the spectrum below is a harmonic-oscillator ladder. The symmetric xp operator is the
+    dilation generator, whose spectrum on the line is continuous (eigenfunctions x^(−1/2 + iE/ħ)); use dilation_spectrum().
+    The returned mean spacing is ħ by construction and is unrelated to the spacing of the zeros (see count_comparison()).
+
     H_NN = -i·ħ_NN·(x·∂_x + ∂_x·x)/2   symmetric xp operator.
 
     Eigenvalues (harmonic oscillator approximation)::
@@ -300,6 +332,7 @@ def h_nn_eigenvalues(hbar_nn: float, n_max: int = 10) -> Dict[str, Any]:
         'mean_spacing': mean_spacing,
         'n_max'      : n_max,
         'note'       : 'Harmonic oscillator approx — full xp spectrum is open',
+        'retracted'  : 'ACA-007: the xp (dilation) operator has a continuous spectrum; this ladder is not its spectrum. See dilation_spectrum().',
         'latex'      : r'H_{NN}=-i\hbar_{NN}\frac{x\partial_x+\partial_x x}{2},\quad E_n=\hbar_{NN}(n+\tfrac{1}{2})',
     }
 
@@ -310,6 +343,9 @@ def xp_spectrum_discrete(hbar_nn: float, x_min: float = 0.1,
     Discrete evaluation of xp = x·p potential landscape.
 
     H_xp(x) = x · p(x)  where p(x) = -i·ħ_NN·∂/∂x
+    RETRACTED 2026-11-29 (ACA-007): the energy surface xp = E is a hyperbola (unbounded), not a torus; E = d*·ħ_NN is
+    an input, not a result. Kept as written below.
+
     In classical (semiclassical) form: H_cl = x·p  → torus in phase space.
 
     Energy surface E(x,p) = x·p at fixed E defines hyperbola x·p = E.
@@ -335,6 +371,7 @@ def xp_spectrum_discrete(hbar_nn: float, x_min: float = 0.1,
         'd_star'    : D_STAR_SPEC,
         'density'   : density,
         'note'      : 'Classical xp torus — hyperbola x*p = E at d*',
+        'retracted' : 'ACA-007: a hyperbola, not a torus; E is the input d*·ħ_NN',
         'latex'     : r'H_{xp}=xp,\quad x\cdot p = d^*\cdot\hbar_{NN}',
     }
 
@@ -378,6 +415,7 @@ def T_map_scaffold(x: float, d_star: float = D_STAR_SPEC) -> Dict[str, Any]:
         'T_mod'   : T_mod,
         'T_arg'   : math.atan2(T_im, T_re),
         'note'    : 'Scaffold only — xp T coordinate open; T_transform (interior/exterior) = Eichler-Shimura = Wiles 1995 (RESOLVED)',
+        'retracted': 'ACA-006/007: no code here relates T to Eichler-Shimura or Wiles; the RESOLVED label was above the evidence',
         'latex'   : r'T:x\mapsto x\,e^{i\,d^*\ln x}',
     }
 
@@ -403,3 +441,99 @@ def T_map_trajectory(x_min: float = 0.1, x_max: float = 10.0,
         'n_pts'     : n_pts,
         'd_star'    : d_star,
     }
+
+# ── Clean House 2026-11-29: computed replacements (results treatment) ─────────────────────────────
+
+def dilation_spectrum(box_length: float, n: int = 400, hbar: float = 1.0) -> Dict[str, Any]:
+    """
+    Spectrum of the symmetric xp operator on a periodic box in u = ln x.
+
+    With ψ(x) = x^(−1/2) φ(u) the operator −iħ(x∂ₓ + ½) becomes −iħ ∂_u. On a periodic grid of length L in u it is
+    diagonal in Fourier space, E_k = 2πħ k / L, so the spacing is 2πħ/L: it falls to 0 as L grows (a continuous spectrum
+    in the limit) and carries no fixed ladder ħ(n + ½). The eigenvalues are computed from the discrete Fourier frequencies,
+    not from the formula.
+
+    :param box_length: L, the length of the periodic box in u = ln x
+    :param n: grid points
+    :param hbar: ħ
+    :returns: dict with the sorted eigenvalues, their mean spacing and the comparison with 2πħ/L
+    :rtype: dict
+    """
+    import numpy as np
+    ev = np.sort(np.fft.fftfreq(n, d=box_length / n) * 2.0 * PI * hbar)
+    spacing = float(np.mean(np.diff(ev)))
+    return {'box_length': box_length, 'n': n, 'hbar': hbar, 'eigenvalues': ev.tolist(), 'mean_spacing': spacing,
+            'two_pi_hbar_over_L': 2.0 * PI * hbar / box_length,
+            'status': 'ESTABLISHED:CALCULATED', 'note': 'spacing 2πħ/L → 0 as L → ∞: no discrete ladder ħ(n + 1/2)'}
+
+
+def xp_cutoff_area(E: float, lx: float = 1.0, lp: float = 2.0 * PI, n: int = 200000) -> float:
+    """
+    Area of the phase-space region x > lx, p > lp, xp < E, by midpoint integration of ∫ (E/x − lp) dx from lx to E/lp.
+
+    :param E: energy
+    :param lx: cutoff in x
+    :param lp: cutoff in p
+    :param n: integration cells
+    :returns: the area (zero when E ≤ lx·lp)
+    :rtype: float
+    """
+    top = E / lp
+    if top <= lx:
+        return 0.0
+    h = (top - lx) / n
+    return sum((E / (lx + (i + 0.5) * h) - lp) * h for i in range(n))
+
+
+def xp_cutoff_count(E: float, hbar: float = 1.0) -> float:
+    """
+    Number of states below E in the cutoff phase space with lx·lp = 2πħ: area / (2πħ), closed form
+    (E/2πħ)(ln(E/2πħ) − 1) + 1 (the closed form of xp_cutoff_area, compared with it in the tests).
+
+    :param E: energy
+    :param hbar: ħ
+    :returns: the count
+    :rtype: float
+    """
+    a = E / (2.0 * PI * hbar)
+    return a * (math.log(a) - 1.0) + 1.0
+
+
+def riemann_von_mangoldt_smooth(T: float) -> float:
+    """
+    Smooth part of the count of zeros up to height T: θ(T)/π + 1, with θ the Riemann–Siegel theta function (mpmath).
+    Defined from θ, not from an asymptotic series.
+
+    :param T: height on the critical line
+    :returns: θ(T)/π + 1
+    :rtype: float
+    """
+    import mpmath as mp
+    return float(mp.siegeltheta(T) / mp.pi + 1)
+
+
+def count_comparison(energies=(50.0, 200.0, 1000.0, 3000.0)) -> Dict[str, Any]:
+    """
+    The cutoff count, the smooth Riemann–von Mangoldt count and the number of bundled zeros at each energy.
+
+    For each E: ``cutoff`` (xp_cutoff_count), ``smooth`` (θ(E)/π + 1), ``zeros`` (the number of zeros ≤ E in the bundled
+    data file, 3,066 of them up to height 3600), ``cutoff_minus_smooth`` and ``zeros_minus_smooth``. The difference of the
+    first two is a measured data point (it approaches 1/8 from below as E grows); the zero count minus the smooth count
+    fluctuates (it is an integer staircase), and its mean over the energies is reported, not fitted.
+
+    :param energies: energies at which to compare (must be below the highest bundled zero, 3600)
+    :returns: dict with one row per energy and the mean of the two differences
+    :rtype: dict
+    """
+    from ..pi_derivations.maths import _zero_heights
+    zs = _zero_heights(3066)
+    rows = []
+    for E in energies:
+        c, sm = xp_cutoff_count(E), riemann_von_mangoldt_smooth(E)
+        nz = sum(1 for g in zs if g <= E)
+        rows.append({'E': E, 'cutoff': c, 'smooth': sm, 'zeros': nz, 'cutoff_minus_smooth': c - sm, 'zeros_minus_smooth': nz - sm})
+    return {'rows': rows, 'n_zeros_file': len(zs), 'highest_zero': max(zs),
+            'mean_cutoff_minus_smooth': sum(r['cutoff_minus_smooth'] for r in rows) / len(rows),
+            'mean_zeros_minus_smooth': sum(r['zeros_minus_smooth'] for r in rows) / len(rows),
+            'status': 'ESTABLISHED:CALCULATED',
+            'note': 'a count law (an area over 2πħ), not a derivation of the zeros: no operator with these zeros as its spectrum is constructed here'}

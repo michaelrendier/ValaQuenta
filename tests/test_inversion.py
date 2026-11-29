@@ -105,3 +105,12 @@ def test_engine_is_registered_and_floor_is_theoretical():
     assert m.confidence_floor == "THEORETICAL" and m.version == "0.2"
     names = {e.name for e in m.formulary()}
     assert {"inversion_map", "derive_horizon_rotation", "involution_check", "gradient_flow", "phi_crossing_step", "d_star_gap", "four_horizons"} <= names
+
+
+def test_critical_line_reflection_is_the_pure_inversion_not_J_N():
+    r = M.critical_line_reflection()
+    assert r['reflection_vs_inversion_residual'] < 1e-12                      # two independent routes agree
+    assert r['line_points_distance_from_unit_circle'] < 1e-12                 # Re s = 1/2 maps to |z| = 1
+    assert r['off_line_min_distance_from_unit_circle'] > 0                    # every point off the line is strictly off the circle (the distance shrinks like 1/|t| as |t| grows: 8.4e-5 at |t| = 77)
+    assert r['J_N_min_displacement_on_the_line_images'] > 1.4                 # the quarter turn moves every one of them (≈ √2)
+    assert 'Riemann hypothesis' in r['note']

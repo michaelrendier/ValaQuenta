@@ -35,7 +35,7 @@
 : imports every ValaQuenta module and GenerationalLineage toolset; failures are returned, not repaired.
 
 `verify()`
-: all viewports close (Berry–Keating raw is a recorded failure), FROM ok, Wick closes, sign carriers = e₈…e₁₅.
+: all viewports close (Berry–Keating raw is a data point: a hyperbola, residual 6.39), FROM ok, Wick closes BY CONSTRUCTION (|eⁱˢ| = 1 is supplied by the substitution; the real Berry–Keating route is `berry_keating.count_comparison`), sign carriers = e₈…e₁₅.
 
 `v_waveform`, `v_hamiltonian`, `v_lagrangian`, `v_berry_keating`, `v_cardioid`, `v_epicycles`, `v_smith`, `v_apollonian`, `v_inversion`, `v_hopf`, `v_roots_of_unity`, `v_sedenion`, `v_add_scale_sign`, `v_prime_wheels`, `v_ring`, `v_bao_ring`, `v_polygon`, `v_retraction`, `v_winding`
 : each returns {"to": {ok, residual, transform, …}, "from": {ok, residual, fibre, …}}.

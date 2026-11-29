@@ -11,8 +11,10 @@ Equations::
   4. xp_spectrum          classical xp torus
   5. T_map                T coordinate scaffold at single x
   6. T_map_trajectory     T map curve for viewer
+  7. dilation_spectrum    xp on a periodic log-box (computed, 2026-11-29)
+  8. count_comparison     cutoff count vs smooth count vs the bundled zeros (computed)
 
-Version: 0.111
+Version: 0.2
 """
 
 import math
@@ -24,6 +26,7 @@ from .maths import (
     d_star_gap_report, gap_candidates,
     h_nn_eigenvalues, xp_spectrum_discrete,
     T_map_scaffold, T_map_trajectory,
+    dilation_spectrum, count_comparison,
 )
 
 
@@ -43,7 +46,7 @@ class BerryKeatingModule(EquationModule):
     def display_name(self): return 'H_NN  Berry-Keating Operator'
 
     @property
-    def version(self): return '0.111'
+    def version(self): return '0.2'
 
     @property
     def description(self):
@@ -104,6 +107,30 @@ class BerryKeatingModule(EquationModule):
                 compute=lambda hbar_nn=0.1: xp_spectrum_discrete(hbar_nn),
                 display_options=['text', 'complex_plane', '3d_cartesian'],
                 process='Classical xp torus x·p = d*·ħ_NN',
+            ),
+            Equation(
+                name='dilation_spectrum',
+                display='xp (dilation) spectrum on a periodic log-box  [computed: spacing 2πħ/L]',
+                latex=r'E_k=2\pi\hbar k/L',
+                radian_form='eigenvalues from the discrete Fourier frequencies of -i hbar d/du on a periodic box of length L',
+                confidence='ESTABLISHED',
+                code_verified=True,
+                params=['box_length'],
+                compute=lambda box_length=20.0: dilation_spectrum(box_length),
+                display_options=['text'],
+                process='Spectrum of the symmetric xp operator on a periodic box in ln x: continuous in the limit, no ladder.',
+            ),
+            Equation(
+                name='count_comparison',
+                display='cutoff phase-space count vs Riemann-von Mangoldt smooth count vs the bundled zeros',
+                latex=r'N_{cut}(E)=\tfrac{E}{2\pi}\left(\ln\tfrac{E}{2\pi}-1\right)+1',
+                radian_form='area(x>lx, p>lp, xp<E)/(2 pi hbar) against theta(E)/pi + 1 and the number of zeros below E',
+                confidence='ESTABLISHED',
+                code_verified=True,
+                params=[],
+                compute=count_comparison,
+                display_options=['text'],
+                process='Count law: area over 2πħ against the smooth zero count and the zeros in the data file.',
             ),
             Equation(
                 name='T_map',

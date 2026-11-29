@@ -132,7 +132,7 @@ def v_berry_keating() -> Dict[str, Any]:
     s = _u(720); xi = np.exp(1j * s); pi_ = 1.0 / xi                    # x(it) = x0 e^{it}, p = E/x
     wick = float(np.max(np.abs(np.abs(xi) - 1))); E = float(np.max(np.abs(xi * pi_ - 1)))
     return {"to": {"ok": False, "residual": raw, "ok_transformed": wick < 1e-12, "residual_transformed": wick, "E_drift_transformed": E,
-                   "transform": "NOT a circle as given (xp = E is a hyperbola, residual shown). Wick rotation t → it turns x(t) = x₀eᵗ into x₀eⁱᵗ: a circle in the complex x-plane"},
+                   "transform": "NOT a circle as given (xp = E is a hyperbola: the residual is a data point that says where the wall is). Wick rotation t → it turns x(t) = x₀eᵗ into x₀eⁱᵗ, a circle in the complex x-plane BY CONSTRUCTION (|eⁱˢ| = 1 is supplied by the substitution; it is not a result about Berry–Keating). The count-law route is berry_keating.count_comparison", "by_construction": True},
             "from": {"ok": None, "checked": False, "residual": None, "fibre": "STATED, not computed: needs the rotation t → it and the complexified phase space; the real hyperbola is the real slice"}}
 
 

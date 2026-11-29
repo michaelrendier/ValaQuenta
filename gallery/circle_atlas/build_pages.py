@@ -41,7 +41,7 @@ ABOUT = {
  "canvas2d_map.html": about_card(
     "The Circle Atlas as a table of roads. Every row is a viewport (a way the project's mathematics meets a circle). TO is the road into fixed-point space (a circle): the bar is how many digits the circle closes to. FROM is the road out: green if the exit was computed (a rank, a count, a homotopy), hatched if it is only stated. The dot marks a viewport with a negative control, a case that must fail.",
     "Press the tour button to walk through the viewports one at a time: the page reads out the transformation into the circle and the fibre of choices out of it. Filter by kind of π route.",
-    "That 24 of 25 viewports close on the circle to numerical zero (Berry–Keating xp does not, until it is Wick-rotated), that 23 of 25 exits are computed, and which two are still stated. FROM is a relation: its fibre (how many choices it needs) is measured where it can be.",
+    "That 24 of 25 viewports close on the circle to numerical zero (Berry–Keating xp does not; its Wick-rotated orbit closes by construction, since |eⁱˢ| = 1 is supplied by the substitution), that 23 of 25 exits are computed, and which two are still stated. FROM is a relation: its fibre (how many choices it needs) is measured where it can be.",
     "That a closed circle means anything physical: each viewport is a map into a circle, not evidence about the thing mapped. The two stated exits (berry_keating, photon_sphere) are not tested.",
     "25 viewports; 24 TO ok; 23 FROM computed, 2 stated. berry_keating raw TO residual 6.4; apollonian residual about 1e-10; inversion about 3e-15."),
  "canvas2d_grassmannian.html": about_card(

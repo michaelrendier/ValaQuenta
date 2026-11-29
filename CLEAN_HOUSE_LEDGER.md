@@ -65,3 +65,20 @@ The viewport rows below are generated from the engine (`python3 -c "…M.atlas()
 | the engine itself: tests | NO-MACHINERY → 14 tests added | `tests/test_inversion.py` | 2026-11-29 |
 
 | `gallery/inversion/` About-panel numbers (my first draft) | FAILS then HOLDS-WITH-CHANGE: the image radii for d = 2 and d = 1.05 and a Γ value were written before they were computed (wrong: 0.5…, 10.25 / 0.098, 0.0725); corrected to 1/|d² − 1| = 0.3333 and 9.7561 (curvature 3 and 0.1025) and Γ = 0.25 − 0.25j, found by computing them while checking the page | `gallery/inversion/build_pages.py`; self-check 29 of 29 | 2026-11-29 |
+
+## berry_keating (engine 13; 2026-11-29; ACA-007)
+| claim | outcome | evidence | date |
+|---|---|---|---|
+| `h_nn_eigenvalues`: E_n = ħ(n + ½) is the xp spectrum | FAILS (RETRACTED, kept, labelled): the dilation generator on a periodic ln x box has eigenvalues 2πħk/L, spacing 0.6283, 0.3142, 0.1571 at L = 10, 20, 40, and E = 0 belongs to it | `tests/test_berry_keating.py` (3 tests); `dilation_spectrum` | 2026-11-29 |
+| `xp_spectrum_discrete`: xp = E is a "torus" at E = d*·ħ | FAILS (RETRACTED): a hyperbola, E an input | specimen test | 2026-11-29 |
+| header and `T_map_scaffold`: "RESOLVED / CLOSED: T = Eichler–Shimura = Wiles 1995" | NO-MACHINERY (RETRACTED label; same family as ACA-006): no code relates T to either | specimen test | 2026-11-29 |
+| `d_star_gap_report`, `gap_candidates`, `two_loop_mass_gap_candidate`, `lambert_tsallis_Wq_candidate`: the 0.000707 "open gap" | FAILS (RETRACTED): the rounding of d* = 0.246 (ACA-001); eleven candidates with no look-elsewhere count (T6) | specimen test; `INFRACTIONS.md` | 2026-11-29 |
+| cutoff phase-space count vs the smooth zero count | HOLDS (computed; new): difference 0.12487, 0.12497, 0.124993, 0.124998 at E = 50, 200, 1000, 3000, tending to 1/8 from below; the cutoff product 2πħ is an INPUT (3 gives 117 at E = 1000) | `count_comparison`, 4 tests, notebook cell | 2026-11-29 |
+| zeros ≤ E from the bundled data | HOLDS: 10, 79, 649, 2469 at E = 50, 200, 1000, 3000 (3,066 zeros, highest 3598.95) | `count_comparison` | 2026-11-29 |
+| the reflection s → 1 − s̄ is the pure inversion z → 1/z̄ under the Cayley map; Re s = ½ ↔ |z| = 1; J_N moves every such point by √2 | HOLDS (computed by two routes, residual 1e-15; new, in `inversion`); places no zero | `inversion.critical_line_reflection`, 1 test | 2026-11-29 |
+| my own threshold in that test (off-line points at distance > 1e-3 from the circle) | FAILS then HOLDS-WITH-CHANGE: the distance shrinks like 1/|t| (8.4e-5 at |t| = 77); test now asserts strictly positive | `tests/test_inversion.py` | 2026-11-29 |
+| atlas `berry_keating` Wick circle | HOLDS-WITH-CHANGE: closes to 2e-16 BY CONSTRUCTION (|eⁱˢ| = 1 supplied by the substitution); raw hyperbola residual 6.39 kept as a data point; `by_construction` key added; wiki and gallery wording corrected | `circle_atlas` tests (35) | 2026-11-29 |
+| wiki "d* = 0.24600 quoted from the BK spectral computation" | FAILS (RETRACTED): not computed by this engine (ACA-001) | `INFRACTIONS.md` | 2026-11-29 |
+| the author's "clock built in" / cymatic nodal line text | NO-MACHINERY: labelled CLAIM in the wiki, kept as written | wiki | 2026-11-29 |
+| notebook `07_berry_keating.ipynb` | HOLDS-WITH-CHANGE: re-executed clean; old headings carry retraction notes; three computed cells added | notebook | 2026-11-29 |
+| tier6_physics / tier7_cosmos repeat "harmonic oscillator" phrases | NOT YET CHECKED: their own passes | `PROPAGATION_LEDGER.md` | 2026-11-29 |

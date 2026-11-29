@@ -5,8 +5,8 @@
   "type": "engine",
   "name": "berry_keating",
   "display": "H_NN  Berry-Keating Operator",
-  "version": "0.111",
-  "summary": "H_NN candidate xp operator.",
+  "version": "0.2",
+  "summary": "xp operator workbench: computed dilation spectrum and cutoff count against the zeros; retracted items kept and labelled (ACA-007).",
   "confidence_floor": "OPEN",
   "license": "GPL-3.0-only",
   "entry": {
@@ -16,12 +16,12 @@
   "permissions": [],
   "dependencies": {},
   "provenance": {
-    "origin": "First committed to this repository on 2026-06-28. Claim as recorded in the wiki: d is a spectral floor read off H=xp, not a fitted constant. d·ln(10) lands near A_PI and the residue is the mass gap.",
+    "origin": "First committed to this repository on 2026-06-28. Claim as recorded in the wiki: d is a spectral floor read off H=xp, not a fitted constant. d·ln(10) lands near A_PI and the residue is the mass gap. Clean House 2026-11-29 (ACA-007): the harmonic-oscillator ladder, the RESOLVED/Wiles label and the open-gap framing are retracted and kept labelled; computed replacements added.",
     "authors": [
       "Cody Michael Allison"
     ],
     "created": "2026-06-28",
-    "status_label": "OPEN",
+    "status_label": "OPEN:CALCULATED",
     "predecessors": [],
     "citations": [],
     "wiki": {

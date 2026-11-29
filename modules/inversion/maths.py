@@ -478,3 +478,40 @@ class GradientFlow:
             'error':      abs(r - C.PHI),
             'trajectory': trajectory,
         }
+
+
+# ── Clean House 2026-11-29: the correct critical-line statement (computed; ESTABLISHED:CALCULATED) ──────────────
+
+def critical_line_reflection(samples=None) -> Dict[str, Any]:
+    """
+    The functional equation's reflection s → 1 − s̄ is, under the Cayley map z = (u − 1)/(u + 1) with u = s − ½, the pure
+    inversion z → 1/z̄, and its fixed set Re s = ½ is the unit circle |z| = 1.
+
+    Computed by two independent routes on every sample s: (A) reflect, then map; (B) map, then invert. The residual
+    |A − B| is reported, with the distance of Re s = ½ points from the unit circle and the displacement of J_N (the
+    quarter-turn map) at the same points. This is a statement about two maps of the plane. It places no zero anywhere:
+    a point put on Re s = ½ lands on |z| = 1 by the definition of the line, and whether the nontrivial zeros are on that
+    line is the Riemann hypothesis, which this engine does not decide. The pure inversion fixes the circle pointwise;
+    J_N (order 4, no fixed point) does not, which is why the quarter turn breaks the correspondence.
+
+    :param samples: points s = σ + it as complex numbers; default is a fixed grid with σ in {−1, 0.25, 0.5, 0.75, 2}
+    :returns: dict with the residuals and the labels
+    :rtype: dict
+    """
+    if samples is None:
+        samples = [complex(sg, t) for sg in (-1.0, 0.25, 0.5, 0.75, 2.0) for t in (-30.0, -2.5, 0.3, 14.134725, 77.0)]
+
+    def cayley(s):
+        u = s - 0.5
+        return (u - 1.0) / (u + 1.0)
+
+    route_gap = max(abs(cayley(1.0 - s.conjugate()) - 1.0 / cayley(s).conjugate()) for s in samples)
+    on_line = [s for s in samples if s.real == 0.5]
+    circle_gap = max(abs(abs(cayley(s)) - 1.0) for s in on_line)
+    off_line = min(abs(abs(cayley(s)) - 1.0) for s in samples if s.real != 0.5)
+    j_move = min(abs(1j / cayley(s).conjugate() - cayley(s)) for s in on_line)
+    return {'n_samples': len(samples), 'reflection_vs_inversion_residual': route_gap,
+            'line_points_distance_from_unit_circle': circle_gap, 'off_line_min_distance_from_unit_circle': off_line,
+            'J_N_min_displacement_on_the_line_images': j_move,
+            'status': 'ESTABLISHED:CALCULATED',
+            'note': 'two maps of the plane agree; no statement about where the zeros are (that is the Riemann hypothesis)'}

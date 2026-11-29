@@ -1485,15 +1485,71 @@ The honest status of φ = π/2 is an assigned input (the quarter turn). Four mor
 
 `gallery/inversion/` (four pages, raw Canvas 2D; the self-check compares 29 values with the Python engine): a circle becoming an exactly flat line, the four strokes of J_N beside the pure inversion, the Smith chart as the home of the flat boundary and of the inside-out map, and the curvature at a horizon as a number.
 
-### 15.3 Shape of the exploration
+### 15.4 Shape of the exploration
 
 Dynamics and algebra of one map: its order, invariant set and attractor. The physical readings (four horizons) are a table of claims; the one that is standard GR (the exchange of t and r inside the Schwarzschild horizon) is computed in `relativity`, not here.
 
-## 16. Engines to come (dependency order)
+## 16. Engine 13 · `berry_keating` — the xp operator, what it computes and what was claimed of it `OPEN:CALCULATED` · retractions recorded (ACA-007)
 
-`berry_keating`, `derivation_chain`, `oblique_gear`, `angular_rank`, `inductive_onset_residual`, `clay_millennium` · the remaining engines and the top-level files. Order and rationale: `RESTRUCTURE_CHANGELOG.md`.
+Module [`modules/berry_keating/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/berry_keating/) (0.2): `maths.py`, `tools.py`, tests `tests/test_berry_keating.py` (11; the engine had none), notebook `notebooks/core/07_berry_keating.ipynb` (re-executed), ledger `CLEAN_HOUSE_LEDGER.md`, record `ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md` (ACA-007). The engine does not decide the Riemann hypothesis: it computes the quantities named below from a data file of 3,066 zeros (`modules/pi_derivations/data/zeros_1_to_3600.csv`).
 
-## 17. Measurements and where they live
+### 16.1 What it computes
+
+**the xp spectrum on a periodic log-box, computed**
+
+```
+>>> from ValaQuenta.modules.berry_keating import maths as BK
+>>> for L in (10.0, 20.0, 40.0):
+    d = BK.dilation_spectrum(L)
+    print(L, round(d['mean_spacing'], 6), round(d['two_pi_hbar_over_L'], 6))
+10.0 0.628319 0.628319
+20.0 0.314159 0.314159
+40.0 0.15708 0.15708
+```
+
+With ψ(x) = x^(−1/2) φ(u), u = ln x, the symmetric xp operator is −iħ∂ᵤ; on a periodic box of length L its eigenvalues are 2πħk/L, so the spacing 2πħ/L falls as the box grows and E = 0 belongs to the spectrum. There is no ladder ħ(n + ½).
+
+**the cutoff phase-space count against the smooth zero count and the zeros**
+
+```
+>>> from ValaQuenta.modules.berry_keating import maths as BK
+>>> c = BK.count_comparison()
+>>> for r in c['rows']:
+    print(r['E'], round(r['cutoff_minus_smooth'], 6), r['zeros'])
+50.0 0.124867 10
+200.0 0.124967 79
+1000.0 0.124993 649
+3000.0 0.124998 2469
+```
+
+The count is the area under xp < E with x > ℓx, p > ℓp, divided by 2πħ: (E/2π)(ln(E/2π) − 1) + 1 when ℓxℓp = 2πħ. Against the smooth count θ(E)/π + 1 (mpmath) the difference is 0.12487, 0.12497, 0.124993, 0.124998 at E = 50, 200, 1000, 3000, approaching 1/8 from below. The product ℓxℓp = 2πħ is an input; with 3 the difference is 117 at E = 1000 (a test). The zeros themselves form an integer staircase about the smooth count. This is a count law, not a construction of an operator whose spectrum is the zeros.
+
+### 16.2 What was claimed, and why it fails (Prime Directive 5)
+
+`h_nn_eigenvalues` returned the harmonic-oscillator ladder ħ(n + ½) as the spectrum of the symmetric xp operator, with mean spacing ħ by construction; `xp_spectrum_discrete` called the hyperbola xp = E a torus at the input E = d*·ħ; the module header and `T_map_scaffold` carried "RESOLVED / CLOSED: T_transform = Eichler–Shimura = Wiles 1995" with no code behind it; and four functions worked on the 0.000707 "open gap", which is the rounding of d* = 0.246 (ACA-001), with eleven candidate expressions and no look-elsewhere count. Each is kept, labelled RETRACTED with a `retracted` key in its result, and pinned by a specimen test. The circle atlas keeps the raw hyperbola residual as a data point and records its Wick-rotated circle as closing by construction.
+
+### 16.3 The reflection of the functional equation
+
+**s → 1 − s̄ is the pure inversion, by two routes**
+
+```
+>>> from ValaQuenta.modules.inversion import maths as IV
+>>> r = IV.critical_line_reflection()
+>>> print(r['n_samples'], r['reflection_vs_inversion_residual'] < 1e-12, round(r['J_N_min_displacement_on_the_line_images'], 4))
+25 True 1.4142
+```
+
+Under the Cayley map z = (u − 1)/(u + 1), u = s − ½, the reflection s → 1 − s̄ becomes z → 1/z̄ and the line Re s = ½ becomes the unit circle. The pure inversion fixes that circle pointwise; J_N (the quarter turn added) does not. This is a statement about two maps of the plane. It places no zero: that the nontrivial zeros lie on the line is the Riemann hypothesis, which a computer-science engine does not decide. Reported in the literature as verified in Lean (Alpöge and Claude, November 2026; the repository keeps a local copy as a control group and builds nothing toward it).
+
+### 16.4 Shape of the exploration
+
+Spectra and counting: an operator's spectrum on a box, and a phase-space area over 2πħ against a smooth count. The author's readings (the clock built in, the cymatic nodal line) are claims, kept in the wiki as written and not computed here.
+
+## 17. Engines to come (dependency order)
+
+`derivation_chain`, `oblique_gear`, `angular_rank`, `inductive_onset_residual`, `clay_millennium` · the remaining engines and the top-level files. Order and rationale: `RESTRUCTURE_CHANGELOG.md`.
+
+## 18. Measurements and where they live
 
 | what | where |
 |---|---|
@@ -1510,7 +1566,7 @@ Dynamics and algebra of one map: its order, invariant set and attractor. The phy
 | symbol disambiguation | `wiki/DISAMBIGUATION_NOTES.md` |
 | change record | `RESTRUCTURE_CHANGELOG.md`, `PROPAGATION_LEDGER.md` |
 
-## 18. Related work
+## 19. Related work
 
 | work | relation |
 |---|---|
