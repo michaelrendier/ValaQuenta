@@ -21,7 +21,7 @@ class CircleAtlasModule(EquationModule):
     def display_name(self): return "The Circle Atlas (H_hat_RB and the Complete Shape of Mathematics)"
 
     @property
-    def version(self): return "0.1"
+    def version(self): return "0.2"
 
     @property
     def description(self):

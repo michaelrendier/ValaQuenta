@@ -12,6 +12,9 @@ power series; no diameter, circumference or construction). Every other route is 
 and classified, so that "literal π everywhere" can be searched for and each place where the
 circle was already in the inputs is on the record.
 
+``kind`` (Cody, 2026-11-28): EMERGENT = π arrives with no circle drawn; CONSTRUCTED = a circle, polygon or ball is built first (from squares, from a radius).
+Both are kept; constructed routes are labelled, never discarded. ``face`` is PiFromAbove §5's sorting (F, R, N), an interpretation recorded, not computed.
+
 ``circle_in`` values::
 
     none         no circle, angle or periodic object in the inputs (series, products, integrals of exp)
@@ -22,7 +25,7 @@ circle was already in the inputs is on the record.
     library      a library special function whose own definition is not shown here (Gamma)
     identity     not a derivation: holds for any value of π (e.g. (2/π)·π = 2)
 
-Version: 0.1
+Version: 0.2 (2026-11-28: ten routes added, ``kind`` and ``face`` fields, ``NON_ROUTES`` recorded)
 """
 import math
 from decimal import Decimal, getcontext
@@ -543,6 +546,408 @@ def series_speed(d: int = 163, terms: int = 20) -> Dict[str, float]:
     return {"measured_digits_per_term": slope, "decade_coordinate_pi_sqrt_d": cd, "difference": cd - slope}
 
 
+# ───────────── routes added 2026-11-28 (version 0.2): each computes π from its own definition; none reads math.pi ─────────────
+
+def _simpson(f: Callable, a: float, b: float, n: int) -> float:
+    import numpy as np
+    x = np.linspace(a, b, n + 1); y = f(x); h = (b - a) / n
+    return float(h / 3 * (y[0] + y[-1] + 4 * y[1:-1:2].sum() + 2 * y[2:-1:2].sum()))
+
+
+def stefan_boltzmann(steps: int = 400000) -> float:
+    """
+    π from the Planck integral I = ∫₀^∞ x³/(eˣ − 1) dx. Its value is Γ(4)ζ(4) = π⁴/15 (PiFromAbove §5, all three faces), so π = (15 I)^{1/4}.
+
+    I is computed by Simpson's rule on [0, 100] (the tail beyond 100 is below 1e-37); the relation I = π⁴/15 is the route's content, not an input value.
+
+    :param steps: Simpson intervals (even)
+    :type steps: int
+    :returns: π as a float
+    :rtype: float
+    """
+    import numpy as np
+    f = lambda x: np.where(x == 0, 0.0, x ** 3 / np.expm1(np.where(x == 0, 1.0, x)))
+    return (15 * _simpson(f, 0.0, 100.0, steps)) ** 0.25
+
+
+def _bernoulli(n: int) -> List[Any]:
+    from fractions import Fraction
+    from math import comb
+    B = [Fraction(1)]
+    for m in range(1, n + 1):
+        B.append(-sum(comb(m + 1, k) * B[k] for k in range(m)) / Fraction(m + 1))
+    return B
+
+
+def zeta_even_bernoulli(n: int = 10, terms: int = 2000) -> float:
+    """
+    π from ζ(2n) = (−1)ⁿ⁺¹ (2π)²ⁿ B₂ₙ / (2 (2n)!): the Bernoulli number B₂ₙ is exact (recurrence over fractions) and ζ(2n) is the direct sum Σ k⁻²ⁿ,
+    so π = ½ (2 ζ(2n) (2n)! / |B₂ₙ|)^{1/2n}. Two independent computations meet; neither contains π.
+
+    :param n: ζ(2n), n ≥ 2
+    :type n: int
+    :param terms: terms of the direct sum (tail ≈ terms^(1−2n))
+    :type terms: int
+    :returns: π as a float
+    :rtype: float
+    """
+    B = _bernoulli(2 * n)[2 * n]
+    z = sum(float(k) ** (-2.0 * n) for k in range(1, terms))
+    return 0.5 * (2 * z * math.factorial(2 * n) / abs(float(B))) ** (1.0 / (2 * n))
+
+
+def gauss_circle_divisors(M: int = 200000) -> float:
+    """
+    π from the number of integer points (x, y) with x² + y² ≤ M, counted by the divisor sum 4 Σ_{d odd} (−1)^((d−1)/2) ⌊M/d⌋ (Jacobi) and equated to πM.
+    CONSTRUCTED: the disc of radius √M is the counting test; only the counting is done without a circle. The sum is the Gregory–Leibniz series by another route.
+
+    :param M: x² + y² ≤ M
+    :type M: int
+    :returns: π as a float
+    :rtype: float
+    """
+    import numpy as np
+    d = np.arange(1, M + 1, 2); sgn = np.where(((d - 1) // 2) % 2 == 0, 1, -1)
+    return (1 + 4 * int((sgn * (M // d)).sum())) / M
+
+
+def jacobi_four_squares(M: int = 200000) -> float:
+    """
+    π from the number of integer points with x₁² + x₂² + x₃² + x₄² ≤ M, counted by r₄(n) = 8 Σ_{d|n, 4∤d} d (Jacobi) and equated to the 4-ball volume (π²/2) M².
+    CONSTRUCTED: the 4-ball is the counting test.
+
+    :param M: sum of four squares ≤ M
+    :type M: int
+    :returns: π as a float
+    :rtype: float
+    """
+    import numpy as np
+    d = np.arange(1, M + 1); d = d[d % 4 != 0]
+    return math.sqrt(2 * (1 + 8 * int((d * (M // d)).sum()))) / M
+
+
+def _zero_heights(n: int) -> List[float]:
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    for rel in ("RiemannHypothesisProof/data/zeros_1_to_3600.csv", "../RiemannHypothesisProof/data/zeros_1_to_3600.csv"):
+        path = os.path.abspath(os.path.join(here, "..", "..", "..", rel))
+        if os.path.exists(path):
+            vals = [float(l) for l in open(path) if l.strip() and not l.startswith("#")]
+            return vals[:n]
+    import mpmath as mp
+    return [float(mp.zetazero(k).imag) for k in range(1, min(n, 60) + 1)]
+
+
+def zero_density(n_zeros: int = 3000) -> float:
+    """
+    MEASURED, not derived. The Riemann–von Mangoldt count N(T) = (T/c)(ln(T/c) − 1) + 7/8 + S(T) has one scale c. For each zero γₙ solve N(γₙ) = n − ½ for c,
+    average over the second half of the zeros (S(T) oscillates about 0), and return c/2. The functional form of the law is ASSUMED (it contains 2π in three
+    places), so this checks that the data's density scale is 2π; it does not derive π (Prime Directive #1: one scale solved from data).
+    Zeros: RiemannHypothesisProof/data/zeros_1_to_3600.csv (mpmath siegelz, 12 digits) when present, else the first 60 from mpmath.
+
+    :param n_zeros: how many zeros
+    :type n_zeros: int
+    :returns: π as a float
+    :rtype: float
+    """
+    Z = _zero_heights(n_zeros)
+    cs = []
+    for n, g in enumerate(Z, start=1):
+        lo, hi = 1.0, 20.0
+        for _ in range(60):
+            mid = (lo + hi) / 2
+            N = (g / mid) * (math.log(g / mid) - 1) + 7 / 8
+            lo, hi = (mid, hi) if N > n - 0.5 else (lo, mid)     # N falls as c grows
+        cs.append((lo + hi) / 2)
+    half = cs[len(cs) // 2:]
+    return sum(half) / len(half) / 2
+
+
+def _cd_exp_period(u) -> float:
+    import numpy as np
+    from ..tier8_sedenion.maths import cd_mul
+
+    def re_exp(theta):
+        term = np.zeros(16); term[0] = 1.0; tot = term.copy()
+        for k in range(1, 40):
+            term = cd_mul(term, theta * u) / k
+            tot = tot + term
+        return tot[0]
+    lo, hi = 1.0, 2.0
+    for _ in range(45):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if re_exp(mid) > 0 else (lo, mid)
+    return lo + hi
+
+
+def zero_divisor_circle() -> float:
+    """
+    π from exp(θ a) in the sedenion, a = (e₁ + e₁₀)/√2, a member of a zero-divisor pair (a·b = 0 for b = (e₄ − e₁₅)/√2, checked in
+    :func:`zero_divisor_circle_report`). a² = −1, so exp(θ a) = cos θ + a sin θ: the circle survives although the algebra is not normed.
+    Twice the first positive zero of the real part is π.
+
+    :returns: π as a float
+    :rtype: float
+    """
+    import numpy as np
+    u = np.zeros(16); u[1] = u[10] = 1 / math.sqrt(2)
+    return _cd_exp_period(u)
+
+
+def zero_divisor_circle_report() -> Dict[str, Any]:
+    """
+    The facts behind :func:`zero_divisor_circle`: a² = −1, the partner b with a·b = 0, and that the unit sedenion b is not invertible against a.
+
+    :returns: dict of measured norms
+    :rtype: dict
+    """
+    import numpy as np
+    from ..tier8_sedenion.maths import cd_mul
+    e = lambda k: np.eye(16)[k]
+    a = (e(1) + e(10)) / math.sqrt(2)
+    out = {"a_squared_plus_one_norm": float(np.linalg.norm(cd_mul(a, a) + e(0))), "partners": []}
+    for k in range(1, 16):
+        for l in range(k + 1, 16):
+            for g in (1, -1):
+                b = (e(k) + g * e(l)) / math.sqrt(2)
+                if np.linalg.norm(cd_mul(a, b)) < 1e-12:
+                    out["partners"].append((k, l, g))
+    return out
+
+
+def straight_line_sweep(h: float = 1e-4) -> float:
+    """
+    π as the angle swept by a straight light ray in flat space: u = 1/r obeys u'' + u = 0 (angle φ), u(0) = 0, u'(0) = 1/b. The ray returns to u = 0 (infinity) after
+    sweeping φ = π. Integrated by RK4; the first return is located by linear interpolation. The baseline under the 4M/b deflection of the ``relativity`` engine.
+
+    :param h: step in φ
+    :type h: float
+    :returns: π as a float
+    :rtype: float
+    """
+    y = [0.0, 1.0]; phi = 0.0
+    while True:
+        def f(v): return (v[1], -v[0])
+        k1 = f(y); k2 = f([y[0] + h / 2 * k1[0], y[1] + h / 2 * k1[1]]); k3 = f([y[0] + h / 2 * k2[0], y[1] + h / 2 * k2[1]]); k4 = f([y[0] + h * k3[0], y[1] + h * k3[1]])
+        yn = [y[0] + h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]), y[1] + h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])]
+        if yn[0] < 0 and phi > 0.5:
+            return phi + h * y[0] / (y[0] - yn[0])
+        y = yn; phi += h
+
+
+def _schwarzschild_sweep(eps: float, h: float) -> float:
+    y = [0.0, eps]; phi = 0.0           # units G = c = M = 1; u'' + u = 3u²; ε = M/b
+    while True:
+        def f(v): return (v[1], 3 * v[0] ** 2 - v[0])
+        k1 = f(y); k2 = f([y[0] + h / 2 * k1[0], y[1] + h / 2 * k1[1]]); k3 = f([y[0] + h / 2 * k2[0], y[1] + h / 2 * k2[1]]); k4 = f([y[0] + h * k3[0], y[1] + h * k3[1]])
+        yn = [y[0] + h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]), y[1] + h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])]
+        if yn[0] < 0 and phi > 0.5:
+            return phi + h * y[0] / (y[0] - yn[0])
+        y = yn; phi += h
+
+
+def schwarzschild_sweep_limit(eps0: float = 4e-3, levels: int = 4, h: float = 1e-4) -> float:
+    """
+    π as the b → ∞ limit of the angle swept by a light ray in the Schwarzschild geometry (u'' + u = 3u², the equation of the photon sphere at u = 1/3).
+    The sweep is π + 4ε + O(ε²) with ε = M/b; it is computed for ε₀, ε₀/2, ε₀/4 … by RK4 and extrapolated to ε → 0 by Richardson elimination of the powers of ε
+    (no form is fitted: each level removes one power). The sweep diverges at b = 3√3 M, the photon sphere.
+
+    :param eps0: largest M/b
+    :type eps0: float
+    :param levels: number of halvings (≥ 3 for 1e-9)
+    :type levels: int
+    :param h: RK4 step in φ
+    :type h: float
+    :returns: π as a float
+    :rtype: float
+    """
+    T = [_schwarzschild_sweep(eps0 / 2 ** k, h) for k in range(levels)]
+    for lev in range(1, levels):
+        T = [(2 ** lev * T[i + 1] - T[i]) / (2 ** lev - 1) for i in range(len(T) - 1)]
+    return T[0]
+
+
+def ball_slices(n: int = 2, order: int = 40) -> float:
+    """
+    π from slicing balls. The n-ball is built from the (n−1)-balls cut from it: Vₙ = ∫₋₁¹ Vₙ₋₁ (1 − t²)^((n−1)/2) dt, starting from V₀ = 1. V₁ = 2 and V₂ = π
+    (the slice of a disc is a chord). CONSTRUCTED: the ball |x| ≤ 1 is the constraint. The integrals are Gauss–Legendre after the substitution t = (3x − x³)/2,
+    which makes √(1 − t²) = (1 − x²)√(4 − x²)/2 smooth. :func:`ball_volumes` returns every Vₙ; they obey V₂ₘ = π^m/m! and V₄ = V₂²/2 is an internal check.
+
+    :param n: which volume to return as π (must be 2)
+    :type n: int
+    :param order: Gauss–Legendre points
+    :type order: int
+    :returns: π as a float
+    :rtype: float
+    """
+    return ball_volumes(2, order)[2]
+
+
+def ball_volumes(nmax: int = 8, order: int = 40) -> List[float]:
+    """
+    The volumes V₀…Vₙₘₐₓ of the unit n-balls built by slicing (see :func:`ball_slices`): 1, 2, π, 4π/3, π²/2, 8π²/15 …
+
+    :param nmax: highest dimension
+    :type nmax: int
+    :param order: Gauss–Legendre points
+    :type order: int
+    :returns: list of volumes
+    :rtype: list
+    """
+    import numpy as np
+    xg, wg = np.polynomial.legendre.leggauss(order)
+    dt = 3 * (1 - xg ** 2) / 2 * wg
+    s = (1 - xg ** 2) * np.sqrt(4 - xg ** 2) / 2
+    V = [1.0, 2.0]
+    for k in range(2, nmax + 1):
+        V.append(float(np.sum(dt * V[k - 1] * s ** (k - 1))))
+    return V[:nmax + 1]
+
+
+def enclosure_residue(centre: complex = 0j, steps: int = 40000, invert: bool = True) -> float:
+    """
+    Im ∮ dz/z / 2 around a loop, by chords: the loop is a unit square centred at ``centre``, and (``invert``) its image under the inversion z → 1/z̄.
+    Inside the loop (it encloses 0) the value is π; outside (it does not) it is 0. This is the inside/outside definition of the circle's complement made computable.
+
+    :param centre: centre of the square before inversion (the loop encloses 0 iff the image does)
+    :type centre: complex
+    :param steps: segments on the whole square
+    :type steps: int
+    :param invert: apply z → 1/z̄ to every sample point
+    :type invert: bool
+    :returns: Im∮dz/z / 2
+    :rtype: float
+    """
+    corners = [1 + 1j, -1 + 1j, -1 - 1j, 1 - 1j, 1 + 1j]
+    per = steps // 4; total = 0j
+    T = (lambda z: 1 / z.conjugate()) if invert else (lambda z: z)
+    for a, b in zip(corners[:-1], corners[1:]):
+        for k in range(per):
+            z0 = T(centre + a + (b - a) * k / per); z1 = T(centre + a + (b - a) * (k + 1) / per)
+            total += (z1 - z0) / ((z0 + z1) / 2)
+    return total.imag / 2
+
+
+def residue_inversion(steps: int = 40000) -> float:
+    """
+    π from the inversion image of a square: Im ∮ dz/z over {1/z̄ : z on the square |Re z|, |Im z| = 1}. The image curve is four circular arcs through the origin's
+    neighbourhood, not a circle, and it encloses 0, so the winding is 1. :func:`enclosure_residue` with centre 3 (the loop outside 0) returns 0.
+
+    :param steps: segments
+    :type steps: int
+    :returns: π as a float
+    :rtype: float
+    """
+    return enclosure_residue(0j, steps, True)
+
+
+def hopf_fibre_period(h: float = 1e-4) -> float:
+    """
+    π from the Hopf fibre. The fibre through a point (z₁, z₂) of S³ is its orbit under the U(1) flow d(z₁, z₂)/dφ = i (z₁, z₂), written as four real coordinates and
+    integrated by RK4. The Hopf image (2 Re z₁z̄₂, 2 Im z₁z̄₂, |z₁|² − |z₂|²) is constant along it, and the orbit first returns to its start at φ = 2·(the half-turn): π is
+    half that return time. Emergent: the circle is the orbit of the generator, no radius or angle is given.
+
+    :param h: RK4 step in φ
+    :type h: float
+    :returns: π as a float
+    :rtype: float
+    """
+    import numpy as np
+    x0 = np.array([0.5, -0.3, 0.7, 0.2]); x0 = x0 / np.linalg.norm(x0)
+
+    def f(x): return np.array([-x[1], x[0], -x[3], x[2]])        # multiplication by i on (x₀+ix₁, x₂+ix₃)
+    x = x0.copy(); phi = 0.0; best = None
+    while phi < 7.0:
+        k1 = f(x); k2 = f(x + h / 2 * k1); k3 = f(x + h / 2 * k2); k4 = f(x + h * k3)
+        xn = x + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4); phin = phi + h
+        if phin > 1.0:
+            d0 = float(np.dot(x - x0, f(x0))); d1 = float(np.dot(xn - x0, f(x0)))       # the return is where the displacement ⟂ the velocity crosses 0 going back
+            if d0 < 0 <= d1 or d0 > 0 >= d1:
+                if np.linalg.norm(x - x0) < 0.05:
+                    return (phi + h * abs(d0) / (abs(d0) + abs(d1))) / 2
+        x, phi = xn, phin
+    raise RuntimeError("fibre did not close")
+
+
+def sign_half_turn() -> float:
+    """
+    π from the Sign operation of ADD:SCALE:SIGN. Sign is multiplication by −1, the half-turn; Add is angle addition, e^{iα}e^{iβ} = e^{i(α+β)}. The half-turn is the first
+    θ > 0 at which the exponential series Σ (iθ)^k/k! returns to −1, i.e. the first zero of its imaginary part (the sine series); π is that θ. Emergent: no circle, only the series.
+
+    :returns: π as a float
+    :rtype: float
+    """
+    def im_exp(t):
+        term = 1.0; tot = 0.0
+        for k in range(1, 60):
+            term *= t / k
+            if k % 4 == 1: tot += term
+            elif k % 4 == 3: tot -= term
+        return tot
+    lo, hi = 2.0, 4.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if im_exp(mid) > 0 else (lo, mid)
+    return (lo + hi) / 2
+
+
+def field_axis_period(seed: int = 11) -> float:
+    """
+    π from a random axis of the sedenion field: u is a unit vector of the 15 imaginary directions (a random point of S¹⁴), u² = −1, and exp(θu) first returns to −1 at θ = π.
+    Any seed gives the same π: every point of the field of axes carries the same circle.
+
+    :param seed: seed of the random axis
+    :type seed: int
+    :returns: π as a float
+    :rtype: float
+    """
+    import numpy as np
+    c = np.random.default_rng(seed).normal(size=15); u = np.zeros(16); u[1:] = c / np.linalg.norm(c)
+    return _cd_exp_period(u)
+
+
+def ball_slices_sphere(order: int = 40) -> float:
+    """
+    π from the 3-ball built by slicing: V₃ = 4π/3, so π = 3V₃/4, with V₃ = ∫₋₁¹ V₂(1 − t²) dt from the slices (discs of radius √(1 − t²)) and V₂ from :func:`ball_slices`.
+    CONSTRUCTED: the ball is the constraint.
+
+    :param order: Gauss–Legendre points
+    :type order: int
+    :returns: π as a float
+    :rtype: float
+    """
+    return 3 * ball_volumes(3, order)[3] / 4
+
+
+def ball_slices_even(n: int = 10, order: int = 60) -> float:
+    """
+    π from the 2m-ball built by slicing: V₂ₘ = π^m/m!, so π = (m! V₂ₘ)^{1/m}. The volumes come from the slice recurrence (:func:`ball_volumes`); the hypersphere's volume curve
+    Vₙ rises to n = 5 and falls (balls of different sizes, one per dimension). CONSTRUCTED.
+
+    :param n: even dimension
+    :type n: int
+    :param order: Gauss–Legendre points
+    :type order: int
+    :returns: π as a float
+    :rtype: float
+    """
+    m = n // 2
+    return (math.factorial(m) * ball_volumes(n, order)[n]) ** (1.0 / m)
+
+
+# routes that do not exist, with the reason recorded (failures stay recorded, Prime Directive #2)
+NON_ROUTES: Dict[str, str] = {
+    "euclidean_horizon_period": "π from requiring a smooth Euclidean horizon needs the period 8πM, which is fixed by the Hawking temperature 1/(8πM); the smoothness condition is "
+                                "'the angle τ/4M has period 2π', so 2π is the input. A named quantity (the period) cannot enter without π: no route (Prime Directive #5).",
+    "apollonian_area": "The gasket's circles fill the disc up to a set of zero area, so Σ rᵢ² = R² and π cancels from the area identity. Any π would have to come from "
+                       "the area of a disc, which is the quantity being measured: circular. See circle_atlas.apollonian_area_identity (computed).",
+    "bao_ring": "The BAO ring's radius is the sound horizon r_s (CAMB: r_drag 147.06 Mpc; the peak of r²ξ at 150.5 Mpc). π would come from Δk·r_s = 2π, the Fourier property of a "
+                "spherical shell (the kernel sin kr), which holds by the definition of the shell: circular. No route. A π from the wiggle spacing of a CAMB P(k) would be a consistency "
+                "measurement, not a derivation.",
+    "retraction": "z → z/|z| is the TO operator of the atlas (the pathway into fixed-point space), not a circle viewport; it holds no number of its own.",
+}
+
+
 ROUTES: Dict[str, Dict[str, Any]] = {
     "cos_zero":           dict(fn=cos_zero, name="First zero of the cosine power series (π/2)", circle_in="none", tier="ESTABLISHED",
                                needs="the power series of cos, nothing geometric. THE EMERGENT π: it defines the circle's period before any circle is drawn."),
@@ -575,7 +980,34 @@ ROUTES: Dict[str, Dict[str, Any]] = {
     "ball3_lattice":      dict(fn=ball3_lattice, name="Volume of the unit 3-ball by lattice count: π = 3V₃/4", circle_in="constructed", tier="ESTABLISHED", needs="the ball as the counting test; the sphere's own volume"),
     "heegner_163":        dict(fn=heegner_163, name="π = ln(640320³ + 744)/√163 (Heegner number, modular j-invariant)", circle_in="none", tier="ESTABLISHED", needs="an integer that is a singular modulus of an elliptic curve with complex multiplication; log and sqrt"),
     "u1_normalisation":   dict(fn=u1_normalisation, name="(2/π)·π = 2 (the project's U(1) normalisation)", circle_in="identity", tier="OPEN", needs="nothing: an identity for any value of π, not a derivation"),
+
+    # ── added 2026-11-28 (version 0.2) ──
+    "stefan_boltzmann":   dict(fn=stefan_boltzmann, name="Planck integral ∫x³/(eˣ−1)dx = π⁴/15 (Γ(4)ζ(4)); π = (15 I)^¼", circle_in="none", tier="ESTABLISHED", needs="a real integral of exp and a rational; PiFromAbove §5, all three faces"),
+    "zeta_even_bernoulli": dict(fn=zeta_even_bernoulli, name="ζ(2n) = (−1)ⁿ⁺¹(2π)²ⁿB₂ₙ/(2(2n)!), n = 10: exact B₂ₙ against the direct sum", circle_in="dual", tier="ESTABLISHED", needs="Bernoulli numbers (exact fractions) and the integers; two independent computations meet"),
+    "gauss_circle_divisors": dict(fn=gauss_circle_divisors, name="Lattice points of the disc x²+y² ≤ M by the Jacobi divisor sum (the Gregory–Leibniz series in another guise)", circle_in="constructed", tier="ESTABLISHED", needs="the disc as the counting test; the counting itself uses divisors only"),
+    "jacobi_four_squares": dict(fn=jacobi_four_squares, name="Lattice points of the 4-ball by r₄(n) = 8Σ_{d|n,4∤d} d, volume π²/2·M²", circle_in="constructed", tier="ESTABLISHED", needs="the 4-ball as the counting test; the counting itself uses divisors only"),
+    "zero_density":       dict(fn=zero_density, name="MEASURED: the scale c of the Riemann–von Mangoldt zero count, from the actual zeros; π = c/2", circle_in="none", tier="ESTABLISHED", needs="the zeros; the form of the counting law is ASSUMED (one scale solved from data: a measurement, not a derivation)", measured=True),
+    "zero_divisor_circle": dict(fn=zero_divisor_circle, name="exp(θa) in the sedenion for a = (e₁+e₁₀)/√2, a zero divisor: first return to −1", circle_in="none", tier="ESTABLISHED", needs="the Cayley–Dickson product and the exponential series; a² = −1 even though the algebra is not normed"),
+    "straight_line_sweep": dict(fn=straight_line_sweep, name="Flat-space light ray: u'' + u = 0 sweeps exactly π from infinity to infinity", circle_in="orbit", tier="ESTABLISHED", needs="the ray equation u'' + u = 0 in u = 1/r; equivalent to x'' = −x (oscillator_period) with the physical reading of the angle"),
+    "schwarzschild_sweep_limit": dict(fn=schwarzschild_sweep_limit, name="Schwarzschild ray u'' + u = 3u²: the sweep angle as b → ∞ (Richardson), the photon sphere's own equation", circle_in="path", tier="ESTABLISHED", needs="the null-geodesic equation and RK4; no closed orbit is used; the sweep diverges at b = 3√3 M"),
+    "ball_slices":        dict(fn=ball_slices, name="Balls from slices: Vₙ = ∫Vₙ₋₁(1−t²)^((n−1)/2)dt from V₀ = 1; V₂ = π", circle_in="constructed", tier="ESTABLISHED", needs="the ball |x| ≤ 1 as the constraint; V₄ = V₂²/2 is an internal check"),
+    "residue_inversion":  dict(fn=residue_inversion, name="Inside/outside: Im∮dz/z over the inversion image of a square = π (outside the loop: 0)", circle_in="path", tier="ESTABLISHED", needs="inversion z → 1/z̄ and a loop that encloses 0; the winding number is the inside/outside test"),
+    "hopf_fibre_period":  dict(fn=hopf_fibre_period, name="Hopf fibre: first return of the U(1) orbit through a point of S³ (the Hopf image is constant along it)", circle_in="orbit", tier="ESTABLISHED", needs="the generator of the fibre flow, RK4; no radius or angle given"),
+    "sign_half_turn":     dict(fn=sign_half_turn, name="ADD:SCALE:SIGN: the Sign half-turn, first return of Σ(iθ)^k/k! to −1", circle_in="none", tier="ESTABLISHED", needs="the exponential series of iθ; the first zero of its imaginary part"),
+    "field_axis_period":  dict(fn=field_axis_period, name="exp(θu) for a random unit imaginary u in the sedenion (a point of S¹⁴): first return to −1", circle_in="none", tier="ESTABLISHED", needs="the Cayley–Dickson product and the exponential series; any axis of the field gives the same circle"),
+    "ball_slices_sphere": dict(fn=ball_slices_sphere, name="S²/B³ by slices: V₃ = 4π/3 from the discs cut from the ball", circle_in="constructed", tier="ESTABLISHED", needs="the ball as the constraint; slices of a ball are balls one dimension lower"),
+    "ball_slices_even":   dict(fn=ball_slices_even, name="B¹⁰ by slices: V₁₀ = π⁵/5!, π = (5! V₁₀)^{1/5} (the hypersphere's volume curve)", circle_in="constructed", tier="ESTABLISHED", needs="the ball as the constraint; the recurrence over dimensions"),
 }
+
+
+# kind: Cody's two kinds of π (2026-11-28). CONSTRUCTED = a radius, circumference, polygon or ball is in the route's inputs (a circle was built first, e.g. from squares).
+# EMERGENT = π arrives as a period, zero, exponent or integral with no circle drawn. Mechanical, from circle_in; constructed routes are kept and labelled, not discarded.
+KIND = {"none": "emergent", "orbit": "emergent", "path": "emergent", "dual": "emergent", "constructed": "constructed", "library": "library", "identity": "identity"}
+
+# face: PiFromAbove §5 sorts derivations by face (F Fermat, R Riemann, N Noether). Only routes named in that section carry a face; the paper's assignment is
+# interpretation, recorded here as the paper states it, not computed. None = not assigned in the paper.
+FACE = {"archimedes": "F", "gregory_leibniz": "F", "wallis": "F", "zeta_even_bernoulli": "R", "coprime_probability": "R", "cos_zero": "N", "gaussian_integral": "N",
+        "stefan_boltzmann": "RFN"}
 
 
 def derive(name: str, **kw) -> Dict[str, Any]:
@@ -595,7 +1027,8 @@ def derive(name: str, **kw) -> Dict[str, Any]:
         err = float(err)
     else:
         err = _err(v) if v == v else float("nan")
-    return {"id": name, "name": r["name"], "value": v, "error": err, "circle_in": r["circle_in"], "needs": r["needs"], "tier": r["tier"]}
+    return {"id": name, "name": r["name"], "value": v, "error": err, "circle_in": r["circle_in"], "kind": KIND[r["circle_in"]], "face": FACE.get(name),
+            "measured": bool(r.get("measured", False)), "needs": r["needs"], "tier": r["tier"]}
 
 
 def all_routes() -> List[Dict[str, Any]]:
@@ -618,6 +1051,19 @@ def circle_audit() -> Dict[str, Any]:
     out: Dict[str, List[str]] = {}
     for k, r in ROUTES.items():
         out.setdefault(r["circle_in"], []).append(k)
+    return out
+
+
+def kind_audit() -> Dict[str, List[str]]:
+    """
+    Group the routes by kind: emergent (no circle drawn), constructed (a circle, polygon or ball built first), library, identity.
+
+    :returns: dict of kind -> route ids
+    :rtype: dict
+    """
+    out: Dict[str, List[str]] = {}
+    for k, r in ROUTES.items():
+        out.setdefault(KIND[r["circle_in"]], []).append(k)
     return out
 
 
@@ -645,7 +1091,10 @@ def verify() -> Dict[str, Any]:
            "gamma_half": 1e-12, "stirling_ratio": 1e-8, "gauss_legendre": 1e-12, "ramanujan": 1e-12, "bbp": 1e-12,
            "grid_circle_area": 1e-3, "residue_square": 1e-3, "cardioid_area": 1e-6,
            "smith_arc_length": 1e-4, "jacobi_conjugate_point": 1e-3, "sedenion_exp_period": 1e-12, "ring_eigenvalue": 1e-5,
-           "ball3_lattice": 1e-3, "heegner_163": 1e-15}
+           "ball3_lattice": 1e-3, "heegner_163": 1e-15,
+           "stefan_boltzmann": 1e-12, "zeta_even_bernoulli": 1e-14, "gauss_circle_divisors": 1e-3, "jacobi_four_squares": 1e-5, "zero_density": 1e-4, "zero_divisor_circle": 1e-12,
+           "straight_line_sweep": 1e-9, "schwarzschild_sweep_limit": 1e-8, "ball_slices": 1e-12, "residue_inversion": 1e-6,
+           "hopf_fibre_period": 1e-9, "sign_half_turn": 1e-13, "field_axis_period": 1e-12, "ball_slices_sphere": 1e-12, "ball_slices_even": 1e-10}
     out: Dict[str, Any] = {}
     for k, t in tol.items():
         out[f"{k}: error ≤ {t:g}"] = derive(k)["error"] <= t

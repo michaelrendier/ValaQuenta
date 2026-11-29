@@ -388,14 +388,22 @@ def derive_e() -> Dict[str, Any]:
 
 # ── 4.  π  —  U(1) gauge normalisation and Basel ─────────────────────────────
 
+def _emergent_pi_record() -> Dict[str, Any]:
+    from ..pi_derivations import maths as _PIM
+    d = _PIM.emergent_pi()
+    return {'value': d['value'], 'error_vs_reference': d['error'], 'kind': d['kind'], 'inputs': d['inputs']}
+
+
 def derive_pi() -> Dict[str, Any]:
     """
-    Derivation of π — the circle constant.
+    Derivation of π — the circle constant.   [corrected 2026-11-28, ACA-003; the original wording is in ContextPlease/INFRACTIONS.md]
 
-    TWO independent derivations from the prime distribution.
-    No circle is drawn. No circumference is measured.
+    What this function does: it runs on ``_PI = math.pi`` throughout. The U(1) normalisation (2/π)·π = 2 is an IDENTITY (it holds for any value of π) and
+    derives nothing. The Basel partial sum is computed without π (π_from_Basel = √(6 Σ n⁻²)), compared with ``_PI`` only as a reference; its kind is ``dual``
+    (the integers as the dual of the circle group). The emergent π (``pi_derivations.cos_zero``: twice the first zero of the cosine series) is computed
+    below as ``emergent_pi``. Every route, with its kind (emergent / constructed) and error, is in ``modules/pi_derivations``.
 
-    Derivation I — U(1) gauge normalisation::
+    Derivation I — U(1) gauge normalisation (an identity, not a derivation)::
 
         The SMMIP Lagrangian has a 2π-periodic gauge field.
         The normalisation condition for a full 2π rotation is:
@@ -406,7 +414,7 @@ def derive_pi() -> Dict[str, Any]:
         π is the value forced by the condition that one U(1) period
         maps to the binary 2. Not defined — extracted from the closure.
 
-    Derivation II — Basel problem from prime sum at σ=2::
+    Derivation II — Basel problem from prime sum at σ=2 (kind: dual)::
 
         ζ(2) = Σ_{n=1}^∞ n^{−2} = π²/6   (Euler, 1734)
         This falls directly from the Euler product at σ=2:
@@ -414,7 +422,7 @@ def derive_pi() -> Dict[str, Any]:
         The prime distribution at the GR facet (σ=2) sums to π²/6.
         π appears because the prime sum at curvature-facet equals
         the circular constant squared divided by 6.
-        No circle. The primes encode π.
+        No circle is drawn in the sum itself; the integers are the dual of the circle group.
 
     σ-facet: σ = π  (gauge normalisation — rotation layer)
     Physical layer: U(1) gauge symmetry, phase winding, angular momentum quantisation.
@@ -449,23 +457,27 @@ def derive_pi() -> Dict[str, Any]:
         'constant'              : 'π  (circle constant)',
         'sigma_facet'           : 'σ = π  (gauge normalisation — U(1) layer)',
         'physical_layer'        : 'U(1) gauge symmetry — phase winding, angular momentum',
-        'algebraic_origin'      : 'U(1) normalisation (2/π)·π=2 AND Basel ζ(2)=π²/6 from primes',
+        'algebraic_origin'      : 'U(1) normalisation (2/π)·π=2 (an identity) AND Basel ζ(2)=π²/6 from the integers (dual kind); the emergent π is in modules/pi_derivations',
         'derivation_chain'      : [
             '1. SMMIP Lagrangian: (2/π)∮ ... dθ. Full 2π period → binary 2.',
-            '2. Condition: (2/π)·π = 2. π is the period that closes the binary mark.',
+            '2. Condition: (2/π)·π = 2. An identity for any value of π: it does not derive π.',
             '3. Basel: ζ(2) = Σ n^{−2} = Π_p(1−p^{−2})^{−1} = π²/6.',
-            '4. The prime product at σ=2 (GR facet) encodes π²/6. No circle drawn.',
-            '5. Two independent derivations — same π. Not coincidence: same σ-facet.',
+            '4. The prime product at σ=2 (GR facet) equals π²/6 (Euler); the sum is computed without π; kind: dual.',
+            '5. Step 2 is an identity (holds for any π). The Basel sum and the emergent π (below) are computed without math.pi; the other routes are in modules/pi_derivations.',
         ],
         'u1_closure'            : {
+            'status'     : 'IDENTITY: true for any value of π (the check compares a number with itself); not a derivation (ACA-003)',
             '(2/π)·π'   : round(u1_check, 14),
             'closes_to_2': u1_closes,
         },
         'full_rotation'         : {
+            'status'     : 'IDENTITY: e^{2πi} = 1 is checked with the same _PI that built it; not a derivation (ACA-003)',
             'e^{2πi}'   : round(full_rotation.real, 12),
             'closes_to_1': period_closes,
         },
+        'emergent_pi'           : _emergent_pi_record(),
         'basel'                 : {
+            'kind'          : 'dual (computed without π; compared with _PI only as a reference)',
             'n_terms'       : n_terms,
             'ζ(2)_partial'  : round(zeta2_partial, 8),
             'ζ(2)_exact'    : round(zeta2_exact, 8),
@@ -488,7 +500,7 @@ def derive_pi() -> Dict[str, Any]:
             'ζ(2) = π²/6  (Basel: primes at σ=2 encode π)',
             'e^{2πi} = 1  (full gauge rotation returns to identity)',
         ],
-        'confidence'            : 'ESTABLISHED (Basel / Euler product / U(1) identities); THEORETICAL (that they derive π from the primes)',
+        'confidence'            : 'ESTABLISHED (Basel / Euler product / U(1) identities); THEORETICAL (that they derive π from the primes); ACA-003: this function does not derive π, see pi_derivations',
         'latex'                 : (r'\zeta(2)=\sum_{n=1}^\infty n^{-2}=\frac{\pi^2}{6},'
                                    r'\quad\frac{2}{\pi}\cdot\pi=2'),
     }

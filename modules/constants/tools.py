@@ -129,9 +129,9 @@ class ConstantsModule(EquationModule):
             ),
             Equation(
                 name='derive_pi',
-                display='π — U(1) normalisation (2/π)·π=2 AND Basel ζ(2)=π²/6  [σ=π, gauge]',
+                display='π — U(1) identity (2/π)·π=2, Basel ζ(2)=π²/6, emergent π  [σ=π, gauge]',
                 latex=r'\zeta(2)=\frac{\pi^2}{6},\quad\frac{2}{\pi}\cdot\pi=2',
-                radian_form='Two independent derivations from prime distribution. No circle drawn.',
+                radian_form='(2/π)·π=2 is an identity; Basel (kind: dual) and the emergent π (pi_derivations) are the computed routes. Corrected 2026-11-28, ACA-003.',
                 confidence='ESTABLISHED',
                 code_verified=True,
                 params=[],

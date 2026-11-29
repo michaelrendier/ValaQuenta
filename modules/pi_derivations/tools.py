@@ -21,15 +21,15 @@ class PiDerivationsModule(EquationModule):
     def display_name(self): return "Pi Derivations (every route to π, labelled by what of the circle it already holds)"
 
     @property
-    def version(self): return "0.1"
+    def version(self): return "0.2"
 
     @property
     def description(self):
         return ("Every route to π the project meets, each computed without reading math.pi: the emergent π (first zero of the cosine series), "
                 "the orbit routes (x'' = -x, the Lagrangian conjugate point), polygons, series, products, Basel and the Euler product, integrals, "
                 "AGM, Ramanujan/Chudnovsky/BBP, the Cauchy residue around a square, the Smith chart, the cardioid, the sedenion exponential, "
-                "the ring eigenvalue, and the project's U(1) normalisation (an identity, not a derivation). Each route carries circle_in: what of "
-                "the circle its inputs already contain.")
+                "the ring eigenvalue, the Planck integral, even zeta values from exact Bernoulli numbers, balls built from slices, the Hopf fibre, the zero-divisor circle, ray sweeps in flat and Schwarzschild space, the inversion residue, the zero density (MEASURED), and the project's U(1) normalisation (an identity, not a derivation). "
+                "Each route carries circle_in (what of the circle its inputs already contain) and kind (emergent, or constructed from a circle, polygon or ball).")
 
     @property
     def confidence_floor(self): return "ESTABLISHED"

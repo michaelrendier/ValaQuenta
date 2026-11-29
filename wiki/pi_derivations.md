@@ -2,10 +2,10 @@
 
 **Module:** `modules/pi_derivations/` (`maths.py`, `tools.py`, `manifest.json`)
 **Class:** `PiDerivationsModule`
-**Version:** 0.1 (2026-11-16)
+**Version:** 0.2 (2026-11-28; 0.1 was 2026-11-16)
 **Confidence floor:** ESTABLISHED (status label `ESTABLISHED:CALCULATED`)
 **Notebook:** [notebooks/engines/23_pi_derivations.ipynb](../notebooks/engines/23_pi_derivations.ipynb) · **Proof locale:** `engine/proof_locale/pi_derivations.json` · **Ainulindale:** `wiki/138_the_pi_derivation_toolset.md`
-**Tests:** `tests/test_pi_derivations.py` (6)
+**Tests:** `tests/test_pi_derivations.py` (22)
 Kept beside the 0_RB toolset (`modules/h_rb_hat`).
 
 ## API
@@ -52,3 +52,51 @@ Rule: the route bodies never read `math.pi` (a test greps the source).
 ## Gamma function: the n-ball (added 2026-11-27)
 
 Gamma appears in this engine (see the code for where). It is also the bookkeeping of a hypersphere: the Gaussian integral of e^(−|x|²) over n dimensions is (√π)^n = (S/2)·Γ(n/2), so the unit ball has volume V(n) = π^(n/2)/Γ(n/2 + 1) and the unit sphere area S(n) = 2π^(n/2)/Γ(n/2) = n·V(n) for every real n. At n = 2 these are π and 2π, the circle. V peaks at n = 5.2569464 and S at n = 7.2569464 (`bell_curve.nball_peak`, which is the `n* ≈ 5.257` of the Ainulindale texts; its identification with the BAO freeze point is THEORETICAL, not computed). Machinery: `ValaQuenta/modules/bell_curve/maths.py` (`nball_volume`, `nsphere_area`, `nball_peak`); pictures: `gallery/hypergon_constructibility/canvas2d_nball.html` (the curves, the poles of Γ at 0, −1, −2, …) and `canvas2d_frame3d.html` (the curve in the frame n, V, S).
+
+
+---
+
+## Update 2026-11-28 (version 0.2): two kinds of π, ten routes added, nothing hard-coded
+
+**Cody's rule (2026-11-28):** there are two kinds of π. **Emergent** π arrives with no circle drawn (as a period, a zero, an exponent, an integral). **Constructed** π is built from a circle, a polygon, a ball or squares. Both are kept; the constructed routes are labelled, not discarded. The engine now carries the label as a field.
+
+`KIND`
+: mechanical map from `circle_in` to kind: `none`, `orbit`, `path`, `dual` → **emergent**; `constructed` → **constructed**; `library`; `identity`. `derive(name)` returns `kind`, `face` and `measured` beside `circle_in`.
+
+`kind_audit()`
+: routes grouped by kind. Constructed: `archimedes`, `viete`, `grid_circle_area`, `cardioid_area`, `ring_eigenvalue`, `ball3_lattice`, `gauss_circle_divisors`, `jacobi_four_squares`, `ball_slices`, `ball_slices_sphere`, `ball_slices_even`.
+
+`FACE`
+: the sorting of `PiFromAbove` §5 (F Fermat, R Riemann, N Noether, combinations), recorded as the paper states it (an interpretation, not computed). Only the routes the paper names carry a face; the rest are `None`.
+
+`NON_ROUTES`
+: routes that were considered and cannot exist, with the reason (failures stay recorded): `euclidean_horizon_period` (the period 8πM is fixed by the Hawking temperature, which contains π; the smoothness condition has 2π as its input), `apollonian_area` (Σ rᵢ² = R², π cancels; see `circle_atlas.apollonian_area_identity`), `bao_ring` (Δk·r_s = 2π is the Fourier property of a spherical shell, circular), `retraction` (z → z/|z| is the TO operator, not a viewport).
+
+### New routes (15; 43 in all). Errors against `math.pi`, comparison only
+
+| route | kind | what it computes | error |
+|---|---|---|---|
+| `stefan_boltzmann` | emergent | π = (15 ∫x³/(eˣ−1) dx)^¼ (Γ(4)ζ(4); `PiFromAbove` §5, all three faces) | 0 |
+| `zeta_even_bernoulli` | emergent (dual) | exact B₂ₙ (fractions) against the direct sum Σk⁻²ⁿ, n = 10: two independent computations meet | 4.4e-16 |
+| `gauss_circle_divisors` | **constructed** | lattice points of the disc by the Jacobi divisor sum (the Leibniz series in another guise) | 3.2e-5 |
+| `jacobi_four_squares` | **constructed** | lattice points of the 4-ball by r₄(n) = 8Σ d | 4.2e-7 |
+| `zero_density` | emergent, **MEASURED** | the scale c of the Riemann–von Mangoldt count solved from the actual zeros (3,066 zeros, second half averaged); c/2. The shape of the law is assumed: this checks the data's scale, it does not derive π (Prime Directive #1) | 5.9e-7 |
+| `zero_divisor_circle` | emergent | exp(θa), a = (e₁+e₁₀)/√2 a member of a zero-divisor pair (partner (e₄−e₁₅)/√2 found by `zero_divisor_circle_report`); a² = −1 although the algebra is not normed | 1.8e-14 |
+| `straight_line_sweep` | emergent (orbit) | u″ + u = 0 sweeps π from infinity to infinity (the baseline under the 4M/b deflection) | 2.2e-12 |
+| `schwarzschild_sweep_limit` | emergent (path) | the sweep of u″ + u = 3u² as b → ∞ by Richardson extrapolation (each level removes one power of M/b; nothing is fitted) | 7.0e-10 |
+| `ball_slices` | **constructed** | Vₙ = ∫Vₙ₋₁(1−t²)^((n−1)/2) dt from V₀ = 1; V₂ = π. Internal checks: V₄ = V₂²/2, V₆ = V₂³/6 | 1.2e-14 |
+| `ball_slices_sphere` | **constructed** | V₃ = 4π/3 from slices | 2.4e-14 |
+| `ball_slices_even` | **constructed** | V₁₀ = π⁵/5!, π = (5! V₁₀)^(1/5) | 3.5e-14 |
+| `residue_inversion` | emergent (path) | Im∮dz/z / 2 over the inversion image of a square: π inside the loop, 0 outside (`enclosure_residue`) | 3.3e-9 |
+| `hopf_fibre_period` | emergent (orbit) | first return of the U(1) fibre flow through a point of S³ | 6.6e-13 |
+| `sign_half_turn` | emergent | the Sign operation of ADD:SCALE:SIGN: first return of Σ(iθ)ᵏ/k! to −1 | 0 |
+| `field_axis_period` | emergent | exp(θu) for a random unit imaginary u of the sedenion (a point of S¹⁴); every seed gives the same value | 1.8e-14 |
+
+`ball_volumes(nmax)` returns the whole curve V₀…Vₙₘₐₓ built by slicing; it rises to n = 5 and falls (balls of different sizes, one per dimension), and V₁₂ equals π⁶/6! to the printed residual.
+
+### What the once-over found in the engine
+- **No route read `math.pi`** (the source grep stands). A stronger test now makes `math.pi` and `numpy.pi` *wrong* (3.0) and checks that every route's value does not move.
+- **The (2/π)·π = 2 route** stays `identity`; `constants.derive_pi` was corrected (ACA-003, see `INFRACTIONS.md`).
+- **`zero_density`** is the only route whose result is solved from data; it is flagged `measured` and its docstring says why it is not a derivation.
+- **Two routes are the same series as an older one** and say so: `gauss_circle_divisors` is Gregory–Leibniz, `straight_line_sweep` is `oscillator_period` with the physical reading of the angle.
+- **Tests:** 22 for 43 routes (was 8 for 28): one tolerance each, plus the kind rule, the face table, the perturbation test, the `NON_ROUTES` reasons, and the internal checks above.

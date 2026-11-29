@@ -5,7 +5,7 @@
   "type": "engine",
   "name": "circle_atlas",
   "display": "The Circle Atlas (H_hat_RB and the Complete Shape of Mathematics)",
-  "version": "0.1",
+  "version": "0.2",
   "summary": "Runs the viewports, reports where each enters and leaves the circle, and lists what is not yet mapped.",
   "confidence_floor": "THEORETICAL",
   "license": "GPL-3.0-only",

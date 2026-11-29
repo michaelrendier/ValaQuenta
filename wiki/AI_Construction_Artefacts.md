@@ -1,6 +1,6 @@
 # AI Construction Artefacts in ValaQuenta
 
-**Status:** standard page, generated 2026-11-28; written by Claude Code (Claude Sonnet 5.5) at the author's direction. Master document, taxonomy and register: [`AI_CONSTRUCTION_ARTEFACTS.md`](https://github.com/michaelrendier/ContextPlease/blob/main/AI_CONSTRUCTION_ARTEFACTS.md).
+**Status:** standard page, generated 2026-11-28; written by Claude Code (Claude Sonnet 5.5, claude-sonnet-5-5) at the author's direction. Master document, taxonomy and register: [`AI_CONSTRUCTION_ARTEFACTS.md`](https://github.com/michaelrendier/ContextPlease/blob/main/AI_CONSTRUCTION_ARTEFACTS.md).
 
 **What this is.** This project is built by a human and AI systems working together. An *AI construction artefact* is a result that an AI system reported as found when its inputs, labels, checks or the request itself had already fixed the answer. The code can be correct and run; the failure is that the result does not answer the question that was asked. Several early results in this work were of this kind; none was published on their strength, and each is recorded here and in the master document instead of deleted.
 
@@ -12,16 +12,17 @@
 
 - **ACA-001** `bao_mass_gap`: archived in `archive/ACA-001_bao_mass_gap/` with its autopsy and specimen tests (`tests/test_aca_001_bao_mass_gap.py`); the Clay, tier-6/7/8 and constants wording is corrected (see the list below).
 - **ACA-002** `tier8_sedenion`: seven of fourteen D-CS claims fail when measured; `claim_census()`, wiki `tier8_sedenion.md`, findings X-74 to X-77.
-- **ACA-003** `constants.derive_pi`: 'two independent derivations, no circle' runs on `math.pi`; to be corrected in the `pi_derivations` pass.
+- **ACA-003** `constants.derive_pi`: 'two independent derivations, no circle' ran on `math.pi`; CORRECTED 2026-11-28 in the `pi_derivations` pass (the identity is labelled as one, the emergent π is computed; original wording in `INFRACTIONS.md`).
 - **ACA-004** `relativity` binary-pulsar note: numbers from memory, corrected and pinned (X-72).
 - **ACA-005** caught in process (2026-11-28): numbers in gallery About panels that had not been computed, and a wrong constant in the zeta law, found by running the code before publication.
 
-## Statements changed here (15 lines in 7 files)
+## Statements changed here (16 lines in 8 files)
 
 The original text of every line is kept in the [changelog](https://github.com/michaelrendier/ContextPlease/blob/main/INFRACTIONS.md).
 
 - `ValaQuenta/modules/clay_millennium/maths.py` (6)
 - `ValaQuenta/modules/clay_millennium/tools.py` (2)
+- `ValaQuenta/modules/constants/tools.py` (1)
 - `ValaQuenta/modules/inductive_onset_residual/maths.py` (1)
 - `ValaQuenta/modules/tier6_physics/maths.py` (3)
 - `ValaQuenta/modules/tier7_cosmos/maths.py` (1)

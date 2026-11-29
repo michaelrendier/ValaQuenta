@@ -5,7 +5,7 @@
   "type": "engine",
   "name": "pi_derivations",
   "display": "Pi Derivations (every route to π, labelled by what of the circle it already holds)",
-  "version": "0.1",
+  "version": "0.2",
   "summary": "Runs a route to π from its own inputs, reports the value against math.pi (comparison only) and classifies what of the circle the route assum",
   "confidence_floor": "ESTABLISHED",
   "license": "GPL-3.0-only",
