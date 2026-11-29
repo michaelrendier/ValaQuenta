@@ -42,7 +42,7 @@ from typing import Dict, List, Any, Tuple
 
 # ── Ainulindale constants ──────────────────────────────────────────────────────
 A_PI  = 0.5671432904097838   # W(1): Lambert W fixed point
-D_STAR    = 0.24600              # d*: BK mass gap
+D_STAR    = 0.24600              # d*: working value (the Higgs VEV in TeV to three digits); not a mass gap (ACA-001)
 GAP       = A_PI - D_STAR * math.log(10.0)  # onset residual = 0.000707
 R_H       = 1.0 / math.sqrt(2.0)
 SIGMA_HALF = 0.5

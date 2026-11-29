@@ -69,7 +69,7 @@ from ..h_rb_hat.maths import (
 A_PI = 0.5671432904097838   # Lambert W(1) — thermal information ceiling
 D_STAR   = 0.24600              # the boundary
 LN10     = math.log(10.0)       # 2.302585...
-GAP      = A_PI - D_STAR * LN10   # 0.000707 — onset residual = mass gap
+GAP      = A_PI - D_STAR * LN10   # 0.000707 — onset residue of d* (rounding); NOT a mass gap (ACA-001)
 
 
 def rh_proof_stone() -> Dict[str, Any]:
@@ -374,11 +374,11 @@ def rh_spectral_decomposition() -> Dict[str, Any]:
 
         The onset residual GAP = 0.000707 is the onset residual.
         In the spectral language:
-            - The ground state (x term) sits at the BAO floor d*·ln10
+            - The x term of the explicit formula is the smooth part of psi(x); 'the BAO floor d*·ln10' was a label with no BAO quantity behind it (Oops: ACA-001)
             - The first excitation cannot start below A_PI (entropy ceiling)
             - The gap between them = A_PI − d*·ln10 = 0.000707
             - This is the energy cost of the first gluon excitation above the vacuum
-        The mass gap is the spectral gap of the prime distribution at BAO scale.
+        Oops: (ACA-001) the claim that 'the mass gap is the spectral gap of the prime distribution at BAO scale' is retracted: nothing here computes a mass gap.
     """
     # Explicit formula: ψ(x) = x − Σ_ρ x^ρ/ρ at x = 10 (BAO scale)
     x = 10.0
@@ -574,7 +574,7 @@ def yang_mills_mass_gap() -> Dict[str, Any]:
 
     d\* gap connection::
 
-        The 0.000707 gap (d* × ln10 vs Ω_ζΣ) is a candidate for the mass gap scale.
+        The 0.000707 residue (d* × ln10 vs Ω_ζΣ) is the rounding of d*; it is not a candidate for a mass gap scale (ACA-001).
         Not yet closed. Flagged: berry_keating module, Open Problem 2.
 
     Checked against current mathematics::
@@ -589,7 +589,7 @@ def yang_mills_mass_gap() -> Dict[str, Any]:
     G_min    = min(v for _, v in G_vals)
     G_sum    = sum(v for _, v in G_vals)
 
-    # The mass gap candidate from d* gap
+    # (ACA-001) not a mass gap candidate: the rounding residue of d*
     A_PI = 0.56714329040978384
     D_STAR   = 0.24600
     gap_candidate = abs(A_PI - D_STAR * math.log(10))   # = 0.000707
@@ -614,7 +614,7 @@ def yang_mills_mass_gap() -> Dict[str, Any]:
         'G_min'             : G_min,
         'G_sum'             : G_sum,
         'gap_candidate'     : gap_candidate,
-        'gap_note'          : '0.000707 = d* gap. Candidate for mass gap scale. NOT proven.',
+        'gap_note'          : '0.000707 = rounding residue of d*. NOT a mass gap candidate (ACA-001).',
         'open_part'         : 'Renormalization group proof that Δ > 0 survives continuum limit.',
         'validation'        : [
             'Lattice QCD: mass gap confirmed numerically. ESTABLISHED numerical.',

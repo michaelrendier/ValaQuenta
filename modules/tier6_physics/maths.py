@@ -305,7 +305,7 @@ def sedenion_arithmetic() -> Dict[str, Any]:
         'conclusion'        : (
             'The sedenion is the unique algebra containing all normed division sub-algebras '
             'AND admitting zero-divisors. '
-            'The zero-divisors ARE the mass gap (e₁₅ = GAP = 0.000707). '
+            'Oops: (ACA-001) "the zero-divisors ARE the mass gap" is retracted; e₁₅ = GAP = 0.000707 is the rounding residue of d*. '
             'The CD tower IS the subtraction chain. '
             'Mathematics = {+,−,×,÷} = {zero-divisors, CD tower}.'
         ),
@@ -1235,7 +1235,7 @@ def particle_spectrum() -> Dict[str, Any]:
         {'e': 12, 'monad': 'A-matrix entry 4',     'sm_particle': 'top quark t',           'mass_GeV': 172.76,  'spin': 0.5, 'charge': 2/3, 'color': 'yes',  'force': 'all'},
         {'e': 13, 'monad': 'A-matrix entry 5',     'sm_particle': 'bottom quark b',        'mass_GeV': 4.18,    'spin': 0.5, 'charge':-1/3, 'color': 'yes',  'force': 'all'},
         {'e': 14, 'monad': 'A-matrix entry 6',     'sm_particle': 'tau τ⁻',               'mass_GeV': 1.7769,  'spin': 0.5, 'charge': -1,  'color': 'none', 'force': 'EM+weak'},
-        {'e': 15, 'monad': 'δ (mass gap)',          'sm_particle': 'gluon g  (×8)',        'mass_GeV': 0.0,     'spin': 1,   'charge': 0,   'color': 'yes',  'force': 'strong'},
+        {'e': 15, 'monad': 'δ (onset residue of d*; not a mass gap, ACA-001)', 'sm_particle': 'gluon g  (×8)',        'mass_GeV': 0.0,     'spin': 1,   'charge': 0,   'color': 'yes',  'force': 'strong'},
     ]
 
     # Missing from direct 16→17 map: tau neutrino and muon neutrino
@@ -1610,7 +1610,7 @@ def hypercomplex_euler() -> Dict[str, Any]:
     # ── Level 5: 𝕊 Sedenion — mass gap as departure from unit sphere ──────
     # For unit imaginary sedenions (not zero-divisors): e^{s·π}+1 = 0
     # The zero-divisors are the EXCEPTION — the elements where s·t = 0 (a,b≠0)
-    # The mass gap e₁₅ = δ = 0.000707 is HOW FAR the sedenion is from being
+    # (ACA-001) not a mass gap: e₁₅ = δ = 0.000707 is the rounding residue of d*. It is HOW FAR the sedenion is from being
     # a pure imaginary sphere
 
     # Test: e₁ (safe, in octonion part) vs a zero-divisor element

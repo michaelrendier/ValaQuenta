@@ -17,7 +17,7 @@
 9. **`validate`**: ten checks, each comparing two independently computed quantities (no check compares a constant to itself).
 
 ## Readings (not computed; see `maths.interpretations()`)
-BAO residual, Yang–Mills mass gap, M-theory compactification scale, "a point becomes a circle", G₂(½) = 1/√2: each is `CONJECTURE`, with what it would take to test it.
+The first three readings (BAO residual, Yang–Mills mass gap, M-theory compactification scale) are **RETRACTED (ACA-001)**: they came from the retired `bao_mass_gap` engine, whose result was built from its inputs (archive: `archive/ACA-001_bao_mass_gap/`). "A point becomes a circle" and G₂(½) = 1/√2 remain `CONJECTURE`, each with what it would take to test it.
 
 ## Record
 - `experiments/inductive_onset_tests.py`: both readings of "inductive" tested against the numbers (predictions registered first).

@@ -299,12 +299,13 @@ def interpretations() -> Dict[str, Any]:
     :returns: reading → what it says, what it would take to test it, and its label
     """
     return {
-        'BAO residual': dict(says='Δ is the Baryon Acoustic Oscillation residual', label='CONJECTURE',
-                             needs='a mapping from Δ to an observed BAO quantity; none exists in the code'),
-        'Yang–Mills mass gap': dict(says='Δ is the Yang–Mills mass gap', label='CONJECTURE',
-                                    needs='a quantum gauge theory on R^4 with a spectral gap; none is built here'),
-        'compactification scale': dict(says='Δ is an M-theory compactification scale', label='CONJECTURE',
-                                       needs='a compactification with Δ as a computed modulus'),
+        'BAO residual': dict(says='Δ is the Baryon Acoustic Oscillation residual', label='RETRACTED (ACA-001)',
+                             needs='tested 2026-11-28: the BAO residue was computed (Eisenstein-Hu at Planck 2018 parameters); 96 comparisons of BAO-derived numbers with d*, Δ, A_PI gave 0 hits within 1 % (0.21 expected); no BAO quantity enters Δ'),
+        'Yang–Mills mass gap': dict(says='Δ is the Yang–Mills mass gap', label='RETRACTED (ACA-001)',
+                                    needs='there is no derivation: Δ = ln 10 (d*_induced − 0.246) is the rounding of d*; no quantum gauge theory on R^4 is built here'),
+        'compactification scale': dict(says='Δ is an M-theory compactification scale', label='RETRACTED (ACA-001)',
+                                       needs='the reading came from the retired bao_mass_gap engine, where the scale was the assigned constant Δ (11 − 4 = 7 was checked, then Δ was assigned); no compactification is computed'),
+
         'point becomes a circle': dict(says='Δ marks the first point that has an inside (fixed-point cavitation onset)',
                                        label='CONJECTURE', needs='the author\'s definition as a computable onset'),
         'G_2(1/2) = 1/√2': dict(says='the 1/√2 in 1/(1000√2) is the first-prime coupling at σ = 1/2', label='CONJECTURE',

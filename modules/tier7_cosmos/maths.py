@@ -1261,7 +1261,7 @@ def leech_lattice_sedenion() -> Dict[str, Any]:
         The zero-divisors of 𝕊 are not defects — they are projections from 24D.
         The 8 "missing" dimensions of R^24 beyond R^16 project onto 𝕊 as the zero-divisors.
         Each zero-divisor pair (a,b) with a·b=0 corresponds to a Leech lattice root.
-        The mass gap δ = 0.000707 = the projection distance from Λ₂₄ onto 𝕊.
+        Oops: (ACA-001) δ = 0.000707 is the rounding residue of d*, not a mass gap; the claimed meaning 'the projection distance from Λ₂₄ onto 𝕊' has no computation behind it.
     """
     # ── Kissing number: 196560 ─────────────────────────────────────────────
     kissing_24D  = 196560
