@@ -473,8 +473,8 @@ def wankel_chamber_area(phi: float, R: float = 1.0, e: float = 1.0 / WANKEL_K, k
 
 def wankel_swept_area(R: float = 1.0, e: float = 1.0 / WANKEL_K, samples: int = 1081) -> Dict[str, Any]:
     """
-    The area of one chamber over a full cycle (6π of shaft angle): its minimum and maximum, the swept area (their difference) against 3√3·R·E, the
-    standard single-chamber displacement per unit width (recalled from the Wankel literature, not read from a source here; the agreement is the check),
+    The area of one chamber over a full cycle (6π of shaft angle): its minimum and maximum, the swept area (their difference) against 3√3·R·E (a closed form found by matching
+    the computed area: no source for it was found in a search, so it is a computed identity here, not a cited result),
     the sum of the three chambers (constant) and the shaft angles of the extrema.
 
     :param R: rotor centre-to-apex distance

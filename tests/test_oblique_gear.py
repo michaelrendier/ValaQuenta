@@ -66,7 +66,7 @@ def test_helix_angle_from_lead_round_trip():
 
 # ---- the Wankel waveform: geometry computed, pressure a model ----------------------------------------
 
-def test_the_swept_area_of_a_chamber_matches_the_standard_displacement_formula():
+def test_the_swept_area_of_a_chamber_matches_the_closed_form_3_sqrt3_R_E():
     r = M.wankel_swept_area()
     assert r['relative_difference'] < 2e-5 and r['swept'] == pytest.approx(3 * math.sqrt(3) * (1 / 7.0), rel=2e-5)
 
