@@ -6,6 +6,15 @@
 
 ---
 
+## AFTER CLEAN HOUSE (added 2026-11-29, at the author's instruction)
+
+Work to take up once the Clean House pass over every engine is finished. The scope of each is the author's to set; what is listed is only what the passes already logged.
+
+- [ ] **`h_rb_hat` (the Ĥ_RB engine)** — worked on after the housekeeping. Logged for it so far: the `h_rb_hat.euler_product` docstring ("Σ_p … = ζ"); the Clean House ledger rows for engine 0; the PTorrent/VAPMIP-side uses are not touched.
+- [ ] **`angular_rank` (the 16D oscilloscope)** — worked on after the housekeeping. Logged for it (ACA-010, `wiki/angular_rank.md` "Open"): whether a real ear injection lands in ker(L_a); an embedding-independent angular statistic; a statistic that separates row structure from per-feature values (the phonetic residual equals its column-shuffled null); visuals (proposal pending: occupancy bars, the two-nulls picture, the residual against its null); the provenance argument stays a CLAIM with no machinery.
+
+---
+
 ## PRIORITY 1 — ArdaQuenta Console GUI Update
 
 ArdaQuenta (`/ArdaQuenta/`) is the standalone Qt viewer for the ValaQuenta engines.
