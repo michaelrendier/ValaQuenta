@@ -5,9 +5,9 @@
   "type": "engine",
   "name": "angular_rank",
   "display": "The 16D Oscilloscope (Angular Rank)",
-  "version": "0.1",
-  "summary": "Measures three things about any signal embedded in the 16 sedenion dimensions, without knowing its language, its meaning, or its author: ANG",
-  "confidence_floor": "ESTABLISHED",
+  "version": "0.2",
+  "summary": "Measures angular content, subspace occupancy and kernel occupancy of a signal embedded in the 16 sedenion dimensions on a frozen datum; computed in the 2026-11-29 pass: the {4,8,4} split reproduced with an independent Cayley-Dickson product, the null for 'internal' (0) beside the isotropic 0.25, matched shuffle nulls, and four retracted statements (ACA-010).",
+  "confidence_floor": "THEORETICAL",
   "license": "GPL-3.0-only",
   "entry": {
     "module": "ValaQuenta.modules.angular_rank",
@@ -16,12 +16,12 @@
   "permissions": [],
   "dependencies": {},
   "provenance": {
-    "origin": "First committed to this repository on 2026-08-15. Claim as recorded in the wiki: Measures three things about any signal embedded in the 16 sedenion dimensions, without knowing its language, its meaning, or its author: ANG",
+    "origin": "First committed to this repository on 2026-08-15. Claim as recorded in the wiki: Measures three things about any signal embedded in the 16 sedenion dimensions, without knowing its language, its meaning, or its author: ANG Clean House 2026-11-29 (ACA-010): 'the same measurement', '0.25 is evidence of nothing', the reportable flag and the phonetic-face 'real angular content' wording are retracted and kept labelled; computed replacements added.",
     "authors": [
       "Cody Michael Allison"
     ],
     "created": "2026-08-15",
-    "status_label": "ESTABLISHED",
+    "status_label": "THEORETICAL:CALCULATED",
     "predecessors": [],
     "citations": [],
     "wiki": {

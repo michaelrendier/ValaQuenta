@@ -65,15 +65,18 @@ Modules
                          occupancy, measured on a FROZEN EPOCH. Answers
                          "does this signal carry direction?" (scalar
                          address 0.0000, char encoder 0.0002, phonetic
-                         face 0.402 — Phase 27.2) and "did this come from
+                         face 0.402 — Phase 27.2; re-measured 0.385, equal to its
+                         column-shuffled null) and "did this come from
                          outside?" (energy in ker(L_a), which the internal
-                         channel cannot reach) with ONE measurement. Every
+                         channel cannot reach; two independent numbers,
+                         not one — ACA-010). Every
                          entry point refuses a live sequence: measuring a
                          span the measured process is growing is
                          iterate-while-modify and drifts silently.
                          Mutation is dated by bearing(), not forbidden.
                          Isotropic null for kernel occupancy is exactly
-                         4/16 — report the EXCESS, never the raw fraction.
+                         4/16, the null for "concentrated in the kernel"; the null for
+                         "internal" is 0 (ACA-010).
 
     scale              — THE SCALE. Decompositional analysis, forwards
                          and backwards — SCALE (tier-0, alongside ADD and

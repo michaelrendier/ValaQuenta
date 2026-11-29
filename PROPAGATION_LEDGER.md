@@ -119,3 +119,15 @@ Also not fixed (no generator in the repository): `NOTEBOOK_CATALOG.ipynb` cell c
 
 Not touched, with reason: `notebooks/engines/11_galactic_cavity.ipynb` (its own pass); `modules/tier7_cosmos/maths.py` (lines 559 and 642 cite the SPARC test and "175 galaxies": its own pass); `FourthAgePapers/TODO.md:241` ("d* confirmed twice P1/P2") and `UmbrellaNoether/SIGMA_VALUATION_SPARC_CASCADE.md` ("once SPARC confirms D_star at >20σ"): the Witch's Hat paper's pass (the re-measurement is in `ContextPlease/claude/scratchpad/2026-11-29_oblique_gear/`); `Ainulindale/AgeThird/*` drafts (archives); `NOTEBOOK_CATALOG.ipynb` and `notebooks/00_index.ipynb` (no generator; the index does not list `31_oblique_gear`).
 
+
+## angular_rank 0.2 (2026-11-29, ACA-010)
+
+| downstream | what was stale | change |
+|---|---|---|
+| `ValaQuenta/modules/__init__.py` (engine list text) | "ONE measurement", "report the EXCESS, never the raw fraction", "face 0.402" | wording corrected with the ACA-010 note |
+| `Ainulindale/wiki/86_the_16d_oscilloscope.md` §5, `88_the_paper_trail.md` §4 | "a raw kernel fraction near a quarter is evidence of nothing"; 0.4020 "recorded; not re-run"; "12 equations, 15/15 clean"; winding "held by the gearing" | RETRACTED notes and the re-measured numbers added beside the kept text |
+| README, `Ainulindale/wiki/01_overview.md` | `angular_rank` row 0.1 / 12 / ESTABLISHED | rewritten by `tools/sync_engine_tables.py` (0.2 / 15 / THEORETICAL) |
+| `~/.clauderc_ValaQuenta` (`CTX_ANGULAR_RANK`) | "ONE measurement", "EVIDENCE OF NOTHING", "ESTABLISHED for the instrument" | block replaced; mirrored to `ContextPlease/claude/clauderc/`; original logged in `INFRACTIONS.md` |
+| ACA pages | no ACA-010 line | `aca_repo_page.py` entries for ValaQuenta and Ainulindale |
+
+Not touched, with reason: `VAPMIP/docs/wiki/Operating-L-IO.md` §4 (VAPMIP carries the author's uncommitted edits and this is a manual written 2026-08-15; the corrections are in `wiki/angular_rank.md` and here); `VAPMIP/notebooks/tuning_the_engine/specs/phase_27.py` (Tuning-the-Engine is never edited; its check "residual ≈ 0.40 within 0.03" passes at 0.3852, and it already says the 0.402 is a small-sample value); `GenerationalLineage/engine/valaquenta_calibration.py` ("DESCRIPTIVE-OK" verdict agrees with the page's status, which has changed; its own pass); `NOTEBOOK_CATALOG.ipynb` (no generator).

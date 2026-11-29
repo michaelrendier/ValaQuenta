@@ -4,6 +4,35 @@ ValaQuenta.modules.angular_rank.maths
 THE 16D OSCILLOSCOPE -- angular content and subspace occupancy, measured
 on a FROZEN DATUM.
 
+CLEAN HOUSE 2026-11-29 (ACA-010). Four statements below were measured and do
+not hold as first written. The original wording is kept where it stands and
+marked RETRACTED; the measurements are in the functions at the end of this
+file and in tests/test_angular_rank.py.
+
+    * "Question 3 and question 1 ARE THE SAME MEASUREMENT" -- RETRACTED. They
+      are two functionals of one datum and are independent: identical vectors
+      inside ker(L_a) give residual 0.0 and kernel excess +0.75; an isotropic
+      field projected out of the kernel gives residual 0.93 and excess -0.25.
+    * "A raw kernel fraction near 0.25 is evidence of NOTHING" -- RETRACTED as
+      a statement about provenance. 0.25 is the null for the question "is the
+      external signal concentrated in the kernel?". For "is it internal?" the
+      null is 0: an internal output L_a x has kernel energy 1.8e-32 (L_a is
+      antisymmetric for imaginary a, so image(L_a) is orthogonal to ker(L_a)).
+      A fraction of 0.25 therefore REFUTES "purely internal"; it carries no
+      information about concentration. internal_channel_check() computes it.
+    * ``reportable = fraction > 0.25`` -- RETRACTED. On isotropic noise it
+      fires 48-52% of the time (n = 5, 20, 100). null_occupancy() now reports
+      the exact isotropic null (Beta(2 n, 6 n)) and reportable means p < 0.05;
+      the old rule is kept as ``reportable_before_2026_11_29``.
+    * "the phonetic face is the only construction with real angular content,
+      0.4020" -- HOLDS-WITH-CHANGE. Re-measured 0.3852 on the 23-word list
+      and 0.3104 over all 123,455 CMUdict entries; a column-shuffled copy of
+      the same vectors (same per-feature values, row structure destroyed)
+      gives 0.385 +- 0.004, the same. The residual is the geometry of
+      nonnegative features, not evidence of row structure. angular_residual_null()
+      computes the matched null; the verdict thresholds in
+      score_against_calibration() are ASSIGNED by hand, not derived.
+
 WHAT THIS INSTRUMENT IS
 -----------------------
 A signal arrives. It is embedded in the 16 sedenion dimensions. Three
@@ -30,6 +59,8 @@ Question 3 is the internal/external discriminator, and question 1 is the
 cetacean stress test. THEY ARE THE SAME MEASUREMENT. One instrument, two
 applications -- as the Larynx is one operation with two applications
 (UDEO translation and the ECC crack, Phase 19).
+[RETRACTED 2026-11-29, ACA-010: one instrument (an SVD of one datum), two
+independent numbers -- see the banner above. Text kept as written.]
 
 THE DATUM DISCIPLINE -- why every entry point takes a datum
 --------------------------------------------------------------
@@ -103,7 +134,7 @@ the gearing rather than computed.
   to a different embedding. Comparing across embeddings is meaningless.
   Report the embedding with the number, always.
 
-Version: 0.1
+Version: 0.2
 """
 
 import hashlib
@@ -123,7 +154,7 @@ __all__ = [
     'common_direction', 'angular_residual', 'score_against_calibration',
     'left_mul_matrix', 'null_space', 'verify_null_space', 'null_occupancy',
     'external_component', 'principal_angles', 'bearing', 'null_occupancy_baseline',
-    'angular_report',
+    'angular_report', 'internal_channel_check', 'null_occupancy_matched', 'angular_residual_null',
 ]
 
 
@@ -146,7 +177,10 @@ CALIBRATION: Dict[str, Dict[str, float]] = {
     'phonetic_face': {
         'angular_residual': 0.4020,
         'collapse_cos':     0.9109,
-        'note_':            'the only existing construction with real angular content',
+        'note_':            'the only existing construction with real angular content '
+                            '[RETRACTED wording 2026-11-29, ACA-010: re-measured 0.3852 on the 23-word list, '
+                            '0.3104 over 123,455 CMUdict entries; a column-shuffled copy of the same vectors '
+                            'gives 0.385 +- 0.004 -- see angular_residual_null]',
     },
 }
 
@@ -191,9 +225,12 @@ def datum(vectors: Sequence[Sequence[float]], label: str = 'unlabelled') -> Datu
     """Freeze a field into a :class:`Datum`. The only way into this module.
 
     Copies eagerly, so a later mutation of the caller's list cannot reach the
-    returned Datum. The stamp is a sha256 over the rounded contents, so two
-    datums of an unchanged field compare equal and a single changed element
-    is visible.
+    returned Datum. The stamp is a sha256 over the contents written to 13
+    significant digits (``.12e``), so two datums of an unchanged field compare
+    equal and a single changed element is visible down to a change of about 1e-12
+    of the element's leading digit (measured on elements of size ~3: +1e-11
+    changes the stamp, +1e-14 does not; between them it depends on the
+    rounding). A smaller change is not seen by :func:`sight`.
 
     :param vectors: the field to freeze; rows must all share a dimension.
     :type vectors: collections.abc.Sequence[collections.abc.Sequence[float]]
@@ -539,6 +576,9 @@ def score_against_calibration(residual: float) -> Dict[str, Any]:
         'verdict':           verdict,
         'caveat':            'CALIBRATION IS EMBEDDING-SPECIFIC (phonetic face, Phase 27.2). '
                              'Does not transfer to embed_log_bands or any other embedding.',
+        'verdict_basis':     'ASSIGNED thresholds 0.01 / 0.20 / 0.60, chosen by hand; not derived. '
+                             'An isotropic 16-D field scores about 0.95 (HIGHLY ANGULAR); compare with '
+                             'angular_residual_null() before reading a verdict.',
     }
 
 
@@ -640,14 +680,19 @@ def null_occupancy(ref: Datum, a: Sequence[float], tol: float = 1e-10) -> Dict[s
        Report ``excess``, never ``fraction``. An isotropic field already puts
        ``nullity/dim`` of its energy in the kernel -- exactly 0.25 for a
        sedenion Assessor diagonal. See :func:`null_occupancy_baseline`.
+       [RETRACTED 2026-11-29, ACA-010, as a statement about provenance: that
+       is the null for "concentrated in the kernel?". For "internal?" the
+       null is 0, and 0.25 refutes it. See :func:`internal_channel_check`.]
 
     .. warning::
 
-       A result near zero is AMBIGUOUS: either there is no external signal,
-       or the ear is wired *through* ``L_a`` instead of summed in downstream
-       of it, in which case the external component is annihilated
-       identically and this returns ~0 with no error raised. Verify the
-       wiring separately.
+       A result near zero is the signature of an internal channel, and also
+       of an ear wired *through* ``L_a`` instead of summed in downstream of
+       it, in which case the external component is annihilated identically
+       and this returns ~0 with no error raised. Verify the wiring
+       separately. (Written 2026-08-15 as "no external signal OR wired
+       through"; measured 2026-11-29: an isotropic external signal summed
+       downstream reads about 0.25, not 0.)
 
     :param ref: the frozen field to measure.
     :type ref: Datum
@@ -675,6 +720,11 @@ def null_occupancy(ref: Datum, a: Sequence[float], tol: float = 1e-10) -> Dict[s
     in_ker = float(((A @ K) ** 2).sum())
     frac = (in_ker / total) if total > 0 else 0.0
     base = ns['nullity'] / float(SEDENION_DIM)
+    # Exact null for rows drawn isotropic Gaussian: the kernel energy fraction is Beta(nullity*n/2, (dim-nullity)*n/2).
+    from scipy.stats import beta as _beta
+    sh_a, sh_b = ns['nullity'] * e.n / 2.0, (SEDENION_DIM - ns['nullity']) * e.n / 2.0
+    p_iso = float(_beta.sf(frac, sh_a, sh_b))
+    z_iso = (frac - base) / float(_beta.std(sh_a, sh_b))
     return {
         'stamp':            e.stamp,
         'nullity':          ns['nullity'],
@@ -683,8 +733,15 @@ def null_occupancy(ref: Datum, a: Sequence[float], tol: float = 1e-10) -> Dict[s
         'fraction':         frac,
         'isotropic_baseline': base,
         'excess':           frac - base,
-        'reportable':       frac > base,
-        'caveat':           'zero is ambiguous: no external signal OR ear wired through L_a',
+        'p_value_isotropic': p_iso,
+        'z_isotropic':       z_iso,
+        'reportable':       p_iso < 0.05,
+        'reportable_before_2026_11_29': frac > base,
+        'consistent_with_internal': frac < 1e-9,
+        'caveat':           'two nulls, two questions: fraction near 0 is the signature of an internal channel '
+                            '(or an ear wired through L_a); fraction near 0.25 is an isotropic external signal; '
+                            'p_value_isotropic tests only "concentrated in the kernel", and is exact only for '
+                            'isotropic Gaussian rows -- a nonnegative embedding needs null_occupancy_matched',
     }
 
 
@@ -701,6 +758,10 @@ def null_occupancy_baseline(a: Sequence[float], tol: float = 1e-10) -> Dict[str,
        A raw fraction near 0.25 is therefore EVIDENCE OF NOTHING. Report the
        excess over this baseline, never the raw fraction -- the same rule as
        "read the z-score, never the raw r".
+       [RETRACTED 2026-11-29, ACA-010, for the provenance question: 0.25 is
+       the null for concentration in the kernel; an internal channel gives 0
+       (:func:`internal_channel_check`), so 0.25 refutes "purely internal".
+       The baseline value itself, exactly nullity/dim, holds.]
 
     :param a: the zero divisor whose kernel is baselined.
     :type a: collections.abc.Sequence[float]
@@ -880,9 +941,158 @@ def angular_report(ref: Datum,
         'occupancy':   occupancy(e),
         'angular':     ang,
         'calibration': score_against_calibration(ang['mean_angular_residual']),
+        'angular_null': angular_residual_null(e, trials=50),
     }
     if a is not None:
         card['null_occupancy'] = null_occupancy(e, a)
     if internal is not None:
         card['external'] = external_component(e, internal)
     return card
+
+
+# ── Clean House 2026-11-29 (ACA-010): the nulls the instrument was missing ─────────────────────────────────────
+
+def internal_channel_check(a: Sequence[float], n: int = 256, seed: int = 20261129) -> Dict[str, Any]:
+    """Measure the kernel energy of the internal channel's own output ``L_a x``.
+
+    The null for the question "is this signal internal?". An internal output
+    is ``L_a x``; for a pure-imaginary ``a`` the matrix ``L_a`` is
+    antisymmetric, so its image is orthogonal to its kernel and the energy of
+    ``L_a x`` inside ``ker(L_a)`` is zero to rounding. A measured kernel
+    fraction near 0.25 therefore refutes "purely internal"; it is not "evidence
+    of nothing". Computed from ``n`` seeded Gaussian ``x``.
+
+    :param a: a zero divisor, 16-vector.
+    :type a: collections.abc.Sequence[float]
+    :param n: number of random ``x``.
+    :type n: int
+    :param seed: seed of the random ``x``.
+    :type seed: int
+    :returns: keys ``antisymmetry_max`` (max of ``|L + L^T|``), ``internal_kernel_fraction``,
+              ``isotropic_kernel_fraction`` (nullity/dim), ``nullity``, ``n``.
+    :rtype: dict[str, typing.Any]
+    :raises ValueError: if ``a`` is not a zero divisor.
+    """
+    ns = null_space(a)
+    if not ns['is_zero_divisor']:
+        raise ValueError("a is not a zero divisor -- ker(L_a) is trivial")
+    L = left_mul_matrix(a)
+    K = np.asarray(ns['basis'], dtype=float).T
+    Y = np.random.default_rng(seed).standard_normal((n, SEDENION_DIM)) @ L.T
+    return {
+        'nullity':                  ns['nullity'],
+        'n':                        int(n),
+        'antisymmetry_max':         float(np.abs(L + L.T).max()),
+        'internal_kernel_fraction': float(((Y @ K) ** 2).sum() / (Y ** 2).sum()),
+        'isotropic_kernel_fraction': ns['nullity'] / float(SEDENION_DIM),
+    }
+
+
+def _column_shuffled(A: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    """Permute each column of ``A`` independently: same per-dimension values, row structure destroyed.
+
+    :param A: ``(n, dim)`` array.
+    :type A: numpy.ndarray
+    :param rng: random generator.
+    :type rng: numpy.random.Generator
+    :returns: a new array with each column permuted.
+    :rtype: numpy.ndarray
+    """
+    return np.stack([rng.permutation(A[:, k]) for k in range(A.shape[1])], axis=1)
+
+
+def null_occupancy_matched(ref: Datum, a: Sequence[float], trials: int = 200, seed: int = 20261129) -> Dict[str, Any]:
+    """Kernel occupancy against a MATCHED null: the same field with every column shuffled.
+
+    The exact isotropic null of :func:`null_occupancy` is right for Gaussian
+    rows and wrong for an embedding that lives in the nonnegative orthant:
+    ``embed_log_bands`` of white-noise spectra gives a kernel fraction near
+    0.49, not 0.25, because every row points near one common direction. The
+    shuffle keeps each dimension's values and removes the relation between
+    dimensions, so the comparison isolates row structure.
+
+    :param ref: the frozen field.
+    :type ref: Datum
+    :param a: the zero divisor whose kernel is tested.
+    :type a: collections.abc.Sequence[float]
+    :param trials: number of shuffles.
+    :type trials: int
+    :param seed: seed of the shuffles.
+    :type seed: int
+    .. note::
+       Shuffling also breaks the unit-norm constraint of an L2-normalised
+       embedding, so when the null sd is tiny a negligible difference can show
+       a large ``z`` (white-noise band spectra: ``excess_over_null`` 2e-5,
+       ``z`` 3.2). Read ``excess_over_null`` first; ``z`` is not an effect size.
+
+    :returns: keys ``fraction``, ``null_mean``, ``null_sd``, ``excess_over_null``, ``z``, ``p_empirical``, ``trials``, ``stamp``.
+    :rtype: dict[str, typing.Any]
+    :raises TypeError: if ``ref`` is not a :class:`Datum`.
+    """
+    e = _require(ref, 'null_occupancy_matched')
+    ns = null_space(a)
+    if not ns['is_zero_divisor']:
+        raise ValueError("a is not a zero divisor -- ker(L_a) is trivial, nothing to test")
+    K = np.asarray(ns['basis'], dtype=float).T
+    A = e.array()
+    frac = float(((A @ K) ** 2).sum() / (A ** 2).sum())
+    rng = np.random.default_rng(seed)
+    fr = []
+    for _ in range(int(trials)):
+        W = _column_shuffled(A, rng)
+        fr.append(float(((W @ K) ** 2).sum() / (W ** 2).sum()))
+    fr = np.asarray(fr)
+    sd = float(fr.std(ddof=1)) if fr.size > 1 else 0.0
+    return {
+        'stamp':       e.stamp,
+        'fraction':    frac,
+        'null_mean':   float(fr.mean()),
+        'null_sd':     sd,
+        'excess_over_null': frac - float(fr.mean()),
+        'z':           (frac - float(fr.mean())) / sd if sd > 0 else float('nan'),
+        'p_empirical': float((1 + (fr >= frac).sum()) / (1 + fr.size)),
+        'trials':      int(trials),
+    }
+
+
+def angular_residual_null(ref: Datum, trials: int = 100, seed: int = 20261129) -> Dict[str, Any]:
+    """The mean angular residual of the same field with every column shuffled, and of an isotropic field of the same shape.
+
+    The calibration table of :data:`CALIBRATION` has no null. This is the
+    mandatory one: a residual is read against the ``shuffled`` value (same
+    per-dimension values, no row structure), and against ``isotropic`` (the
+    ceiling for Gaussian rows, about 0.95 at n = 23 and dim 16).
+
+    :param ref: the frozen field.
+    :type ref: Datum
+    :param trials: number of shuffles and of isotropic draws.
+    :type trials: int
+    :param seed: seed.
+    :type seed: int
+    :returns: keys ``residual``, ``shuffled_mean``, ``shuffled_sd``, ``isotropic_mean``, ``trials``, ``stamp``.
+    :rtype: dict[str, typing.Any]
+    :raises TypeError: if ``ref`` is not a :class:`Datum`.
+    """
+    e = _require(ref, 'angular_residual_null')
+    A = e.array()
+    keep = np.linalg.norm(A, axis=1) > 0
+    A = A[keep]
+    rng = np.random.default_rng(seed)
+
+    def _res(X: np.ndarray) -> float:
+        U = X / np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-300)
+        c = U.mean(axis=0)
+        c = c / max(np.linalg.norm(c), 1e-300)
+        cos = np.clip(U @ c, -1.0, 1.0)
+        return float(np.sqrt(np.maximum(0.0, 1.0 - cos ** 2)).mean())
+
+    sh = np.array([_res(_column_shuffled(A, rng)) for _ in range(int(trials))])
+    iso = np.array([_res(rng.standard_normal(A.shape)) for _ in range(int(trials))])
+    return {
+        'stamp':          e.stamp,
+        'residual':       _res(A),
+        'shuffled_mean':  float(sh.mean()),
+        'shuffled_sd':    float(sh.std(ddof=1)) if sh.size > 1 else 0.0,
+        'isotropic_mean': float(iso.mean()),
+        'trials':         int(trials),
+    }

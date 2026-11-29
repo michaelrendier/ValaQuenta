@@ -26,7 +26,7 @@ from .maths import (
     left_mul_matrix, null_space, verify_null_space,
     null_occupancy, null_occupancy_baseline,
     external_component, principal_angles, bearing,
-    angular_report,
+    angular_report, internal_channel_check, null_occupancy_matched, angular_residual_null,
 )
 
 
@@ -50,7 +50,7 @@ class AngularRankModule(EquationModule):
 
     @property
     def version(self):
-        return "0.1"
+        return "0.2"
 
     @property
     def description(self):
@@ -67,18 +67,21 @@ class AngularRankModule(EquationModule):
             "The third is the internal/external provenance test: the "
             "internal channel is a functional of its own state and cannot "
             "emit into the kernel of its own operator. The first is the "
-            "language-agnostic stress test. THEY ARE ONE MEASUREMENT. "
+            "language-agnostic stress test. [RETRACTED 2026-11-29, ACA-010: they are "
+            "two independent functionals of one datum, not one measurement.] "
             "Every entry point takes an immutable content-stamped Datum "
             "and refuses a live sequence -- measuring a span that the "
             "measured process is concurrently growing is "
             "iterate-while-modify, and it does not raise, it drifts until "
             "the instrument reports 'all quiet' forever. Mutation is not "
             "forbidden; it is DATED, via bearing() between two datums. "
-            "Two mandatory nulls are built in: the isotropic baseline for "
-            "null occupancy is exactly nullity/dim = 4/16 = 0.25, so a raw "
-            "fraction near 0.25 is evidence of NOTHING and only the excess "
-            "is reportable; and the calibration constants are "
-            "EMBEDDING-SPECIFIC and do not transfer. Reproduces the "
+            "Nulls: the isotropic baseline for null occupancy is exactly "
+            "nullity/dim = 4/16 = 0.25 (the null for 'concentrated in the "
+            "kernel'); the null for 'internal' is 0 (internal_channel_check), "
+            "so 0.25 refutes 'purely internal'; matched shuffle nulls for "
+            "kernel occupancy and for the residual are computed; and the "
+            "calibration constants are EMBEDDING-SPECIFIC and do not "
+            "transfer. Reproduces the "
             "published {4,8,4} split (nullity 4, rank 12, singular values "
             "sqrt2 x4 / 1 x8 / 0 x4) as a CHECK, not an input, and "
             "cross-checks L_a against box_kite's independent multiply()."
@@ -86,7 +89,7 @@ class AngularRankModule(EquationModule):
 
     @property
     def confidence_floor(self):
-        return "ESTABLISHED"
+        return "THEORETICAL"
 
     # -- Formulary ---------------------------------------------------------
 
@@ -97,7 +100,7 @@ class AngularRankModule(EquationModule):
                 display='THE HONEST CHECK: nullity 4, rank 12, {sqrt2 x4, 1 x8, 0 x4}',
                 latex=r'\ker(L_a),\ a = (e_1 + e_{10})/\sqrt{2},\ \dim\ker = 4',
                 radian_form='agreement with Null-Space-of-the-Zero-Divisor.md is a CHECK, not an input',
-                confidence='ESTABLISHED',
+                confidence='ESTABLISHED:CALCULATED',
                 code_verified=True,
                 params=[],
                 compute=lambda: verify_null_space(),
@@ -109,7 +112,7 @@ class AngularRankModule(EquationModule):
                 display='THE MANDATORY NULL: isotropic energy in ker(L_a) is exactly 4/16',
                 latex=r'\mathbb{E}\left[\frac{\|P_{\ker}x\|^2}{\|x\|^2}\right] = \frac{\dim\ker}{16} = 0.25',
                 radian_form='a raw fraction near 0.25 is evidence of NOTHING -- report the excess',
-                confidence='ESTABLISHED',
+                confidence='ESTABLISHED:CALCULATED',
                 code_verified=True,
                 params=[],
                 compute=lambda: null_occupancy_baseline(_demo_zd()),
@@ -121,7 +124,7 @@ class AngularRankModule(EquationModule):
                 display='ANGULAR CONTENT: sin of the angle to the common direction',
                 latex=r'r = \left\langle \sqrt{1 - \langle \hat{u}, \hat{c}\rangle^2} \right\rangle',
                 radian_form='0 = a scalar wearing 16 coordinates; >0 = real direction',
-                confidence='ESTABLISHED',
+                confidence='ESTABLISHED:CALCULATED',
                 code_verified=True,
                 params=['datum'],
                 compute=lambda datum: angular_residual(datum),
@@ -133,7 +136,7 @@ class AngularRankModule(EquationModule):
                 display='THE PUBLISHED REFERENCES: 0.0000 / 0.0002 / 0.4020 (Phase 27.2)',
                 latex=r'r_{\text{scalar}} = 0,\ r_{\text{char}} = 0.0002,\ r_{\text{phon}} = 0.402',
                 radian_form='EMBEDDING-SPECIFIC (phonetic face). Does not transfer to other embeddings',
-                confidence='ESTABLISHED',
+                confidence='THEORETICAL:CALCULATED',
                 code_verified=True,
                 params=[],
                 compute=lambda: CALIBRATION,
@@ -145,7 +148,7 @@ class AngularRankModule(EquationModule):
                 display='PROVENANCE: energy landing in ker(L_a) -- what the internal channel cannot reach',
                 latex=r'\frac{\|P_{\ker(L_a)}\, x\|^2}{\|x\|^2} - \frac{\dim\ker}{16}',
                 radian_form='zero is AMBIGUOUS: no external signal OR ear wired through L_a',
-                confidence='THEORETICAL',
+                confidence='THEORETICAL:CALCULATED',
                 code_verified=True,
                 params=['datum'],
                 compute=lambda datum: null_occupancy(datum, _demo_zd()),
@@ -157,7 +160,7 @@ class AngularRankModule(EquationModule):
                 display='Energy of a signal outside a FROZEN internal span',
                 latex=r'1 - \frac{\|P_{\mathrm{span}(I)}\, s\|^2}{\|s\|^2}',
                 radian_form='both arguments are datums -- the span cannot move under the measurement',
-                confidence='THEORETICAL',
+                confidence='THEORETICAL:CALCULATED',
                 code_verified=True,
                 params=['signal', 'internal'],
                 compute=lambda signal, internal: external_component(signal, internal),
@@ -169,7 +172,7 @@ class AngularRankModule(EquationModule):
                 display='THE DRIFT METER: how far the span moved between two datums',
                 latex=r'\theta_{\max}(\mathrm{span}_{t_0}, \mathrm{span}_{t_1}),\ \Delta\,\mathrm{rank}',
                 radian_form='mutation is permitted and DATED; bounded (Phase 27.3) vs accumulating = seizure',
-                confidence='ESTABLISHED',
+                confidence='ESTABLISHED:CALCULATED',
                 code_verified=True,
                 params=['before', 'after'],
                 compute=lambda before, after: bearing(before, after),
@@ -181,7 +184,7 @@ class AngularRankModule(EquationModule):
                 display='Rank of the accumulated trace, with its tolerance',
                 latex=r'\mathrm{rank}_\tau(A) = \#\{\sigma_i > \tau\},\ \tau = \max(n,d)\,\epsilon\,\sigma_1',
                 radian_form='a rank without its tolerance is not a measurement',
-                confidence='ESTABLISHED',
+                confidence='ESTABLISHED:CALCULATED',
                 code_verified=True,
                 params=['datum'],
                 compute=lambda datum: numerical_rank(datum),
@@ -193,7 +196,7 @@ class AngularRankModule(EquationModule):
                 display='Per-dimension energy fraction and participation ratio',
                 latex=r'\mathrm{PR} = 1 \Big/ \sum_k f_k^2',
                 radian_form='PR = effective number of dimensions actually carrying the signal',
-                confidence='ESTABLISHED',
+                confidence='ESTABLISHED:CALCULATED',
                 code_verified=True,
                 params=['datum'],
                 compute=lambda datum: occupancy(datum),
@@ -205,7 +208,7 @@ class AngularRankModule(EquationModule):
                 display='THE LANGUAGE-AGNOSTIC EMBEDDING: 16 log-spaced band energies',
                 latex=r'v_k = \sum_{f \in [f_k, f_{k+1})} P(f),\quad f_k \text{ geometric}',
                 radian_form='no phoneme inventory, no lexicon, no human-bandwidth assumption',
-                confidence='ESTABLISHED',
+                confidence='THEORETICAL:CALCULATED',
                 code_verified=True,
                 params=['power_spectrum'],
                 compute=lambda power_spectrum: embed_log_bands(power_spectrum),
@@ -217,7 +220,7 @@ class AngularRankModule(EquationModule):
                 display='THE STRESS TEST, one card -- every entry stamped with its datum',
                 latex=r'\{r,\ \mathrm{rank},\ \mathrm{PR},\ \ker\text{-excess}\}\ @\ \mathrm{stamp}',
                 radian_form='no measurement is reportable without its datum',
-                confidence='THEORETICAL',
+                confidence='THEORETICAL:CALCULATED',
                 code_verified=True,
                 params=['datum'],
                 compute=lambda datum: angular_report(datum, a=_demo_zd()),
@@ -229,12 +232,48 @@ class AngularRankModule(EquationModule):
                 display='ker(L_a) for an arbitrary sedenion a',
                 latex=r'\ker(L_a) = \{v : a \cdot v = 0\}',
                 radian_form='L_a built from box_kite\'s CD table; cross-checked against multiply()',
-                confidence='ESTABLISHED',
+                confidence='ESTABLISHED:CALCULATED',
                 code_verified=True,
                 params=['a'],
                 compute=lambda a: null_space(a),
                 display_options=['text'],
                 process='ker(L_a) for an arbitrary sedenion a',
+            ),
+            Equation(
+                name='internal_channel_check',
+                display='THE NULL FOR "INTERNAL": kernel energy of L_a x is 0 (L_a antisymmetric)',
+                latex=r'L_a^{T} = -L_a\ \Rightarrow\ \mathrm{im}(L_a)\perp\ker(L_a),\ \|P_{\ker}L_a x\|^2 = 0',
+                radian_form='an internal output has kernel energy 0; a fraction of 0.25 refutes "purely internal"',
+                confidence='ESTABLISHED:CALCULATED',
+                code_verified=True,
+                params=[],
+                compute=lambda: internal_channel_check(_demo_zd()),
+                display_options=['text'],
+                process='antisymmetry of L_a and the kernel fraction of its own output',
+            ),
+            Equation(
+                name='null_occupancy_matched',
+                display='Kernel occupancy against the column-shuffled null of the same field',
+                latex=r'z = \frac{f - \bar f_{\mathrm{shuffle}}}{s_{\mathrm{shuffle}}}',
+                radian_form='the isotropic null is exact for Gaussian rows only; a nonnegative embedding needs this one',
+                confidence='ESTABLISHED:CALCULATED',
+                code_verified=True,
+                params=['datum'],
+                compute=lambda datum: null_occupancy_matched(datum, _demo_zd()),
+                display_options=['text'],
+                process='kernel fraction, shuffle mean and sd, z, empirical p',
+            ),
+            Equation(
+                name='angular_residual_null',
+                display='The residual of the same field with columns shuffled, and of an isotropic field',
+                latex=r'\bar r_{\mathrm{shuffle}},\ \bar r_{\mathrm{iso}}',
+                radian_form='a residual is read against its matched null; the calibration table has none',
+                confidence='ESTABLISHED:CALCULATED',
+                code_verified=True,
+                params=['datum'],
+                compute=lambda datum: angular_residual_null(datum),
+                display_options=['text'],
+                process='residual, shuffled mean and sd, isotropic mean',
             ),
         ]
 

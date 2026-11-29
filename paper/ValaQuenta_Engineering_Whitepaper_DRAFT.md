@@ -1703,11 +1703,42 @@ The galaxy side was labelled "ESTABLISHED, confirmed against SPARC: mean 0.249 a
 
 Geometry and measurement: an angle set by a constant against an angle measured from a curve, and the discipline of a tolerance. Both kinds of number depend on a typed input (d*, and the assumed stellar M/L), and the sensitivity to that input is the computed quantity.
 
-## 19. Engines to come (dependency order)
+## 19. Engine 16 · `angular_rank` — angular content and kernel occupancy on a frozen datum `THEORETICAL:CALCULATED` · retractions recorded (ACA-010)
 
-`angular_rank`, `inductive_onset_residual`, `clay_millennium` · the remaining engines and the top-level files. Order and rationale: `RESTRUCTURE_CHANGELOG.md`.
+Module [`modules/angular_rank/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/angular_rank/) (0.2): `maths.py`, `tools.py` (15 equations), tests `tests/test_angular_rank.py` (15; the engine had none), notebook `notebooks/engines/16_angular_rank.ipynb` (37 cells, executed), ledger `CLEAN_HOUSE_LEDGER.md`, record `ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md` (ACA-010). A signal is embedded in 16 dimensions and frozen into a content-stamped datum; three numbers are read from it: the angular residual (how much direction is left after the common mode), the numerical rank, and the fraction of energy inside the kernel of L_a, the left multiplication by a sedenion zero divisor a.
 
-## 20. Measurements and where they live
+### 19.1 What it computes
+
+**the {4,8,4} split of L_a, and the null for "internal"**
+
+```
+>>> import math
+>>> from ValaQuenta.modules.angular_rank import maths as AR
+>>> v = AR.verify_null_space()
+>>> print(v['nullity'], v['rank'], v['singular_counts'], v['matches_published'])
+>>> a = [0.0] * 16
+>>> a[1] = a[10] = 1 / math.sqrt(2)
+>>> r = AR.internal_channel_check(a)
+>>> print(r['antisymmetry_max'], r['internal_kernel_fraction'] < 1e-28, r['isotropic_kernel_fraction'])
+4 12 {'sqrt2': 4, 'one': 8, 'zero': 4} True
+0.0 True 0.25
+```
+
+The split is reproduced with a second Cayley–Dickson product written by the doubling formula (the same matrix to 0.0), and 84 of the 210 vectors (e_i ± e_j)/√2 are zero divisors, each of nullity 4. L_a is antisymmetric, so the image of L_a is orthogonal to its kernel and an internal output has kernel energy zero; an isotropic field has 4/16.
+
+### 19.2 What was claimed, and what was measured (Prime Directive 5)
+
+Four statements did not hold as written. (1) "The two applications are the same measurement": identical vectors inside the kernel give residual 0 and kernel excess +0.75, and an isotropic field projected out of the kernel gives residual 0.93 and excess −0.25, so the two numbers are independent. (2) "A kernel fraction near 0.25 is evidence of nothing": 0.25 is the null for "concentrated in the kernel"; for "internal" the null is 0 and 0.25 refutes it. (3) `reportable = fraction > 0.25` fired on isotropic noise 48–52% of the time; the exact Beta(2n, 6n) tail at 0.05 fires 5%. (4) "The phonetic face is the only construction with real angular content (0.4020)": re-measured 0.385 on the 23 words and 0.310 over 123,455 dictionary entries, and a column-shuffled copy of the same vectors gives 0.385 ± 0.004. The residual of nonnegative features is the geometry of one shared direction. The thresholds that turn a residual into a verdict are assigned by hand. A band-energy embedding of white noise reads kernel fraction 0.486 against the isotropic 0.25; against a matched shuffle null the excess is 2e-5. The old wording is kept under RETRACTED labels, the old rule under a dated key, and the specimen tests pin each point.
+
+### 19.3 Shape of the exploration
+
+Linear algebra on a fixed 16-dimensional algebra: the kernel and image of one operator, and the discipline of a null for each question asked of a number. The new functions are nulls (`internal_channel_check`, `null_occupancy_matched`, `angular_residual_null`); no function was removed.
+
+## 20. Engines to come (dependency order)
+
+`inductive_onset_residual`, `clay_millennium` · the remaining engines and the top-level files. Order and rationale: `RESTRUCTURE_CHANGELOG.md`.
+
+## 21. Measurements and where they live
 
 | what | where |
 |---|---|
@@ -1724,7 +1755,7 @@ Geometry and measurement: an angle set by a constant against an angle measured f
 | symbol disambiguation | `wiki/DISAMBIGUATION_NOTES.md` |
 | change record | `RESTRUCTURE_CHANGELOG.md`, `PROPAGATION_LEDGER.md` |
 
-## 21. Related work
+## 22. Related work
 
 | work | relation |
 |---|---|
@@ -1734,7 +1765,7 @@ Geometry and measurement: an angle set by a constant against an angle measured f
 | Berry & Keating (1999), H = xp and the Riemann zeros | the red operator R̂ = xp |
 | Stevens et al. (2017), the first SHA-1 collision | the SHA-1 retrospective of the hypercomplex Laplacian |
 
-## 22. Conclusion
+## 23. Conclusion
 
 Engine 0 fixes the constants once; engine 1 documents Ĥ_RB through the sigma_rb map (ψ in, sigma_rb out), its tests, its flow and its failure modes; engine 2 reads the Tier 0 constants at their σ-facets and withdraws what the record withdrew; engine 3 is the one implementation of the Hyperwebster address and the T32/GF(2) algebra, with its square law, its detector and, for the claim it once carried, the control it lacked; engine 4 proves the one finite theorem under the "N-shape" claim (the Niemeier gap) and records, with exact controls, what around it is only arithmetic; engine 5 derives the 42 assessors and seven box-kites from the Cayley–Dickson table alone, replaces a quoted group order by the enumerated one (1344 = 8 · 168, non-split), and shows five pictures that recompute their own numbers. Each later engine is added the same way and regenerated by `paper/make_paper.py`.
 
