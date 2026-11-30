@@ -22,7 +22,7 @@ References:
   - Weinberg, S. (1972). Gravitation and Cosmology. Ch. 12.
 """
 
-from ....code.noether_engine.switches import UnsupportedCombinationError
+from ValaQuenta.working.noether_engine.switches import UnsupportedCombinationError
 
 
 def belinfante_rosenfeld_improvement(*args, **kwargs):

@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.physics.lagrangian.tools
-===================================
+===========================================
 LagrangianModule — registry contract implementation.
 
 Equations::

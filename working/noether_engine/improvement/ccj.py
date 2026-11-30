@@ -15,7 +15,7 @@ References:
   - Callan, C.G., Coleman, S., Jackiw, R. (1970). Ann. Phys. 59.
 """
 
-from ....code.noether_engine.switches import UnsupportedCombinationError
+from ValaQuenta.working.noether_engine.switches import UnsupportedCombinationError
 
 
 def ccj_improvement(*args, **kwargs):

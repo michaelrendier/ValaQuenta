@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.sedenion_algebra.emerger.maths
-================================
+=================================================
 THE EMERGER -- Sedenion Bracketing & Firing Order.
 
 A dynamic permutative bracketer. It works only in the COMPLEX/imaginary

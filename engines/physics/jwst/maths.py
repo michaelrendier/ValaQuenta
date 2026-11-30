@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.physics.jwst.maths
-=============================
+=====================================
 JWST spectral pixel module.
 Cayley-Dickson addressing of spectral data.
 

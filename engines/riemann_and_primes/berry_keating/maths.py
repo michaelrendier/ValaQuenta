@@ -1,6 +1,6 @@
 r"""
 ValaQuenta.engines.riemann_and_primes.berry_keating.maths
-======================================
+=========================================================
 H_NN candidate operator, d\* gap workbench, T coordinate scaffold.
 
 Open Problems::

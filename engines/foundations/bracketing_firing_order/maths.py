@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.foundations.bracketing_firing_order.maths
-====================================================
+============================================================
 THE BRACKETING ENGINE, THE FIRING ORDER ENGINE, AND SET MEMBERSHIP --
 three general-purpose tools, not one thing tied to `add_scale_sign`.
 

@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.operators.inversion.tools
-==================================
+============================================
 Inside-Out Inversion Engine — Module Tools
 
 Implements the EquationModule registry contract.

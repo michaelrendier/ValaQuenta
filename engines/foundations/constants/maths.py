@@ -1,6 +1,6 @@
 r"""
 ValaQuenta.engines.foundations.constants.maths
-==================================
+==============================================
 Tier 0 — Constant Derivations.
 
 Reading status (Ainulindale wiki 22 §6, 2026-11-13): the identities below are ESTABLISHED mathematics.

@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.statistics_and_signal.bell_curve.tools
-===================================
+=========================================================
 THE BELL CURVE ENGINE -- Module Tools
 
 Implements the EquationModule registry contract: formulary, run(), viewer_data(), shell_commands().

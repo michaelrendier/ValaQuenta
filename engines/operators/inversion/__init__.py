@@ -1,6 +1,6 @@
 r"""
 ValaQuenta.engines.operators.inversion
-============================
+======================================
 Inside-Out Inversion Engine — (I\|O) module
 
 Version: 0.111

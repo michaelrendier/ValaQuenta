@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.language_and_semantics.basile.tools
-===============================
+======================================================
 Basile engines — Module Tools.
 
 Implements the EquationModule registry contract: formulary, run(), viewer_data(), shell_commands().

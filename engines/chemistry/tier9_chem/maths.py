@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.chemistry.tier9_chem.maths
-===================================
+=============================================
 Tier 9 — D-CHEM: CHEMISTRY, BIOCHEMISTRY, AND CANCER TARGETING.
 
 Collaborator: Erika Schafer

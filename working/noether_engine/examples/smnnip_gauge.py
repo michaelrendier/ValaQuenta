@@ -81,10 +81,10 @@ from typing import Dict, Tuple
 
 import sympy as sp
 
-from ....code.noether_engine.core.field import Field
-from ....code.noether_engine.core.lagrangian import Lagrangian
-from ....code.noether_engine.core.symmetry import Symmetry
-from ....code.noether_engine.theorems.first_theorem import derive_first_theorem_current
+from ValaQuenta.working.noether_engine.core.field import Field
+from ValaQuenta.working.noether_engine.core.lagrangian import Lagrangian
+from ValaQuenta.working.noether_engine.core.symmetry import Symmetry
+from ValaQuenta.working.noether_engine.theorems.first_theorem import derive_first_theorem_current
 
 
 def build_smnnip_gauge_example_C_stratum() -> Tuple[Lagrangian, Symmetry, Dict]:
@@ -98,7 +98,7 @@ def build_smnnip_gauge_example_C_stratum() -> Tuple[Lagrangian, Symmetry, Dict]:
     # structure — SMNNIP's ℂ stratum IS a complex scalar field with a U(1)
     # gauge symmetry. The label is different; the math is the same.
     # We rebuild it here to make the SMNNIP application explicit.
-    from ....code.noether_engine.examples.complex_scalar import build_complex_scalar_example
+    from ValaQuenta.working.noether_engine.examples.complex_scalar import build_complex_scalar_example
     L, S, ctx = build_complex_scalar_example(signature='mostly_minus')
     ctx['smnnip_stratum'] = 'C'
     ctx['gauge_group'] = 'U(1)'
@@ -115,7 +115,7 @@ def build_smnnip_gauge_example_H_stratum() -> Tuple[Lagrangian, Symmetry, Dict]:
 
     The conserved current has three components J^{a,μ}, one per generator.
     """
-    from ....code.noether_engine.algebra.cayley_dickson import quaternion_generators
+    from ValaQuenta.working.noether_engine.algebra.cayley_dickson import quaternion_generators
 
     coords = sp.symbols('t x y z', real=True)
     psi = Field(name='Psi', field_type='algebra_valued', algebra='H', coords=coords)
@@ -201,7 +201,7 @@ def build_smnnip_gauge_example_O_stratum(
     :returns: (Lagrangian, Symmetry, context dict)
     :raises ValueError: generator_index is outside 1..7
     """
-    from ....code.noether_engine.algebra.cayley_dickson import octonion_generators
+    from ValaQuenta.working.noether_engine.algebra.cayley_dickson import octonion_generators
 
     if not 1 <= generator_index <= 7:
         raise ValueError(f"generator_index must be in 1..7, got {generator_index}")

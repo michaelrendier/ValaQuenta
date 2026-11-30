@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.riemann_and_primes.zeta_uns_path.tools
-======================================
+=========================================================
 THE ZETA PATHWAY IN UNS -- Module Tools (EquationModule registry contract).  See maths.py.
 
 Version: 1.0

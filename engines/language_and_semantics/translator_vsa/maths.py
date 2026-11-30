@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.language_and_semantics.translator_vsa.maths
-=======================================
+==============================================================
 The Translator, VERSION 2 of 2 — Vector-Symbolic Architecture /
 Hyperdimensional Computing (VSA / HDC). Mathematics.
 

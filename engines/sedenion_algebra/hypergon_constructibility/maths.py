@@ -1,6 +1,6 @@
 r"""
 ValaQuenta.engines.sedenion_algebra.hypergon_constructibility.maths
-==================================================
+===================================================================
 The factorization engine, built purely: which sedenion basis positions
 (hyper-N-gons, N=1..16) are geometrically constructible, and whether
 zero-divisor/nilpotency structure actually distinguishes real factor

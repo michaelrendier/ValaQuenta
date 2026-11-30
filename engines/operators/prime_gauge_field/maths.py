@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.operators.prime_gauge_field.maths
-==========================================
+====================================================
 THE PRIME GAUGE FIELD -- the Weyl-shaped local-scale connection Gamma's own
 Schwarzian-zero result did NOT test.
 

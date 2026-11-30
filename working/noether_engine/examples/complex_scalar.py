@@ -26,10 +26,10 @@ from typing import Dict, Tuple
 
 import sympy as sp
 
-from ....code.noether_engine.core.field import Field
-from ....code.noether_engine.core.lagrangian import Lagrangian
-from ....code.noether_engine.core.symmetry import Symmetry
-from ....code.noether_engine.theorems.first_theorem import derive_first_theorem_current
+from ValaQuenta.working.noether_engine.core.field import Field
+from ValaQuenta.working.noether_engine.core.lagrangian import Lagrangian
+from ValaQuenta.working.noether_engine.core.symmetry import Symmetry
+from ValaQuenta.working.noether_engine.theorems.first_theorem import derive_first_theorem_current
 
 
 def build_complex_scalar_example(signature: str = 'mostly_minus') -> Tuple[Lagrangian, Symmetry, Dict]:

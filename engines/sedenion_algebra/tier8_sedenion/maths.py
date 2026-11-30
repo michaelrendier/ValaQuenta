@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.sedenion_algebra.tier8_sedenion.maths
-=======================================
+========================================================
 Tier 8 — D-CS: THE SEDENION ENGINE PAPER.
 
 The sedenion engine as a zero-free-parameter prime-hash architecture.

@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.operators.sigma_expansion.tools
-========================================
+==================================================
 SigmaExpansionModule — registry contract.
 
 Equations::

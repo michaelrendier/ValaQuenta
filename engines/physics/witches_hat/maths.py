@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 r"""
 ValaQuenta.engines.physics.witches_hat.maths
-====================================
+============================================
 THE WITCH'S HAT ENGINE (core).  A static snapshot of the virtual brim, the hat potential and the paths of action,
 adjustable by size and shape.  This core is the tooling: it returns plain data (arrays, dicts) and draws nothing;
 renderers (the ``spatial-simulation`` skill: OpenSCAD, Blender, matplotlib) read the snapshot and bridge to whatever

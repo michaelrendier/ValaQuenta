@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.physics.lagrangian_sm.tools
-======================================
+==============================================
 L_SM: THE STANDARD MODEL LAGRANGIAN ENGINE.  Module Tools (EquationModule registry contract: formulary(), run(), viewer_data(), shell_commands()).
 
 Version: 0.1

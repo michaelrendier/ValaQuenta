@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.foundations.bracketing_firing_order.tools
-====================================================
+============================================================
 The Bracketing Engine, the Firing Order Engine, and Set Membership --
 Module Tools.
 

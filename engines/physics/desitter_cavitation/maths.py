@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.physics.desitter_cavitation.maths
-============================================
+====================================================
 The De Sitter Cavitation engine — pure calculation, no simulation.
 
 CLAIM (Fourth Age paper "No Singularity")::

@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.number_theory_and_crypto.turing_diagonal.maths
-========================================
+=================================================================
 The Turing Diagonal Engine.
 
 Every self-referential proof — Cantor (1891), Gödel (1931), Turing (1936),

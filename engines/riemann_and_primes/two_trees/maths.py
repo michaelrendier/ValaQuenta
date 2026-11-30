@@ -1,6 +1,6 @@
 r"""
 ValaQuenta.engines.riemann_and_primes.two_trees.maths
-==================================
+=====================================================
 The Two Trees: Telperion (the primes) and Laurelin (the factors), the Mingling of {0, 1}, and where each tree meets the Riemann zeros and the sedenions.
 
 Sources (the author's code, read 2026-11-30 and re-measured here, not copied): ``AbrikosovTree/engine/two_trees.py`` (0.300), ``AbrikosovTree/engine/telperion_engine.py``,

@@ -27,7 +27,7 @@ References:
   - Sundermeyer, K. (1982). Constrained dynamics.
 """
 
-from ....code.noether_engine.switches import UnsupportedCombinationError
+from ValaQuenta.working.noether_engine.switches import UnsupportedCombinationError
 
 
 def derive_second_theorem_identity(*args, **kwargs):

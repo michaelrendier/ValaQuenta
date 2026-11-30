@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 r"""
 ValaQuenta.engines.physics.witches_hat.action
-=====================================
+=============================================
 THE PATH OF ACTION, MAPPED.  Nothing in this file aims, designs or imposes a focal point.  Given a Lagrangian on the hat
 potential it computes what is there:
 

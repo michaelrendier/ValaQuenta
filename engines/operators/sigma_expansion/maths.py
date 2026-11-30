@@ -1,6 +1,6 @@
 r"""
 ValaQuenta.engines.operators.sigma_expansion.maths
-========================================
+==================================================
 Closed-form Taylor expansion of the J_red/J_blue balance around sigma=1/2.
 
 P_red(sigma) = \|J_red(sigma)\|^2 / (\|J_red(sigma)\|^2 + \|J_blue(sigma)\|^2)

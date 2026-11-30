@@ -3,7 +3,7 @@
 # engine's own name and locked in permanently. See maths.py, top-of-file note.
 """
 ValaQuenta.engines.foundations.add_scale_sign
-=================================
+=============================================
 THE ADD:SCALE:SIGN DATATYPE — a value type for the tier-0 floor
 Aff(1,ℝ) = ADD ⋊ (SCALE × SIGN), with its own manipulation surface
 (compose / invert / residual / decompose), its own decomposition type

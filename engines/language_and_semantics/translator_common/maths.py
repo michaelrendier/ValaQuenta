@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.language_and_semantics.translator_common.maths
-==========================================
+=================================================================
 The Translator — SHARED SUBSTRATE for both Translator engines.
 
 This is NOT itself a registered engine. It has no tools.py and does not

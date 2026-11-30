@@ -20,9 +20,9 @@ Deferred to session 2:
   yang_mills        : non-abelian gauge, global transformation → color current
 """
 
-from ....code.noether_engine.examples.free_scalar import build_free_scalar_example, run_free_scalar_example
-from ....code.noether_engine.examples.complex_scalar import build_complex_scalar_example, run_complex_scalar_example
-from ....code.noether_engine.examples.smnnip_gauge import build_smnnip_gauge_example, run_smnnip_gauge_example
+from ValaQuenta.working.noether_engine.examples.free_scalar import build_free_scalar_example, run_free_scalar_example
+from ValaQuenta.working.noether_engine.examples.complex_scalar import build_complex_scalar_example, run_complex_scalar_example
+from ValaQuenta.working.noether_engine.examples.smnnip_gauge import build_smnnip_gauge_example, run_smnnip_gauge_example
 
 __all__ = [
     'build_free_scalar_example', 'run_free_scalar_example',

@@ -16,7 +16,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 r"""
 ValaQuenta.engines.foundations.add_scale_sign.maths
-=======================================
+===================================================
 THE ADD:SCALE:SIGN DATATYPE — a value type for manipulating elements of the
 tier-0 floor  Aff(1,ℝ) = ℝ ⋊ (ℝ_{>0} × ℤ/2) = ADD ⋊ (SCALE × SIGN),
 i.e. the maps   x ↦ sign·scale·x + add.

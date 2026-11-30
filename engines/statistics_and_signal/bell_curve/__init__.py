@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.statistics_and_signal.bell_curve
-=============================
+===================================================
 THE BELL CURVE ENGINE -- statistics, probability and statistical mechanics in one place.
 
 One implementation for every place a probability, a spread or a gradient shows up: streaming

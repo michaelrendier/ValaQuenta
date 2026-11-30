@@ -18,7 +18,7 @@ References:
 
 from __future__ import annotations
 
-from ....code.noether_engine.switches import UnsupportedCombinationError
+from ValaQuenta.working.noether_engine.switches import UnsupportedCombinationError
 
 
 def derive_off_shell_current(*args, **kwargs):

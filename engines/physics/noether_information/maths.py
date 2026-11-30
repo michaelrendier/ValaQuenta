@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.physics.noether_information.maths
-============================================
+====================================================
 Information current J_info — Noether current for information symmetry.
 
 Conserved under information-translation symmetry of L_NN::

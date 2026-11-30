@@ -27,8 +27,8 @@ from typing import Any, Dict, Optional, Tuple
 
 import sympy as sp
 
-from ....code.noether_engine.core.lagrangian import Lagrangian
-from ....code.noether_engine.core.variation import Variation
+from ValaQuenta.working.noether_engine.core.lagrangian import Lagrangian
+from ValaQuenta.working.noether_engine.core.variation import Variation
 
 
 def check_quasi_invariance(

@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.foundations.circle_atlas
-===============================
+===========================================
 The Circle Atlas: every viewport through which the project's mathematics meets a circle, run as TO (enter fixed-point space) and
 FROM (exit fixed-point space), with the sign-post table, the π route of each viewport, the named gaps, and a repository census.
 

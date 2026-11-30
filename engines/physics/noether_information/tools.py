@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.physics.noether_information.tools
-============================================
+====================================================
 NoetherInformationModule — registry contract.
 
 Equations::

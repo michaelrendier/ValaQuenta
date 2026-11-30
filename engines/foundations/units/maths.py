@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.foundations.units.maths
-==============================
+==========================================
 UNITS -- dimensional exponent vectors as a fourth domain for this project's
 own factoral-decomposition discipline: numbers (prime/composite), processes
 (operator DAGs), and now physical units (the 7 SI base dimensions as

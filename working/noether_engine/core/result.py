@@ -19,7 +19,7 @@ from typing import Any, Dict, List, Optional
 
 import sympy as sp
 
-from ....code.noether_engine.core.current import Current
+from ValaQuenta.working.noether_engine.core.current import Current
 
 
 @dataclass

@@ -25,7 +25,7 @@ matrices are straightforward where it does not.
 
 from __future__ import annotations
 
-from ....code.noether_engine.switches import UnsupportedCombinationError
+from ValaQuenta.working.noether_engine.switches import UnsupportedCombinationError
 
 
 def dirac_gamma_matrices(*args, **kwargs):

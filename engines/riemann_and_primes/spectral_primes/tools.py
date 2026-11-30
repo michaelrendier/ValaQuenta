@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.riemann_and_primes.spectral_primes.tools
-===========================================
+===========================================================
 Spectral Representation of the Primes -- Module Tools.
 
 Implements the EquationModule registry contract.

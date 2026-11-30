@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.foundations.t32_nilpotency.maths
-=======================================
+===================================================
 Standalone, minimal, importable primitives: Hyperwebster address encoding,
 T32/GF(2) Cayley-Dickson multiplication, nilpotency test.
 

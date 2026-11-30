@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.physics.relativity.tools
-===================================
+===========================================
 EINSTEIN'S RELATIVITY: FOUR SPACES, EACH WITH ITS OWN JURISDICTION.  Module Tools (EquationModule registry contract: formulary(), run(), viewer_data(), shell_commands()).
 
 Version: 0.2

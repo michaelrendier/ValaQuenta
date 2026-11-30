@@ -19,7 +19,7 @@ Session 4 will implement the classical Ward identity derivation; full
 regularization-dependent quantum treatment is likely session 5.
 """
 
-from ....code.noether_engine.switches import UnsupportedCombinationError
+from ValaQuenta.working.noether_engine.switches import UnsupportedCombinationError
 
 
 def ward_identity(*args, **kwargs):

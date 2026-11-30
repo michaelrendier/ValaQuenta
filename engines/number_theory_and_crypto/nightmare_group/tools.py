@@ -1,6 +1,6 @@
 r"""
 ValaQuenta.engines.number_theory_and_crypto.nightmare_group.tools
-========================================
+=================================================================
 The Nightmare Group -- Module Tools: the registry contract (formulary, run, viewer_data, shell_commands).
 
 The Monster and its 70 siblings: the 71 weight-one structures of the holomorphic vertex operator algebras of central charge 24, the Niemeier and Leech lattices, j and the Monster's degrees,

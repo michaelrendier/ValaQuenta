@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.physics.noether.maths
-================================
+========================================
 Emmy Noether conserved currents applied to ℒ_NN.
 
 Symmetry → conservation law::

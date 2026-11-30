@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.language_and_semantics.hyperwebster.tools
-=====================================
+============================================================
 HyperWebsterModule — registry contract.
 
 Equations::

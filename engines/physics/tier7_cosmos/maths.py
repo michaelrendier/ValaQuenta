@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.physics.tier7_cosmos.maths
-=====================================
+=============================================
 Tier 7 — COSMOLOGY + MATHEMATICS + STANDARD MODEL FROM H_RB.
 
 The physical and mathematical consequences of the framework.

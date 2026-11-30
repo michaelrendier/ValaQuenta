@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.riemann_and_primes.berry_keating.tools
-======================================
+=========================================================
 BerryKeatingModule — registry contract.
 
 Equations::

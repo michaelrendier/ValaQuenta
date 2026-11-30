@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.number_theory_and_crypto.addition_matrix.tools
-========================================
+=================================================================
 Addition Matrix engine — Module Tools.
 
 Implements the EquationModule registry contract: formulary, run(), viewer_data(), shell_commands().

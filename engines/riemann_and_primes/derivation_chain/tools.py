@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.riemann_and_primes.derivation_chain.tools
-=========================================
+============================================================
 DerivationChainModule — registry contract.
 
 Version: 0.2

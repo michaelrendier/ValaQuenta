@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.language_and_semantics.translator_discocat.maths
-============================================
+===================================================================
 The Translator, VERSION 1 of 2 — Categorical Compositional Distributional
 Semantics (DisCoCat). Mathematics.
 

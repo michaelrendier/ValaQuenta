@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.sedenion_algebra.emerger.tools
-================================
+=================================================
 THE EMERGER -- Sedenion Bracketing & Firing Order.  Module Tools.
 
 Implements the EquationModule registry contract::

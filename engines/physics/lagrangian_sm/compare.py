@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 r"""
 ValaQuenta.engines.physics.lagrangian_sm.compare
-========================================
+================================================
 L_SM against L_NN (VAPMIP, ``engines/physics/lagrangian``) and L_(I|O) / L_dynamic (``engines/physics/l_io_photon_path``, Ainulindale wiki 52, 63, 64):
 what is the same, what differs, measured on the code as it stands.  Nothing is argued here that a number below does not show.
 

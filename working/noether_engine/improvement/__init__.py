@@ -13,6 +13,6 @@ ccj                  : Callan-Coleman-Jackiw conformal improvement
 custom               : user-supplied improvement term (available now)
 """
 
-from ....code.noether_engine.improvement.custom import apply_custom_improvement
+from ValaQuenta.working.noether_engine.improvement.custom import apply_custom_improvement
 
 __all__ = ['apply_custom_improvement']

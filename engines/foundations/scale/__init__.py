@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.foundations.scale
-========================
+====================================
 THE SCALE -- decompositional analysis, forwards and backwards.
 
 SCALE is tier-0 (ADD, SCALE, SIGN) -- the most complicated of the three

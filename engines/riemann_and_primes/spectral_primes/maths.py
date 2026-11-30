@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.riemann_and_primes.spectral_primes.maths
-===========================================
+===========================================================
 Spectral Representation of the Primes -- the spin/wobble decomposition of
 the Riemann-Siegel theta-spiral (``RiemannHypothesisProof/ADDENDUM_toroidal_theta_structure_2026-09-25.md``),
 formalized as an engine.

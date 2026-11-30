@@ -7,7 +7,7 @@ ward_takahashi  : Ward identities from quantum Noether
 anomaly         : ABJ, trace, conformal anomalies
 """
 
-from ....code.noether_engine.quantum.ward_takahashi import ward_identity
-from ....code.noether_engine.quantum.anomaly import anomaly_coefficient
+from ValaQuenta.working.noether_engine.quantum.ward_takahashi import ward_identity
+from ValaQuenta.working.noether_engine.quantum.anomaly import anomaly_coefficient
 
 __all__ = ['ward_identity', 'anomaly_coefficient']

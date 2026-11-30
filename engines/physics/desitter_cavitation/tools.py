@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.physics.desitter_cavitation.tools
-============================================
+====================================================
 EquationModule wrapper for the De Sitter Cavitation engine.
 
 Version: 0.100

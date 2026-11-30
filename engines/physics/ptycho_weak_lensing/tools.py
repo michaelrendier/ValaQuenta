@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.physics.ptycho_weak_lensing.tools
-============================================
+====================================================
 THE PTYCHO-WEAK-LENSING ENGINE.  Module Tools (EquationModule registry contract:
 formulary(), run(), viewer_data(), shell_commands()).
 

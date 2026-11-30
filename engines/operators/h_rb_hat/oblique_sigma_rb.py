@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.operators.h_rb_hat.oblique_sigma_rb
-============================================
+======================================================
 The documented sigma_rb map: a 16-component input ψ (a sedenion; real or native complex) in, a 16-component sigma_rb (a sedenion) out.
 
     sigma_rb[k] = ψ[k] · conj(ψ[k ⊕ 4])          k = 0..15

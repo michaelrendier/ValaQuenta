@@ -1,6 +1,6 @@
 r"""
 ValaQuenta.engines.operators.oblique_gear.maths
-========================================
+===============================================
 The Oblique Gear, tested across scale — does the black-hole-scale crank
 angle (h_rb_hat's `oblique_crank()`, arctan(d\*), the Witches Hat half-angle) govern the galaxy-scale rotation curve (`ValaQuenta/
 galactic_cavity.py`'s Stokes-drift arctan profile, SPARC-confirmed

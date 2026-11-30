@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.operators.inductive_onset_residual.tools
-=================================================
+===========================================================
 InductiveOnsetResidualModule: the registry contract. Thirteen equations, each of which runs.
 
     summary           the one-screen view

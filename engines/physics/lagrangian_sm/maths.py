@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 r"""
 ValaQuenta.engines.physics.lagrangian_sm.maths
-======================================
+==============================================
 L_SM: THE STANDARD MODEL OF PARTICLE PHYSICS LAGRANGIAN, as an engine.  Built from the textbook construction and nothing else:
 choose the gauge group and the field content, write the most general renormalisable gauge-invariant Lagrangian, break the electroweak
 symmetry with the Higgs doublet.  The engine computes what that construction gives and checks it against measured numbers.  It uses

@@ -30,11 +30,11 @@ from typing import Any, Dict, Optional, Tuple
 
 import sympy as sp
 
-from ....code.noether_engine.core.lagrangian import Lagrangian
-from ....code.noether_engine.core.symmetry import Symmetry
-from ....code.noether_engine.core.current import Current, derive_canonical_current
-from ....code.noether_engine.core.variation import Variation, vertical_variation, total_variation
-from ....code.noether_engine.theorems.bessel_hagen import check_quasi_invariance
+from ValaQuenta.working.noether_engine.core.lagrangian import Lagrangian
+from ValaQuenta.working.noether_engine.core.symmetry import Symmetry
+from ValaQuenta.working.noether_engine.core.current import Current, derive_canonical_current
+from ValaQuenta.working.noether_engine.core.variation import Variation, vertical_variation, total_variation
+from ValaQuenta.working.noether_engine.theorems.bessel_hagen import check_quasi_invariance
 
 
 def verify_conservation(

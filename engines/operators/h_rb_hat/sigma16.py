@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.operators.h_rb_hat.sigma16
-===================================
+=============================================
 The 16-dimensional σ_RB input and its 16-dimensional output: a rigorous, definition-first test bench.
 
 Nothing here is assumed to be the author's final mapping of σ_RB (the record has two uses of the symbol, see

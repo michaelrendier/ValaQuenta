@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.foundations.pi_derivations.maths
-=======================================
+===================================================
 THE PI DERIVATION TOOLSET. Every route to π the project meets, each as a function that
 computes π from its own inputs WITHOUT reading ``math.pi`` (the constant appears only in the
 comparison column). Each route carries a ``circle_in`` label: what, if anything, of a circle

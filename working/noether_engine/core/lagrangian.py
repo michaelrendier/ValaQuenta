@@ -20,7 +20,7 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 import sympy as sp
 
-from ....code.noether_engine.core.field import Field
+from ValaQuenta.working.noether_engine.core.field import Field
 
 
 def minkowski_metric(signature: str = 'mostly_minus') -> sp.Matrix:

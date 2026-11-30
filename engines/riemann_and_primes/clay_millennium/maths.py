@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.riemann_and_primes.clay_millennium.maths
-========================================
+===========================================================
 Clay Millennium Problems — derivation from Σ_RB.
 
 Each problem is shown to project from the Inductive Self-Adjoint Geometric

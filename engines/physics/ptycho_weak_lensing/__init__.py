@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.physics.ptycho_weak_lensing
-======================================
+==============================================
 The Ptycho-Weak-Lensing engine: weak lensing forward (κ → ψ → γ → g → ε → catalogue) and inverse
 (Kaiser–Squires, reduced-shear iteration, E/B and rotation nulls, calibration), plus a ptychographic
 reconstruction of κ from overlapping pointings, an intensity-only (modulus) variant, and the same spin-2

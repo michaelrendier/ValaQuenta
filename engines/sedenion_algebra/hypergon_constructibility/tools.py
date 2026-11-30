@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.sedenion_algebra.hypergon_constructibility.tools
-==================================================
+===================================================================
 HypergonConstructibilityModule — registry contract.
 
 Equations::

@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.operators.h_rb_hat.maths
-=================================
+===========================================
 Σ_RB — The RedBlue Summed Integral
 
 ::

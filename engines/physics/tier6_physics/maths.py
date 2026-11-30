@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.physics.tier6_physics.maths
-======================================
+==============================================
 Tier 6 — FULL PHYSICS.
 
 Foundation (new claim, first stated this session)::

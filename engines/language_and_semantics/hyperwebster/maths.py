@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.language_and_semantics.hyperwebster.maths
-=====================================
+============================================================
 HyperWebster hypergallery — Horner bijection, SemanticWord datatype.
 
 The HyperWebster is a coordinate system, not a dictionary.

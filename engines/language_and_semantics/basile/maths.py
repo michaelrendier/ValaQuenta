@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.language_and_semantics.basile.maths
-===============================
+======================================================
 Invertible location ↔ content maps of the Library of Babel family (J. Basile).
 
 The Library of Babel site and its image sibling, Babelia, place every page (or

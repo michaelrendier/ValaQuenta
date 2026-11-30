@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.foundations.circle_atlas.maths
-=====================================
+=================================================
 THE CIRCLE ATLAS. A map of every way the project's mathematics meets a circle, built as a mapping
 algorithm and not fitted to a purpose: each viewport (waveform, Hamiltonian, Lagrangian, cardioid,
 Smith chart, inversion, Hopf fibre, sedenion axis, prime wheel ...) is run, and the run answers two questions.

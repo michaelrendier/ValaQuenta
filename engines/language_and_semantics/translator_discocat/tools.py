@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.language_and_semantics.translator_discocat.tools
-============================================
+===================================================================
 The Translator, version 1 (DisCoCat) — Module Tools.
 
 Implements the EquationModule registry contract.

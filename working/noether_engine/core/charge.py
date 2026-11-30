@@ -19,8 +19,8 @@ from typing import Optional, Tuple
 
 import sympy as sp
 
-from ....code.noether_engine.core.current import Current
-from ....code.noether_engine.core.lagrangian import Lagrangian
+from ValaQuenta.working.noether_engine.core.current import Current
+from ValaQuenta.working.noether_engine.core.lagrangian import Lagrangian
 
 
 def charge_from_current(

@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.physics.lagrangian.maths
-===================================
+===========================================
 L_NN — the SMMIP Lagrangian density.
 
 Four terms (corrected Ainulindale form)::

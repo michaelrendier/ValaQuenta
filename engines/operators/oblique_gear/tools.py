@@ -1,6 +1,6 @@
 r"""
 ValaQuenta.engines.operators.oblique_gear.tools
-========================================
+===============================================
 The Oblique Gear, tested across scale -- Module Tools.
 
 Implements the EquationModule registry contract.

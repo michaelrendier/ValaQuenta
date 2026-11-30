@@ -24,7 +24,7 @@ References:
   - Bardeen & Zumino (1984). Nucl. Phys. B 244.
 """
 
-from ....code.noether_engine.switches import UnsupportedCombinationError
+from ValaQuenta.working.noether_engine.switches import UnsupportedCombinationError
 
 
 def anomaly_coefficient(*args, **kwargs):

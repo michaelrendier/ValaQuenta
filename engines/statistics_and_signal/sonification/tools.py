@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.statistics_and_signal.sonification.tools
-=====================================
+===========================================================
 SonificationModule — registry contract.
 
 Equations::

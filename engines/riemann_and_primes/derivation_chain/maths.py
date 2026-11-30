@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.riemann_and_primes.derivation_chain.maths
-=========================================
+============================================================
 Tiers 1 – 5: the author's derivation chain from root constants to Geometric Observer (a chain of CLAIMS; see CLAIMS and OUTCOMES at the end).
 
 The chain:

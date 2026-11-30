@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.sedenion_algebra.box_kite.maths
-=================================
+==================================================
 THE BOX-KITE DEBUGGER -- making the zero-divisor geometry visible.
 
 WHAT THE OBJECT IS, AND WHERE IT IS NOT

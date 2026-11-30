@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.riemann_and_primes.aizawa_attractor.tools
-=========================================
+============================================================
 THE AIZAWA ATTRACTOR ENGINE -- Module Tools (EquationModule registry contract: formulary, run(), viewer_data(), shell_commands()).  See maths.py.
 
 Version: 1.0

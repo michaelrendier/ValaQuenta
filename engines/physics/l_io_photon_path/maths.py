@@ -1,6 +1,6 @@
 r"""
 ValaQuenta.engines.physics.l_io_photon_path.maths
-=========================================
+=================================================
 L_(I\|O) as General Relativity: the actual (bent) photon path vs.
 the clean (stationary-action, flat-space) path — computed from real
 measured weak-lensing shear, not a toy model.

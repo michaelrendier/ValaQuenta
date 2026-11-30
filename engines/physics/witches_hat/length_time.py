@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 r"""
 ValaQuenta.engines.physics.witches_hat.length_time
-==========================================
+==================================================
 LENGTH AND TIME AS ONE THING, and the swap between them.  Each function is a claim that is tested, not assumed.
 
 The setting is any space with a propagation-speed field.  In the hat at energy E a path has speed v(q) = sqrt(2 (E - V(q))), so the potential V is the field that converts length into

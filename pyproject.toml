@@ -116,3 +116,7 @@ version = { attr = "ValaQuenta.__version__" }
 "ValaQuenta.engine" = ["proof_locale/*.json"]
 "ValaQuenta.engines" = ["*/*/manifest.json", "*/*/data/*.csv", "*/*/data/*.json", "*/*/data/*.md"]
 "ValaQuenta.examples.hello_lens" = ["manifest.json"]
+
+[tool.pytest.ini_options]
+# working/ holds unfinished code (its tests are not part of the suite), misc/ and archive/ hold frozen stragglers and originals.
+norecursedirs = ["working", "misc", "archive", "build", ".venv", "docs/_build", "*.egg-info"]

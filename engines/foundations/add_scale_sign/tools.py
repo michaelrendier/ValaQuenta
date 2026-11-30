@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.foundations.add_scale_sign.tools
-=======================================
+===================================================
 THE ADD:SCALE:SIGN DATATYPE -- Module Tools (EquationModule registry contract).
 
 Surfaces the datatype's equation parts, the generalized-equation word, the

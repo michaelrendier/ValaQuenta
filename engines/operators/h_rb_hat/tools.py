@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.operators.h_rb_hat.tools
-=================================
+===========================================
 SigmaRBModule — registry contract for Σ_RB (RedBlue Summed Integral).
 
 Version: 0.120

@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.operators.prime_gauge_field.tools
-==========================================
+====================================================
 THE PRIME GAUGE FIELD -- Module Tools.
 
 Implements the EquationModule registry contract::

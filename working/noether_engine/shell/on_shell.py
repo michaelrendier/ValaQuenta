@@ -17,7 +17,7 @@ from typing import Dict
 
 import sympy as sp
 
-from ....code.noether_engine.core.lagrangian import Lagrangian
+from ValaQuenta.working.noether_engine.core.lagrangian import Lagrangian
 
 
 def is_on_shell_zero(

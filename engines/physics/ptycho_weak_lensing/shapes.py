@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """
 ValaQuenta.engines.physics.ptycho_weak_lensing.shapes
-=============================================
+=====================================================
 From pixels to shear: the step the catalogue-level engine (``maths.py``) assumed. A weak-lensing catalogue is only as good as the
 shapes in it, and a shape from a stack or mosaic carries the point-spread function (PSF) and the detector with it. This file measures
 galaxy ellipticities from image stamps with the PSF forward-modelled (not subtracted), builds the PSF itself from stars, simulates

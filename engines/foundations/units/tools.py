@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.foundations.units.tools
-==============================
+==========================================
 UNITS -- Module Tools
 
 Implements the EquationModule registry contract.

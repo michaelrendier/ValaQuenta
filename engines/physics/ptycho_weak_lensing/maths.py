@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """
 ValaQuenta.engines.physics.ptycho_weak_lensing.maths
-============================================
+====================================================
 Weak gravitational lensing, forward and inverse, plus a ptychographic (overlapping-pointing)
 reconstruction of the convergence κ.   :CALCULATED unless marked ESTABLISHED.
 

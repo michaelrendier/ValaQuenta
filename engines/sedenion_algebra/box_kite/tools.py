@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.sedenion_algebra.box_kite.tools
-=================================
+==================================================
 The Box-Kite Debugger -- Module Tools
 
 Implements the EquationModule registry contract.

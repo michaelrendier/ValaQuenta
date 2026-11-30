@@ -22,7 +22,7 @@ References:
 
 from __future__ import annotations
 
-from ....code.noether_engine.switches import UnsupportedCombinationError
+from ValaQuenta.working.noether_engine.switches import UnsupportedCombinationError
 
 
 class CurvedSpacetime:

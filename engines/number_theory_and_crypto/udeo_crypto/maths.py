@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.number_theory_and_crypto.udeo_crypto.maths
-====================================
+=============================================================
 UDEO RSA private-key-recovery engine — three candidate mechanisms (Cody's),
 each implemented literally and tested against known toy RSA keys, with a
 random-guess control run alongside every result.

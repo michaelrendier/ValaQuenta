@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.riemann_and_primes.aizawa_attractor.maths
-=========================================
+============================================================
 THE AIZAWA ATTRACTOR ENGINE -- the three-dimensional strange attractor read as a rotation with a radial driver.
 
     dx/dt = (z - b) x - d y

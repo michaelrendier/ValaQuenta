@@ -1,6 +1,6 @@
 r"""
 ValaQuenta.engines.sedenion_algebra.angular_rank.maths
-=====================================
+======================================================
 THE 16D OSCILLOSCOPE -- angular content and subspace occupancy, measured
 on a FROZEN DATUM.
 

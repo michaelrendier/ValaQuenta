@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.sedenion_algebra.angular_rank.tools
-=====================================
+======================================================
 The 16D Oscilloscope -- Module Tools
 
 Implements the EquationModule registry contract.

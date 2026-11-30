@@ -26,7 +26,7 @@ from typing import Any, Dict, List, Optional, Sequence
 
 import sympy as sp
 
-from ....code.noether_engine.core.field import Field
+from ValaQuenta.working.noether_engine.core.field import Field
 
 
 class Symmetry:

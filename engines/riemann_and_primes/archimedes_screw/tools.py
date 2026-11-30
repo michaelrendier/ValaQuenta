@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.riemann_and_primes.archimedes_screw.tools
-=========================================
+============================================================
 The Archimedes Screw -- Module Tools
 
 Implements the EquationModule registry contract.

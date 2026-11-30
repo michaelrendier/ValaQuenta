@@ -6,11 +6,11 @@ clifford        : gamma matrices for Dirac spinors (session 2)
 cayley_dickson  : ℝ/ℂ/ℍ/𝕆 tower via Cayley-Dickson doubling (for SMNNIP)
 """
 
-from ....code.noether_engine.algebra.lie import (
+from ValaQuenta.working.noether_engine.algebra.lie import (
     u1_generator, su2_generators, su3_generators,
     LieGeneratorConvention, GENERATOR_CONVENTIONS,
 )
-from ....code.noether_engine.algebra.cayley_dickson import (
+from ValaQuenta.working.noether_engine.algebra.cayley_dickson import (
     CayleyDicksonAlgebra, real_multiplication, complex_multiplication,
     quaternion_multiplication, octonion_multiplication,
     left_multiplication_matrix,

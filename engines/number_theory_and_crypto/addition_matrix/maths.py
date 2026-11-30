@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.number_theory_and_crypto.addition_matrix.maths
-========================================
+=================================================================
 The addition matrix of long multiplication, read as arithmetic modulo ``10^k``.
 
 Grade-school multiplication of ``num1`` by ``num2`` writes one row per digit of

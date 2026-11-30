@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.physics.spherical.maths
-==================================
+==========================================
 Spherical Harmonics and Resonant Cavity Mathematics
 
 The J_N four-cycle has angular period 4 × (π/2) = 2π.

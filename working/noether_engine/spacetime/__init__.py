@@ -7,6 +7,6 @@ euclidean  : imaginary-time (session 3)
 adm        : 3+1 Hamiltonian split (session 3)
 """
 
-from ....code.noether_engine.spacetime.minkowski import MinkowskiSpacetime, minkowski_metric_tensor
+from ValaQuenta.working.noether_engine.spacetime.minkowski import MinkowskiSpacetime, minkowski_metric_tensor
 
 __all__ = ['MinkowskiSpacetime', 'minkowski_metric_tensor']

@@ -1,6 +1,6 @@
 r"""
 ValaQuenta.engines.riemann_and_primes.two_trees.tools
-==================================
+=====================================================
 The Two Trees -- Module Tools: the registry contract (formulary, run, viewer_data, shell_commands).
 
 Telperion (the primes) and Laurelin (the factors), the Mingling of {0, 1}, the Dirichlet split of zeta, the sedenion zero-divisor locus and the zeros. Maths in maths.py.

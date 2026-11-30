@@ -12,7 +12,7 @@ constraint.
 Used in numerical relativity and canonical quantum gravity.
 """
 
-from ....code.noether_engine.switches import UnsupportedCombinationError
+from ValaQuenta.working.noether_engine.switches import UnsupportedCombinationError
 
 
 class ADMSpacetime:

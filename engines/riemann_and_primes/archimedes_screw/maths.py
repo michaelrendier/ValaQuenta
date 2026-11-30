@@ -1,6 +1,6 @@
 r"""
 ValaQuenta.engines.riemann_and_primes.archimedes_screw.maths
-=========================================
+============================================================
 THE ARCHIMEDES SCREW -- the machine that does the work.
 
 0_RB (formerly H_hat_RB) is the water: the medium, the rest state, e_0.

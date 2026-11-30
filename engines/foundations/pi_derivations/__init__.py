@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.foundations.pi_derivations
-=================================
+=============================================
 The Pi Derivation Toolset, kept beside the 0_RB toolset (``h_rb_hat``): every route to π the project meets,
 each computed without reading ``math.pi`` and each labelled with what of the circle its inputs already contain.
 ``cos_zero`` is the emergent π (twice the first positive zero of the cosine power series).

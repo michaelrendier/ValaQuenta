@@ -20,9 +20,9 @@ from typing import Dict, List, Optional, Tuple
 
 import sympy as sp
 
-from ....code.noether_engine.core.field import Field
-from ....code.noether_engine.core.lagrangian import Lagrangian
-from ....code.noether_engine.core.symmetry import Symmetry
+from ValaQuenta.working.noether_engine.core.field import Field
+from ValaQuenta.working.noether_engine.core.lagrangian import Lagrangian
+from ValaQuenta.working.noether_engine.core.symmetry import Symmetry
 
 
 @dataclass

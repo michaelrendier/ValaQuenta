@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.language_and_semantics.translator_vsa.tools
-=======================================
+==============================================================
 The Translator, version 2 (VSA / hyperdimensional computing) — Module Tools.
 
 Implements the EquationModule registry contract.

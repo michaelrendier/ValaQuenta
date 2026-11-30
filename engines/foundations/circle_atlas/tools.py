@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.foundations.circle_atlas.tools
-=====================================
+=================================================
 THE CIRCLE ATLAS.  Module Tools (EquationModule registry contract: formulary(), run(), viewer_data(), shell_commands()).
 
 Version: 0.1

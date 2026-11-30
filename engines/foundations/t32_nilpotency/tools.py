@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.foundations.t32_nilpotency.tools
-=======================================
+===================================================
 T32NilpotencyModule — registry contract.
 
 The reusable primitive module -- Hyperwebster address, T32/GF(2)

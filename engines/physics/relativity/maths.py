@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 r"""
 ValaQuenta.engines.physics.relativity.maths
-===================================
+===========================================
 EINSTEIN'S RELATIVITY, special and general, as FOUR SPACES, each with its own jurisdiction.  Not a field-content engine (compare
 ``lagrangian_sm``): relativity is a family of spaces, and what is a legal operation depends on which space you stand in.
 

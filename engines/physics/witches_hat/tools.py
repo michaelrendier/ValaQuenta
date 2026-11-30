@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.physics.witches_hat.tools
-====================================
+============================================
 THE WITCH'S HAT ENGINE.  Module Tools (EquationModule registry contract: formulary(), run(), viewer_data(), shell_commands()).
 
 Version: 0.1

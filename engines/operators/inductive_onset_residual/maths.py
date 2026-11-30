@@ -1,6 +1,6 @@
 r"""
 ValaQuenta.engines.operators.inductive_onset_residual.maths
-=================================================
+===========================================================
 The onset residual of the Inductive Self-Adjoint Geometric Coupling Hamiltonian
 (Ĥ_RB). Machinery, not a claim: every function below runs and returns numbers.
 

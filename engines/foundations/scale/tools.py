@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.foundations.scale.tools
-==============================
+==========================================
 THE SCALE -- Module Tools
 
 Implements the EquationModule registry contract.

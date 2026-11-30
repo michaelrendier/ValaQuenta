@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.foundations.constants.tools
-==================================
+==============================================
 ConstantsModule — registry contract.
 
 Version: 0.130

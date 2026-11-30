@@ -1,6 +1,6 @@
 r"""
 ValaQuenta.engines.operators.inversion.maths
-==================================
+============================================
 Inside-Out Inversion Engine — Mathematics
 
 The (I\|O) inversion map J_N: (r, theta) -> (1/r, theta + pi/2)

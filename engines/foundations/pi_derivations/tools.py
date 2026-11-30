@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.foundations.pi_derivations.tools
-=======================================
+===================================================
 THE PI DERIVATION TOOLSET.  Module Tools (EquationModule registry contract: formulary(), run(), viewer_data(), shell_commands()).
 
 Version: 0.1

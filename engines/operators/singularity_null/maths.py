@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.operators.singularity_null.maths
-=========================================
+===================================================
 The Singularity-NULL Engine.
 
 The Singularity IS identity. It is the Self. It is the Vector. The Iterator.

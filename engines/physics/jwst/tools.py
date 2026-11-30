@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.physics.jwst.tools
-=============================
+=====================================
 JWSTModule — registry contract.
 
 Equations::

@@ -8,7 +8,7 @@ theorem applies with modified sign conventions. Used in statistical field
 theory and instanton calculations.
 """
 
-from ....code.noether_engine.switches import UnsupportedCombinationError
+from ValaQuenta.working.noether_engine.switches import UnsupportedCombinationError
 
 
 class EuclideanSpacetime:

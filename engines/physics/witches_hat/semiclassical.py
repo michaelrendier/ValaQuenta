@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 r"""
 ValaQuenta.engines.physics.witches_hat.semiclassical
-============================================
+====================================================
 Where hbar comes from in the hat.  Nothing here inserts a value of hbar: the hat's own actions are computed in closed form, and the values of hbar at which exact quantum mechanics changes
 character (a new bound state appears at the hilltop energy) are read off the exact Schroedinger equation and compared with what the classical actions predict.
 

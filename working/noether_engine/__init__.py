@@ -33,34 +33,34 @@ from typing import Any, Dict, Optional
 
 import sympy as sp
 
-from ...code.noether_engine.switches import (
+from ValaQuenta.working.noether_engine.switches import (
     SwitchSettings, validate_combination,
     UnsupportedCombinationError, InvalidSwitchValueError,
     InconsistentCombinationError,
     summarize_implementation_status,
 )
-from ...code.noether_engine.core.field import Field
-from ...code.noether_engine.core.lagrangian import Lagrangian
-from ...code.noether_engine.core.symmetry import Symmetry
-from ...code.noether_engine.core.variation import Variation, vertical_variation, total_variation
-from ...code.noether_engine.core.current import Current, derive_canonical_current
-from ...code.noether_engine.core.charge import charge_from_current, form_from_current
-from ...code.noether_engine.core.result import NoetherResult
-from ...code.noether_engine.theorems.first_theorem import derive_first_theorem_current, verify_conservation
-from ...code.noether_engine.theorems.bessel_hagen import check_quasi_invariance
+from ValaQuenta.working.noether_engine.core.field import Field
+from ValaQuenta.working.noether_engine.core.lagrangian import Lagrangian
+from ValaQuenta.working.noether_engine.core.symmetry import Symmetry
+from ValaQuenta.working.noether_engine.core.variation import Variation, vertical_variation, total_variation
+from ValaQuenta.working.noether_engine.core.current import Current, derive_canonical_current
+from ValaQuenta.working.noether_engine.core.charge import charge_from_current, form_from_current
+from ValaQuenta.working.noether_engine.core.result import NoetherResult
+from ValaQuenta.working.noether_engine.theorems.first_theorem import derive_first_theorem_current, verify_conservation
+from ValaQuenta.working.noether_engine.theorems.bessel_hagen import check_quasi_invariance
 
 # For convenience / researcher access:
-from ...code.noether_engine.algebra.lie import (
+from ValaQuenta.working.noether_engine.algebra.lie import (
     u1_generator, su2_generators, su3_generators,
     su2_structure_constants,
 )
-from ...code.noether_engine.algebra.cayley_dickson import (
+from ValaQuenta.working.noether_engine.algebra.cayley_dickson import (
     CayleyDicksonAlgebra,
     complex_multiplication, quaternion_multiplication, octonion_multiplication,
     quaternion_generators, octonion_generators,
     left_multiplication_matrix,
 )
-from ...code.noether_engine.spacetime.minkowski import MinkowskiSpacetime, minkowski_metric_tensor
+from ValaQuenta.working.noether_engine.spacetime.minkowski import MinkowskiSpacetime, minkowski_metric_tensor
 
 
 __version__ = '0.1.0-session1'

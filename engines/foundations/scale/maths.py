@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.foundations.scale.maths
-==============================
+==========================================
 THE SCALE -- decompositional analysis, forwards and backwards.
 
 SCALE is tier-0 (generational-lineage skill, section 1): identity 1,

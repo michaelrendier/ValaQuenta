@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.physics.witches_hat
-==============================
+======================================
 THE WITCH'S HAT ENGINE (core): static snapshots of the virtual brim, the hat potential and the paths of action, adjustable by size and
 shape; focus, aim and defocus; the exchange-hole (fermion) and bunching (boson) waveforms; the zeta pair correlation.  Plain data out,
 no rendering: renderers (the spatial-simulation skill) bridge from the snapshot.

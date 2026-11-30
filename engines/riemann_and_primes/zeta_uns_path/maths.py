@@ -1,6 +1,6 @@
 """
 ValaQuenta.engines.riemann_and_primes.zeta_uns_path.maths
-======================================
+=========================================================
 THE ZETA PATHWAY IN UNIVERSAL NATIVE SPACE (UNS) -- the critical-line path  t -> zeta(1/2 + it)  as a rotation with a radial driver, a spring along t, and the primes.
 
 Hardy:  zeta(1/2 + it) = exp(-i theta(t)) * Z(t),  Z real.   So the pathway is a ROTATION at angular rate -theta'(t) = -(1/2) ln(t/2pi) (slowly increasing)
