@@ -1,5 +1,9 @@
 # Engine: The Translator v2 — VSA / Hyperdimensional
 
+<!-- engine-facts:begin -->
+**Version:** 0.111 · **Confidence floor:** OPEN · **Equations:** 6 · **Toolbox:** [every equation with its parameters](toolbox/27_translator_vsa.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/translator_vsa/`
 **Class:** `VSATranslator`
 **Notebook:** [notebooks/translator/02_vsa.ipynb](../notebooks/translator/02_vsa.ipynb)

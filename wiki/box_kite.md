@@ -1,5 +1,9 @@
 # Engine: The Box-Kite Debugger — the ZD Geometry, Made Watchable
 
+<!-- engine-facts:begin -->
+**Version:** 0.4 · **Confidence floor:** ESTABLISHED · **Equations:** 20 · **Paper:** [section 8 of the engineering paper (engine 5)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [5 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/box_kite/index.html) · **Toolbox:** [every equation with its parameters](toolbox/28_box_kite.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 > **Atlas note (2026-11-09):** "the atlas" in this document is the **Box-Kite Atlas** (the 42-vertex sedenion graph glued at e₀). It is not the Riemann–Fermat Atlas (RiemannHypothesisProof) nor the Abrikosov Atlases (AbrikosovTree). Registry: `ContextPlease/claude/ATLAS_REGISTRY.md`.
 
 **File:** `modules/box_kite/maths.py`

@@ -1,5 +1,9 @@
 # Engine: Addition Matrix — Columns as Rotors, the Law of the Factor Search
 
+<!-- engine-facts:begin -->
+**Version:** 1.0 · **Confidence floor:** ESTABLISHED · **Equations:** 10 · **Toolbox:** [every equation with its parameters](toolbox/40_addition_matrix.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/addition_matrix/` (`maths.py`, `tools.py`)
 **Class:** `AdditionMatrixModule` · **Version:** 1.0
 **Claim:** the addition matrix of long multiplication is arithmetic modulo 10ᵏ. Its columns are rotors with exact periods; the maps `x → a·x + b` on ℤ/10ᵐ factor through ℤ/2ᵐ × ℤ/5ᵐ; and the digit-by-digit factor search keeps exactly the pairs (p, q) mod 10^(c+1) with p·q ≡ N, whose number is a closed form, a product over the primes 2 and 5. For N with both valuations below c+1 it is (v₂+1)(v₅+1)·φ(10^(c+1)) = (v₂+1)(v₅+1)·4·10ᶜ: unit-group torsors, ×10 per column.

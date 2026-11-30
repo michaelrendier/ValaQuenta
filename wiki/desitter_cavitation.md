@@ -1,9 +1,11 @@
 # Engine: De Sitter Cavitation — No Singularity: the Abrikosov-Vortex Core
 
+<!-- engine-facts:begin -->
+**Version:** 0.100 · **Confidence floor:** THEORETICAL · **Equations:** 8 · **Toolbox:** [every equation with its parameters](toolbox/23_desitter_cavitation.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/desitter_cavitation/`
 **Class:** `DeSitterCavitationModule`
-**Version:** 0.100
-**Confidence floor:** THEORETICAL
 **Notebook:** [notebooks/engines/18_desitter_cavitation.ipynb](../notebooks/engines/18_desitter_cavitation.ipynb)
 **Fourth Age paper:** [`FourthAgePapers/DeSitterCavitation/`](https://github.com/michaelrendier/FourthAgePapers/tree/desitter-cavitation/DeSitterCavitation)
 **Claim:** The black-hole interior is a finite, sub-Planckian de Sitter core — not a singularity.

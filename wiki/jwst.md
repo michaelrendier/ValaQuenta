@@ -1,8 +1,10 @@
 # Engine: JWST  Spectral Pixel  →  𝕆
 
+<!-- engine-facts:begin -->
+**Version:** 0.111 · **Confidence floor:** THEORETICAL · **Equations:** 5 · **Toolbox:** [every equation with its parameters](toolbox/22_jwst.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/jwst/`  
-**Version:** 0.111  
-**Confidence floor:** THEORETICAL  
 **Notebooks:** [core/10_jwst.ipynb](../notebooks/core/10_jwst.ipynb)  
 **Claim:** A JWST spectral pixel maps to an octonion, giving every pixel an address in the Cayley-Dickson tower.
 

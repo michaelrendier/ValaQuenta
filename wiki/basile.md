@@ -1,5 +1,9 @@
 # Engine: Basile — Invertible Location Maps (Library of Babel / Babelia)
 
+<!-- engine-facts:begin -->
+**Version:** 1.3 · **Confidence floor:** ESTABLISHED · **Equations:** 17 · **Toolbox:** [every equation with its parameters](toolbox/39_basile.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/basile/` (`maths.py`, `tools.py`)
 **Class:** `BasileModule` · **Version:** 1.3 (the empty word is at address −1)
 **Claim:** the Library of Babel family joins a location (a number) to a page or image by an invertible pseudo-random map, so nothing is stored. The published recipe (an LCG, then shift/XOR steps, inverted by the modular inverse and the shifts undone in reverse) is exact and invertible; run on Basile's published constants it also shows that the image reads fewer bits than the location space holds, so an image is shown at about 7×10⁴ locations on average.

@@ -1,9 +1,11 @@
 # Engine: The Prime Gauge Field
 
+<!-- engine-facts:begin -->
+**Version:** 0.1 · **Confidence floor:** THEORETICAL · **Equations:** 5 · **Toolbox:** [every equation with its parameters](toolbox/35_prime_gauge_field.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/prime_gauge_field/` (`maths.py`, `tools.py`)
 **Class:** `PrimeGaugeFieldModule`
-**Version:** 0.1
-**Confidence floor:** THEORETICAL
 **Notebook:** [notebooks/engines/20_prime_gauge_field.ipynb](../notebooks/engines/20_prime_gauge_field.ipynb)
 **Related paper:** `FourthAgePapers/FastInverse/README.md`
 **Claim:** Smith's map `Γ(s)=(s−1)/(s+1)` (the SCALE engine's own global

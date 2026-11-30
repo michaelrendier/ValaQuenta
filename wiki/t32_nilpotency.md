@@ -1,8 +1,11 @@
 # Engine: T32 Nilpotency — Shared Hyperwebster/T32/GF(2) Primitives
 
+<!-- engine-facts:begin -->
+**Version:** 0.130 · **Confidence floor:** ESTABLISHED · **Equations:** 3 · **Paper:** [section 6 of the engineering paper (engine 3)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [5 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/t32_nilpotency/index.html) · **Toolbox:** [every equation with its parameters](toolbox/37_t32_nilpotency.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **File:** `modules/t32_nilpotency/maths.py`
 **Class:** `T32NilpotencyModule`  
-**Version:** 0.130
 **Claim:** one verified-correct implementation of Hyperwebster address encoding + T32/GF(2) multiplication + nilpotency test, imported by `hypergon_constructibility` (ValaQuenta) and `fermat_monster_engine.py` (FourthAgePapers/FermatMonster, cross-repo), instead of being duplicated across both.
 
 

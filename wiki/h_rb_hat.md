@@ -1,5 +1,9 @@
 # Engine: Σ_RB  RedBlue Summed Integral
 
+<!-- engine-facts:begin -->
+**Version:** 0.120 · **Confidence floor:** THEORETICAL · **Equations:** 16 · **Paper:** [section 4 of the engineering paper (engine 1)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [35 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/hrb/index.html) · **Toolbox:** [every equation with its parameters](toolbox/05_h_rb_hat.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 > d* faces (all four are needed to chart ln(10) in Universal Native Space):  
 >   d*         = 0.24600          the value the code runs with (Boundary, σ_ζ=½ plane)  
 >   d*_taut    = 0.246307201473  A_π/ln10, the Flow (radial unit)  
@@ -9,8 +13,6 @@
 
 
 **Module:** `modules/h_rb_hat/`  
-**Version:** 0.120  
-**Confidence floor:** THEORETICAL  
 **Notebooks:** [h_rb_hat/01_fermat_riemann_dual_currents.ipynb](../notebooks/h_rb_hat/01_fermat_riemann_dual_currents.ipynb)  
 **Claim:** One summed integral Σ_RB, evaluated at different σ, reproduces GR (σ=2), Yang-Mills (σ=1), QM (σ=½) and Riemann (σ=½) as facets.
 

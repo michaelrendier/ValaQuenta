@@ -1,5 +1,9 @@
 # Engine: UDEO RSA key recovery — six mechanisms, honestly scored
 
+<!-- engine-facts:begin -->
+**Version:** 0.100 · **Confidence floor:** OPEN · **Equations:** 8 · **Toolbox:** [every equation with its parameters](toolbox/38_udeo_crypto.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/udeo_crypto/` (`maths.py`, `tools.py`)
 **Class:** `UDEOCryptoModule`
 **Claim tested:** whether a sedenion / zero-divisor / Zero-Lattice mechanism recovers an RSA private exponent d from the public key (n, e).

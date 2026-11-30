@@ -1,8 +1,10 @@
 # Engine: H_NN  Berry-Keating Operator
 
+<!-- engine-facts:begin -->
+**Version:** 0.2 · **Confidence floor:** OPEN · **Equations:** 8 · **Paper:** [section 16 of the engineering paper (engine 13)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Toolbox:** [every equation with its parameters](toolbox/06_berry_keating.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/berry_keating/`  
-**Version:** 0.111  
-**Confidence floor:** OPEN  
 **Notebooks:** [core/07_berry_keating.ipynb](../notebooks/core/07_berry_keating.ipynb)  
 **Claim:** d* is a spectral floor read off H=xp, not a fitted constant. d*·ln(10) lands near A_PI and the residue is the onset residual.
 

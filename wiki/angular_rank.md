@@ -1,5 +1,9 @@
 # angular_rank — The 16D Oscilloscope
 
+<!-- engine-facts:begin -->
+**Version:** 0.2 · **Confidence floor:** THEORETICAL · **Equations:** 15 · **Paper:** [section 19 of the engineering paper (engine 16)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Toolbox:** [every equation with its parameters](toolbox/30_angular_rank.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 `modules/angular_rank/` · v0.2 · Status: **ESTABLISHED:CALCULATED** (the algebra: {4,8,4}, antisymmetry, nulls) / **THEORETICAL:CALCULATED** (the instrument's readings, the calibration, the provenance application)
 
 Angular content and subspace occupancy, measured on a **frozen datum**.

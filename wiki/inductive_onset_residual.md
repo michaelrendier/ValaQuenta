@@ -1,5 +1,9 @@
 # Engine: Inductive onset residual
 
+<!-- engine-facts:begin -->
+**Version:** 0.3 · **Confidence floor:** OPEN · **Equations:** 13 · **Paper:** [section 20 of the engineering paper (engine 17)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Toolbox:** [every equation with its parameters](toolbox/11_inductive_onset_residual.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 ## In plain words
 Take the number W(1) = 0.5671… (the value x with x = e^(−x)). Starting anywhere and repeatedly pressing "e to the minus", you home in on it, gaining a fixed number of correct digits per press: 0.24631 digits per press. That rate, which is −log₁₀ W(1), is what this repository calls d* (the Boundary face), so the first part of the engine just shows that the rate really is Ω/ln 10. The rest compares that exact rate with the 3-digit value 0.246 the code actually runs with: the difference, Δ = 0.000707…, is the rounding of the typed d*, and the engine tracks it. The other pieces (the 0_RB hub weight, the couplings p^(−σ), the explicit formula for ψ, the census of where 0.246 is written, the symbol record) are side tables that share the constants but not the computation. It is a small explainer of one rounding, not a derivation of anything.
 

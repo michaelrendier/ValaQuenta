@@ -1,9 +1,11 @@
 # Engine: The Witch's Hat Engine (core)
 
+<!-- engine-facts:begin -->
+**Version:** 0.1 · **Confidence floor:** THEORETICAL · **Equations:** 10 · **Toolbox:** [every equation with its parameters](toolbox/41_witches_hat.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/witches_hat/` (`maths.py`, `tools.py`, `manifest.json`)
 **Class:** `WitchesHatModule`
-**Version:** 0.1 (2026-11-17)
-**Confidence floor:** THEORETICAL (status label `THEORETICAL:CALCULATED`; Higgs numbers, path mechanics and pair correlations are ESTABLISHED)
 **Notebook:** [notebooks/engines/24_witches_hat.ipynb](../notebooks/engines/24_witches_hat.ipynb) · **Proof locale:** `engine/proof_locale/witches_hat.json`
 **Tests:** `tests/test_witches_hat.py` (11)
 

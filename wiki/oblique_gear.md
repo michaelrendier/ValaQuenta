@@ -1,8 +1,11 @@
 # Engine: The Oblique Gear, tested across scale
 
+<!-- engine-facts:begin -->
+**Version:** 0.2 · **Confidence floor:** OPEN · **Equations:** 14 · **Paper:** [section 18 of the engineering paper (engine 15)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [5 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/oblique_gear/index.html) · **Toolbox:** [every equation with its parameters](toolbox/16_oblique_gear.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/oblique_gear/` (`maths.py`, `tools.py`)
 **Class:** `ObliqueGearModule`
-**Version:** 0.2 · **Status:** `OPEN:CALCULATED` · **Tests:** `tests/test_oblique_gear.py` (23) · **Notebook:** [engines/31_oblique_gear.ipynb](../notebooks/engines/31_oblique_gear.ipynb)
 **Claim tested:** the black-hole crank angle θ_crank = arctan(d*) is the same fact as the tangent angle of the galaxy Stokes-drift rotation curve at its transition radius r_t.
 
 > **Clean House 2026-11-29 (ACA-009): read this first.** The check itself computes and holds: the two angles are 13.820° and 17.657°, a **data point** 3.836° apart (this page used to word it "refuted"; the old verdict is kept in the result as `verdict_before_2026_11_29`). What was retracted is the **premise on the galaxy side**: "ESTABLISHED, confirmed against SPARC, mean 0.249 against the prediction 0.246, p = 0.794, 175 galaxies". The number reproduces and is a different quantity (below); it follows the assumed stellar mass-to-light ratio; and the prediction's form was changed after the data. The black-hole side θ_crank = arctan(d*) is arithmetic on the typed d*; "the Witches Hat half-angle" is the author's CLAIM. Original wording: `ContextPlease/INFRACTIONS.md`. The engine does not decide any Clay problem.

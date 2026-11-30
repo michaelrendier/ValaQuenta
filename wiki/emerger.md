@@ -1,9 +1,11 @@
 # Engine: The Emerger — Sedenion Bracketing & Firing Order
 
+<!-- engine-facts:begin -->
+**Version:** 0.1 · **Confidence floor:** THEORETICAL · **Equations:** 8 · **Toolbox:** [every equation with its parameters](toolbox/24_emerger.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/emerger/` (`maths.py`, `tools.py`)
 **Class:** `EmergerModule`
-**Version:** 0.1
-**Confidence floor:** THEORETICAL
 **Notebook:** [notebooks/engines/19_emerger.ipynb](../notebooks/engines/19_emerger.ipynb)
 **Claim:** the grouping of imaginary sedenion units into brackets creates
 different domains (ℂ / ℍ / 𝕆 / fragment); the domains' prerequisites force a

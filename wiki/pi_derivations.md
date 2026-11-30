@@ -1,9 +1,11 @@
 # Engine: Pi Derivations (the Pi Derivation Toolset)
 
+<!-- engine-facts:begin -->
+**Version:** 0.2 · **Confidence floor:** ESTABLISHED · **Equations:** 5 · **Paper:** [section 13 of the engineering paper (engine 10)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [7 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/pi_derivations/index.html) · **Toolbox:** [every equation with its parameters](toolbox/48_pi_derivations.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/pi_derivations/` (`maths.py`, `tools.py`, `manifest.json`)
 **Class:** `PiDerivationsModule`
-**Version:** 0.2 (2026-11-28; 0.1 was 2026-11-16)
-**Confidence floor:** ESTABLISHED (status label `ESTABLISHED:CALCULATED`)
 **Notebook:** [notebooks/engines/23_pi_derivations.ipynb](../notebooks/engines/23_pi_derivations.ipynb) · **Proof locale:** `engine/proof_locale/pi_derivations.json` · **Ainulindale:** `wiki/138_the_pi_derivation_toolset.md`
 **Tests:** `tests/test_pi_derivations.py` (19)
 Kept beside the 0_RB toolset (`modules/h_rb_hat`).

@@ -1,5 +1,9 @@
 # Engine: L_(I|O) Photon Path — GR Lensing as the Boundary-Crossing Template
 
+<!-- engine-facts:begin -->
+**Version:** 0.2 · **Confidence floor:** THEORETICAL · **Equations:** 6 · **Toolbox:** [every equation with its parameters](toolbox/34_l_io_photon_path.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **File:** `modules/l_io_photon_path/maths.py`
 **Class:** `LIOPhotonPathModule`
 **Claim:** `L_(I|O) - L := -psi(theta)` — the real (curved-metric) light-travel-time functional differs from the flat-space one by exactly the lensing potential. Established weak-lensing GR (Kaiser & Squires 1993 shear inversion, exact FFT Poisson solve) — not a new operator, named to match `Ainulindale/wiki/52`'s language. Zero fitted parameters anywhere in the pipeline.

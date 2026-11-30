@@ -1,8 +1,10 @@
 # Engine: Clay Millennium Problems — Σ_RB derivations
 
+<!-- engine-facts:begin -->
+**Version:** 0.2 · **Confidence floor:** OPEN · **Equations:** 49 · **Paper:** [section 21 of the engineering paper (engine 18)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [the Clay Millennium Problems gallery](https://michaelrendier.github.io/ValaQuenta/gallery/clay_millennium/index.html) (a gallery of its own) · **Toolbox:** [every equation with its parameters](toolbox/12_clay_millennium.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/clay_millennium/`  
-**Version:** 0.2 (Clean House 2026-11-29/30: all seven problems rebuilt)  
-**Confidence floor:** OPEN  
 **Notebooks:** [core/12_clay_millennium.ipynb](../notebooks/core/12_clay_millennium.ipynb)  
 **Claim:** The seven Clay problems, each with its statement, a label on every step and computations. One is a theorem (Poincaré, Perelman, cited); six are open. The earlier Σ_RB derivations are retracted and kept (ACA-012 to ACA-018).
 

@@ -1,5 +1,9 @@
 # units — Units as the Equation Index
 
+<!-- engine-facts:begin -->
+**Version:** 0.1 · **Confidence floor:** ESTABLISHED · **Equations:** 4 · **Toolbox:** [every equation with its parameters](toolbox/32_units.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 `modules/units/` · v0.1 · Status: **ESTABLISHED** (elementary dimensional
 analysis — Buckingham Pi theorem territory — independently verified in this
 module, not a new theorem)

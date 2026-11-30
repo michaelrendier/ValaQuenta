@@ -1,8 +1,10 @@
 # Engine: Tier 9 — D-CHEM: Cancer Drugs from Algebraic Signature (Erika Schafer)
 
+<!-- engine-facts:begin -->
+**Version:** 0.100 · **Confidence floor:** THEORETICAL · **Equations:** 6 · **Toolbox:** [every equation with its parameters](toolbox/21_tier9_chem.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/tier9_chem/`  
-**Version:** 0.100  
-**Confidence floor:** THEORETICAL  
 **Claim:** Cancer as a zero-divisor signature; the drug as its algebraic adjoint. Healthy tissue sits at A_R/A_B = A_PI.
 
 

@@ -1,8 +1,10 @@
 # Engine: L_NN  Ainulindale Lagrangian
 
+<!-- engine-facts:begin -->
+**Version:** 0.111 · **Confidence floor:** THEORETICAL · **Equations:** 8 · **Toolbox:** [every equation with its parameters](toolbox/08_lagrangian.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/lagrangian/`  
-**Version:** 0.111  
-**Confidence floor:** THEORETICAL  
 **Notebooks:** [core/04_lagrangian.ipynb](../notebooks/core/04_lagrangian.ipynb)  
 **Claim:** L_NN, the Ainulindale Lagrangian, assembled from kinetic, matter, bias and coupling terms over a Cayley-Dickson algebra.
 

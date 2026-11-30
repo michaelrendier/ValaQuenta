@@ -7,7 +7,7 @@ The object is PSL(2,7), order 168, Aut(Fano plane) -- NOT G2. Moreno's
 G2 homeomorphism is the continuous blow-up that forgets the labelling.
 7 box-kites, each an octahedron, 6 Assessors apiece, 42 in all.
 
-Version: 0.2
+Version: see manifest.json (the registry value is quoted in wiki/box_kite.md by tools/doc_facts.py)
 """
 
 from .tools import BoxKiteModule
@@ -24,4 +24,5 @@ from .maths import (
     norm, fixed_point_weight, energy_split, diagonal_amplitudes,
     assessor_coordinates, chart_projection, nearest_assessor,
     local_curvature, chart_of, address_census,
+    labelled_automorphisms, labelled_group_is_split,
 )

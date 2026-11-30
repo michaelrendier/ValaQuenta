@@ -1,8 +1,10 @@
 # Engine: Sonification  ω = pitch
 
+<!-- engine-facts:begin -->
+**Version:** 0.111 · **Confidence floor:** ESTABLISHED · **Equations:** 19 · **Toolbox:** [every equation with its parameters](toolbox/25_sonification.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/sonification/`  
-**Version:** 0.111  
-**Confidence floor:** ESTABLISHED  
 **Notebooks:** [core/08_sonification.ipynb](../notebooks/core/08_sonification.ipynb)  
 **Claim:** Every particle and stratum in the tower has a frequency. ω = pitch, exactly and without tuning.
 

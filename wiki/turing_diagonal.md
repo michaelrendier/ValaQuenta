@@ -1,8 +1,10 @@
 # Engine: Turing Diagonal Engine — i²=-1 = Cantor = Gödel = Enigma = UDOE
 
+<!-- engine-facts:begin -->
+**Version:** 0.100 · **Confidence floor:** ESTABLISHED · **Equations:** 5 · **Toolbox:** [every equation with its parameters](toolbox/13_turing_diagonal.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/turing_diagonal/`  
-**Version:** 0.100  
-**Confidence floor:** ESTABLISHED  
 **Notebooks:** [turing_diagonal/01_prediction_diagonal_test.ipynb](../notebooks/turing_diagonal/01_prediction_diagonal_test.ipynb), [turing_diagonal/02_enigma_derangement.ipynb](../notebooks/turing_diagonal/02_enigma_derangement.ipynb)  
 **Claim:** The diagonal flip i² = [[-1,0],[0,-1]] is one object appearing as Cantor, Gödel, Turing, the Enigma reflector and UDOE.
 

@@ -1,8 +1,10 @@
 # Engine: Tier 7 — Cosmology + Mathematics + Standard Model from H_RB
 
+<!-- engine-facts:begin -->
+**Version:** 0.110 · **Confidence floor:** THEORETICAL · **Equations:** 15 · **Toolbox:** [every equation with its parameters](toolbox/19_tier7_cosmos.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/tier7_cosmos/`  
-**Version:** 0.110  
-**Confidence floor:** THEORETICAL  
 **Claim:** Cosmology from H_RB: dark matter geometry, ΛCDM, black hole crossing, galaxy formation, and the hydrogen spectrum from the CD tower.
 
 

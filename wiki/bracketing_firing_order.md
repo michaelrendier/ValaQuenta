@@ -1,8 +1,10 @@
 # Engine: Bracketing, Firing Order, and Set Membership
 
+<!-- engine-facts:begin -->
+**Version:** 0.2 · **Confidence floor:** ESTABLISHED · **Equations:** 9 · **Paper:** [section 10 of the engineering paper (engine 7)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [5 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/bracketing_firing_order/index.html) · **Toolbox:** [every equation with its parameters](toolbox/01_bracketing_firing_order.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/bracketing_firing_order/`
-**Version:** 0.2
-**Confidence floor:** ESTABLISHED
 
 
 **Reference:** every equation with its parameters — [toolbox](toolbox/01_bracketing_firing_order.md) · API — [bracketing_firing_order](https://michaelrendier.github.io/ValaQuenta/api/modules/bracketing_firing_order.html). This page is the record; it holds no API.

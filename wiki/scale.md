@@ -1,5 +1,9 @@
 # scale — The Scale: Decompositional Analysis, Forwards and Backwards
 
+<!-- engine-facts:begin -->
+**Version:** 0.2 · **Confidence floor:** ESTABLISHED · **Equations:** 13 · **Toolbox:** [every equation with its parameters](toolbox/31_scale.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 `modules/scale/` · v0.1 · Status: **ESTABLISHED** (every equation below is
 elementary complex analysis, independently verified in this module, not a
 new theorem)

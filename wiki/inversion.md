@@ -1,11 +1,13 @@
 # Engine: Inside-Out Inversion Engine  (I|O)
 
+<!-- engine-facts:begin -->
+**Version:** 0.2 · **Confidence floor:** THEORETICAL · **Equations:** 7 · **Paper:** [section 15 of the engineering paper (engine 12)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [4 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/inversion/index.html) · **Toolbox:** [every equation with its parameters](toolbox/07_inversion.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 > **Retraction banner (2026-11-29, ACA-006).** The claims below that J_N is an involution with fixed point r = 1, that the rotation π/2 is *derived* (Hurwitz + Basel), that H/4 = (π/2)ħ_NN is a confirmed result, and that GradientFlow is a gradient flow with a Noether action are retracted. Computed instead (`ValaQuenta/tests/test_inversion.py`): J_N(z) = i/z̄ has **order 4** (J∘J = −z), **no fixed point** (the unit circle is invariant, rotated by a quarter turn, not fixed), H/4 = (π/2)ħ_NN is an identity of the definition ħ = H/2π, and φ = π/2 is an **assigned input**. Record: `ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md` ACA-006, `ContextPlease/INFRACTIONS.md`. The text below is kept as written.
 
 
 **Module:** `modules/inversion/`  
-**Version:** 0.111  
-**Confidence floor:** THEORETICAL (was ESTABLISHED until 2026-11-29)  
 **Notebooks:** [core/03_inversion.ipynb](../notebooks/core/03_inversion.ipynb)  
 **Claim as recorded (RETRACTED 2026-11-29, ACA-006):** The map J_N: (r,θ) → (1/r, θ+π/2) is an involution whose fixed point r=1 is simultaneously four physical horizons. **Computed:** J_N has order 4, no fixed point, and the four horizons are a table of claims.
 

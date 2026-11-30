@@ -1,8 +1,10 @@
 # Engine: Derivation Chain — Tiers 1–5
 
+<!-- engine-facts:begin -->
+**Version:** 0.2 · **Confidence floor:** OPEN · **Equations:** 25 · **Paper:** [section 17 of the engineering paper (engine 14)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [5 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/derivation_chain/index.html) · **Toolbox:** [every equation with its parameters](toolbox/04_derivation_chain.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/derivation_chain/`  
-**Version:** 0.2  
-**Confidence floor:** OPEN  
 **Notebooks:** [core/02_derivation_chain.ipynb](../notebooks/core/02_derivation_chain.ipynb)  
 **Claim (as recorded on 2026-06-28; see the banner below):** Tiers 1–5 form a single ordered chain: from Alpha_F + A_PI to d*, to Riemann=Fermat, to the Tier-2 dropouts, to H_RB.
 

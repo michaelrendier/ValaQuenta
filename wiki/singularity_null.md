@@ -1,8 +1,10 @@
 # Engine: Singularity-NULL Engine — The Singularity IS Identity. Tower Collapses.
 
+<!-- engine-facts:begin -->
+**Version:** 0.100 · **Confidence floor:** THEORETICAL · **Equations:** 5 · **Toolbox:** [every equation with its parameters](toolbox/14_singularity_null.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/singularity_null/`  
-**Version:** 0.100  
-**Confidence floor:** THEORETICAL  
 **Notebooks:** [singularity_null/01_circle_null_and_tower_collapse.ipynb](../notebooks/singularity_null/01_circle_null_and_tower_collapse.ipynb), [singularity_null/02_bk_singularity_and_flt_primes.ipynb](../notebooks/singularity_null/02_bk_singularity_and_flt_primes.ipynb)  
 **Claim:** The Singularity IS identity. The circle says NULL exactly one way — the Ptolemy inversion — and the Cayley-Dickson tower collapses onto it.
 

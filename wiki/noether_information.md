@@ -1,8 +1,10 @@
 # Engine: J_info  Information Current
 
+<!-- engine-facts:begin -->
+**Version:** 0.111 · **Confidence floor:** CONJECTURE · **Equations:** 4 · **Toolbox:** [every equation with its parameters](toolbox/10_noether_information.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/noether_information/`  
-**Version:** 0.111  
-**Confidence floor:** CONJECTURE  
 **Notebooks:** [core/06_noether_information.ipynb](../notebooks/core/06_noether_information.ipynb)  
 **Claim:** An information current J_info accompanies the Noether currents, and its conservation defect gives the entropic arrow.
 

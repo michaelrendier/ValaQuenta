@@ -1,5 +1,9 @@
 # Engine: Tier 0 Constants — π φ e √ i derived from H_RB
 
+<!-- engine-facts:begin -->
+**Version:** 0.130 · **Confidence floor:** THEORETICAL · **Equations:** 11 · **Paper:** [section 5 of the engineering paper (engine 2)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Toolbox:** [every equation with its parameters](toolbox/03_constants.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 > d* faces (all four are needed to chart ln(10) in Universal Native Space):  
 >   d*         = 0.24600          the value the code runs with (Boundary, σ_ζ=½ plane)  
 >   d*_taut    = 0.246307201473  A_π/ln10, the Flow (radial unit)  
@@ -9,8 +13,6 @@
 
 
 **Module:** `modules/constants/`  
-**Version:** 0.130  
-**Confidence floor:** THEORETICAL (the lowest tier in the formulary: `derive_alpha_fermat`)  
 **Notebooks:** [core/01_constants.ipynb](../notebooks/core/01_constants.ipynb)  
 **Claim:** π, φ, e, √, i and Λ are each read as a σ-facet of Ĥ_RB. The identities are ESTABLISHED; that the engine produces the constants rather than rewriting inputs it supplies is THEORETICAL and not demonstrated ([Ainulindale wiki 22 §6](https://github.com/michaelrendier/Ainulindale/blob/main/wiki/22_constant_facets.md)).
 

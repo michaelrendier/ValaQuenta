@@ -1,5 +1,9 @@
 # Engine: The Archimedes Screw — Prime Coordinates on the Axis u = ln x
 
+<!-- engine-facts:begin -->
+**Version:** 0.3 · **Confidence floor:** THEORETICAL · **Equations:** 29 · **Toolbox:** [every equation with its parameters](toolbox/29_archimedes_screw.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **File:** `modules/archimedes_screw/maths.py`
 **Class:** `ArchimedesScrewModule`
 **Notebook:** `notebooks/engines/14_archimedes_screw.ipynb`

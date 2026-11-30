@@ -1,5 +1,9 @@
 # Engine: The Translator v1 — DisCoCat
 
+<!-- engine-facts:begin -->
+**Version:** 0.111 · **Confidence floor:** OPEN · **Equations:** 5 · **Toolbox:** [every equation with its parameters](toolbox/26_translator_discocat.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/translator_discocat/`
 **Classes:** `PregroupType`, `MeaningSpace`, `DisCoCatTranslator`
 **Notebook:** [notebooks/translator/01_discocat.ipynb](../notebooks/translator/01_discocat.ipynb)

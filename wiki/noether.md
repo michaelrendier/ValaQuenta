@@ -1,5 +1,9 @@
 # Engine: Noether Currents
 
+<!-- engine-facts:begin -->
+**Version:** 0.111 · **Confidence floor:** THEORETICAL · **Equations:** 6 · **Toolbox:** [every equation with its parameters](toolbox/09_noether.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **File:** `noether.py`  
 **Class:** `NoetherCurrents`  
 **Claim:** The forward (Riemann) and backward (Fermat) Noether currents both derive from one symmetry. σ=½ is derived not assigned.

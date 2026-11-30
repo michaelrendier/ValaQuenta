@@ -1,5 +1,9 @@
 # Engine: Sigma Expansion — J_red/J_blue Balance Curve
 
+<!-- engine-facts:begin -->
+**Version:** 0.100 · **Confidence floor:** THEORETICAL · **Equations:** 4 · **Toolbox:** [every equation with its parameters](toolbox/36_sigma_expansion.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **File:** `modules/sigma_expansion/maths.py`
 **Class:** `SigmaExpansionModule`
 **Claim:** `P_red(sigma) - 1/2 ≈ c1·d + c3·d³` (d=sigma-1/2) is derivable in closed form — not fitted — from moments of the underlying Dirichlet-style projection. The raw `|J_red(sigma)|² + |J_blue(sigma)|²` is NOT constant across sigma; it has a genuine minimum at sigma=1/2, not a flat quantum-probability-style conservation.

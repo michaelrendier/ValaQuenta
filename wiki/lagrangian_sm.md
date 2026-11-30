@@ -1,9 +1,11 @@
 # Engine: L_SM, the Standard Model Lagrangian
 
+<!-- engine-facts:begin -->
+**Version:** 0.1 · **Confidence floor:** ESTABLISHED · **Equations:** 21 · **Toolbox:** [every equation with its parameters](toolbox/42_lagrangian_sm.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/lagrangian_sm/` (`maths.py`, `compare.py`, `tools.py`, `manifest.json`)
 **Class:** `LagrangianSMModule`
-**Version:** 0.1 (2026-11-19)
-**Confidence floor:** ESTABLISHED
 **Notebook:** [notebooks/engines/25_lagrangian_sm.ipynb](../notebooks/engines/25_lagrangian_sm.ipynb) · **Proof locale:** `engine/proof_locale/lagrangian_sm.json`
 **Tests:** `Testing/test_lagrangian_sm.py` (22) · **Toolbox:** [toolbox/42_lagrangian_sm.md](toolbox/42_lagrangian_sm.md)
 **Narrative:** `Ainulindale/wiki/139_three_lagrangians.md`

@@ -1,5 +1,9 @@
 # add_scale_sign — ADD / SCALE / SIGN: the tier-0 floor, and the roll-down
 
+<!-- engine-facts:begin -->
+**Version:** 0.3 · **Confidence floor:** ESTABLISHED · **Equations:** 7 · **Paper:** [section 9 of the engineering paper (engine 6)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [5 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/add_scale_sign/index.html) · **Toolbox:** [every equation with its parameters](toolbox/02_add_scale_sign.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 `VAPMIP/add_scale_sign.py` (the decomposition maths — four-question test,
 roll-down) · **`ValaQuenta/modules/add_scale_sign/` (the DATATYPE — `ASS`,
 `ASSWord`, `AddScaleSignModule`)** · `SedenionFactoralRelativity/engine/lineage.py`

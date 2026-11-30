@@ -1,9 +1,11 @@
 # Engine: The Circle Atlas (H_hat_RB and the Complete Shape of Mathematics)
 
+<!-- engine-facts:begin -->
+**Version:** 0.2 · **Confidence floor:** THEORETICAL · **Equations:** 12 · **Paper:** [section 14 of the engineering paper (engine 11)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [6 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/circle_atlas/index.html) · **Toolbox:** [every equation with its parameters](toolbox/49_circle_atlas.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/circle_atlas/` (`maths.py`, `tools.py`, `manifest.json`)
 **Class:** `CircleAtlasModule`
-**Version:** 0.2 (2026-11-28; 0.1 was 2026-11-16)
-**Confidence floor:** THEORETICAL (status label `THEORETICAL:CALCULATED`; each viewport's closure is ESTABLISHED numerics)
 **Notebook:** [notebooks/engines/22_circle_atlas.ipynb](../notebooks/engines/22_circle_atlas.ipynb) · **Proof locale:** `engine/proof_locale/circle_atlas.json` · **Ainulindale:** `wiki/137_the_circle_atlas.md`
 **Tests:** `tests/test_circle_atlas.py` (35)
 **Atlas name:** The Circle Atlas (sixth row of `ContextPlease/claude/ATLAS_REGISTRY.md`).

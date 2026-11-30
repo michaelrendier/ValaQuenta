@@ -1,9 +1,11 @@
 # Engine: Relativity, four spaces with their own jurisdictions
 
+<!-- engine-facts:begin -->
+**Version:** 0.2 · **Confidence floor:** ESTABLISHED · **Equations:** 38 · **Paper:** [section 11 of the engineering paper (engine 8)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [4 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/relativity/index.html) · **Toolbox:** [every equation with its parameters](toolbox/43_relativity.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/relativity/` (`maths.py`, `minkowski.py`, `curved.py`, `tangent.py`, `metric.py`, `crossings.py`, `bridge.py`, `checks.py`, `tools.py`, `manifest.json`)
 **Class:** `RelativityModule`
-**Version:** 0.2 (2026-11-28; Clean House pass)
-**Confidence floor:** ESTABLISHED (the bridge file labels its readings INTERPRETATION)
 **Notebook:** [notebooks/engines/26_relativity.ipynb](../notebooks/engines/26_relativity.ipynb) · **Proof locale:** `engine/proof_locale/relativity.json`
 **Tests:** `Testing/test_relativity.py` (32) · **Toolbox:** [toolbox/43_relativity.md](toolbox/43_relativity.md)
 **Gallery:** `gallery/relativity/` (four Canvas 2D pages: jurisdiction map, boosts and Thomas–Wigner, orbit and light ray, binary pulsar; port 8796; self-check 213 values against this engine) · **Paper:** `paper/` §11

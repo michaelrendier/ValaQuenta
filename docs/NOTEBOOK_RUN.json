@@ -1,0 +1,765 @@
+[
+ {
+  "path": "ZeroLattice/00_holcus_vision.ipynb",
+  "status": "ok",
+  "code_cells": 0,
+  "seconds": 2.6,
+  "error": ""
+ },
+ {
+  "path": "ZeroLattice/01_predictions.ipynb",
+  "status": "ok",
+  "code_cells": 0,
+  "seconds": 2.7,
+  "error": ""
+ },
+ {
+  "path": "ZeroLattice/02_data.ipynb",
+  "status": "ok",
+  "code_cells": 16,
+  "seconds": 7.4,
+  "error": ""
+ },
+ {
+  "path": "ZeroLattice/03_results.ipynb",
+  "status": "ok",
+  "code_cells": 9,
+  "seconds": 3.3,
+  "error": ""
+ },
+ {
+  "path": "archive/ACA-001_bao_mass_gap/original/notebooks/core/19_bao_mass_gap.ipynb",
+  "status": "ARCHIVED",
+  "code_cells": 18,
+  "seconds": 2.8,
+  "error": "CellExecutionError: ModuleNotFoundError: No module named 'ValaQuenta.modules.bao_mass_gap'"
+ },
+ {
+  "path": "archive/ACA-001_bao_mass_gap/original/notebooks/engines/01_bao_mass_gap.ipynb",
+  "status": "ARCHIVED",
+  "code_cells": 5,
+  "seconds": 2.6,
+  "error": "CellExecutionError: AttributeError: module 'ValaQuenta.bao_mass_gap' has no attribute 'OMEGA_ZS'"
+ },
+ {
+  "path": "notebooks/00_index.ipynb",
+  "status": "ok",
+  "code_cells": 1,
+  "seconds": 19.5,
+  "error": ""
+ },
+ {
+  "path": "notebooks/addition_matrix/01_matrix_and_rotors.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 13.9,
+  "error": ""
+ },
+ {
+  "path": "notebooks/addition_matrix/02_law_and_address.ipynb",
+  "status": "ok",
+  "code_cells": 4,
+  "seconds": 3.5,
+  "error": ""
+ },
+ {
+  "path": "notebooks/basile/01_recipe_and_toy_library.ipynb",
+  "status": "ok",
+  "code_cells": 7,
+  "seconds": 3.4,
+  "error": ""
+ },
+ {
+  "path": "notebooks/basile/02_published_babelia.ipynb",
+  "status": "UNRUNNABLE",
+  "code_cells": 7,
+  "seconds": 1.7,
+  "error": "CellExecutionError: AssertionError: published files not in the cache: run M.fetch_published() (network) and re-run"
+ },
+ {
+  "path": "notebooks/basile/03_smaller_published_pieces.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 1.4,
+  "error": ""
+ },
+ {
+  "path": "notebooks/basile/04_registry_formulary.ipynb",
+  "status": "ok",
+  "code_cells": 3,
+  "seconds": 3.8,
+  "error": ""
+ },
+ {
+  "path": "notebooks/core/01_constants.ipynb",
+  "status": "ok",
+  "code_cells": 10,
+  "seconds": 1.6,
+  "error": ""
+ },
+ {
+  "path": "notebooks/core/02_derivation_chain.ipynb",
+  "status": "ok",
+  "code_cells": 15,
+  "seconds": 2.9,
+  "error": ""
+ },
+ {
+  "path": "notebooks/core/03_inversion.ipynb",
+  "status": "ok",
+  "code_cells": 8,
+  "seconds": 1.7,
+  "error": ""
+ },
+ {
+  "path": "notebooks/core/04_lagrangian.ipynb",
+  "status": "ok",
+  "code_cells": 7,
+  "seconds": 1.5,
+  "error": ""
+ },
+ {
+  "path": "notebooks/core/05_noether.ipynb",
+  "status": "ok",
+  "code_cells": 6,
+  "seconds": 1.4,
+  "error": ""
+ },
+ {
+  "path": "notebooks/core/06_noether_information.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 1.4,
+  "error": ""
+ },
+ {
+  "path": "notebooks/core/07_berry_keating.ipynb",
+  "status": "ok",
+  "code_cells": 10,
+  "seconds": 1.9,
+  "error": ""
+ },
+ {
+  "path": "notebooks/core/08_sonification.ipynb",
+  "status": "ok",
+  "code_cells": 6,
+  "seconds": 1.6,
+  "error": ""
+ },
+ {
+  "path": "notebooks/core/09_hyperwebster.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 1.6,
+  "error": ""
+ },
+ {
+  "path": "notebooks/core/10_jwst.ipynb",
+  "status": "ok",
+  "code_cells": 6,
+  "seconds": 1.6,
+  "error": ""
+ },
+ {
+  "path": "notebooks/core/11_spherical.ipynb",
+  "status": "ok",
+  "code_cells": 6,
+  "seconds": 1.5,
+  "error": ""
+ },
+ {
+  "path": "notebooks/core/12_clay_millennium.ipynb",
+  "status": "ok",
+  "code_cells": 28,
+  "seconds": 150.6,
+  "error": ""
+ },
+ {
+  "path": "notebooks/core/13_tier6_physics.ipynb",
+  "status": "ok",
+  "code_cells": 7,
+  "seconds": 2.6,
+  "error": ""
+ },
+ {
+  "path": "notebooks/core/14_heart_j2_involution.ipynb",
+  "status": "ok",
+  "code_cells": 7,
+  "seconds": 2.7,
+  "error": ""
+ },
+ {
+  "path": "notebooks/core/15_sigma_expansion.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 1.5,
+  "error": ""
+ },
+ {
+  "path": "notebooks/core/16_hypergon_constructibility.ipynb",
+  "status": "ok",
+  "code_cells": 8,
+  "seconds": 2.3,
+  "error": ""
+ },
+ {
+  "path": "notebooks/core/17_t32_nilpotency.ipynb",
+  "status": "ok",
+  "code_cells": 6,
+  "seconds": 27.6,
+  "error": ""
+ },
+ {
+  "path": "notebooks/core/18_l_io_photon_path.ipynb",
+  "status": "UNRUNNABLE",
+  "code_cells": 5,
+  "seconds": 1.9,
+  "error": "CellExecutionError: FileNotFoundError: [Errno 2] No such file or directory: '../../../BulletCluster/optical/jwst/prepped/l_io/l_io_deficit.json'"
+ },
+ {
+  "path": "notebooks/core/19_inductive_onset_residual.ipynb",
+  "status": "ok",
+  "code_cells": 8,
+  "seconds": 47.5,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/02_hamiltonian.ipynb",
+  "status": "ok",
+  "code_cells": 6,
+  "seconds": 5.0,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/03_noether.ipynb",
+  "status": "ok",
+  "code_cells": 6,
+  "seconds": 5.2,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/04_capacitor.ipynb",
+  "status": "ok",
+  "code_cells": 4,
+  "seconds": 4.3,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/05_understand.ipynb",
+  "status": "ok",
+  "code_cells": 4,
+  "seconds": 2.8,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/06_semantic_word.ipynb",
+  "status": "ok",
+  "code_cells": 4,
+  "seconds": 2.7,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/07_semantic_domain.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 4.3,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/08_fixed_point.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 4.5,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/09_zero_lattice.ipynb",
+  "status": "ok",
+  "code_cells": 6,
+  "seconds": 7.4,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/10_telperion.ipynb",
+  "status": "ok",
+  "code_cells": 7,
+  "seconds": 3.8,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/11_galactic_cavity.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 3.3,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/12_lexicon.ipynb",
+  "status": "ok",
+  "code_cells": 4,
+  "seconds": 2.7,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/13_corpus.ipynb",
+  "status": "ok",
+  "code_cells": 6,
+  "seconds": 2.7,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/14_archimedes_screw.ipynb",
+  "status": "ok",
+  "code_cells": 22,
+  "seconds": 12.9,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/15_box_kite.ipynb",
+  "status": "ok",
+  "code_cells": 15,
+  "seconds": 7.6,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/16_angular_rank.ipynb",
+  "status": "ok",
+  "code_cells": 21,
+  "seconds": 25.3,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/17_scale.ipynb",
+  "status": "ok",
+  "code_cells": 9,
+  "seconds": 4.6,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/18_desitter_cavitation.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 1.7,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/19_emerger.ipynb",
+  "status": "ok",
+  "code_cells": 8,
+  "seconds": 3.5,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/20_prime_gauge_field.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 1.9,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/21_ptycho_weak_lensing.ipynb",
+  "status": "ok",
+  "code_cells": 9,
+  "seconds": 63.8,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/22_circle_atlas.ipynb",
+  "status": "ok",
+  "code_cells": 18,
+  "seconds": 441.4,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/23_pi_derivations.ipynb",
+  "status": "ok",
+  "code_cells": 12,
+  "seconds": 94.8,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/24_witches_hat.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 102.7,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/25_lagrangian_sm.ipynb",
+  "status": "ok",
+  "code_cells": 15,
+  "seconds": 21.1,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/26_relativity.ipynb",
+  "status": "ok",
+  "code_cells": 11,
+  "seconds": 28.1,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/27_bell_curve.ipynb",
+  "status": "ok",
+  "code_cells": 6,
+  "seconds": 1.8,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/28_aizawa_attractor.ipynb",
+  "status": "ok",
+  "code_cells": 6,
+  "seconds": 6.2,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/29_zeta_uns_path.ipynb",
+  "status": "ok",
+  "code_cells": 7,
+  "seconds": 5.6,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/30_tier8_sedenion.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 45.0,
+  "error": ""
+ },
+ {
+  "path": "notebooks/engines/31_oblique_gear.ipynb",
+  "status": "ok",
+  "code_cells": 9,
+  "seconds": 7.0,
+  "error": ""
+ },
+ {
+  "path": "notebooks/h_rb_hat/01_fermat_riemann_dual_currents.ipynb",
+  "status": "ok",
+  "code_cells": 7,
+  "seconds": 4.7,
+  "error": ""
+ },
+ {
+  "path": "notebooks/prime_gate/01_gate_alarm_vs_gap.ipynb",
+  "status": "ok",
+  "code_cells": 6,
+  "seconds": 3.9,
+  "error": ""
+ },
+ {
+  "path": "notebooks/singularity_null/01_circle_null_and_tower_collapse.ipynb",
+  "status": "ok",
+  "code_cells": 10,
+  "seconds": 2.0,
+  "error": ""
+ },
+ {
+  "path": "notebooks/singularity_null/02_bk_singularity_and_flt_primes.ipynb",
+  "status": "ok",
+  "code_cells": 12,
+  "seconds": 1.9,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier7/black_hole_crossing.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 3.5,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier7/dark_matter_geometry.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 5.5,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier7/explicit_formula_de_sitter.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 4.5,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier7/flt_noether_deepened.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 3.0,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier7/galaxy_formation.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 3.3,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier7/gauge_group_cd_tower.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 3.2,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier7/gue_random_matrix.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 3.0,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier7/halocline_ns_surface.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 5.7,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier7/hydrogen_spectral_cd.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 2.9,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier7/lambda_cdm_cmb_gold_standard.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 3.3,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier7/lambda_cdm_omega_zs.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 3.9,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier7/leech_lattice_sedenion.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 2.9,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier7/navier_stokes_sedenion.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 3.2,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier7/pauli_exclusion_fermat.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 6.0,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier7/sin_cos_frequencies.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 3.2,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier7/slingshot_light.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 3.8,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier7/smmip_standard_model.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 2.9,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier7/standard_candle_uselessness.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 3.0,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier8/causality_lattice_packing.ipynb",
+  "status": "ok",
+  "code_cells": 4,
+  "seconds": 4.4,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier8/gnarl_validation.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 35.9,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier8/hermite_timing_wheel.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 4.3,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier8/leech_divergence_inversion.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 4.1,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier8/omega_zs_6_family.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 4.5,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier8/orbit_trap_address.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 5.1,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier8/sedenion_self_organisation.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 3.9,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier9/cancer_zero_divisor.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 4.5,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier9/cosic_eiip.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 3.7,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier9/drug_targeting.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 4.1,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier9/hydro_radiolysis_chromatography.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 4.4,
+  "error": ""
+ },
+ {
+  "path": "notebooks/tier9/periodic_table.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 4.1,
+  "error": ""
+ },
+ {
+  "path": "notebooks/translator/01_discocat.ipynb",
+  "status": "ok",
+  "code_cells": 4,
+  "seconds": 1.9,
+  "error": ""
+ },
+ {
+  "path": "notebooks/translator/02_vsa.ipynb",
+  "status": "ok",
+  "code_cells": 4,
+  "seconds": 2.2,
+  "error": ""
+ },
+ {
+  "path": "notebooks/translator/03_combined.ipynb",
+  "status": "ok",
+  "code_cells": 4,
+  "seconds": 3.0,
+  "error": ""
+ },
+ {
+  "path": "notebooks/turing_diagonal/01_prediction_diagonal_test.ipynb",
+  "status": "ok",
+  "code_cells": 6,
+  "seconds": 1.7,
+  "error": ""
+ },
+ {
+  "path": "notebooks/turing_diagonal/02_enigma_derangement.ipynb",
+  "status": "ok",
+  "code_cells": 10,
+  "seconds": 2.1,
+  "error": ""
+ },
+ {
+  "path": "notebooks/udeo_crypto/compare_all_methods.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 25.7,
+  "error": ""
+ },
+ {
+  "path": "notebooks/udeo_crypto/method1_zero_divisor_shadow.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 4.6,
+  "error": ""
+ },
+ {
+  "path": "notebooks/udeo_crypto/method2_j2_involution_t256.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 19.4,
+  "error": ""
+ },
+ {
+  "path": "notebooks/udeo_crypto/method3_spectral_relativity.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 3.4,
+  "error": ""
+ },
+ {
+  "path": "notebooks/udeo_crypto/method4_content_public_private_hash.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 3.2,
+  "error": ""
+ },
+ {
+  "path": "notebooks/udeo_crypto/method5_zero_lattice_paths.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 3.7,
+  "error": ""
+ },
+ {
+  "path": "notebooks/udeo_crypto/mod4_identity_theorem.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 3.4,
+  "error": ""
+ },
+ {
+  "path": "notebooks/udeo_crypto/rsa_control_baseline.ipynb",
+  "status": "ok",
+  "code_cells": 5,
+  "seconds": 2.8,
+  "error": ""
+ }
+]

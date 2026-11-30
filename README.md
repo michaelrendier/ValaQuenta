@@ -8,19 +8,48 @@
 Ainulindale (the Music) → ValaQuenta (the engines) → VAPMIP (the world)
 ```
 
-Version **0.159** · Python ≥ 3.9 · License **GPL-3.0-only** ([LICENSE](LICENSE))
+Python ≥ 3.9 · License **GPL-3.0-only** ([LICENSE](LICENSE)) · the version, the engine and equation counts and every other number about the repository are in the table below, computed from the code.
 
 ValaQuenta is a Python package of exact mathematical engines. Each engine is a
 module you can import and call, and each is also a plugin of the ValaQuenta
 Format ([FORMAT.md](FORMAT.md)) that the derivation browser lists and runs.
-46 engines are registered (463 equations, counted 2026-11-28; tier8_sedenion 0.2 added two); 52 module directories in all.
+
+## At a glance
+
+<!-- facts:begin -->
+
+Computed from the repository by `tools/doc_facts.py` (every value is `:CALCULATED`; the command that reproduces it is in the last column; `tests/test_doc_facts.py` fails when this block drifts).
+
+| fact | value | reproduce |
+|---|---|---|
+| package version | 0.159 | `python3 -c 'import ValaQuenta; print(ValaQuenta.__version__)'` |
+| registered engines | 49 | `python3 -c 'from ValaQuenta.__main__ import _register_all; print(len(_register_all().list_modules()))'` |
+| registered equations | 557 | `sum of len(registry.list_equations(m)) over registry.list_modules()` |
+| confidence floors of the engines | CONJECTURE 1, ESTABLISHED 16, OPEN 10, THEORETICAL 22 | `registry.get_module(m).confidence_floor over registry.list_modules()` |
+| module directories with a manifest | 49 | `ls modules/*/manifest.json | wc -l` |
+| library directories (no manifest, imported by engines) | `sigma_cavitation`, `spherical`, `translator_common` | `directories of modules/ without manifest.json` |
+| wiki pages | 79 | `ls wiki/*.md | wc -l` |
+| toolbox pages (one per engine, generated) | 49 | `ls wiki/toolbox/*.md | wc -l, less the index` |
+| notebooks | 109; last recorded execution: 105 of 109 ran clean (705 code cells), 2 unrunnable here (external data), 2 archived (frozen retracted originals, not meant to run), 0 failed | `python3 tools/notebook_catalog.py; python3 tools/run_notebooks.py (docs/NOTEBOOK_RUN.json)` |
+| engine galleries (no Clay) | 13 engines, 94 pages | `python3 gallery/build_index.py` |
+| Clay Millennium Problems gallery (its own gallery) | 35 pages | `ls gallery/clay_millennium/canvas2d_*.html | wc -l` |
+| papers | 1 engineering paper (25 numbered sections, 19 of them engine sections) and 7 Clay problem papers | `grep -c '^## [0-9]' paper/*.md; grep -c '^## [0-9]*[.] Engine' paper/*.md; ls paper/clay/*/PAPER.md` |
+| test files | 33 | `ls tests/test_*.py | wc -l` |
+| tests collected | 670 | `python3 -m pytest --collect-only -q` |
+
+<!-- facts:end -->
+
+## ContextPlease
+
+[ContextPlease](https://github.com/michaelrendier/ContextPlease) is the author's *Manual Transmission Context Continuity* library: the versioned record that lets a new human or AI agent pick up a project without rediscovering it. Nothing in it is loaded automatically. ValaQuenta uses from it the canonical notation (`claude/.clauderc_canonical_maths`), the paper conventions (`claude/skills/cs-paper-code-conventions`), the Clean House protocol (`claude/skills/clean-house`), the register of AI construction artefacts (`AI_CONSTRUCTION_ARTEFACTS.md`, ACA-001 to ACA-018, with the original wording of every retracted claim in `INFRACTIONS.md`) and the symbol rulings. What ValaQuenta takes from it is cited where it is used; this repository does not duplicate it.
 
 ## Current Repo Focus
 
-Public release preparation: the API: Code Reference. Every registered module has
-a manifest and a `maths.py` / `tools.py` split; docstrings are Sphinx reST field lists; the
-README is the index, the wiki holds the results and the record, the notebooks
-run the derivations, and Sphinx (`docs/`) builds the per-function reference.
+The repository is an **API code reference**, and every statement in it is meant to be one the code can reproduce. The Clean House pass (rerun every claim, withdraw and keep what fails, rebuild what is missing) has been completed for engine 0 through engine 18, `clay_millennium`; the remaining engines and the top-level files are next (order in `RESTRUCTURE_CHANGELOG.md`), and the work queued for after the pass is in `TODO.md`. The documentation follows the same rule as the code:
+
+- **Numbers are computed, not typed.** The counts above are written by `tools/doc_facts.py` (each `:CALCULATED`, with the command that reproduces it) and `tests/test_doc_facts.py` fails when they drift, when the header of an engine's wiki page differs from the registry, or when a relative link breaks.
+- **Results are labelled.** A claim carries `ESTABLISHED`, `THEORETICAL`, `CONJECTURE` or `OPEN`, and the suffix `:CALCULATED` when this repository's own code produced the result. A claim that did not reproduce is kept, labelled, with its original wording in ContextPlease (`CLEAN_HOUSE_LEDGER.md` lists the outcome of every claim re-run).
+- **Notebooks are run, not assumed.** `tools/run_notebooks.py` executes every notebook and records the outcome in `docs/NOTEBOOK_RUN.json`; `NOTEBOOK_CATALOG.ipynb` lists them with that record.
 
 ## Quick start
 
@@ -160,6 +189,20 @@ To add an engine, follow the six steps in the docstring of
 `python3 -m ValaQuenta.engine.manifest validate` and
 `python3 -m ValaQuenta.engine.format validate`.
 
+### Where one engine's reference lives
+
+Each registered engine `<name>` has the same set of artefacts, and every one of them is generated from the engine or checked against it:
+
+| artefact | where | what it is |
+|---|---|---|
+| function reference | [API pages](https://michaelrendier.github.io/ValaQuenta/api/engines.html), `docs/api/` (Sphinx autodoc of `modules/<name>/`) | every function, its parameters and return values, from the docstrings |
+| results page | `wiki/<name>.md` | the results the engine prints, the retractions and the open items; the header (version, floor, equation count, paper section, gallery, toolbox) is written by `tools/doc_facts.py` |
+| toolbox page | `wiki/toolbox/NN_<name>.md` | every equation with its parameters, confidence tier and a worked call (`tools/gen_toolbox.py`) |
+| notebook | `notebooks/` (indexed in `NOTEBOOK_CATALOG.ipynb`) | the derivation, executed; the outcome of the last run is in `docs/NOTEBOOK_RUN.json` |
+| engineering paper | `paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md` | the engine's own main section: listings extracted from the source and run cold, transcripts, the Clean House findings |
+| visualizations | `gallery/<name>/` (index: `gallery/index.html`) | interactive pages that recompute their numbers in the browser and compare them with the engine; `clay_millennium` has its own gallery |
+| tests | `tests/test_<name>.py` | the checks, including specimen tests that pin the retracted wording |
+
 ### Listings
 
 Five short mechanisms are shown as complete, self-contained code, each executed
@@ -172,8 +215,11 @@ generated by `docs/gen_listings.py`; `tests/test_listings.py` runs them).
 
 ```bash
 pip install pytest
-python3 -m pytest                    # 71 tests: registry, manifests, listings, docstrings, README
+python3 -m pytest                    # registry, manifests, listings, docstrings, README, documentation facts, and one test file per engine
+python3 tools/doc_facts.py --check   # the numbers and links the documentation states (includes the collected-test count)
 ```
+
+The number of tests is in the table above. A result that is a computed fact has a test; a number that is a measurement of another repository's data (telescope data, SPARC tables) is skipped, and says so, when the data is not on the machine.
 
 ### Building the documentation
 
@@ -303,8 +349,14 @@ Keys: `↑↓` nav · `→/Enter` open·run · `←/⌫` up · `Tab` focus · `/
 | What is known to be broken | [wiki/00_index.md](wiki/00_index.md) § Known defects |
 | What each engine printed when last run | [wiki/results_at_a_glance.md](wiki/results_at_a_glance.md) |
 | Every function, with parameters | [Code Reference](#api-code-reference) below, and `docs/` (Sphinx) |
+| Every equation of an engine, with its parameters | [wiki/toolbox/00_index.md](wiki/toolbox/00_index.md) |
+| How the engines fit together, with the code that runs | the engineering paper, [paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md](paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) (one section per engine) |
+| The seven Clay Millennium Problems | [wiki/clay_millennium.md](wiki/clay_millennium.md) and [paper/clay/](paper/clay/) (one paper and one code flow chart per problem) |
+| The visualizations | [the engine gallery index](https://michaelrendier.github.io/ValaQuenta/gallery/index.html) (`gallery/index.html`); the Clay Millennium Problems have [a gallery of their own](https://michaelrendier.github.io/ValaQuenta/gallery/clay_millennium/index.html) |
+| What was found wrong and withdrawn | [CLEAN_HOUSE_LEDGER.md](CLEAN_HOUSE_LEDGER.md) (and the ACA register in ContextPlease) |
+| What changed, engine by engine | [RESTRUCTURE_CHANGELOG.md](RESTRUCTURE_CHANGELOG.md), [PROPAGATION_LEDGER.md](PROPAGATION_LEDGER.md) |
 
-The 70 notebooks that existed on 2026-07-28 executed clean (393/393 code cells). `notebooks/` now holds 87; the 17 added since have not been re-run as a set. `python3 verify_install.py` checks the arithmetic they rely on.
+The last complete execution of every notebook is recorded in `docs/NOTEBOOK_RUN.json` and summarised in the table above (what ran clean, what needs data this repository does not hold, which are frozen originals of retracted work); `NOTEBOOK_CATALOG.ipynb` lists each notebook with its kernel, cells and last run. `python3 verify_install.py` checks the arithmetic they rely on.
 
 ---
 

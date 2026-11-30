@@ -1,9 +1,11 @@
 # Engine: The Zeta Pathway in Universal Native Space
 
+<!-- engine-facts:begin -->
+**Version:** 1.0 · **Confidence floor:** ESTABLISHED · **Equations:** 7 · **Toolbox:** [every equation with its parameters](toolbox/46_zeta_uns_path.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/zeta_uns_path/` (`maths.py`, `tools.py`, `manifest.json`)
 **Class:** `ZetaUNSPathModule`
-**Version:** 1.0 (2026-11-24)
-**Confidence floor:** ESTABLISHED (CALCULATED where marked)
 **Notebook:** [notebooks/engines/29_zeta_uns_path.ipynb](../notebooks/engines/29_zeta_uns_path.ipynb) · **Proof locale:** `engine/proof_locale/zeta_uns_path.json`
 **Tests:** `Testing/test_zeta_uns_path.py` (20; five need `RiemannHypothesisProof/data/zeros_25000_hp.tsv` and skip without it) · **Toolbox:** [toolbox/46_zeta_uns_path.md](toolbox/46_zeta_uns_path.md)
 **Narrative:** `Ainulindale/wiki/146_zeta_uns_path_engine.md`

@@ -1,8 +1,10 @@
 # Engine: Tier 8 — D-CS: Sedenion Self-Organisation Paper
 
+<!-- engine-facts:begin -->
+**Version:** 0.2 · **Confidence floor:** THEORETICAL · **Equations:** 10 · **Paper:** [section 12 of the engineering paper (engine 9)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [4 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/tier8_sedenion/index.html) · **Toolbox:** [every equation with its parameters](toolbox/20_tier8_sedenion.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+<!-- engine-facts:end -->
+
 **Module:** `modules/tier8_sedenion/`  
-**Version:** 0.2 (2026-11-28; Clean House pass, engine 9)  
-**Confidence floor:** THEORETICAL  
 **Claim as first written (claude.ai era, June 2026):** Sixteen SMMIP operators self-organise to d*, σ=½ and D*=1 by prime hash alone — zero free parameters. **Oops: this claim FAILS when measured (see Clean House 2026-11-28 below); it is kept as the record of what was claimed.**
 
 
