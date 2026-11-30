@@ -298,3 +298,68 @@ def test_finding_costs_more_literal_evaluations_than_checking_on_every_instance_
         d = M.sat_dpll(cl, n)
         check = 3 * len(cl)
         assert d['literal_evaluations'] > check and d['literal_evaluations'] >= d['nodes']
+
+
+# ---- Hodge (ACA-016): Hodge numbers and Hodge classes computed --------------------------------------------
+
+def test_hodge_numbers_of_hypersurfaces_agree_with_the_euler_characteristic_from_chern_classes_and_are_symmetric():
+    for n in range(1, 6):
+        for d in range(2, 7):
+            r = M.hodge_hypersurface(n, d)
+            assert r['agree'] and r['symmetric'], (n, d)
+
+
+def test_the_well_known_hodge_numbers_come_out_k3_quintic_threefold_cubic_fourfold():
+    assert M.hodge_hypersurface(2, 4)['hodge']['1,1'] == 20 and M.hodge_hypersurface(2, 4)['hodge']['2,0'] == 1
+    q = M.hodge_hypersurface(3, 5)
+    assert q['hodge']['1,2'] == 101 and q['euler_from_chern_classes'] == -200
+    c = M.hodge_hypersurface(4, 3)['hodge']
+    assert c['2,2'] == 21 and c['3,1'] == 1 and c.get('4,0', 0) == 0
+
+
+def test_the_fermat_hodge_ranks_reproduce_the_cubic_surface_the_k3_and_show_transcendental_one_one_dimensions_for_the_quintic():
+    assert M.hodge_fermat_classes(2, 3)['hodge_rank_total'] == 7                                  # the 27 lines span rank 7
+    k3 = M.hodge_fermat_classes(2, 4)
+    assert k3['hodge_rank_total'] == 20 == k3['h_kk'] and k3['transcendental_kk'] == 0
+    q = M.hodge_fermat_classes(2, 5)
+    assert q['h_kk'] == 45 and q['hodge_rank_total'] == 37 and q['transcendental_kk'] == 8
+    c4 = M.hodge_fermat_classes(4, 3)
+    assert c4['hodge_rank_total'] == 21 == c4['h_kk']
+
+
+def test_the_character_count_equals_the_jacobian_ring_count_of_the_type_kk_part():
+    for n, d in ((2, 3), (2, 4), (2, 5), (4, 3)):
+        assert M.hodge_fermat_classes(n, d)['type_kk'] == M.hodge_hypersurface(n, d)['hodge'][f'{n // 2},{n // 2}'] - 1
+
+
+def test_hodge_classes_of_type_k_k_need_an_even_dimension():
+    with pytest.raises(ValueError):
+        M.hodge_fermat_classes(3, 5)
+
+
+def test_the_retired_hodge_derivation_is_arithmetic_and_labelled_and_the_new_record_leaves_step_7_open():
+    old = M.hodge_conjecture_before_2026_11_29()
+    assert old['retracted']['aca'] == 'ACA-016' and old['confidence'] == 'OPEN' and old['rational_couplings'][0] == (2, '1/2')
+    n = M.hodge_conjecture()
+    st = dict((k, v) for k, _, v in n['steps'])
+    assert n['status'] == 'OPEN' and st['7'] == 'OPEN' and st['4'].startswith('ESTABLISHED') and len(n['known_results']) == 6 and len(n['not_built']) == 4
+
+
+def test_the_hodge_classes_of_e_times_e_have_rank_4_for_complex_multiplication_and_3_otherwise():
+    import cmath
+    for tau, disc in ((1j, -4), (complex(-0.5, math.sqrt(3) / 2), -3), (1j * math.sqrt(2), -8), (complex(0.5, math.sqrt(7) / 2), -7)):
+        r = M.hodge_exe(tau)
+        assert r['cm'] and r['picard_number'] == 4 and r['discriminant'] == disc
+    for tau in (1j * math.pi / 3, cmath.exp(2j)):                                      # transcendental period ratios: no quadratic relation
+        r = M.hodge_exe(tau)
+        assert not r['cm'] and r['picard_number'] == 3
+    assert M.hodge_exe(complex(0.3, 1.1))['cm']                                         # a rational real and imaginary part: tau lies in Q(i), so E has CM
+    with pytest.raises(ValueError):
+        M.hodge_exe(complex(0.3, -1.0))
+
+
+def test_the_cm_landscape_has_valleys_at_quadratic_points_and_is_shallow_elsewhere():
+    deep = [M.hodge_cm_depth(t) for t in (1j, complex(-0.5, math.sqrt(3) / 2), 1j * math.sqrt(2), complex(0.5, math.sqrt(7) / 2))]
+    assert all(d <= -15 for d in deep)
+    assert M.hodge_cm_depth(1j * math.pi / 3) > -3 and M.hodge_cm_depth(complex(0.37, 0.91)) > -3                # transcendental / non-quadratic at this bound
+    assert M.hodge_cm_depth(complex(0.3, 1.1)) > -3                                                        # a CM point whose smallest relation (13, -6, 10) lies outside the bound 12

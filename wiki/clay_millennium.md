@@ -72,6 +72,19 @@ The earlier derivation (NS as "Yang–Mills minus i", the eddy period from the s
 
 The earlier definition (P = what the Red channel solves, NP = what the Blue channel needs, "adjointness preserves truth, not cost, so P ≠ NP") is **RETRACTED (ACA-015)**: `p_vs_np_before_2026_11_29`, kept with a `retracted` key, the old confidence and a banner. Not built (`PNP_NOT_BUILT`): a lower bound, a polynomial algorithm, CDCL, survey propagation. Paper: [`paper/clay/pnp/PAPER.md`](../paper/clay/pnp/PAPER.md).
 
+## Hodge (rebuilt 2026-11-29)
+
+`hodge_conjecture()` now returns the statement (Deligne, Clay), the label of each step (`HODGE_STEPS`: 1–3 the decomposition and the definition of a Hodge class, 4 Lefschetz (1,1) and dimension at most 3, 6 the failure of the integral version, **cited**, not recomputed (`HODGE_KNOWN`); 5 the Fermat counts are computed; **7, every Hodge class of degree 2k with 2 ≤ k ≤ dim X − 2 algebraic, is OPEN**) and these computations:
+
+| function | computes | result |
+|---|---|---|
+| `hodge_hypersurface` | Hodge numbers of a smooth hypersurface from Griffiths' Jacobian ring (`_jacobian_ring_dims`) | Euler characteristic equals the Chern-class value in 50 cases; K3 h^{1,1} = 20, quintic threefold h^{1,2} = 101, cubic fourfold h^{2,2} = 21 |
+| `hodge_fermat_classes` | rational Hodge classes of a Fermat hypersurface by counting Galois orbits of characters | cubic surface rank 7, quartic K3 rank 20 = h^{1,1}, cubic fourfold 21; quintic surface 37 of 45 (8 dimensions of type (1,1) in no rational class) |
+| `hodge_exe` | Hodge classes of E × E by an integer-relation search | rank 3 generically, 4 with complex multiplication (τ = i, e^{2πi/3}, i√2, (1+i√7)/2 checked) |
+| `hodge_cm_depth` | the landscape over τ of the smallest \|c₀ + c₁τ + c₂τ²\| | exact valleys at CM points |
+
+The earlier derivation (one algebraic cycle per prime, rational coupling G_p(1) = 1/p giving rational Hodge classes, Red/Blue as H^{p,q}/H^{q,p}) is **RETRACTED (ACA-016)**: `hodge_conjecture_before_2026_11_29`, kept with a `retracted` key, the old confidence and a banner. Not built (`HODGE_NOT_BUILT`): a proof or counterexample outside the known families, explicit cycles on the Fermat varieties, Mumford–Tate groups, Deligne's absolute classes. Paper: [`paper/clay/hodge/PAPER.md`](../paper/clay/hodge/PAPER.md). Gallery: five pages in the Hodge box (torus, diamond, Jacobian ring, Fermat ranks, landscape).
+
 ## What it computes
 
 All 7 Clay Millennium Problems derived from Σ_RB. RH engine: two independent proofs (Stone / Wiles conjugate), Noether balance scan, spectral decomposition + onset residual. Poincaré (SOLVED) and FLT (Wiles 1995) validate the framework. 6 open problems: RH, Yang-Mills, NS, P/NP, Hodge, BSD.

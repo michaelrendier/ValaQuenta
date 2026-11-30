@@ -15,7 +15,7 @@ from ValaQuenta.modules.clay_millennium import maths as M
 from ValaQuenta.modules.inductive_onset_residual import maths as IO
 
 mp.mp.dps = 20
-WHICH = sys.argv[1:] or ["riemann", "yangmills", "navierstokes", "pnp"]                # python3 build_data.py [problem ...]: only those are recomputed, the others are kept
+WHICH = sys.argv[1:] or ["riemann", "yangmills", "navierstokes", "pnp", "hodge"]                # python3 build_data.py [problem ...]: only those are recomputed, the others are kept
 OUT = os.path.join(HERE, "clay_data.js")
 data = {}
 if os.path.exists(OUT):
@@ -116,6 +116,20 @@ if "pnp" in WHICH:
         "landscape": {"n": 10, "m": 42, "seed": seed_l, "minimum": LL["minimum"], "global_minima": LL["global_minima"], "local_minima": LL["local_minima"],
                       "heights_first": LL["heights"][:32], "walk": {"seed": 3, "path": ws["path"], "unsat": ws["unsatisfied"], "solved": ws["solved"], "flips": ws["flips"]}},
     }
+# ---- Hodge ---------------------------------------------------------------------------------------------------
+if "hodge" in WHICH:
+    import cmath
+    hs = {f"{n},{d}": {k: v for k, v in M.hodge_hypersurface(n, d).items() if k != "label"} for n in range(1, 6) for d in range(2, 9)}
+    fer2 = {str(d): {k: v for k, v in M.hodge_fermat_classes(2, d).items() if k != "label"} for d in range(3, 13)}
+    fer4 = {str(d): {k: v for k, v in M.hodge_fermat_classes(4, d).items() if k != "label"} for d in (3, 4, 5)}
+    taus = [("i", 0.0, 1.0), ("e^(2 pi i/3)", -0.5, math.sqrt(3) / 2), ("i sqrt 2", 0.0, math.sqrt(2)), ("(1 + i sqrt 7)/2", 0.5, math.sqrt(7) / 2), ("0.3 + 1.1 i", 0.3, 1.1),
+            ("pi i / 3", 0.0, math.pi / 3), ("e^(2i)", math.cos(2.0), math.sin(2.0))]
+    exe = []
+    for nm, a, b in taus:
+        r = M.hodge_exe(complex(a, b))
+        exe.append({"name": nm, "re": a, "im": b, "cm": r["cm"], "relation": r["relation"], "discriminant": r["discriminant"], "picard": r["picard_number"]})
+    depth = [{"re": a, "im": b, "depth": M.hodge_cm_depth(complex(a, b), 12)} for a, b in ((0, 1), (-0.5, math.sqrt(3) / 2), (0, math.sqrt(2)), (0.5, math.sqrt(7) / 2), (0.37, 0.91), (0.3, 1.1), (0.5, 0.5), (0.2, 0.75))]
+    data["hodge"] = {"hypersurfaces": hs, "fermat2": fer2, "fermat4": fer4, "exe": exe, "depth": depth}
 open(OUT, "w", encoding="utf-8").write(
     "// Baked by build_data.py from ValaQuenta/modules/clay_millennium (Clean House 2026-11-29) and mpmath. Do not edit.\nwindow.CLAYDATA = " + json.dumps(data, separators=(",", ":")) + ";\n")
 print("wrote clay_data.js:", {k: len(json.dumps(v)) for k, v in data.items()}, "bytes")

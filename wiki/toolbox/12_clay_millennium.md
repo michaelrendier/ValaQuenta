@@ -244,10 +244,31 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 {'problem': 'P vs NP', 'clay_number': 4, 'prize': '$1,000,000', 'status': 'OPEN', 'statement': 'Does P = NP?', 'what_it_is': 'Red channel (xp): analytic, O(1) per step —  ...
 ```
 
-**`hodge_conjecture`** — Hodge — algebraic cycles from inductive prime sum  [OPEN]
-  params: —  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
+**`hodge_conjecture`** — Hodge conjecture — the statement, the label of each step, computed Hodge numbers and Hodge classes  [OPEN]
+  params: —  ·  confidence: `OPEN`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('hodge_conjecture', {})['result']
+{'problem': 'Hodge Conjecture', 'clay_number': 5, 'prize': '$1,000,000', 'status': 'OPEN', 'statement': 'On a non-singular complex projective algebraic variety, every Hod ...
+```
+
+**`hodge_hypersurface`** — Hodge numbers of a smooth hypersurface by the Jacobian ring, against the Euler characteristic
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `()`
+```python
+>>> module.run('hodge_hypersurface', {})['result']
+{'n': 2, 'd': 4, 'hodge': {'0,0': 1, '0,2': 1, '1,1': 20, '2,0': 1, '2,2': 1}, 'euler_from_hodge_numbers': 24, 'euler_from_chern_classes': 24, 'agree': True, 'symmetric': ...
+```
+
+**`hodge_fermat_classes`** — Rational Hodge classes of a Fermat hypersurface by counting Galois orbits of characters
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `()`
+```python
+>>> module.run('hodge_fermat_classes', {})['result']
+{'n': 2, 'd': 5, 'characters': 52, 'type_kk': 44, 'rational_hodge_primitive': 36, 'hodge_rank_total': 37, 'h_kk': 45, 'transcendental_kk': 8, 'label': 'ESTABLISHED (Shiod ...
+```
+
+**`hodge_conjecture_before_2026_11_29`** — [RETRACTED, ACA-016] the earlier derivation from one algebraic cycle per prime
+  params: —  ·  confidence: `OPEN`  ·  signature: `() -> Dict[str, Any]`
+```python
+>>> module.run('hodge_conjecture_before_2026_11_29', {})['result']
 {'problem': 'Hodge Conjecture', 'clay_number': 5, 'prize': '$1,000,000', 'status': 'OPEN', 'statement': 'Every Hodge class on a projective complex algebraic variety is al ...
 ```
 

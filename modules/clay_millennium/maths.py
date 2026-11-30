@@ -885,7 +885,8 @@ def p_vs_np_before_2026_11_29() -> Dict[str, Any]:
 
 # ── Problem 5: Hodge Conjecture ────────────────────────────────────────────────
 
-def hodge_conjecture() -> Dict[str, Any]:
+@_retracted('ACA-016', 'the "derivation" says each prime generates one algebraic cycle, that G_p(1) = 1/p being rational makes the Hodge classes rational, and that every Hodge class is a facet of Sigma_RB: no variety, cohomology class or cycle is computed; the rationality of a coupling is not the rationality of a cohomology class; H^{p,q} as "Red" and H^{q,p} as "Blue" is only the complex-conjugation symmetry of the Hodge decomposition; the literature is misattributed (the Hodge decomposition is from the 1940s and the conjecture dates from 1950, absolute Hodge classes are Deligne\'s; Grothendieck 1969 corrected the generalized Hodge conjecture)', 'OPEN')
+def hodge_conjecture_before_2026_11_29() -> Dict[str, Any]:
     """
     Hodge Conjecture
     Clay Problem #5.  Prize: $1,000,000.  Status: OPEN.
@@ -2458,3 +2459,193 @@ def p_vs_np() -> Dict[str, Any]:
         'retracted': {'aca': 'ACA-015', 'note': 'the Red/Blue definition of P and NP and the argument "adjoint is not equal cost, so P != NP" are retracted; see p_vs_np_before_2026_11_29'},
         'latex': r'\mathrm{P}\overset{?}{=}\mathrm{NP}\ (\text{OPEN})',
     }
+
+
+# ══ Hodge (Clean House 2026-11-29, ACA-016): Hodge numbers and Hodge classes computed ═════════════════════════
+#
+# Computed here: the Hodge numbers of smooth hypersurfaces by Griffiths' Jacobian-ring description, checked against the Euler characteristic from Chern classes (an independent route),
+# and the rational Hodge classes of the primitive cohomology of Fermat hypersurfaces by counting Galois orbits of characters (Shioda). The Hodge conjecture itself is OPEN.
+
+def _jacobian_ring_dims(n: int, d: int) -> List[int]:
+    """The graded dimensions of the Jacobian ring of the Fermat polynomial x_0^d + ... + x_{n+1}^d: C[x_0..x_{n+1}]/(x_i^(d-1)).
+
+    dim R_t is the number of exponent vectors in {0, .., d-2}^(n+2) with sum t, from the coefficients of (1 + x + ... + x^(d-2))^(n+2).
+
+    :param n: the dimension of the hypersurface (the ambient space is P^(n+1))
+    :param d: the degree
+    :returns: the list dim R_t for t = 0 .. (n+2)(d-2)
+    """
+    poly = [1]
+    base = [1] * (d - 1)
+    for _ in range(n + 2):
+        new = [0] * (len(poly) + len(base) - 1)
+        for i, a in enumerate(poly):
+            for j, b in enumerate(base):
+                new[i + j] += a * b
+        poly = new
+    return poly
+
+
+def hodge_hypersurface(n: int = 2, d: int = 4) -> Dict[str, Any]:
+    """The Hodge numbers h^{p,q} of a smooth hypersurface of degree d in P^(n+1), by Griffiths' residues, checked against the Euler characteristic.
+
+    The primitive part of H^n: h_prim^{n-q,q} = dim R_{(q+1) d - (n+2)} (the Jacobian ring), and every H^{2k} with 2k != n is spanned by the k-th power of the hyperplane class,
+    so h^{k,k} = 1 there; in the middle degree h^{n/2,n/2} gains the hyperplane class. Two independent checks: the Euler characteristic sum (-1)^(p+q) h^{p,q} equals the Chern-class value
+    ((1-d)^(n+2) - 1)/d + n + 2, and the numbers are symmetric under complex conjugation h^{p,q} = h^{q,p} and Serre duality h^{p,q} = h^{n-p,n-q}.
+
+    :param n: the dimension of the hypersurface
+    :param d: the degree (at least 2)
+    :returns: the Hodge numbers (dict keyed by "p,q"), the Euler characteristic both ways, and the symmetry check
+    """
+    R = _jacobian_ring_dims(n, d)
+    h: Dict[tuple, int] = {}
+    for q in range(n + 1):
+        t = (q + 1) * d - (n + 2)
+        h[(n - q, q)] = (R[t] if 0 <= t < len(R) else 0)
+    for k in range(n + 1):
+        h[(k, k)] = (h.get((k, k), 0) + 1) if 2 * k == n else 1                 # the k-th power of the hyperplane class
+    chi_numbers = sum((-1) ** (p + q) * v for (p, q), v in h.items())
+    chi_chern = ((1 - d) ** (n + 2) - 1) // d + n + 2
+    sym = all(h.get((p, q), 0) == h.get((q, p), 0) == h.get((n - p, n - q), 0) for p in range(n + 1) for q in range(n + 1))
+    return {'n': n, 'd': d, 'hodge': {f'{p},{q}': v for (p, q), v in sorted(h.items()) if v}, 'euler_from_hodge_numbers': chi_numbers, 'euler_from_chern_classes': chi_chern,
+            'agree': chi_numbers == chi_chern, 'symmetric': bool(sym), 'label': 'ESTABLISHED (Griffiths 1969, residues); computed here :CALCULATED'}
+
+
+def hodge_fermat_classes(n: int = 2, d: int = 4) -> Dict[str, Any]:
+    """The rational Hodge classes in the primitive middle cohomology of the Fermat hypersurface x_0^d + ... + x_{n+1}^d = 0 of even dimension n = 2k.
+
+    H^n_prim(X, C) = sum over characters a = (a_0, .., a_{n+1}), 0 < a_i < d, sum a_i = 0 mod d, of one-dimensional pieces V(a); V(a) has type (n - q, q) with q + 1 = sum a_i/d
+    (the same monomials as Griffiths' residues). The Galois group (Z/d)* permutes the characters; a Galois orbit spans a rational sub-Hodge-structure, which consists of Hodge
+    classes exactly when every character in it has type (k, k) (the Hodge classes form a submodule of an irreducible module, so they are all of it or none), i.e. when
+    sum_i frac(t a_i/d) = k + 1 for every t prime to d. The count of such characters is the rank of the Hodge classes in the primitive part; the total rank in H^n adds 1 for the
+    hyperplane section class h^k.
+
+    :param n: the (even) dimension
+    :param d: the degree
+    :returns: the numbers of characters, of type (k, k), and of rational Hodge classes, the total rank of Hodge classes in H^n, and h^{k,k}
+    """
+    import itertools
+    from math import gcd
+    if n % 2:
+        raise ValueError("Hodge classes of type (k, k) need an even dimension")
+    k = n // 2
+    units = [t for t in range(1, d) if gcd(t, d) == 1]
+    chars, kk, hodge = 0, 0, 0
+    for a in itertools.product(range(1, d), repeat=n + 2):
+        if sum(a) % d:
+            continue
+        chars += 1
+        if sum(a) // d != k + 1:
+            continue
+        kk += 1
+        if all(sum((t * x) % d for x in a) == (k + 1) * d for t in units):
+            hodge += 1
+    hn = hodge_hypersurface(n, d)['hodge']
+    return {'n': n, 'd': d, 'characters': chars, 'type_kk': kk, 'rational_hodge_primitive': hodge, 'hodge_rank_total': hodge + 1, 'h_kk': hn.get(f'{k},{k}'),
+            'transcendental_kk': kk - hodge, 'label': 'ESTABLISHED (Shioda, Fermat varieties; the Galois-orbit criterion); counted here :CALCULATED'}
+
+
+HODGE_KNOWN = [
+    ('Lefschetz 1924', 'integral (1,1) classes are algebraic: the Hodge conjecture for divisors; with hard Lefschetz, for codimension dim X - 1, hence for dim X <= 3', 'ESTABLISHED (cited; checked by search, not re-read)'),
+    ('Atiyah, Hirzebruch 1961-62', 'a torsion Hodge class that is not algebraic: the integral version fails, the rational one survives', 'ESTABLISHED (cited; checked by search, not re-read)'),
+    ('Grothendieck 1969', "Hodge's generalized conjecture is false as first stated; an amended form is proposed", 'ESTABLISHED (cited; checked by search, not re-read)'),
+    ('Zucker 1977', 'complex tori with rational (p,p) classes that are not projective: projectivity is needed', 'ESTABLISHED (cited; checked by search, not re-read)'),
+    ('Deligne', 'absolute Hodge classes; the case of abelian varieties', 'cited by name only; NOT verified here'),
+    ('Shioda', 'the Hodge conjecture for some Fermat varieties', 'cited by name only; NOT verified here'),
+]
+HODGE_STEPS = [
+    ('1', 'the Hodge decomposition H^k(X, C) = sum of H^{p,q} of a smooth projective variety, with h^{p,q} = h^{q,p} (complex conjugation) and h^{p,q} = h^{n-p,n-q} (Serre duality)', 'ESTABLISHED; checked on hypersurfaces :CALCULATED (hodge_hypersurface)'),
+    ('2', 'a Hodge class of degree 2k is a rational class of type (k, k)', 'ESTABLISHED (definition)'),
+    ('3', 'the class of an algebraic subvariety is a Hodge class', 'ESTABLISHED'),
+    ('4', 'every Hodge class of degree 2 (and, with hard Lefschetz, of degree 2n - 2) is algebraic, so the conjecture holds for dim X <= 3', 'ESTABLISHED (Lefschetz 1924; cited)'),
+    ('5', 'the number of rational Hodge classes of a Fermat variety against h^{k,k}', 'ESTABLISHED (the Galois-orbit criterion); counted :CALCULATED (hodge_fermat_classes)'),
+    ('6', 'the integral version is false and the generalized version needed correction', 'ESTABLISHED (Atiyah-Hirzebruch; Grothendieck; cited)'),
+    ('7', 'every Hodge class of degree 2k, 2 <= k <= dim X - 2, on every smooth projective variety is a rational combination of algebraic cycles', 'OPEN'),
+]
+HODGE_NOT_BUILT = ['a proof or counterexample in any case with 2 <= k <= dim X - 2 for a variety outside the known families', 'algebraic cycles on the Fermat varieties constructed explicitly (lines, planes, linear subspaces)',
+                   'Mumford-Tate groups', 'Deligne absolute Hodge classes on abelian varieties']
+
+
+def hodge_conjecture() -> Dict[str, Any]:
+    """The Hodge conjecture: the statement, the label of each step, and the computed Hodge numbers and Hodge classes (rebuilt 2026-11-29).
+
+    The old record, which derived the conjecture from "one algebraic cycle per prime", is kept as :func:`hodge_conjecture_before_2026_11_29` with its retraction.
+
+    :returns: the problem record
+    """
+    tab = [hodge_hypersurface(n, d) for n, d in ((2, 3), (2, 4), (2, 5), (3, 5), (4, 3))]
+    fer = [hodge_fermat_classes(2, d) for d in (3, 4, 5, 6)] + [hodge_fermat_classes(4, 3)]
+    return {
+        'problem': 'Hodge Conjecture',
+        'clay_number': 5,
+        'prize': '$1,000,000',
+        'status': 'OPEN',
+        'statement': 'On a non-singular complex projective algebraic variety, every Hodge class (a rational cohomology class of type (k, k)) is a rational linear combination of classes of algebraic subvarieties. (Deligne, Clay Mathematics Institute.)',
+        'what_it_is': 'The claim that the rational classes of type (k, k) are exactly those cut out by algebraic geometry.',
+        'what_it_cant_be': 'A rational (k, k) class that no algebraic cycle represents, on a smooth projective variety.',
+        'what_it_means': 'Whether the analytic condition (type (k, k)) and the arithmetic one (rational) always force an algebraic origin.',
+        'steps': HODGE_STEPS,
+        'known_results': HODGE_KNOWN,
+        'hypersurfaces': [{k: v for k, v in t.items() if k != 'label'} for t in tab],
+        'fermat': [{k: v for k, v in t.items() if k != 'label'} for t in fer],
+        'not_built': HODGE_NOT_BUILT,
+        'open_part': 'Step 7.',
+        'confidence': 'OPEN',
+        'retracted': {'aca': 'ACA-016', 'note': 'the "one algebraic cycle per prime / rational coupling gives rational Hodge classes" derivation is retracted; see hodge_conjecture_before_2026_11_29'},
+        'latex': r'\mathrm{Hdg}^k(X)=H^{2k}(X,\mathbb{Q})\cap H^{k,k}(X)\overset{?}{=}\mathrm{span}_{\mathbb{Q}}\{\text{algebraic cycle classes}\}',
+    }
+
+
+def hodge_exe(tau: complex, bound: int = 60, tol: float = 1e-9) -> Dict[str, Any]:
+    """The Hodge classes of the abelian surface E x E, E = C/(Z + tau Z): the rank of the (1,1) integral lattice, 3 for a generic tau and 4 when E has complex multiplication.
+
+    H^2(E x E, Z) has rank 6: the two fibre classes and four classes a_i x a_j in H^1 (x) H^1. With periods (1, tau) of dz over the two cycles, the (2,0) component of the class M = (M_ij)
+    is P(M) = M_11 + (M_12 + M_21) tau + M_22 tau^2 (dz1 ^ dz2 paired with M), and M is of type (1,1) iff P(M) = 0. The antisymmetric part M_12 - M_21 is always free (one class); the symmetric
+    part (M_11, M_12 + M_21, M_22) must be an integer relation among 1, tau, tau^2, which exists (up to scale) exactly when tau is a quadratic irrational, i.e. E has complex multiplication.
+    The rank of the Hodge classes (the Picard number) is 2 + 1 + [CM]. (By Lefschetz (1,1) all of them are algebraic.) The relation is searched among integers of absolute value at most ``bound``.
+
+    :param tau: the period ratio, Im tau > 0
+    :param bound: the largest integer coefficient tried
+    :param tol: the largest |c_0 + c_1 tau + c_2 tau^2| accepted as zero
+    :returns: whether a relation was found, the relation (c_0, c_1, c_2) of smallest size, the discriminant c_1^2 - 4 c_0 c_2, and the Picard number
+    """
+    import numpy as np
+    if tau.imag <= 0:
+        raise ValueError("Im(tau) must be positive")
+    rng = np.arange(-bound, bound + 1)
+    c0, c1 = np.meshgrid(rng, rng, indexing='ij')
+    best = None
+    for c2 in range(0, bound + 1):
+        v = c0 + c1 * tau + c2 * tau * tau
+        mask = (np.abs(v) < tol) & ~((c0 == 0) & (c1 == 0) & (c2 == 0))
+        for i, j in zip(*np.nonzero(mask)):
+            size = abs(int(rng[i])) + abs(int(rng[j])) + c2
+            if best is None or size < best[0]:
+                best = (size, int(rng[i]), int(rng[j]), c2)
+    if best is None:
+        return {'cm': False, 'relation': None, 'discriminant': None, 'picard_number': 3, 'label': 'ESTABLISHED (Lefschetz (1,1); Shioda-Mitani for E x E); computed here :CALCULATED'}
+    _, a0, a1, a2 = best
+    return {'cm': True, 'relation': (a0, a1, a2), 'discriminant': a1 * a1 - 4 * a0 * a2, 'picard_number': 4, 'label': 'ESTABLISHED (Lefschetz (1,1)); computed here :CALCULATED'}
+
+
+def hodge_cm_depth(tau: complex, bound: int = 12) -> float:
+    """The landscape height of the Hodge classes of E x E over the period ratio: log10 of the smallest |c_0 + c_1 tau + c_2 tau^2| over the nonzero integer triples with every |c_i| <= ``bound``.
+
+    A deep valley (the minimum falls to rounding error) marks a tau that satisfies an integer quadratic, i.e. a point where E has complex multiplication and the rank of the Hodge classes of
+    E x E jumps from 3 to 4 (:func:`hodge_exe`). Away from those points the minimum shrinks only as the bound grows.
+
+    :param tau: the period ratio
+    :param bound: the largest integer coefficient tried
+    :returns: log10 of the smallest absolute value (floored at -16)
+    """
+    best = None
+    t2 = tau * tau
+    for c2 in range(0, bound + 1):
+        for c1 in range(-bound, bound + 1):
+            for c0 in range(-bound, bound + 1):
+                if not (c0 or c1 or c2):
+                    continue
+                v = abs(c0 + c1 * tau + c2 * t2)
+                if best is None or v < best:
+                    best = v
+    return math.log10(max(best, 1e-16))
