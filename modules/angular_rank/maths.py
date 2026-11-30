@@ -1011,6 +1011,12 @@ def null_occupancy_matched(ref: Datum, a: Sequence[float], trials: int = 200, se
     shuffle keeps each dimension's values and removes the relation between
     dimensions, so the comparison isolates row structure.
 
+    .. note::
+       Shuffling also breaks the unit-norm constraint of an L2-normalised
+       embedding, so when the null sd is tiny a negligible difference can show
+       a large ``z`` (white-noise band spectra: ``excess_over_null`` 2e-5,
+       ``z`` 3.2). Read ``excess_over_null`` first; ``z`` is not an effect size.
+
     :param ref: the frozen field.
     :type ref: Datum
     :param a: the zero divisor whose kernel is tested.
@@ -1019,12 +1025,6 @@ def null_occupancy_matched(ref: Datum, a: Sequence[float], trials: int = 200, se
     :type trials: int
     :param seed: seed of the shuffles.
     :type seed: int
-    .. note::
-       Shuffling also breaks the unit-norm constraint of an L2-normalised
-       embedding, so when the null sd is tiny a negligible difference can show
-       a large ``z`` (white-noise band spectra: ``excess_over_null`` 2e-5,
-       ``z`` 3.2). Read ``excess_over_null`` first; ``z`` is not an effect size.
-
     :returns: keys ``fraction``, ``null_mean``, ``null_sd``, ``excess_over_null``, ``z``, ``p_empirical``, ``trials``, ``stamp``.
     :rtype: dict[str, typing.Any]
     :raises TypeError: if ``ref`` is not a :class:`Datum`.
