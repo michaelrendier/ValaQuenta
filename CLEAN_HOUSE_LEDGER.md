@@ -185,3 +185,26 @@ Census script and output: `ContextPlease/claude/scratchpad/2026-11-29_inductive_
 | `NOTES_2026-08-31_bao_mass_gap_original.md` ("first motion of recombination", "Perfect Perturbation", "Δ > 0 ESTABLISHED") | RETRACTED: banner added above the kept text | file | 2026-11-29 |
 | notebook `19_inductive_onset_residual.ipynb` | HOLDS-WITH-CHANGE: re-executed (13 cells, 0 errors), sections 6–9 added | notebook | 2026-11-29 |
 | **my own errors this pass** | (a) the first family for the near-match null was built with a division by 10 that put 1/√2 outside its own family; caught when `delta_in_family` read False, fixed. (b) my census-script null function carried a dead `and False` branch; replaced by the deterministic grid in `gap_vs_inverse_sqrt2`. (c) my `pkill` earlier in the session killed its own shell; (d) the angular_rank docs warning (previous row) | `modules/inductive_onset_residual/maths.py` | 2026-11-29 |
+
+## clay_millennium (engine 18; 2026-11-29; ACA-012 and following; one problem at a time, each with its own paper)
+
+Pass ordered by problem: Riemann (this section), then Yang–Mills, Navier–Stokes, P vs NP, Hodge, BSD, Poincaré. Author's rulings for this pass: the RH functions are updated from the work in `RiemannHypothesisProof` (his paper, `rhp/`, wiki, experiments; the official Alpöge–Claude proof is not part of the engine); one paper and one code-flow chart per problem under `paper/clay/<problem>/`; the gallery has one box per problem that states the problem, with its visualizations inside. Census script: `ContextPlease/claude/scratchpad/2026-11-29_clay_millennium/`. The engine had no tests before; `tests/test_clay_millennium.py`.
+
+### Riemann (ACA-012)
+
+| where | outcome | evidence | date |
+|---|---|---|---|
+| `rh_proof_stone` "Proof I: Stone's theorem → Re(s) = ½ QED" | FAILS (T1, T2, T4): step 5 takes the γ_n from tables of zeros already written ½ + iγ; the "operator identity" check compares \|ζ(½+iγ)\| with \|ζ(½−iγ)\|, equal for every real Dirichlet series; `gamma_all_real` is a float-type test (true for [1.0, 2.0, 3.0]); the deficiency-index step is the open Berry–Keating step | `test_specimen_the_conjugate_symmetry_check_holds_for_any_real_dirichlet_series`, `test_specimen_gamma_all_real_does_not_depend_on_the_zeros` | 2026-11-29 |
+| `rh_proof_wiles_conjugate` "Proof II: a Frey curve is impossible" | FAILS (T5, NO-MACHINERY): steps 3–5 have no computation; Wiles's modularity concerns elliptic curves, not zeros of ζ | retraction key | 2026-11-29 |
+| `rh_noether_balance_scan` "σ = ½ derived, 4.6M confirmations" | FAILS as a derivation (T1): p^(1−2σ) = 1 at σ = ½ for any base (the symmetrisation); "min \|ζ(σ+iγ₁)\| = 0 ⇒ σ = ½" assumes the zero is at ½; the 4.6M is a count of lookups, T7 | `test_specimen_the_noether_balance_point_does_not_depend_on_zeta` | 2026-11-29 |
+| `rh_spectral_decomposition` "the primes ARE the expansion of the universe; the gap is the first gluon excitation" | FAILS for the BAO/gluon readings (ACA-001, ACA-011); the explicit formula and the 20-zero sum are standard and computed | retraction key | 2026-11-29 |
+| `riemann_hypothesis` "OPEN — two independent proofs" | FAILS: kept as `riemann_hypothesis_before_2026_11_29`; replaced by a record with the label of each step (RHP paper §9) | `test_the_riemann_record_labels_every_step_and_leaves_step_4_open` | 2026-11-29 |
+| π centres the functional equation (RHP §3.1) | HOLDS: 1e-33 with π, 1e-5 to 1 without, 30 digits | `rh_pi_factor_symmetry`; `test_pi_is_the_factor_…` | 2026-11-29 |
+| Hardy phase at the zeros (RHP §6): θ(γₙ)/π − (n−1) about −½ | HOLDS: mean −0.501, sd 0.18, first row −0.550253; spacing 0.981 of Riemann–von Mangoldt | `rh_zero_phase` | 2026-11-29 |
+| first failure of Gram's law (RHP §7.9) | HOLDS: n = 126 at t = 282.4547; failures 126, 134 below 300 | `rh_gram_points` | 2026-11-29 |
+| flow of ξ′/ξ: parity and u(σ − ½) > 0 on a grid (RHP §7.7) | HOLDS: parity 2e-14, 0 of 600 violations, minimum 0.0463 (a picture of an RH equivalence) | `rh_flow_sign` | 2026-11-29 |
+| zero circles: Σ 1/ρ = 1 + γ_E/2 − ½ ln 4π (RHP §7.18) | HOLDS: closed form 0.0230957; 60 zeros + density tail agree to 2e-5; first zero 21.6% | `rh_hadamard_heartbeat` | 2026-11-29 |
+| Cayley map: critical line = unit circle (RHP §7.15) | HOLDS: 2e-16 (a coordinate identity) | `rh_cayley_equator` | 2026-11-29 |
+| RHP executable ledger | HOLDS: 14 of 14, run from the engine | `rh_ledger` | 2026-11-29 |
+| RHP pathways P1–P5, Zipper, limaçon, orthogonality | NO-MACHINERY (listed in `RH_NOT_BUILT`, labelled) | RHP paper §11.6 | 2026-11-29 |
+| my own slip | the first `rh_gram_points` used a root-finder seeded by a guessed formula and I had not checked the count independently; checked afterwards: the number of Gram points up to 300 is floor(θ(300)/π) + 1 (θ is increasing), now a test | `test_the_number_of_gram_points_equals_floor_of_theta_over_pi_plus_one` | 2026-11-29 |

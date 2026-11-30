@@ -41,6 +41,9 @@ Version: 0.130 — Third Age: RH two-proof engine + spectral decomposition + ons
 
 import math
 from fractions import Fraction
+import functools
+import os
+import sys
 from typing import Dict, List, Any
 
 from ..h_rb_hat.maths import (
@@ -50,6 +53,30 @@ from ..h_rb_hat.maths import (
     sigma_to_theory,
     SIGMA_GR, SIGMA_YANG_MILLS, SIGMA_CRITICAL, SIGMA_FORBIDDEN,
 )
+
+
+def _retracted(aca: str, note: str, status: str):
+    """Mark a function of the pre-2026-11-29 engine as retracted, keeping its text and its output.
+
+    The wrapped function returns what it always returned plus a ``retracted`` key; its ``confidence`` is replaced by ``status`` and the old value is kept as
+    ``confidence_before_2026_11_29``. The docstring gets the banner in front of the original text.
+
+    :param aca: the ACA register number
+    :param note: what was measured
+    :param status: the label that replaces the old confidence
+    :returns: the decorator
+    """
+    def deco(fn):
+        @functools.wraps(fn)
+        def wrapper(*args, **kwargs):
+            r = fn(*args, **kwargs)
+            r['retracted'] = {'aca': aca, 'note': note}
+            r['confidence_before_2026_11_29'] = r.get('confidence', r.get('status'))
+            r['confidence'] = status
+            return r
+        wrapper.__doc__ = f"[RETRACTED 2026-11-29, {aca}: {note}]\n\n" + (fn.__doc__ or '')
+        return wrapper
+    return deco
 
 
 # ── Problem 1: Riemann Hypothesis — engine ────────────────────────────────────
@@ -72,6 +99,7 @@ LN10     = math.log(10.0)       # 2.302585...
 GAP      = A_PI - D_STAR * LN10   # 0.000707 — onset residue of d* (rounding); NOT a mass gap (ACA-001)
 
 
+@_retracted('ACA-012', 'step 5 takes the gamma_n from tables of zeros already written as 1/2 + i gamma (the "real eigenvalues" are the input); the "operator identity" check compares |zeta(1/2+i g)| with |zeta(1/2-i g)|, equal for every Dirichlet series with real coefficients; gamma_all_real tests the float type; the deficiency-index step is the open Berry-Keating step; no Poincare template is computed', 'OPEN')
 def rh_proof_stone() -> Dict[str, Any]:
     """
     RH Proof I — Direct, via Stone's theorem on self-adjoint operators.
@@ -174,6 +202,7 @@ def rh_proof_stone() -> Dict[str, Any]:
     }
 
 
+@_retracted('ACA-012', 'steps 3-5 (an off-line zero would need a rational point on a Frey curve) have no computation; the modularity statement is Wiles\'s theorem about elliptic curves, not a statement about zeros of zeta; nothing here is computed', 'OPEN')
 def rh_proof_wiles_conjugate() -> Dict[str, Any]:
     """
     RH Proof II — Conjugate, via Wiles and the Modularity Theorem.
@@ -259,6 +288,7 @@ def rh_proof_wiles_conjugate() -> Dict[str, Any]:
     }
 
 
+@_retracted('ACA-012', 'the balance p^(1-2 sigma) = 1 at sigma = 1/2 follows from pairing p^-sigma with p^-(1-sigma): sigma = 1/2 is the symmetrisation, DEFINITIONAL; "min |zeta(sigma + i gamma_1)| = 0" is the zero being at 1/2 to begin with; "4.6M confirmations" is a count of lookups that return 1/2 by the same algebra, not a measurement on zeros', 'DEFINITIONAL')
 def rh_noether_balance_scan() -> Dict[str, Any]:
     r"""
     RH Numerical Verification — σ=½ is the minimum of \|ζ(σ+iγ₁)\|.
@@ -341,6 +371,7 @@ def rh_noether_balance_scan() -> Dict[str, Any]:
     }
 
 
+@_retracted('ACA-012', 'the explicit formula and the 20-zero sum are standard and computed; "the primes ARE the expansion of the universe", the BAO ground state, and "the gap is the energy of the first gluon excitation" have no computation (the onset residual is the rounding of the typed d*, ACA-001, ACA-011)', 'THEORETICAL')
 def rh_spectral_decomposition() -> Dict[str, Any]:
     """
     RH Spectral Decomposition — explicit formula, onset residual.
@@ -471,7 +502,8 @@ def rh_spectral_decomposition() -> Dict[str, Any]:
     }
 
 
-def riemann_hypothesis() -> Dict[str, Any]:
+@_retracted('ACA-012', 'composes the four retracted sub-functions: "two independent proofs" are not proofs (see rh_proof_stone, rh_proof_wiles_conjugate); replaced by riemann_hypothesis() below', 'OPEN')
+def riemann_hypothesis_before_2026_11_29() -> Dict[str, Any]:
     """
     Riemann Hypothesis — master function.
     Runs all four sub-engines and returns the composite result.
@@ -1163,4 +1195,241 @@ def clay_summary() -> Dict[str, Any]:
             'Poincaré (solved) validates the geometric structure.'
         ),
         'confidence'        : 'THEORETICAL',
+    }
+
+
+# ══ Clean House 2026-11-29 (ACA-012): the Riemann part rebuilt from the RiemannHypothesisProof results ═════════
+#
+# The functions below compute, with mpmath at stated precision, what `RiemannHypothesisProof/paper/PAPER.md` records (sections 3, 6, 7.2, 7.7, 7.18, 13) and
+# call RHP's own executable ledger when that repository is on this machine (env RHP_DIR). Labels follow the paper: ESTABLISHED (literature),
+# OURS (this project's construction), THEORETICAL, OPEN, and the suffix :CALCULATED for what this code reproduces.
+
+_ZERO_CACHE: List[float] = []
+
+
+def _zeros(n: int) -> List[float]:
+    """The imaginary parts of the first ``n`` nontrivial zeros of zeta, from mpmath (cached).
+
+    :param n: how many
+    :returns: gamma_1 .. gamma_n
+    """
+    import mpmath as mp
+    mp.mp.dps = 20
+    while len(_ZERO_CACHE) < n:
+        _ZERO_CACHE.append(float(mp.zetazero(len(_ZERO_CACHE) + 1).imag))
+    return _ZERO_CACHE[:n]
+
+
+def rh_pi_factor_symmetry(points: tuple = ((0.3, 7.1), (0.8, 2.5), (0.25, 14.0), (0.62, 0.4))) -> Dict[str, Any]:
+    """Pi is the factor that centres the functional equation: |Xi(s) - Xi(1-s)| with and without pi^(-s/2).
+
+    Xi(s) = pi^(-s/2) Gamma(s/2) zeta(s); without pi, N(s) = Gamma(s/2) zeta(s). At 30 digits Xi is symmetric about 1/2 and N is not.
+    The coordinate theta = pi sigma then maps the strip to the polar range of a sphere with the critical line on the equator (an exact change of variable).
+
+    :param points: (sigma, t) pairs
+    :returns: rows with both residuals, the verdict, and the polar angles of the points (theta = pi sigma, equator at 90 degrees)
+    """
+    import mpmath as mp
+    mp.mp.dps = 30
+    rows, ok = [], True
+    for sg, t in points:
+        s = mp.mpc(sg, t)
+        Xi = lambda z: mp.pi ** (-z / 2) * mp.gamma(z / 2) * mp.zeta(z)
+        Nn = lambda z: mp.gamma(z / 2) * mp.zeta(z)
+        a, b = abs(Xi(s) - Xi(1 - s)), abs(Nn(s) - Nn(1 - s))
+        ok = ok and a < mp.mpf(10) ** -25 and b > mp.mpf(10) ** -8
+        rows.append({'s': (sg, t), 'with_pi': float(a), 'without_pi': float(b), 'theta_deg': 180.0 * sg})
+    return {'rows': rows, 'pi_centres_the_symmetry': ok, 'label': 'ESTABLISHED (functional equation, Riemann 1859); the role of pi :CALCULATED',
+            'limit': 'the map theta = pi sigma holds for any function symmetric about 1/2: bookkeeping, not evidence about zeros'}
+
+
+def rh_zero_phase(n_zeros: int = 30) -> Dict[str, Any]:
+    """Hardy's phase at the zeros: theta(gamma_n)/pi - (n - 1), and the mean spacing against the Riemann-von Mangoldt value.
+
+    N(T) = theta(T)/pi + 1 + S(T), so theta(gamma_n)/pi - (n - 1) fluctuates about -1/2 (the midpoint convention of S at a jump).
+    The earlier statement "theta(t_n) = n pi" is not what this gives.
+
+    :param n_zeros: how many zeros
+    :returns: the table, its mean and spread, and the spacing ratio
+    """
+    import mpmath as mp
+    mp.mp.dps = 25
+    g = _zeros(n_zeros)
+    rows = [{'n': k + 1, 'gamma': g[k], 'theta_over_pi': float(mp.siegeltheta(g[k]) / mp.pi),
+             'offset': float(mp.siegeltheta(g[k]) / mp.pi - k)} for k in range(len(g))]
+    off = [r['offset'] for r in rows]
+    mean = sum(off) / len(off)
+    sd = (sum((x - mean) ** 2 for x in off) / len(off)) ** 0.5
+    sp = [(g[k + 1] - g[k]) * math.log(g[k] / (2 * math.pi)) / (2 * math.pi) for k in range(len(g) - 1)]
+    return {'rows': rows, 'mean_offset': mean, 'sd_offset': sd, 'spacing_over_rvm_mean': sum(sp) / len(sp),
+            'label': 'ESTABLISHED (Gram, Backlund; N(T) formula); the table :CALCULATED'}
+
+
+def rh_gram_points(t_max: float = 300.0) -> Dict[str, Any]:
+    """Gram points g_n (theta(g_n) = n pi) up to ``t_max`` and the failures of Gram's law ((-1)^n Z(g_n) > 0).
+
+    The curve zeta(1/2 + it) = exp(-i theta) Z(t) meets the real axis only at the Gram points, where zeta = (-1)^n Z(g_n); the crossing is negative
+    exactly when Gram's law fails.
+
+    :param t_max: height
+    :returns: the number of Gram points, the failing indices with heights, and the first failure
+    """
+    import mpmath as mp
+    mp.mp.dps = 20
+    gs, n = [], 0
+    while True:
+        gn = mp.findroot(lambda t: mp.siegeltheta(t) - n * mp.pi, 10.0 + 2.5 * n ** 0.9 if n else 17.8) if n else mp.findroot(lambda t: mp.siegeltheta(t), 17.8)
+        if gn > t_max:
+            break
+        gs.append((n, float(gn)))
+        n += 1
+        if n > 5000:
+            break
+    fails = []
+    for n_, g in gs:
+        z = float(mp.siegelz(g))
+        if ((-1) ** n_) * z <= 0:
+            fails.append({'n': n_, 'g': g, 'Z': z})
+    return {'n_points': len(gs), 'failures': fails, 'first_failure': fails[0] if fails else None, 'label': 'ESTABLISHED (Gram 1903; the first failure is classical); counted here :CALCULATED'}
+
+
+def rh_flow_sign(sigmas: tuple = (0.1, 0.2, 0.3, 0.4, 0.45), t_max: float = 30.0, dt: float = 0.5) -> Dict[str, Any]:
+    """The flow of xi'/xi: u = Re(xi'/xi) is odd and v even under sigma -> 1 - sigma, and u (sigma - 1/2) > 0 on the grid.
+
+    L = xi'/xi = 1/s + 1/(s-1) - (1/2) ln pi + (1/2) psi(s/2) + zeta'/zeta. From xi(s) = xi(1-s) and xi(conj s) = conj xi(s): L(1 - conj s) = -conj L(s).
+    The sign condition u (sigma - 1/2) > 0 off the line is equivalent to RH; on a finite grid it is a picture of that equivalence, not evidence beyond the
+    known verification.
+
+    :param sigmas: values of sigma below 1/2 (the mirror values 1 - sigma are checked by the parity)
+    :param t_max: height of the grid
+    :param dt: spacing in t
+    :returns: the parity residual, the number of grid points, the number violating the sign condition, and the minimum of u/(sigma - 1/2)
+    """
+    import mpmath as mp
+    mp.mp.dps = 15
+
+    def L(s):
+        return 1 / s + 1 / (s - 1) - mp.log(mp.pi) / 2 + mp.digamma(s / 2) / 2 + mp.zeta(s, derivative=1) / mp.zeta(s)
+    par, viol, tot, mn = 0.0, 0, 0, float('inf')
+    t = 0.5
+    while t <= t_max:
+        for sg in sigmas:
+            a, b = L(mp.mpc(sg, t)), L(mp.mpc(1 - sg, t))
+            par = max(par, float(abs(a.real + b.real)), float(abs(a.imag - b.imag)))
+            for sgm, z in ((sg, a), (1 - sg, b)):
+                tot += 1
+                q = float(z.real) / (sgm - 0.5)
+                mn = min(mn, q)
+                if q <= 0:
+                    viol += 1
+        t += dt
+    return {'parity_residual': par, 'grid_points': tot, 'violations': viol, 'min_u_over_sigma_minus_half': mn,
+            'label': 'OURS-CALCULATED (a picture of an equivalence to RH; the zeros are the sources of the flow)'}
+
+
+def rh_hadamard_heartbeat(n_zeros: int = 100) -> Dict[str, Any]:
+    """The zero circles of the Heartbeat: sum over zeros of 1/rho against the Hadamard constant 1 + gamma_E/2 - (1/2) ln 4 pi.
+
+    One zero pair is a wave -2 cos(gamma u - arg rho)/|rho|, two counter-rotating circles of radius 1/|rho|. Sum_rho 1/rho = sum_{gamma>0} 1/(1/4 + gamma^2)
+    on the critical line. The partial sum over ``n_zeros`` zeros plus the density tail (1/2 pi)(ln(T/2 pi) + 1)/T is compared with the closed form.
+
+    :param n_zeros: how many zeros
+    :returns: the partial sum, the tail estimate, the closed form, the difference and the share of the first zero
+    """
+    g = _zeros(n_zeros)
+    part = sum(1.0 / (0.25 + x * x) for x in g)
+    T = g[-1]
+    tail = (math.log(T / (2 * math.pi)) + 1.0) / (2 * math.pi * T)
+    exact = 1.0 + 0.5772156649015329 / 2 - 0.5 * math.log(4 * math.pi)
+    return {'n_zeros': n_zeros, 'partial_sum': part, 'tail_estimate': tail, 'closed_form': exact, 'difference': part + tail - exact,
+            'first_zero_share': (1.0 / (0.25 + g[0] ** 2)) / exact, 'label': 'ESTABLISHED (Hadamard product); the sum over computed zeros :CALCULATED'}
+
+
+def rh_cayley_equator(n_zeros: int = 50) -> Dict[str, Any]:
+    """With w = (s - 1)/s the critical line is the unit circle: |w| - 1 at the zeros, and |w| off the line.
+
+    |w| = 1 exactly when sigma = 1/2; s = 1 and s = 0 are the poles w = 0 and infinity; s -> 1 - s is w -> 1/w. A coordinate identity, not a property of the zeros.
+
+    :param n_zeros: how many zeros
+    :returns: the maximum of | |w| - 1 | over the zeros, |w| at sigma = 0.4 and 0.6 (t = gamma_1), and the label
+    """
+    g = _zeros(n_zeros)
+    w = lambda s: (s - 1) / s
+    r = max(abs(abs(w(complex(0.5, x))) - 1.0) for x in g)
+    return {'max_abs_w_minus_1_on_zeros': r, 'abs_w_sigma_0p4': abs(w(complex(0.4, g[0]))), 'abs_w_sigma_0p6': abs(w(complex(0.6, g[0]))),
+            'label': 'ESTABLISHED (Cayley map); a coordinate identity :CALCULATED'}
+
+
+def _rhp_dir() -> Any:
+    """The RiemannHypothesisProof directory on this machine (env RHP_DIR, else the sibling of ValaQuenta), or None.
+
+    :returns: the path, or None
+    """
+    here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    for c in (os.environ.get('RHP_DIR'), os.path.join(os.path.dirname(here), 'RiemannHypothesisProof')):
+        if c and os.path.isdir(os.path.join(c, 'rhp')):
+            return c
+    return None
+
+
+def rh_ledger() -> Dict[str, Any]:
+    """Run the executable ledger of RiemannHypothesisProof (14 identities, each with a residual and a tolerance).
+
+    Needs that repository on this machine (env RHP_DIR, or beside ValaQuenta); otherwise the result says UNRUNNABLE and why.
+
+    :returns: the rows (name, side, residual, tolerance, passed) and the count passing
+    """
+    d = _rhp_dir()
+    if d is None:
+        return {'status': 'UNRUNNABLE: RiemannHypothesisProof is not on this machine (set RHP_DIR)', 'rows': [], 'passed': 0, 'total': 0}
+    sys.path.insert(0, d)
+    try:
+        from rhp import ledger as L
+        rows = [{'name': r.name, 'side': r.side, 'residual': r.residual, 'tol': r.tol, 'passed': bool(r.passed)} for r in L.run()]
+    finally:
+        sys.path.remove(d)
+    return {'status': 'ran', 'source': 'RiemannHypothesisProof/rhp/ledger.py', 'rows': rows, 'passed': sum(r['passed'] for r in rows), 'total': len(rows)}
+
+
+RH_STEPS = [
+    ('1', 'xi(s) = xi(1-s)', 'ESTABLISHED (Riemann 1859); the role of pi :CALCULATED (rh_pi_factor_symmetry)'),
+    ('2', 'the reflection has the fixed line Re(s) = 1/2; theta = pi sigma maps the strip to the polar range of a sphere', 'exact change of variable :CALCULATED'),
+    ('3', 'an amplitude Lagrangian L = e^(-sigma E) + e^(-(1-sigma)E) has Noether currents that balance only at sigma = 1/2', 'DEFINITIONAL: L is symmetric by construction (the AM-GM equality case)'),
+    ('4', 'the zeros are the spectrum of a self-adjoint operator (Berry-Keating / Hilbert-Polya): a boundary condition that makes xp self-adjoint', 'OPEN'),
+    ('4prime', 'zeta transforms as Y_1^0 under J_N (the geometric form of step 4)', 'OPEN'),
+    ('5', 'Re(rho) = 1/2 for all nontrivial zeros', 'follows from 1-4; not established because 4 is not'),
+]
+
+RH_NOT_BUILT = ['rhp/recurrence.py (P1)', 'rhp/second_coord.py (P2)', 'rhp/dbn.py (P3, de Bruijn-Newman flow)', 'rhp/violation.py (P4)', 'rhp/standing_wave.py (P5)',
+                'rhp/zipper.py', 'rhp/limacon.py', 'rhp/orthogonality.py']
+
+
+def riemann_hypothesis() -> Dict[str, Any]:
+    """Riemann Hypothesis: the statement, the status of each step, and what the code computes (rebuilt 2026-11-29 from RiemannHypothesisProof).
+
+    The old master function, which composed four narrative "proofs", is kept as :func:`riemann_hypothesis_before_2026_11_29` with its retraction.
+
+    :returns: the problem record: statement, steps with labels, computed blocks, the RHP ledger, the unbuilt pathways
+    """
+    return {
+        'problem':        'Riemann Hypothesis',
+        'clay_number':    1,
+        'prize':          '$1,000,000',
+        'status':         'OPEN',
+        'statement':      'All non-trivial zeros of zeta(s) have Re(s) = 1/2.',
+        'what_it_is':     'The zeros as the spectrum of a self-adjoint operator on the critical line; zeta as a partition function Z(beta) = sum n^(-beta) whose Euler product is its factorisation over prime modes.',
+        'what_it_cant_be': 'An off-line zero: it would add a dilation e^(delta u) with a mirror partner to the explicit formula, which the divergence detector (rhp/diverge.py) looks for.',
+        'what_it_means':  'The oscillations of psi(x) about x are balanced: every zero tone has the envelope x^(1/2).',
+        'steps':          RH_STEPS,
+        'pi_factor':      rh_pi_factor_symmetry(),
+        'zero_phase':     rh_zero_phase(30),
+        'gram_points':    rh_gram_points(300.0),
+        'hadamard_heartbeat': rh_hadamard_heartbeat(60),
+        'cayley_equator': rh_cayley_equator(50),
+        'ledger':         rh_ledger(),
+        'not_built':      RH_NOT_BUILT,
+        'open_part':      'Step 4: a self-adjoint operator whose spectrum is the zeros, with a boundary condition that selects them.',
+        'confidence':     'OPEN',
+        'retracted':      {'aca': 'ACA-012', 'note': 'the "two independent proofs" of the earlier version are retracted; see riemann_hypothesis_before_2026_11_29'},
+        'latex':          r'\zeta(\tfrac12+i\gamma_n)=0\;\Leftarrow\;\Sigma_{RB}^\dagger=\Sigma_{RB}\ (\text{step 4, OPEN})',
     }
