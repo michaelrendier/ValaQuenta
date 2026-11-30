@@ -4,12 +4,12 @@
 **Version:** 0.111 · **Confidence floor:** ESTABLISHED · **Equations:** 19 · **Toolbox:** [every equation with its parameters](toolbox/25_sonification.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/sonification/`  
+**Module:** `engines/statistics_and_signal/sonification/`  
 **Notebooks:** [core/08_sonification.ipynb](../notebooks/core/08_sonification.ipynb)  
 **Claim:** Every particle and stratum in the tower has a frequency. ω = pitch, exactly and without tuning.
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/25_sonification.md) · API — [sonification](https://michaelrendier.github.io/ValaQuenta/api/modules/sonification.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/25_sonification.md) · API — [sonification](https://michaelrendier.github.io/ValaQuenta/api/engines/statistics_and_signal/sonification.html). This page is the record; it holds no API.
 
 ---
 

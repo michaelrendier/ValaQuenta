@@ -3,7 +3,7 @@
 
 The Box-Kite Debugger (ZD Geometry)
 
-.. automodule:: ValaQuenta.modules.box_kite
+.. automodule:: ValaQuenta.engines.sedenion_algebra.box_kite
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ The Box-Kite Debugger (ZD Geometry)
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.box_kite.maths
+.. automodule:: ValaQuenta.engines.sedenion_algebra.box_kite.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.box_kite.tools
+.. automodule:: ValaQuenta.engines.sedenion_algebra.box_kite.tools
    :members:
    :undoc-members:
    :show-inheritance:

@@ -1,6 +1,6 @@
 # Engine: Spherical
 
-**Module:** `modules/spherical/`  
+**Module:** `engines/physics/spherical/`  
 **Notebooks:** [core/11_spherical.ipynb](../notebooks/core/11_spherical.ipynb)  
 **Claim:** Standing-wave mode identification: J_N anti-Möbius period 2π → l=1 → Y₁⁰ → Re(s)=½.
 

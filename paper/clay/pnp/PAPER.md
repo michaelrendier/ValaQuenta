@@ -1,6 +1,6 @@
 # P versus NP in ValaQuenta: finding and checking, computed on random 3-SAT
 
-**Draft 1 (2026-11-29).** Fourth of seven papers on the engine `clay_millennium`, one per Clay problem. Code: [`modules/clay_millennium/maths.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/clay_millennium/maths.py) (`p_vs_np` and the `sat_*` functions); tests: [`tests/test_clay_millennium.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/tests/test_clay_millennium.py); code flow chart: `pnp_flow.svg` beside this file.
+**Draft 1 (2026-11-29).** Fourth of seven papers on the engine `clay_millennium`, one per Clay problem. Code: [`engines/riemann_and_primes/clay_millennium/maths.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/riemann_and_primes/clay_millennium/maths.py) (`p_vs_np` and the `sat_*` functions); tests: [`tests/test_clay_millennium.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/tests/test_clay_millennium.py); code flow chart: `pnp_flow.svg` beside this file.
 
 > **Assistant note.** This paper was written by a transformer model, Claude Sonnet 5.5 (`claude-sonnet-5-5`, Anthropic), working in Claude Code with the `cs-paper-code-conventions` skill, from the code and the measurements in this repository. The author does not tell the assistant the result he hopes for. Labels: `ESTABLISHED` (literature), `OURS`, `THEORETICAL`, `OPEN`, and the suffix `:CALCULATED` for a result this code reproduces. Every number below is a fresh run (the generator is seeded); `make_clay_papers.py --check` fails if it drifts.
 
@@ -17,7 +17,7 @@ A decision problem is in P if an algorithm solves it in time polynomial in the i
 **the steps and their labels**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> for k, claim, label in CM.PNP_STEPS:
     print(k, '|', label)
 1 | ESTABLISHED (definitions)
@@ -34,7 +34,7 @@ Cook–Levin, Karp's reductions and the three barriers (relativization, natural 
 
 ### 3.1 The instances `ESTABLISHED:CALCULATED`
 
-**Listing 1 — the seeded generator and a random 3-SAT instance** (`modules/clay_millennium/maths.py: _mulberry32, sat_random_3sat`; extracted, 25 lines, executed cold)
+**Listing 1 — the seeded generator and a random 3-SAT instance** (`engines/riemann_and_primes/clay_millennium/maths.py: _mulberry32, sat_random_3sat`; extracted, 25 lines, executed cold)
 
 ```python
 from typing import List
@@ -80,7 +80,7 @@ The generator is mulberry32; the gallery ports it to JavaScript, and the JavaScr
 **a 20-variable instance: the search tree and the check**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> cl = CM.sat_random_3sat(20, 80, 3)
 >>> d = CM.sat_dpll(cl, 20)
 >>> print(d['satisfiable'], d['nodes'], d['literal_evaluations'])
@@ -95,7 +95,7 @@ The solver is deterministic DPLL: unit propagation, then a branch on the smalles
 **model counts by two routes, eight seeds**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> for seed in range(1, 9):
     c = CM.sat_random_3sat(8, 34, seed)
     r = CM.sat_count_models(c, 8)
@@ -115,7 +115,7 @@ The solver is deterministic DPLL: unit propagation, then a branch on the smalles
 **n = 20, 30 instances per density**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> r = CM.sat_phase_transition(20, (2.0, 3.0, 4.26, 5.0, 6.0), trials=30)
 >>> for row in r['rows']:
     print(row['alpha'], round(row['p_sat'], 2), row['median_nodes'])
@@ -133,7 +133,7 @@ Random 3-SAT formulas with few clauses per variable are almost always satisfiabl
 **the energy landscape of a 10-variable formula, and a local search**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> cl = CM.sat_random_3sat(10, 42, 5)
 >>> L = CM.sat_landscape(cl, 10)
 >>> print(len(L['heights']), L['minimum'], L['global_minima'], L['local_minima'])

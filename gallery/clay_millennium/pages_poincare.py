@@ -16,7 +16,7 @@ PROBLEM = dict(
     engine="poincare_conjecture, pc_todd_coxeter, pc_smith_invariants, pc_abelianization, pc_round_sphere, pc_ricci_flow",
 )
 SOURCES = [
-    ("https://github.com/michaelrendier/ValaQuenta/blob/main/modules/clay_millennium/maths.py", "ValaQuenta/modules/clay_millennium/maths.py", "the Poincaré functions; the retired Σ_RB coupling-flow derivation kept and labelled"),
+    ("https://github.com/michaelrendier/ValaQuenta/blob/main/engines/riemann_and_primes/clay_millennium/maths.py", "ValaQuenta/engines/riemann_and_primes/clay_millennium/maths.py", "the Poincaré functions; the retired Σ_RB coupling-flow derivation kept and labelled"),
     ("https://github.com/michaelrendier/ValaQuenta/blob/main/tests/test_clay_millennium.py", "ValaQuenta/tests/test_clay_millennium.py", "the tests: group orders, homology, the Ricci flow"),
     ("https://github.com/michaelrendier/ValaQuenta/blob/main/paper/clay/poincare/PAPER.md", "ValaQuenta/paper/clay/poincare/PAPER.md", "the Poincaré paper and its code flow chart"),
     ("https://github.com/michaelrendier/ContextPlease/blob/main/AI_CONSTRUCTION_ARTEFACTS.md", "ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md", "ACA-018: the retired derivation from the coupling flow"),

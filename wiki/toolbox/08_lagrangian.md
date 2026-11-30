@@ -1,7 +1,7 @@
 # L_NN  Ainulindale Lagrangian
 
-**Module:** `ValaQuenta.modules.lagrangian`
-**Import:** `from ValaQuenta.modules.lagrangian.tools import LagrangianModule`
+**Module:** `ValaQuenta.engines.physics.lagrangian`
+**Import:** `from ValaQuenta.engines.physics.lagrangian.tools import LagrangianModule`
 **Theory page:** [`../lagrangian.md`](../lagrangian.md)
 
 ---
@@ -49,7 +49,7 @@ Direct callables for the QTermWidget shell interface:
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.lagrangian.tools import LagrangianModule
+from ValaQuenta.engines.physics.lagrangian.tools import LagrangianModule
 
 m = LagrangianModule()
 m.formulary()                              # list every Equation this module exposes

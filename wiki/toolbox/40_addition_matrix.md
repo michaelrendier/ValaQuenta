@@ -1,7 +1,7 @@
 # Addition Matrix: Columns as Rotors, the Law of the Factor Search
 
-**Module:** `ValaQuenta.modules.addition_matrix`
-**Import:** `from ValaQuenta.modules.addition_matrix.tools import AdditionMatrixModule`
+**Module:** `ValaQuenta.engines.number_theory_and_crypto.addition_matrix`
+**Import:** `from ValaQuenta.engines.number_theory_and_crypto.addition_matrix.tools import AdditionMatrixModule`
 **Theory page:** [addition_matrix.md](../addition_matrix.md)
 
 ---

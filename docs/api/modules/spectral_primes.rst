@@ -3,7 +3,7 @@
 
 Spectral Representation of the Primes (Spin / Wobble)
 
-.. automodule:: ValaQuenta.modules.spectral_primes
+.. automodule:: ValaQuenta.engines.riemann_and_primes.spectral_primes
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ Spectral Representation of the Primes (Spin / Wobble)
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.spectral_primes.maths
+.. automodule:: ValaQuenta.engines.riemann_and_primes.spectral_primes.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.spectral_primes.tools
+.. automodule:: ValaQuenta.engines.riemann_and_primes.spectral_primes.tools
    :members:
    :undoc-members:
    :show-inheritance:

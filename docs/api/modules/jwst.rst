@@ -3,7 +3,7 @@
 
 JWST Spectral Pixel → 𝕆
 
-.. automodule:: ValaQuenta.modules.jwst
+.. automodule:: ValaQuenta.engines.physics.jwst
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ JWST Spectral Pixel → 𝕆
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.jwst.maths
+.. automodule:: ValaQuenta.engines.physics.jwst.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.jwst.tools
+.. automodule:: ValaQuenta.engines.physics.jwst.tools
    :members:
    :undoc-members:
    :show-inheritance:

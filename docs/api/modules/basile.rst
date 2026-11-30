@@ -3,7 +3,7 @@
 
 Basile: Invertible Location Maps (Library of Babel / Babelia)
 
-.. automodule:: ValaQuenta.modules.basile
+.. automodule:: ValaQuenta.engines.language_and_semantics.basile
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ Basile: Invertible Location Maps (Library of Babel / Babelia)
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.basile.maths
+.. automodule:: ValaQuenta.engines.language_and_semantics.basile.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.basile.tools
+.. automodule:: ValaQuenta.engines.language_and_semantics.basile.tools
    :members:
    :undoc-members:
    :show-inheritance:

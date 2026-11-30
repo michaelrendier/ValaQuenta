@@ -4,7 +4,7 @@
 **Version:** 0.2 · **Confidence floor:** OPEN · **Equations:** 14 · **Paper:** [section 18 of the engineering paper (engine 15)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [5 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/oblique_gear/index.html) · **Toolbox:** [every equation with its parameters](toolbox/16_oblique_gear.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/oblique_gear/` (`maths.py`, `tools.py`)
+**Module:** `engines/operators/oblique_gear/` (`maths.py`, `tools.py`)
 **Class:** `ObliqueGearModule`
 **Claim tested:** the black-hole crank angle θ_crank = arctan(d*) is the same fact as the tangent angle of the galaxy Stokes-drift rotation curve at its transition radius r_t.
 
@@ -84,7 +84,7 @@ Both sides are keyed to the same typed d*, and both use arctan to turn an unboun
 
 ## Reference
 
-Every equation with its parameters: [toolbox](toolbox/16_oblique_gear.md) · API: [oblique_gear](https://michaelrendier.github.io/ValaQuenta/api/modules/oblique_gear.html).
+Every equation with its parameters: [toolbox](toolbox/16_oblique_gear.md) · API: [oblique_gear](https://michaelrendier.github.io/ValaQuenta/api/engines/operators/oblique_gear.html).
 
 ---
 

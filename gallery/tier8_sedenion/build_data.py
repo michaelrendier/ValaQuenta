@@ -11,7 +11,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..", "..")))
-from ValaQuenta.modules.tier8_sedenion import maths as T
+from ValaQuenta.engines.sedenion_algebra.tier8_sedenion import maths as T
 
 census = T.claim_census()
 rng = np.random.default_rng(7)
@@ -45,5 +45,5 @@ data = {"census": census, "gain_vectors": vectors, "partners": partners, "zeta":
         "desitter": [[a_, T.desitter_omega_lambda(a_)] for a_ in (1, 2, 5, 10, 100)],
         "l_A": T.acoustic_scale()}
 open(os.path.join(HERE, "t8_data.js"), "w", encoding="utf-8").write(
-    "// Baked by build_data.py from ValaQuenta/modules/tier8_sedenion (version 0.2). Do not edit.\nwindow.T8DATA = " + json.dumps(data, default=str) + ";\n")
+    "// Baked by build_data.py from ValaQuenta/engines/sedenion_algebra/tier8_sedenion (version 0.2). Do not edit.\nwindow.T8DATA = " + json.dumps(data, default=str) + ";\n")
 print("wrote t8_data.js:", len(census), "claims,", len(vectors), "gain vectors,", len(partners), "partner sets,", len(zeta), "zeta points")

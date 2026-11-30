@@ -99,8 +99,8 @@ def _probe_tool(name):
     """Lazy import probe.  Returns (callable_or_None, note)."""
     try:
         if name == 'emerge':
-            from ..modules.emerger import emerge  # noqa: PLC0415
-            return emerge, 'ValaQuenta.modules.emerger'
+            from ..engines.sedenion_algebra.emerger import emerge  # noqa: PLC0415
+            return emerge, 'ValaQuenta.engines.sedenion_algebra.emerger'
         if name == 'spectral':
             return _gl_attr('spectral_decompose'), 'GenerationalLineage.engine'
         if name == 'lineage':

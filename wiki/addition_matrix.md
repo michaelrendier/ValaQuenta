@@ -4,7 +4,7 @@
 **Version:** 1.0 · **Confidence floor:** ESTABLISHED · **Equations:** 10 · **Toolbox:** [every equation with its parameters](toolbox/40_addition_matrix.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/addition_matrix/` (`maths.py`, `tools.py`)
+**Module:** `engines/number_theory_and_crypto/addition_matrix/` (`maths.py`, `tools.py`)
 **Class:** `AdditionMatrixModule` · **Version:** 1.0
 **Claim:** the addition matrix of long multiplication is arithmetic modulo 10ᵏ. Its columns are rotors with exact periods; the maps `x → a·x + b` on ℤ/10ᵐ factor through ℤ/2ᵐ × ℤ/5ᵐ; and the digit-by-digit factor search keeps exactly the pairs (p, q) mod 10^(c+1) with p·q ≡ N, whose number is a closed form, a product over the primes 2 and 5. For N with both valuations below c+1 it is (v₂+1)(v₅+1)·φ(10^(c+1)) = (v₂+1)(v₅+1)·4·10ᶜ: unit-group torsors, ×10 per column.
 **Status:** `ESTABLISHED` (elementary number theory; each statement is checked by the code, exhaustively over the stated range). The K = 0 address is a restatement and is reported with its neighbours (see below).
@@ -58,4 +58,4 @@ It is not a factoring method. The live-state count is the cost of the search, an
 
 ## Files
 
-`modules/addition_matrix/{__init__,maths,tools}.py` + `manifest.json` · `notebooks/addition_matrix/01_matrix_and_rotors.ipynb`, `02_law_and_address.ipynb` · `wiki/toolbox/40_addition_matrix.md` · `tests/test_addition_matrix.py` (11 tests) · narrative page `Ainulindale/wiki/125_addition_matrix_rotors_and_the_factor_search_law.md`.
+`engines/number_theory_and_crypto/addition_matrix/{__init__,maths,tools}.py` + `manifest.json` · `notebooks/addition_matrix/01_matrix_and_rotors.ipynb`, `02_law_and_address.ipynb` · `wiki/toolbox/40_addition_matrix.md` · `tests/test_addition_matrix.py` (11 tests) · narrative page `Ainulindale/wiki/125_addition_matrix_rotors_and_the_factor_search_law.md`.

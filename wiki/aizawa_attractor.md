@@ -4,7 +4,7 @@
 **Version:** 1.0 · **Confidence floor:** ESTABLISHED · **Equations:** 6 · **Toolbox:** [every equation with its parameters](toolbox/45_aizawa_attractor.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/aizawa_attractor/` (`maths.py`, `tools.py`, `manifest.json`)
+**Module:** `engines/riemann_and_primes/aizawa_attractor/` (`maths.py`, `tools.py`, `manifest.json`)
 **Class:** `AizawaAttractorModule`
 **Notebook:** [notebooks/engines/28_aizawa_attractor.ipynb](../notebooks/engines/28_aizawa_attractor.ipynb) · **Proof locale:** `engine/proof_locale/aizawa_attractor.json`
 **Tests:** `Testing/test_aizawa_attractor.py` (9) · **Toolbox:** [toolbox/45_aizawa_attractor.md](toolbox/45_aizawa_attractor.md)

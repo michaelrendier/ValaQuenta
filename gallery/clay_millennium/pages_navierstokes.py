@@ -16,7 +16,7 @@ PROBLEM = dict(
     engine="navier_stokes_existence, ns_taylor_green_2d, ns_burgers, ns_tg3d, ns_vorticity_2d, ns_scaling",
 )
 SOURCES = [
-    ("https://github.com/michaelrendier/ValaQuenta/blob/main/modules/clay_millennium/maths.py", "ValaQuenta/modules/clay_millennium/maths.py", "the ns_* functions; the retired derivation kept and labelled"),
+    ("https://github.com/michaelrendier/ValaQuenta/blob/main/engines/riemann_and_primes/clay_millennium/maths.py", "ValaQuenta/engines/riemann_and_primes/clay_millennium/maths.py", "the ns_* functions; the retired derivation kept and labelled"),
     ("https://github.com/michaelrendier/ValaQuenta/blob/main/tests/test_clay_millennium.py", "ValaQuenta/tests/test_clay_millennium.py", "the tests, including the specimen on the retired eddy period"),
     ("https://github.com/michaelrendier/ValaQuenta/blob/main/paper/clay/navierstokes/PAPER.md", "ValaQuenta/paper/clay/navierstokes/PAPER.md", "the Navier–Stokes paper and its code flow chart"),
     ("https://github.com/michaelrendier/ContextPlease/blob/main/AI_CONSTRUCTION_ARTEFACTS.md", "ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md", "ACA-014: the retired \"Yang–Mills minus i\" derivation"),

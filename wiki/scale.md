@@ -4,7 +4,7 @@
 **Version:** 0.2 · **Confidence floor:** ESTABLISHED · **Equations:** 13 · **Toolbox:** [every equation with its parameters](toolbox/31_scale.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-`modules/scale/` · v0.1 · Status: **ESTABLISHED** (every equation below is
+`engines/foundations/scale/` · v0.1 · Status: **ESTABLISHED** (every equation below is
 elementary complex analysis, independently verified in this module, not a
 new theorem)
 
@@ -14,7 +14,7 @@ both directions, at three different levels, with three different
 answers.
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/31_scale.md) · API — [scale](https://michaelrendier.github.io/ValaQuenta/api/modules/scale.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/31_scale.md) · API — [scale](https://michaelrendier.github.io/ValaQuenta/api/engines/foundations/scale.html). This page is the record; it holds no API.
 
 ---
 
@@ -40,7 +40,7 @@ deleted once the accepted one is found.
 ## 1. Polar decompose/recompose — exact, always
 
 ```python
-from ValaQuenta.modules.scale import polar_decompose, polar_recompose, verify_polar_round_trip
+from ValaQuenta.engines.foundations.scale import polar_decompose, polar_recompose, verify_polar_round_trip
 
 r, theta = polar_decompose(3.7 - 1.4j)
 polar_recompose(r, theta)          # == 3.7-1.4j, to float precision
@@ -55,7 +55,7 @@ verify_polar_round_trip()          # {'max_round_trip_error': 1.16e-10, 'holds':
 ## 2–3. The two-ring fold's OWN invariant — a rejected candidate, kept
 
 ```python
-from ValaQuenta.modules.scale import mobius_fold, cross_ratio, verify_cross_ratio_is_scale_blind
+from ValaQuenta.engines.foundations.scale import mobius_fold, cross_ratio, verify_cross_ratio_is_scale_blind
 
 # rejected: does arg(Gamma) survive rescaling Z around the ORIGIN?
 # measured directly -- it does not.
@@ -83,7 +83,7 @@ different anchors including one nearly on the fold's own pole
 ## 4. No true caustic
 
 ```python
-from ValaQuenta.modules.scale import verify_no_caustic
+from ValaQuenta.engines.foundations.scale import verify_no_caustic
 verify_no_caustic()   # {'any_zero': False, 'holds': True}
 ```
 
@@ -95,7 +95,7 @@ An optical caustic needs the Jacobian to *vanish*; here it only ever
 ## 5. Process decomposition — the control case
 
 ```python
-from ValaQuenta.modules.scale import ProcessOperator, pathway_decompose
+from ValaQuenta.engines.foundations.scale import ProcessOperator, pathway_decompose
 
 # real RSA CRT-decrypt, p=61 q=53 (verified prime, not recalled)
 ops = [
@@ -120,7 +120,7 @@ that, and was corrected, not patched over).
 ## 6. The master identity — folding IS log-then-bound
 
 ```python
-from ValaQuenta.modules.scale import fold_is_log_tanh, unfold_is_arctanh_exp, verify_fold_unfold_round_trip
+from ValaQuenta.engines.foundations.scale import fold_is_log_tanh, unfold_is_arctanh_exp, verify_fold_unfold_round_trip
 
 verify_fold_unfold_round_trip()   # {'max_round_trip_error': 2.57e-13, 'holds': True}
 ```
@@ -137,7 +137,7 @@ identity one more level upstream.
 ## 7. Locally square — automatic, not conditional
 
 ```python
-from ValaQuenta.modules.scale import verify_locally_square
+from ValaQuenta.engines.foundations.scale import verify_locally_square
 verify_locally_square(1.7+0.9j, 1+0j)   # equal_magnitude=True, angle_degrees=90.0, holds=True
 verify_locally_square(-3+4j, 2-1j)      # same, at a totally different point/anchor
 ```
@@ -164,7 +164,7 @@ pair below has that extra structure is noted per pair, not assumed.
 ## 8. User-defined rings — the engine takes ANY two relationships
 
 ```python
-from ValaQuenta.modules.scale import custom_ring_chart
+from ValaQuenta.engines.foundations.scale import custom_ring_chart
 
 custom_ring_chart(my_object, ring1_fn=lambda o: ..., ring2_fn=lambda o: ...,
                   Z0=complex(1,0), ring1_name='...', ring2_name='...')
@@ -189,7 +189,7 @@ instrument is for.
 ## 9. The Broca–Wernicke Rings Scale (v0.2, 2026-11-21)
 
 ```python
-from ValaQuenta.modules.scale import (broca_wernicke_ring_chart, broca_wernicke_ring_series,
+from ValaQuenta.engines.foundations.scale import (broca_wernicke_ring_chart, broca_wernicke_ring_series,
                                       two_pathways, spiral_similarity, verify_spiral_is_add_in_log_chart)
 
 pt = broca_wernicke_ring_chart(obj, broca_fn=..., wernicke_fn=..., Z0=1.0)   # Z = wernicke + i*broca

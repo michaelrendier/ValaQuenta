@@ -1,7 +1,7 @@
 # T32 Nilpotency — Hyperwebster Address Primitives
 
-**Module:** `ValaQuenta.modules.t32_nilpotency`
-**Import:** `from ValaQuenta.modules.t32_nilpotency.tools import T32NilpotencyModule`
+**Module:** `ValaQuenta.engines.foundations.t32_nilpotency`
+**Import:** `from ValaQuenta.engines.foundations.t32_nilpotency.tools import T32NilpotencyModule`
 **Theory page:** [t32_nilpotency.md](../t32_nilpotency.md)
 
 ---

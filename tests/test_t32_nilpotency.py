@@ -1,8 +1,8 @@
-"""Tests for modules/t32_nilpotency (engine 3): primitives, the GF(2) square law, the detector, and the recorded prime split."""
+"""Tests for engines/foundations/t32_nilpotency (engine 3): primitives, the GF(2) square law, the detector, and the recorded prime split."""
 import random
 
-from ValaQuenta.modules.t32_nilpotency import maths as T
-from ValaQuenta.modules.t32_nilpotency.tools import T32NilpotencyModule
+from ValaQuenta.engines.foundations.t32_nilpotency import maths as T
+from ValaQuenta.engines.foundations.t32_nilpotency.tools import T32NilpotencyModule
 
 SEDENION_PRIMES = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53]
 MOONSHINE = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 41, 47, 59, 71]

@@ -6,7 +6,7 @@ parameter the function has must be described, so a table can never silently leav
 
 Usage::
 
-    python tools/docfields.py modules/aizawa_attractor/maths.py specs/aizawa.py
+    python tools/docfields.py engines/riemann_and_primes/aizawa_attractor/maths.py specs/aizawa.py
 """
 from __future__ import annotations
 import ast

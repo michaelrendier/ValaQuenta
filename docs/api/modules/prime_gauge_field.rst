@@ -3,7 +3,7 @@
 
 The Prime Gauge Field
 
-.. automodule:: ValaQuenta.modules.prime_gauge_field
+.. automodule:: ValaQuenta.engines.operators.prime_gauge_field
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ The Prime Gauge Field
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.prime_gauge_field.maths
+.. automodule:: ValaQuenta.engines.operators.prime_gauge_field.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.prime_gauge_field.tools
+.. automodule:: ValaQuenta.engines.operators.prime_gauge_field.tools
    :members:
    :undoc-members:
    :show-inheritance:

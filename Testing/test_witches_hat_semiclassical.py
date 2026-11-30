@@ -1,4 +1,4 @@
-"""Test suite for ``ValaQuenta.modules.witches_hat.semiclassical``: where hbar comes from in the hat.
+"""Test suite for ``ValaQuenta.engines.physics.witches_hat.semiclassical``: where hbar comes from in the hat.
 
 Closed-form actions, the exact quantum thresholds against the classical action, and the Weyl count.  Hat: mu = lambda = 1.
 Run from the scratchpad::
@@ -7,8 +7,8 @@ Run from the scratchpad::
 """
 import math
 
-from ValaQuenta.modules.witches_hat import maths as M
-from ValaQuenta.modules.witches_hat import semiclassical as SC
+from ValaQuenta.engines.physics.witches_hat import maths as M
+from ValaQuenta.engines.physics.witches_hat import semiclassical as SC
 
 SM = M.lagrangian_sm(mu2=1.0, lam=1.0)
 

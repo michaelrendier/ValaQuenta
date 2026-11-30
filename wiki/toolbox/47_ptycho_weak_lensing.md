@@ -1,7 +1,7 @@
 # Ptycho-Weak-Lensing (shear, mass map, pointings, polarization)
 
-**Module:** `ValaQuenta.modules.ptycho_weak_lensing`
-**Import:** `from ValaQuenta.modules.ptycho_weak_lensing.tools import PtychoWeakLensingModule`
+**Module:** `ValaQuenta.engines.physics.ptycho_weak_lensing`
+**Import:** `from ValaQuenta.engines.physics.ptycho_weak_lensing.tools import PtychoWeakLensingModule`
 **Theory page:** [ptycho_weak_lensing.md](../ptycho_weak_lensing.md)
 
 ---

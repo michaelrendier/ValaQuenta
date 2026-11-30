@@ -1,7 +1,7 @@
 # The Archimedes Screw (Prime Coordinate Engine)
 
-**Module:** `ValaQuenta.modules.archimedes_screw`
-**Import:** `from ValaQuenta.modules.archimedes_screw.tools import ArchimedesScrewModule`
+**Module:** `ValaQuenta.engines.riemann_and_primes.archimedes_screw`
+**Import:** `from ValaQuenta.engines.riemann_and_primes.archimedes_screw.tools import ArchimedesScrewModule`
 **Theory page:** [`../archimedes_screw.md`](../archimedes_screw.md)
 
 ---
@@ -116,7 +116,7 @@ Direct callables for the QTermWidget shell interface:
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.archimedes_screw.tools import ArchimedesScrewModule
+from ValaQuenta.engines.riemann_and_primes.archimedes_screw.tools import ArchimedesScrewModule
 
 m = ArchimedesScrewModule()
 m.formulary()                              # list every Equation this module exposes

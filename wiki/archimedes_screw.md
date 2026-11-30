@@ -4,14 +4,14 @@
 **Version:** 0.3 · **Confidence floor:** THEORETICAL · **Equations:** 29 · **Toolbox:** [every equation with its parameters](toolbox/29_archimedes_screw.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**File:** `modules/archimedes_screw/maths.py`
+**File:** `engines/riemann_and_primes/archimedes_screw/maths.py`
 **Class:** `ArchimedesScrewModule`
 **Notebook:** `notebooks/engines/14_archimedes_screw.ipynb`
 **Ainulindale wiki:** `Ainulindale/wiki/83_the_archimedes_screw.md`
 **Claim:** ∅_RB is the *water*, not the machine. The machine is the **logarithm** — the helix that turns rotation into lift, one quantised pitch of ln p per prime, reversible as a turbine. All four of Cody's search terms are coordinates on the single axis u = ln x, bound by the von Mangoldt explicit formula (1895, unconditional). ψ jumps by **exactly** ln p at x = p: the leaf-drop magnitude *is* the prime.
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/29_archimedes_screw.md) · API — [archimedes_screw](https://michaelrendier.github.io/ValaQuenta/api/modules/archimedes_screw.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/29_archimedes_screw.md) · API — [archimedes_screw](https://michaelrendier.github.io/ValaQuenta/api/engines/riemann_and_primes/archimedes_screw.html). This page is the record; it holds no API.
 
 ---
 

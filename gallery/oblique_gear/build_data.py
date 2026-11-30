@@ -11,7 +11,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..", "..")))
-from ValaQuenta.modules.oblique_gear import maths as M
+from ValaQuenta.engines.operators.oblique_gear import maths as M
 
 R, E = 1.0, 1.0 / M.WANKEL_K
 # ---- Wankel: samples of the Python functions the JavaScript must reproduce -------------------------------------
@@ -71,5 +71,5 @@ if d:
 
 data = {"wankel": wankel, "angles": angles, "helix": helix, "sparc": sparc}
 open(os.path.join(HERE, "og_data.js"), "w", encoding="utf-8").write(
-    "// Baked by build_data.py from ValaQuenta/modules/oblique_gear (0.2) and the public SPARC tables. Do not edit.\nwindow.OGDATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    "// Baked by build_data.py from ValaQuenta/engines/operators/oblique_gear (0.2) and the public SPARC tables. Do not edit.\nwindow.OGDATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
 print("wrote og_data.js: wankel samples", len(areas), "areas,", len(press), "pressures;", "SPARC rows:", len(sparc["rows"]) if sparc else "absent")

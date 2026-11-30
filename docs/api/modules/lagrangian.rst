@@ -3,7 +3,7 @@
 
 L_NN Ainulindale Lagrangian
 
-.. automodule:: ValaQuenta.modules.lagrangian
+.. automodule:: ValaQuenta.engines.physics.lagrangian
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ L_NN Ainulindale Lagrangian
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.lagrangian.maths
+.. automodule:: ValaQuenta.engines.physics.lagrangian.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.lagrangian.tools
+.. automodule:: ValaQuenta.engines.physics.lagrangian.tools
    :members:
    :undoc-members:
    :show-inheritance:

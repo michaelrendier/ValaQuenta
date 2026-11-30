@@ -155,7 +155,7 @@ These engines are designed to back up or numerically test theoretical results fr
 
 **Test:** if predicted Λ matches observed Λ without fitting, dark energy is the superconducting current.
 
-**File:** `ValaQuenta/modules/tier7_cosmos/bang_superconductor.py`  
+**File:** `ValaQuenta/engines/physics/tier7_cosmos/bang_superconductor.py`  
 **Status:** TODO — wiki/32 first capture 2026-06-03
 
 ---
@@ -172,7 +172,7 @@ These engines are designed to back up or numerically test theoretical results fr
 
 **Test:** if BEC two-point correlation matches CMB power spectrum at large scales (single parameter ξ), spacetime is the condensate.
 
-**File:** `ValaQuenta/modules/tier7_cosmos/bec_coherence.py`  
+**File:** `ValaQuenta/engines/physics/tier7_cosmos/bec_coherence.py`  
 **Status:** TODO — wiki/32 first capture 2026-06-03
 
 ---
@@ -188,7 +188,7 @@ These engines are designed to back up or numerically test theoretical results fr
 
 **Test:** Jeans mass from condensate first principles vs standard Jeans instability formula.
 
-**File:** `ValaQuenta/modules/tier7_cosmos/condensation_threshold.py`  
+**File:** `ValaQuenta/engines/physics/tier7_cosmos/condensation_threshold.py`  
 **Status:** TODO — wiki/32 first capture 2026-06-03
 
 ---

@@ -16,7 +16,7 @@ PROBLEM = dict(
     engine="birch_swinnerton_dyer, ec_ap, ec_an, ec_completed_l, ec_root_number, ec_analytic_rank, ec_regulator, ec_real_period, ec_bsd, ec_np_growth",
 )
 SOURCES = [
-    ("https://github.com/michaelrendier/ValaQuenta/blob/main/modules/clay_millennium/maths.py", "ValaQuenta/modules/clay_millennium/maths.py", "the elliptic-curve functions; the retired Blue-Euler-product derivation kept and labelled"),
+    ("https://github.com/michaelrendier/ValaQuenta/blob/main/engines/riemann_and_primes/clay_millennium/maths.py", "ValaQuenta/engines/riemann_and_primes/clay_millennium/maths.py", "the elliptic-curve functions; the retired Blue-Euler-product derivation kept and labelled"),
     ("https://github.com/michaelrendier/ValaQuenta/blob/main/tests/test_clay_millennium.py", "ValaQuenta/tests/test_clay_millennium.py", "the tests: classical a_p, root numbers, ranks 0 to 3, the BSD quotient, a specimen"),
     ("https://github.com/michaelrendier/ValaQuenta/blob/main/paper/clay/bsd/PAPER.md", "ValaQuenta/paper/clay/bsd/PAPER.md", "the BSD paper and its code flow chart"),
     ("https://github.com/michaelrendier/ContextPlease/blob/main/AI_CONSTRUCTION_ARTEFACTS.md", "ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md", "ACA-017: the retired derivation from a Blue Euler product"),

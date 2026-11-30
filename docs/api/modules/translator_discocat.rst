@@ -3,7 +3,7 @@
 
 The Translator v1 — DisCoCat (pregroup . tensor)
 
-.. automodule:: ValaQuenta.modules.translator_discocat
+.. automodule:: ValaQuenta.engines.language_and_semantics.translator_discocat
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ The Translator v1 — DisCoCat (pregroup . tensor)
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.translator_discocat.maths
+.. automodule:: ValaQuenta.engines.language_and_semantics.translator_discocat.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.translator_discocat.tools
+.. automodule:: ValaQuenta.engines.language_and_semantics.translator_discocat.tools
    :members:
    :undoc-members:
    :show-inheritance:

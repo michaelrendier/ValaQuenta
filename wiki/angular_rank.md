@@ -4,14 +4,14 @@
 **Version:** 0.2 · **Confidence floor:** THEORETICAL · **Equations:** 15 · **Paper:** [section 19 of the engineering paper (engine 16)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Toolbox:** [every equation with its parameters](toolbox/30_angular_rank.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-`modules/angular_rank/` · v0.2 · Status: **ESTABLISHED:CALCULATED** (the algebra: {4,8,4}, antisymmetry, nulls) / **THEORETICAL:CALCULATED** (the instrument's readings, the calibration, the provenance application)
+`engines/sedenion_algebra/angular_rank/` · v0.2 · Status: **ESTABLISHED:CALCULATED** (the algebra: {4,8,4}, antisymmetry, nulls) / **THEORETICAL:CALCULATED** (the instrument's readings, the calibration, the provenance application)
 
 Angular content and subspace occupancy, measured on a **frozen datum**.
 
 > **Clean House 2026-11-29 (ACA-010).** Four statements on this page were measured and do not hold as first written. They stay where they were, marked **RETRACTED**; the measurements are in [Clean House 2026-11-29](#clean-house-2026-11-29-aca-010) below and in `tests/test_angular_rank.py` (15 tests). The engine had no tests before. What holds: the {4,8,4} split (reproduced with an independent Cayley–Dickson product), the datum discipline, the exact isotropic baseline 4/16. What did not: "the same measurement", "0.25 is evidence of nothing" (for provenance), the `reportable` flag, and "the phonetic face is the only construction with real angular content".
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/30_angular_rank.md) · API — [angular_rank](https://michaelrendier.github.io/ValaQuenta/api/modules/angular_rank.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/30_angular_rank.md) · API — [angular_rank](https://michaelrendier.github.io/ValaQuenta/api/engines/sedenion_algebra/angular_rank.html). This page is the record; it holds no API.
 
 ---
 

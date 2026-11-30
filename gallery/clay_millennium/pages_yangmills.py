@@ -16,7 +16,7 @@ PROBLEM = dict(
     engine="yang_mills_mass_gap, ym_instanton, ym_running_coupling, ym_u1_2d, ym_su2_lattice, ym_strong_coupling",
 )
 SOURCES = [
-    ("https://github.com/michaelrendier/ValaQuenta/blob/main/modules/clay_millennium/maths.py", "ValaQuenta/modules/clay_millennium/maths.py", "the ym_* functions; the retired derivation kept and labelled"),
+    ("https://github.com/michaelrendier/ValaQuenta/blob/main/engines/riemann_and_primes/clay_millennium/maths.py", "ValaQuenta/engines/riemann_and_primes/clay_millennium/maths.py", "the ym_* functions; the retired derivation kept and labelled"),
     ("https://github.com/michaelrendier/ValaQuenta/blob/main/tests/test_clay_millennium.py", "ValaQuenta/tests/test_clay_millennium.py", "the tests, including the specimen that reproduces a Monte Carlo bug"),
     ("https://github.com/michaelrendier/ValaQuenta/blob/main/paper/clay/yangmills/PAPER.md", "ValaQuenta/paper/clay/yangmills/PAPER.md", "the Yang–Mills paper and its code flow chart"),
     ("https://github.com/michaelrendier/ContextPlease/blob/main/AI_CONSTRUCTION_ARTEFACTS.md", "ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md", "ACA-013: the retired mass-gap derivation"),

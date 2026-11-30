@@ -15,7 +15,7 @@ Computed from the repository by `tools/doc_facts.py` (every value is `:CALCULATE
 | registered engines | 51 | `python3 -c 'from ValaQuenta.__main__ import _register_all; print(len(_register_all().list_modules()))'` |
 | registered equations | 596 | `sum of len(registry.list_equations(m)) over registry.list_modules()` |
 | confidence floors of the engines | CONJECTURE 1, ESTABLISHED 16, OPEN 12, THEORETICAL 22 | `registry.get_module(m).confidence_floor over registry.list_modules()` |
-| module directories with a manifest | 51 | `ls modules/*/manifest.json | wc -l` |
+| module directories with a manifest | 51 | `ls engines/*/*/manifest.json | wc -l` |
 | library directories (no manifest, imported by engines) | `sigma_cavitation`, `spherical`, `translator_common` | `directories of modules/ without manifest.json` |
 | wiki pages | 81 | `ls wiki/*.md | wc -l` |
 | toolbox pages (one per engine, generated) | 51 | `ls wiki/toolbox/*.md | wc -l, less the index` |
@@ -24,7 +24,7 @@ Computed from the repository by `tools/doc_facts.py` (every value is `:CALCULATE
 | Clay Millennium Problems gallery (its own gallery) | 35 pages | `ls gallery/clay_millennium/canvas2d_*.html | wc -l` |
 | papers | 1 engineering paper (26 numbered sections, 20 of them engine sections) and 7 Clay problem papers | `grep -c '^## [0-9]' paper/*.md; grep -c '^## [0-9]*[.] Engine' paper/*.md; ls paper/clay/*/PAPER.md` |
 | test files | 35 | `ls tests/test_*.py | wc -l` |
-| tests collected | 715 | `python3 -m pytest --collect-only -q` |
+| tests collected | 677 | `python3 -m pytest --collect-only -q` |
 
 <!-- facts:end -->
 
@@ -53,12 +53,12 @@ The engines README leads with. Notebooks: [notebooks/engines/](../notebooks/engi
 | [telperion.md](telperion.md) | `telperion.py` | 10/10 PREDICTIONS | bell swings d*↔π/8; never closes |
 | [corpus.md](corpus.md) | `corpus.py` | **UNTESTED** | no binary corpus loaded |
 | [lexicon.md](lexicon.md) | `lexicon.py` | **UNTESTED** | no binary corpus loaded |
-| [box_kite.md](box_kite.md) | `modules/box_kite/` | ESTABLISHED | 42/84/168/336/7 all derived; 7 octahedral charts; spectrum {0,4,4,4,6,6}; **zero cross-strut edges** |
+| [box_kite.md](box_kite.md) | `engines/sedenion_algebra/box_kite/` | ESTABLISHED | 42/84/168/336/7 all derived; 7 octahedral charts; spectrum {0,4,4,4,6,6}; **zero cross-strut edges** |
 | [pencil_hyperstring.md](pencil_hyperstring.md) | (proposal, box-kite-adjacent) | THEORETICAL | one conserved scalar + wind speed `w` reconstructs a whole box kite via a Joukowsky/`J_N` deformation; the 7 pencil stations as imaginary processes, `Re(Π)` the output (2026-10-12: `H = −cos(Σ ε_k φ_k)` measured, ε = Hadamard rows; tear-off not reproduced); de Marrais owns the kite vocabulary, the tether looks new |
-| [archimedes_screw.md](archimedes_screw.md) | `modules/archimedes_screw/` | THEORETICAL | screw = logarithm; ψ jumps by exactly ln p; γₙ=2πn/W(n/e); **v0.2** leaf falls at gpf(N), Dickman ρ, harvest Ψ(X/p,p) |
-| [angular_rank.md](angular_rank.md) | `modules/angular_rank/` | THEORETICAL | 16D oscilloscope; {4,8,4} reproduced as a CHECK; **isotropic kernel null = 4/16 exactly**; epoch discipline — no measurement without its stamp |
-| [scale.md](scale.md) | `modules/scale/` | ESTABLISHED | polar decompose/recompose exact round-trip; **cross-ratio survives every anchor, the raw angle does not** (rejected candidate kept); no true caustic (one isolated pole only); RSA CRT-decrypt as the process-decomposition control case |
-| [units.md](units.md) | `modules/units/` | ESTABLISHED | 11 named compounds (N,J,W,Pa,C,V,Ω,F,Wb,T,H) trace exactly to the 7 SI leaves; **cancellation is exact vector arithmetic** (mol/L*L=mol); EQUATION_INDEX narrows a dimension signature to its candidate physical laws — "word possibilities" for equations |
+| [archimedes_screw.md](archimedes_screw.md) | `engines/riemann_and_primes/archimedes_screw/` | THEORETICAL | screw = logarithm; ψ jumps by exactly ln p; γₙ=2πn/W(n/e); **v0.2** leaf falls at gpf(N), Dickman ρ, harvest Ψ(X/p,p) |
+| [angular_rank.md](angular_rank.md) | `engines/sedenion_algebra/angular_rank/` | THEORETICAL | 16D oscilloscope; {4,8,4} reproduced as a CHECK; **isotropic kernel null = 4/16 exactly**; epoch discipline — no measurement without its stamp |
+| [scale.md](scale.md) | `engines/foundations/scale/` | ESTABLISHED | polar decompose/recompose exact round-trip; **cross-ratio survives every anchor, the raw angle does not** (rejected candidate kept); no true caustic (one isolated pole only); RSA CRT-decrypt as the process-decomposition control case |
+| [units.md](units.md) | `engines/foundations/units/` | ESTABLISHED | 11 named compounds (N,J,W,Pa,C,V,Ω,F,Wb,T,H) trace exactly to the 7 SI leaves; **cancellation is exact vector arithmetic** (mol/L*L=mol); EQUATION_INDEX narrows a dimension signature to its candidate physical laws — "word possibilities" for equations |
 | [prime_gate.md](prime_gate.md) | `prime_gate.py` | THEORETICAL | BoundaryAlarm: fires once per boundary crossing; π(x) is the alarm scanned over the integers |
 | [un_sieve.md](un_sieve.md) | `…/lineage.py` (sieve_lineage) | — | the sieve watches composites fall: generation(n) = π(spf(n)) |
 
@@ -67,70 +67,70 @@ The engines README leads with. Notebooks: [notebooks/engines/](../notebooks/engi
 | Page | Engine | Floor | Key Result |
 |------|--------|-------|-----------|
 | [add_scale_sign.md](add_scale_sign.md) | `add_scale_sign.py` (VAPMIP) + `…/lineage.py` (SFR) | ESTABLISHED | tier-0 floor = ADD ⋊ (SCALE × SIGN); ZD spectrum {0,1,√2} measured; roll-down of any named op to its root |
-| [constants.md](constants.md) | `modules/constants/` | THEORETICAL | π φ e √ i Λ as σ-facets; A_PI=W(1) |
-| [derivation_chain.md](derivation_chain.md) | `modules/derivation_chain/` | OPEN | Tiers 1–5 as the author's claims DC-1…DC-14; computed checks; eleven lines retracted (ACA-008) |
-| [h_rb_hat.md](h_rb_hat.md) | `modules/h_rb_hat/` | THEORETICAL | GR σ=2, YM σ=1, QM σ=½, Riemann σ=½ |
-| [berry_keating.md](berry_keating.md) | `modules/berry_keating/` | OPEN | d*=0.24600; gap candidates enumerated |
+| [constants.md](constants.md) | `engines/foundations/constants/` | THEORETICAL | π φ e √ i Λ as σ-facets; A_PI=W(1) |
+| [derivation_chain.md](derivation_chain.md) | `engines/riemann_and_primes/derivation_chain/` | OPEN | Tiers 1–5 as the author's claims DC-1…DC-14; computed checks; eleven lines retracted (ACA-008) |
+| [h_rb_hat.md](h_rb_hat.md) | `engines/operators/h_rb_hat/` | THEORETICAL | GR σ=2, YM σ=1, QM σ=½, Riemann σ=½ |
+| [berry_keating.md](berry_keating.md) | `engines/riemann_and_primes/berry_keating/` | OPEN | d*=0.24600; gap candidates enumerated |
 | [d_star_rg.md](d_star_rg.md) | `engine/d_star_rg.py` (deferred) | THEORETICAL | The CD doubling IS the Wilson RG step; fixed point d*_RG is dimensionally **8** (persistent octonion), numerically 0.24631, closed form OPEN. Flow is a σ=½ saddle (λ≈6) → approach on the stable manifold. **Renormalization is the machine, not a move** — the void is projected (exact resummation), never subtracted. Windows of order ARE renormalization (Feigenbaum). Full spec: `FourthAgePapers/DStarRG/` |
-| [inversion.md](inversion.md) | `modules/inversion/` | THEORETICAL | J_N involution; r=1 is four horizons; Z₄ |
-| [three_ring_scale.md](three_ring_scale.md) | (proposal, `modules/scale/three_ring_chart`) | THEORETICAL | The Scale = a 3-ring Smith chart = the `(T,R)` section of a Penrose diagram; matched load `Γ=0` = the Cauchy "now"; `z→1/z` = `J_N` = time reversal; `{4:8:4}` sedenion grading as a spectral refinement of conformal infinity — **can't land at 4 (past/future), can land at 8 (now), for opposite reasons**: past = gain-0 = full but write-once (Hands / long-term memory), future = gain-√2 = empty & forward-divergent (Mind's Eye / working memory; geostrophic chaos), now = gain-1 = `𝕆 = CD(ℍ_past, ℍ_future)`, the merge into action; academic, offered to the conformal-infinity literature |
-| [spherical.md](spherical.md) | `modules/spherical/` | maths-only | J_N period 2π → l=1 → Y₁⁰ → Re(s)=½ |
-| [lagrangian.md](lagrangian.md) | `modules/lagrangian/` | THEORETICAL | L_NN; 6/8 equations parameterised |
-| [t32_nilpotency.md](t32_nilpotency.md) | `modules/t32_nilpotency/` | ESTABLISHED | Hyperwebster address + T32/GF(2) multiplication + nilpotency test, one implementation |
-| [prime_gauge_field.md](prime_gauge_field.md) | `modules/prime_gauge_field/` | THEORETICAL | Weyl-shaped local-scale connection from Γ(s) = (s−1)/(s+1); F = 2·Im(dΓ/ds), zero on the real axis and on σ = −1 |
+| [inversion.md](inversion.md) | `engines/operators/inversion/` | THEORETICAL | J_N involution; r=1 is four horizons; Z₄ |
+| [three_ring_scale.md](three_ring_scale.md) | (proposal, `engines/foundations/scale/three_ring_chart`) | THEORETICAL | The Scale = a 3-ring Smith chart = the `(T,R)` section of a Penrose diagram; matched load `Γ=0` = the Cauchy "now"; `z→1/z` = `J_N` = time reversal; `{4:8:4}` sedenion grading as a spectral refinement of conformal infinity — **can't land at 4 (past/future), can land at 8 (now), for opposite reasons**: past = gain-0 = full but write-once (Hands / long-term memory), future = gain-√2 = empty & forward-divergent (Mind's Eye / working memory; geostrophic chaos), now = gain-1 = `𝕆 = CD(ℍ_past, ℍ_future)`, the merge into action; academic, offered to the conformal-infinity literature |
+| [spherical.md](spherical.md) | `engines/physics/spherical/` | maths-only | J_N period 2π → l=1 → Y₁⁰ → Re(s)=½ |
+| [lagrangian.md](lagrangian.md) | `engines/physics/lagrangian/` | THEORETICAL | L_NN; 6/8 equations parameterised |
+| [t32_nilpotency.md](t32_nilpotency.md) | `engines/foundations/t32_nilpotency/` | ESTABLISHED | Hyperwebster address + T32/GF(2) multiplication + nilpotency test, one implementation |
+| [prime_gauge_field.md](prime_gauge_field.md) | `engines/operators/prime_gauge_field/` | THEORETICAL | Weyl-shaped local-scale connection from Γ(s) = (s−1)/(s+1); F = 2·Im(dΓ/ds), zero on the real axis and on σ = −1 |
 
 ## Currents and conservation
 
 | Page | Engine | Floor | Key Result |
 |------|--------|-------|-----------|
-| [noether_diagnostic.md](noether_diagnostic.md) | `modules/noether/` | THEORETICAL | violation 0.0 across ℝℂℍ𝕆; hash-chained |
-| [noether_information.md](noether_information.md) | `modules/noether_information/` | CONJECTURE | ΔJ_info=2.2e-16; entropic arrow |
+| [noether_diagnostic.md](noether_diagnostic.md) | `engines/physics/noether/` | THEORETICAL | violation 0.0 across ℝℂℍ𝕆; hash-chained |
+| [noether_information.md](noether_information.md) | `engines/physics/noether_information/` | CONJECTURE | ΔJ_info=2.2e-16; entropic arrow |
 
 ## Problems and proofs
 
 | Page | Engine | Floor | Key Result |
 |------|--------|-------|-----------|
-| [inductive_onset_residual.md](inductive_onset_residual.md) | `modules/inductive_onset_residual/` | OPEN | Δ=0.0007073575 = the rounding of the typed d*=0.246 (follows the typed value); **not** =1/(1000√2): a near match inside the input uncertainty (ACA-011); induction rate Ω/ln10 re-derived (mpmath); 5 of 10 checks independent, labelled |
-| [clay_millennium.md](clay_millennium.md) | `modules/clay_millennium/` | OPEN | 7 problems mapped; **1 solved, 6 open** |
-| [turing_diagonal.md](turing_diagonal.md) | `modules/turing_diagonal/` | ESTABLISHED | i²=−1 = Cantor = Gödel = Enigma; D_n/n!→1/e |
-| [singularity_null.md](singularity_null.md) | `modules/singularity_null/` | THEORETICAL | Singularity IS identity; circle says NULL one way |
-| [hyperwebster.md](hyperwebster.md) | `modules/hyperwebster/` | THEORETICAL | Horner bijection exact; Zipf = PNT |
-| [basile.md](basile.md) | `modules/basile/` | ESTABLISHED | Library of Babel / Babelia: invertible LCG + xorshift location maps; published constants audited (a·a⁻¹ ≡ 1, masks are powers of two); an image is shown at ~7×10⁴ locations; the published Euclid keeps 23 divisions |
-| [addition_matrix.md](addition_matrix.md) | `modules/addition_matrix/` | ESTABLISHED | addition matrix mod 10ᵏ: columns as rotors (CRT: ℤ/2ᵐ × ℤ/5ᵐ), closed-form count of the factor search's live states = (v₂+1)(v₅+1)·4·10ᶜ unit-group torsors, K = 0 address (unique, not isolated) |
-| [oblique_gear.md](oblique_gear.md) | `modules/oblique_gear/` | OPEN | Black-hole crank angle vs galaxy tangent — REFUTED as stated, ~3.84° gap; shared d* survives |
-| [nightmare_group.md](nightmare_group.md) | `modules/nightmare_group/` | OPEN | The Monster and its 70 siblings: the 71 weight-one structures of the holomorphic c = 24 VOAs (Schellekens), checked: dim V₁ = N and h∨/k = (N−24)/24 for 69 of 69; 24 lattice + 47 sibling entries; Leech 196560 from θ; Monster order and 15 primes from its 194 degrees; supersingular primes by genus; the slot map r = (N−24)/24 puts the siblings on {1, 11, 15}; the Fermat reading OPEN |
-| [two_trees.md](two_trees.md) | `modules/two_trees/` | OPEN | Telperion (primes) and Laurelin (factors) with the Mingling of 0 and 1: partition, crossings 9/11/13, Dirichlet split of ζ, sedenion zero divisors, zeros, mod-16 silver leaves |
-| [spectral_primes.md](spectral_primes.md) | `modules/spectral_primes/` | OPEN | Spin (non-resonant) vs wobble (carries the primes); crossing pinned at σ=0.500000 to machine precision |
-| [bracketing_firing_order.md](bracketing_firing_order.md) | `modules/bracketing_firing_order/` | ESTABLISHED | Bell(16)=10,480,142,147; firing order (3,1,2) on [Scale,Sign,Add]→[Add,Scale,Sign]; set-membership generalizes Recamán |
-| [udeo_crypto.md](udeo_crypto.md) | `modules/udeo_crypto/` | OPEN | six mechanisms scored against a random-guess control: all at chance except where the Hash is exposed; d ≡ e (mod 4) is the one proven result (1 bit) |
-| [hypergon_constructibility.md](hypergon_constructibility.md) | `modules/hypergon_constructibility/` | OPEN | of the 16 sedenion basis primes, 4 are Gauss-Wantzel constructible; the nilpotent-split factoring conjecture does not survive a magnitude test |
-| [sigma_expansion.md](sigma_expansion.md) | `modules/sigma_expansion/` | THEORETICAL | P_red(σ) − ½ ≈ c₁d + c₃d³ derived in closed form, not fitted |
+| [inductive_onset_residual.md](inductive_onset_residual.md) | `engines/operators/inductive_onset_residual/` | OPEN | Δ=0.0007073575 = the rounding of the typed d*=0.246 (follows the typed value); **not** =1/(1000√2): a near match inside the input uncertainty (ACA-011); induction rate Ω/ln10 re-derived (mpmath); 5 of 10 checks independent, labelled |
+| [clay_millennium.md](clay_millennium.md) | `engines/riemann_and_primes/clay_millennium/` | OPEN | 7 problems mapped; **1 solved, 6 open** |
+| [turing_diagonal.md](turing_diagonal.md) | `engines/number_theory_and_crypto/turing_diagonal/` | ESTABLISHED | i²=−1 = Cantor = Gödel = Enigma; D_n/n!→1/e |
+| [singularity_null.md](singularity_null.md) | `engines/operators/singularity_null/` | THEORETICAL | Singularity IS identity; circle says NULL one way |
+| [hyperwebster.md](hyperwebster.md) | `engines/language_and_semantics/hyperwebster/` | THEORETICAL | Horner bijection exact; Zipf = PNT |
+| [basile.md](basile.md) | `engines/language_and_semantics/basile/` | ESTABLISHED | Library of Babel / Babelia: invertible LCG + xorshift location maps; published constants audited (a·a⁻¹ ≡ 1, masks are powers of two); an image is shown at ~7×10⁴ locations; the published Euclid keeps 23 divisions |
+| [addition_matrix.md](addition_matrix.md) | `engines/number_theory_and_crypto/addition_matrix/` | ESTABLISHED | addition matrix mod 10ᵏ: columns as rotors (CRT: ℤ/2ᵐ × ℤ/5ᵐ), closed-form count of the factor search's live states = (v₂+1)(v₅+1)·4·10ᶜ unit-group torsors, K = 0 address (unique, not isolated) |
+| [oblique_gear.md](oblique_gear.md) | `engines/operators/oblique_gear/` | OPEN | Black-hole crank angle vs galaxy tangent — REFUTED as stated, ~3.84° gap; shared d* survives |
+| [nightmare_group.md](nightmare_group.md) | `engines/number_theory_and_crypto/nightmare_group/` | OPEN | The Monster and its 70 siblings: the 71 weight-one structures of the holomorphic c = 24 VOAs (Schellekens), checked: dim V₁ = N and h∨/k = (N−24)/24 for 69 of 69; 24 lattice + 47 sibling entries; Leech 196560 from θ; Monster order and 15 primes from its 194 degrees; supersingular primes by genus; the slot map r = (N−24)/24 puts the siblings on {1, 11, 15}; the Fermat reading OPEN |
+| [two_trees.md](two_trees.md) | `engines/riemann_and_primes/two_trees/` | OPEN | Telperion (primes) and Laurelin (factors) with the Mingling of 0 and 1: partition, crossings 9/11/13, Dirichlet split of ζ, sedenion zero divisors, zeros, mod-16 silver leaves |
+| [spectral_primes.md](spectral_primes.md) | `engines/riemann_and_primes/spectral_primes/` | OPEN | Spin (non-resonant) vs wobble (carries the primes); crossing pinned at σ=0.500000 to machine precision |
+| [bracketing_firing_order.md](bracketing_firing_order.md) | `engines/foundations/bracketing_firing_order/` | ESTABLISHED | Bell(16)=10,480,142,147; firing order (3,1,2) on [Scale,Sign,Add]→[Add,Scale,Sign]; set-membership generalizes Recamán |
+| [udeo_crypto.md](udeo_crypto.md) | `engines/number_theory_and_crypto/udeo_crypto/` | OPEN | six mechanisms scored against a random-guess control: all at chance except where the Hash is exposed; d ≡ e (mod 4) is the one proven result (1 bit) |
+| [hypergon_constructibility.md](hypergon_constructibility.md) | `engines/sedenion_algebra/hypergon_constructibility/` | OPEN | of the 16 sedenion basis primes, 4 are Gauss-Wantzel constructible; the nilpotent-split factoring conjecture does not survive a magnitude test |
+| [sigma_expansion.md](sigma_expansion.md) | `engines/operators/sigma_expansion/` | THEORETICAL | P_red(σ) − ½ ≈ c₁d + c₃d³ derived in closed form, not fitted |
 
 ## Physics and cosmology
 
 | Page | Engine | Floor | Key Result |
 |------|--------|-------|-----------|
-| [tier6_physics.md](tier6_physics.md) | `modules/tier6_physics/` | THEORETICAL | QM + SM; gauge from ℂ×ℍ×𝕆 (Dixon) |
-| [tier7_cosmos.md](tier7_cosmos.md) | `modules/tier7_cosmos/` | THEORETICAL | ΛCDM, dark matter, Balmer Hα 656.3nm |
-| [tier8_sedenion.md](tier8_sedenion.md) | `modules/tier8_sedenion/` | THEORETICAL | the claude.ai-era D-CS claims, measured (most fail; see the page) |
-| [tier9_chem.md](tier9_chem.md) | `modules/tier9_chem/` | THEORETICAL | cancer = ZD; **no clinical data loaded** |
-| [jwst.md](jwst.md) | `modules/jwst/` | THEORETICAL | pixel → octonion; **synthetic spectra only** |
-| [sigma_cavitation.md](sigma_cavitation.md) | `modules/sigma_cavitation/` | renderer | σ-cavitation → SVG; not a registered engine |
-| [desitter_cavitation.md](desitter_cavitation.md) | `modules/desitter_cavitation/` | THEORETICAL | **No singularity.** HOLCUS: K_core(M)=(3/2)c⁸/(G⁴M⁴)=24/r_s⁴ — M⁻⁴, sub-Planckian for M>1.107 m_Pl; no_singularity_check PASS; echo delay ~ r_s/c. Calculation not simulation. Fourth Age engine. |
-| [emerger.md](emerger.md) | `modules/emerger/` | THEORETICAL | Sedenion Bracketing & Firing Order. e₀ (real) is the fixed anchor — the tilt to the i axis, never bracketed. A bracketing = an ordered partition of {1..15}; each group + anchor spans ℂ/ℍ/𝕆/FRAGMENT by closure (fragment = where ZDs live). 5 canonical brackets ({1:15} grades; {2:14} the pointer plane carrying Ω_ZS; {8:8} the CD double + ZD equator + J₂; {4:4:4:4} four SU(2) phases + σ_RB tilt/axis, Σtilt=net work, =0⇔σ=½; {4:8:4} gain spectrum 0/1/√2). FIRING ORDER is load-bearing — canonical (dependency, 4 of 120 legal), σ_RB-phased (Σtilt rotates the entry into the 12-step precession, 4 d* : 3 Lambert-W), or any permutation. ZD tests exact (rank-deficiency of Lₓ). Ascent-dual of Generational Lineage. **FINDING:** a σ_RB phase can select a non-dependency-legal order. |
-| [ptycho_weak_lensing.md](ptycho_weak_lensing.md) | `modules/ptycho_weak_lensing/` | THEORETICAL | Weak lensing as a spin-2 inverse problem (Kaiser–Squires, E/B, rotation/shuffle nulls, calibration) + ptychographic ePIE over overlapping pointings (B = 0 object constraint; gap-filling) + intensity-only modulus variant (OPEN) + polarization Q+iU through the same E/B. Synthetic merger; no real data yet. 2026-11-12. |
-| [circle_atlas.md](circle_atlas.md) | `modules/circle_atlas/` | THEORETICAL | The Circle Atlas (0.2): 25 viewports run TO (enter fixed-point space, with a negative control each) and FROM (exit; fibres measured or marked STATED), sign-posts, gaps with reasons, the Apollonian gasket and the Smith chart as one Möbius map, a CAMB-measured BAO ring, repository census, import probe; Berry–Keating xp fails raw and closes under Wick rotation; SIGN is carried by e₈…e₁₅. | THEORETICAL:CALCULATED |
-| [pi_derivations.md](pi_derivations.md) | `modules/pi_derivations/` | ESTABLISHED | The Pi Derivation Toolset: 43 routes to π, none reading `math.pi` (a test makes it wrong and checks no value moves), each labelled by what of the circle its inputs hold and by kind (emergent or constructed); `cos_zero` is the emergent π; (2/π)·π = 2 is an identity; `NON_ROUTES` records the routes that cannot exist. | ESTABLISHED:CALCULATED |
-| [l_io_photon_path.md](l_io_photon_path.md) | `modules/l_io_photon_path/` | THEORETICAL | L_(I\|O) − L = −ψ(θ): the lensing potential, from real weak-lensing shear (Kaiser-Squires) |
+| [tier6_physics.md](tier6_physics.md) | `engines/physics/tier6_physics/` | THEORETICAL | QM + SM; gauge from ℂ×ℍ×𝕆 (Dixon) |
+| [tier7_cosmos.md](tier7_cosmos.md) | `engines/physics/tier7_cosmos/` | THEORETICAL | ΛCDM, dark matter, Balmer Hα 656.3nm |
+| [tier8_sedenion.md](tier8_sedenion.md) | `engines/sedenion_algebra/tier8_sedenion/` | THEORETICAL | the claude.ai-era D-CS claims, measured (most fail; see the page) |
+| [tier9_chem.md](tier9_chem.md) | `engines/chemistry/tier9_chem/` | THEORETICAL | cancer = ZD; **no clinical data loaded** |
+| [jwst.md](jwst.md) | `engines/physics/jwst/` | THEORETICAL | pixel → octonion; **synthetic spectra only** |
+| [sigma_cavitation.md](sigma_cavitation.md) | `engines/physics/sigma_cavitation/` | renderer | σ-cavitation → SVG; not a registered engine |
+| [desitter_cavitation.md](desitter_cavitation.md) | `engines/physics/desitter_cavitation/` | THEORETICAL | **No singularity.** HOLCUS: K_core(M)=(3/2)c⁸/(G⁴M⁴)=24/r_s⁴ — M⁻⁴, sub-Planckian for M>1.107 m_Pl; no_singularity_check PASS; echo delay ~ r_s/c. Calculation not simulation. Fourth Age engine. |
+| [emerger.md](emerger.md) | `engines/sedenion_algebra/emerger/` | THEORETICAL | Sedenion Bracketing & Firing Order. e₀ (real) is the fixed anchor — the tilt to the i axis, never bracketed. A bracketing = an ordered partition of {1..15}; each group + anchor spans ℂ/ℍ/𝕆/FRAGMENT by closure (fragment = where ZDs live). 5 canonical brackets ({1:15} grades; {2:14} the pointer plane carrying Ω_ZS; {8:8} the CD double + ZD equator + J₂; {4:4:4:4} four SU(2) phases + σ_RB tilt/axis, Σtilt=net work, =0⇔σ=½; {4:8:4} gain spectrum 0/1/√2). FIRING ORDER is load-bearing — canonical (dependency, 4 of 120 legal), σ_RB-phased (Σtilt rotates the entry into the 12-step precession, 4 d* : 3 Lambert-W), or any permutation. ZD tests exact (rank-deficiency of Lₓ). Ascent-dual of Generational Lineage. **FINDING:** a σ_RB phase can select a non-dependency-legal order. |
+| [ptycho_weak_lensing.md](ptycho_weak_lensing.md) | `engines/physics/ptycho_weak_lensing/` | THEORETICAL | Weak lensing as a spin-2 inverse problem (Kaiser–Squires, E/B, rotation/shuffle nulls, calibration) + ptychographic ePIE over overlapping pointings (B = 0 object constraint; gap-filling) + intensity-only modulus variant (OPEN) + polarization Q+iU through the same E/B. Synthetic merger; no real data yet. 2026-11-12. |
+| [circle_atlas.md](circle_atlas.md) | `engines/foundations/circle_atlas/` | THEORETICAL | The Circle Atlas (0.2): 25 viewports run TO (enter fixed-point space, with a negative control each) and FROM (exit; fibres measured or marked STATED), sign-posts, gaps with reasons, the Apollonian gasket and the Smith chart as one Möbius map, a CAMB-measured BAO ring, repository census, import probe; Berry–Keating xp fails raw and closes under Wick rotation; SIGN is carried by e₈…e₁₅. | THEORETICAL:CALCULATED |
+| [pi_derivations.md](pi_derivations.md) | `engines/foundations/pi_derivations/` | ESTABLISHED | The Pi Derivation Toolset: 43 routes to π, none reading `math.pi` (a test makes it wrong and checks no value moves), each labelled by what of the circle its inputs hold and by kind (emergent or constructed); `cos_zero` is the emergent π; (2/π)·π = 2 is an identity; `NON_ROUTES` records the routes that cannot exist. | ESTABLISHED:CALCULATED |
+| [l_io_photon_path.md](l_io_photon_path.md) | `engines/physics/l_io_photon_path/` | THEORETICAL | L_(I\|O) − L = −ψ(θ): the lensing potential, from real weak-lensing shear (Kaiser-Squires) |
 
 ## Sound and language
 
 | Page | Engine | Floor | Key Result |
 |------|--------|-------|-----------|
-| [sonification.md](sonification.md) | `modules/sonification/` | ESTABLISHED | ω=pitch; higgs 110Hz, photon 1760Hz, d* 137.5Hz |
-| [translator_common.md](translator_common.md) | `modules/translator_common/` | substrate | shared encoder; **no PRNG anywhere** |
-| [translator_discocat.md](translator_discocat.md) | `modules/translator_discocat/` | OPEN | pregroup→tensor; word-order cos=0.9913 |
-| [translator_vsa.md](translator_vsa.md) | `modules/translator_vsa/` | OPEN | bind/bundle/permute; unbind AT CHANCE 0.333 |
+| [sonification.md](sonification.md) | `engines/statistics_and_signal/sonification/` | ESTABLISHED | ω=pitch; higgs 110Hz, photon 1760Hz, d* 137.5Hz |
+| [translator_common.md](translator_common.md) | `engines/language_and_semantics/translator_common/` | substrate | shared encoder; **no PRNG anywhere** |
+| [translator_discocat.md](translator_discocat.md) | `engines/language_and_semantics/translator_discocat/` | OPEN | pregroup→tensor; word-order cos=0.9913 |
+| [translator_vsa.md](translator_vsa.md) | `engines/language_and_semantics/translator_vsa/` | OPEN | bind/bundle/permute; unbind AT CHANCE 0.333 |
 
 ---
 
@@ -184,17 +184,17 @@ Engines where this convention is load-bearing:
 | Defect | Location | Status |
 |--------|----------|--------|
 | `forced_sigma` converged to σ=½ only for E≲10; returned σ₀ unchanged above that, and raised OverflowError for σ₀<0 with large E. | `noether.py` | **FIXED 2026-08-28** — the balance `F=B` is `E(1−2σ)=0`, linear in σ; now solved exactly in one Newton step from any real σ₀ and any E, no exp away from the balance point. `notebooks/engines/03_noether.ipynb` still shows the old behaviour — re-run pending. |
-| `tier7_cosmos` and `tier9_chem` did not implement the abstract `viewer_data`, so neither could be instantiated or registered. | `modules/tier7_cosmos/tools.py`, `modules/tier9_chem/tools.py` | FIXED 2026-07-28 |
+| `tier7_cosmos` and `tier9_chem` did not implement the abstract `viewer_data`, so neither could be instantiated or registered. | `engines/physics/tier7_cosmos/tools.py`, `engines/chemistry/tier9_chem/tools.py` | FIXED 2026-07-28 |
 | Four notebooks had **only** `/media/rendier/0123-4567/Ainulindale` on `sys.path`, so they could not run on the phone. A portable entry was added **alongside** it — the laptop path is deliberate and stays. | `notebooks/singularity_null/`, `notebooks/turing_diagonal/` | FIXED 2026-07-29 |
 | `notebooks/core/` was written against an older `maths.py` schema — renamed keys and removed functions. | `notebooks/core/` | FIXED 2026-07-28 |
 | `notebooks/leech_divergence/` is an empty directory. The Leech material is in `notebooks/tier8/leech_divergence_inversion.ipynb`. | `notebooks/leech_divergence/` | open |
 | `critical_line_samples()` re-ran the full 84-pair search on every sample point (`zeta_geometric` defaults `pairs=None`), making the n=2000 sweep take ~30 minutes. Pairs are now hoisted out of the loop — results bit-identical, ~11,000× faster. | `zero_lattice.py` | FIXED 2026-07-28 |
 | `ZeroLattice/03_results.ipynb` P2 had a misplaced parenthesis — `bool(a\|b) & frozenset` — which raised `TypeError` and **masked a genuinely failing prediction**. Fixed; P2 now reports FAIL honestly. | `ZeroLattice/03_results.ipynb` | FIXED 2026-07-28 |
 | `ZeroLattice/*.ipynb` put `ThePlace` on `sys.path` but imported `zero_lattice` flat, which lives one level down in `ValaQuenta/`. | `ZeroLattice/` | FIXED 2026-07-28 |
-| [witches_hat.md](witches_hat.md) | `modules/witches_hat/` | THEORETICAL | The Witch's Hat engine core: snapshots of the hat potential, brim and paths of action (size, depth, shape, energy, aim); focus, defocus, regimes; fermion/boson hats; zeta pair correlation. Plain data out, no rendering |
-| [lagrangian_sm.md](lagrangian_sm.md) | `modules/lagrangian_sm/` | ESTABLISHED | L_SM, the Standard Model Lagrangian as an engine and the control for L_NN and L_(I|O): content, anomaly cancellation and its SU(5) source, group structure, symbolic electroweak masses, the 19/26/28 parameter count, PDG comparison, mixing, running, and a measured comparison of the coded L_NN and L_(I|O) |
-| [relativity.md](relativity.md) | `modules/relativity/` | ESTABLISHED | Einstein's relativity as four spaces with their own jurisdictions (Minkowski, curved, tangent, metric): legal-operation sets, boosts and the Lorentz algebra, curvature from any metric, Mercury / light deflection / GPS / binary pulsar, the equivalence principle, the lapse constraint, the crossings, and the prime-boost bridge (INTERPRETATION) |
-| [bell_curve.md](bell_curve.md) | `modules/bell_curve/` | ESTABLISHED | The Bell Curve: one statistics, probability and statistical-mechanics engine (moments, distributions, n-sigma, tests, effect sizes, resampling, information, Bayes, canonical ensemble, circular), verified against scipy (45 tests) |
-| [aizawa_attractor.md](aizawa_attractor.md) | `modules/aizawa_attractor/` | ESTABLISHED | The Aizawa attractor as a rotation (constant rate d) with a radial driver dr/dt = (z-b) r: exact cylindrical form, axisymmetric reduction, fixed points on the axis, Lyapunov exponent (9 tests) |
-| [zeta_uns_path.md](zeta_uns_path.md) | `modules/zeta_uns_path/` | ESTABLISHED | zeta(1/2 + it) in Universal Native Space: rotation at -theta'(t) with a signed radius, the spring, the driver Z'/Z as a sum over zero poles, the primes (prime spring, resonance heights, zero-spectrum spikes at ln p^k); 20 tests |
+| [witches_hat.md](witches_hat.md) | `engines/physics/witches_hat/` | THEORETICAL | The Witch's Hat engine core: snapshots of the hat potential, brim and paths of action (size, depth, shape, energy, aim); focus, defocus, regimes; fermion/boson hats; zeta pair correlation. Plain data out, no rendering |
+| [lagrangian_sm.md](lagrangian_sm.md) | `engines/physics/lagrangian_sm/` | ESTABLISHED | L_SM, the Standard Model Lagrangian as an engine and the control for L_NN and L_(I|O): content, anomaly cancellation and its SU(5) source, group structure, symbolic electroweak masses, the 19/26/28 parameter count, PDG comparison, mixing, running, and a measured comparison of the coded L_NN and L_(I|O) |
+| [relativity.md](relativity.md) | `engines/physics/relativity/` | ESTABLISHED | Einstein's relativity as four spaces with their own jurisdictions (Minkowski, curved, tangent, metric): legal-operation sets, boosts and the Lorentz algebra, curvature from any metric, Mercury / light deflection / GPS / binary pulsar, the equivalence principle, the lapse constraint, the crossings, and the prime-boost bridge (INTERPRETATION) |
+| [bell_curve.md](bell_curve.md) | `engines/statistics_and_signal/bell_curve/` | ESTABLISHED | The Bell Curve: one statistics, probability and statistical-mechanics engine (moments, distributions, n-sigma, tests, effect sizes, resampling, information, Bayes, canonical ensemble, circular), verified against scipy (45 tests) |
+| [aizawa_attractor.md](aizawa_attractor.md) | `engines/riemann_and_primes/aizawa_attractor/` | ESTABLISHED | The Aizawa attractor as a rotation (constant rate d) with a radial driver dr/dt = (z-b) r: exact cylindrical form, axisymmetric reduction, fixed points on the axis, Lyapunov exponent (9 tests) |
+| [zeta_uns_path.md](zeta_uns_path.md) | `engines/riemann_and_primes/zeta_uns_path/` | ESTABLISHED | zeta(1/2 + it) in Universal Native Space: rotation at -theta'(t) with a signed radius, the spring, the driver Z'/Z as a sum over zero poles, the primes (prime spring, resonance heights, zero-spectrum spikes at ln p^k); 20 tests |
 | [AI_Construction_Artefacts.md](AI_Construction_Artefacts.md) | (standard page, every repository) | RECORD | what an AI construction artefact is, the rule (Prime Directive #5), the entries that affect ValaQuenta (ACA-001 archived engine, ACA-002 tier8, ACA-003 derive_pi, ACA-004 relativity note, ACA-005) |

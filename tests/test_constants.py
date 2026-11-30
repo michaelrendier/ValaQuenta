@@ -1,9 +1,9 @@
-"""Tests for modules/constants (engine 2): the identities, the single source for d*, A_pi and alpha, and the superseded readings."""
+"""Tests for engines/foundations/constants (engine 2): the identities, the single source for d*, A_pi and alpha, and the superseded readings."""
 import math
 
 from ValaQuenta.engine import constants as C
-from ValaQuenta.modules.constants import maths as M
-from ValaQuenta.modules.constants.tools import ConstantsModule
+from ValaQuenta.engines.foundations.constants import maths as M
+from ValaQuenta.engines.foundations.constants.tools import ConstantsModule
 
 
 def test_every_equation_runs_argument_free():

@@ -1,7 +1,7 @@
 # Turing Diagonal Engine — i²=-1 = Cantor = Gödel = Enigma = UDOE
 
-**Module:** `ValaQuenta.modules.turing_diagonal`
-**Import:** `from ValaQuenta.modules.turing_diagonal.tools import TuringDiagonalModule`
+**Module:** `ValaQuenta.engines.number_theory_and_crypto.turing_diagonal`
+**Import:** `from ValaQuenta.engines.number_theory_and_crypto.turing_diagonal.tools import TuringDiagonalModule`
 **Theory page:** [`../turing_diagonal.md`](../turing_diagonal.md)
 
 ---
@@ -54,7 +54,7 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.turing_diagonal.tools import TuringDiagonalModule
+from ValaQuenta.engines.number_theory_and_crypto.turing_diagonal.tools import TuringDiagonalModule
 
 m = TuringDiagonalModule()
 m.formulary()                              # list every Equation this module exposes

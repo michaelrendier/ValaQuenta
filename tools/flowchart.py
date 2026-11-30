@@ -32,17 +32,17 @@ MAX_NODES = 60
 def engines():
     """Return ``{name: [source files]}`` for every package under modules/ and every top-level engine file."""
     out = {}
-    mods = os.path.join(ROOT, "modules")
-    for d in sorted(os.listdir(mods)):
-        p = os.path.join(mods, d)
-        if os.path.isdir(p) and not d.startswith("_"):
+    sys.path.insert(0, os.path.dirname(ROOT))
+    from ValaQuenta.engine.layout import engine_dirs
+    for d, p in sorted(engine_dirs().items()):
+        if True:
             fs = sorted(f for f in os.listdir(p) if f.endswith(".py") and f != "__init__.py")
             if fs:
                 out[d] = [os.path.join(p, f) for f in fs]
-    skip = {"__init__", "__main__"}
-    for f in sorted(os.listdir(ROOT)):
-        if f.endswith(".py") and f[:-3] not in skip and f[:-3] not in out and f[:-3] not in ("verify_install", "understand"):
-            out[f[:-3]] = [os.path.join(ROOT, f)]
+    pend = os.path.join(ROOT, "working", "engines_pending")
+    for f in sorted(os.listdir(pend)):
+        if f.endswith(".py") and f != "__init__.py" and f[:-3] not in out and f[:-3] != "understand":
+            out[f[:-3]] = [os.path.join(pend, f)]
     return out
 
 

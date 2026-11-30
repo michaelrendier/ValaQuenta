@@ -4,8 +4,8 @@ so every page compares its own JavaScript with the engine's numbers.  Run:  pyth
 import json, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..", "..")))
-from ValaQuenta.modules.hypergon_constructibility import maths as hg
-from ValaQuenta.modules.bell_curve import maths as bc
+from ValaQuenta.engines.sedenion_algebra.hypergon_constructibility import maths as hg
+from ValaQuenta.engines.statistics_and_signal.bell_curve import maths as bc
 
 sweep = hg.sedenion_hypergon_sweep()
 gap = hg.niemeier_gap_theorem()

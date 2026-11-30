@@ -4,8 +4,8 @@ MODE 0: the n-ball curve in the frame (x = n, y = V, z = S).  MODE 1: the Niemei
 import math, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..", "..")))
-from ValaQuenta.modules.hypergon_constructibility import maths as hg
-from ValaQuenta.modules.bell_curve import maths as bc
+from ValaQuenta.engines.sedenion_algebra.hypergon_constructibility import maths as hg
+from ValaQuenta.engines.statistics_and_signal.bell_curve import maths as bc
 
 pts = [(n / 10, bc.nball_volume(n / 10), bc.nsphere_area(n / 10)) for n in range(1, 161)]
 gap = hg.niemeier_gap_theorem()

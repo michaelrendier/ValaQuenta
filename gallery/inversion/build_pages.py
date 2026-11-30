@@ -9,10 +9,10 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 GH = "https://github.com/michaelrendier"
 SOURCES = [
-    (f"{GH}/ValaQuenta/blob/main/modules/inversion/maths.py", "ValaQuenta/modules/inversion/maths.py", "J_N, its order and fixed set (computed), the retracted functions kept and labelled"),
+    (f"{GH}/ValaQuenta/blob/main/engines/operators/inversion/maths.py", "ValaQuenta/engines/operators/inversion/maths.py", "J_N, its order and fixed set (computed), the retracted functions kept and labelled"),
     (f"{GH}/ValaQuenta/blob/main/tests/test_inversion.py", "ValaQuenta/tests/test_inversion.py", "the tests (14): the true statements and the specimen tests that pin the retractions"),
     (f"{GH}/ValaQuenta/blob/main/wiki/inversion.md", "ValaQuenta/wiki/inversion.md", "the record page, with the retraction banner and the Clean House section"),
-    (f"{GH}/ValaQuenta/blob/main/modules/circle_atlas/maths.py", "ValaQuenta/modules/circle_atlas/maths.py", "the inversion viewport (the quarter-turn-free inversion that fixes the circle) and the gasket and Smith chart"),
+    (f"{GH}/ValaQuenta/blob/main/engines/foundations/circle_atlas/maths.py", "ValaQuenta/engines/foundations/circle_atlas/maths.py", "the inversion viewport (the quarter-turn-free inversion that fixes the circle) and the gasket and Smith chart"),
     (f"{GH}/ValaQuenta/blob/main/gallery/pi_derivations/canvas2d_unwrapping.html", "ValaQuenta/gallery/pi_derivations/canvas2d_unwrapping.html", "the gasket unwrapped into the Smith chart by two Möbius maps"),
     (f"{GH}/ContextPlease/blob/main/AI_CONSTRUCTION_ARTEFACTS.md", "ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md", "ACA-006: what was claimed of J_N and why it fails"),
     (f"{GH}/FourthAgePapers/blob/main/PiFromAbove/NOTES_2026-11-28_horizon_unwrapping.md", "FourthAgePapers/PiFromAbove/NOTES_2026-11-28_horizon_unwrapping.md", "the author's claims HC-13 to HC-15 (flat boundary, Smith traversal, few layers) with their status"),

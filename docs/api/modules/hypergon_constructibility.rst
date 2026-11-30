@@ -3,7 +3,7 @@
 
 Hypergon Constructibility — Gauss-Wantzel + Factorization Test
 
-.. automodule:: ValaQuenta.modules.hypergon_constructibility
+.. automodule:: ValaQuenta.engines.sedenion_algebra.hypergon_constructibility
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ Hypergon Constructibility — Gauss-Wantzel + Factorization Test
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.hypergon_constructibility.maths
+.. automodule:: ValaQuenta.engines.sedenion_algebra.hypergon_constructibility.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.hypergon_constructibility.tools
+.. automodule:: ValaQuenta.engines.sedenion_algebra.hypergon_constructibility.tools
    :members:
    :undoc-members:
    :show-inheritance:

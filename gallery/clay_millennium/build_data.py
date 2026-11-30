@@ -11,8 +11,8 @@ import mpmath as mp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..", "..")))
-from ValaQuenta.modules.clay_millennium import maths as M
-from ValaQuenta.modules.inductive_onset_residual import maths as IO
+from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as M
+from ValaQuenta.engines.operators.inductive_onset_residual import maths as IO
 
 mp.mp.dps = 20
 WHICH = sys.argv[1:] or ["riemann", "yangmills", "navierstokes", "pnp", "hodge", "bsd", "poincare"]                # python3 build_data.py [problem ...]: only those are recomputed, the others are kept
@@ -184,5 +184,5 @@ if "poincare" in WHICH:
                         "check": {"N": 64, "times": chk["times"], "phi_min": chk["phi_min"], "R_max": chk["R_max"], "volume": chk["volume"], "t_final": chk["t_final"], "steps": chk["steps"]},
                         "round": [M.pc_round_sphere(1.0, t) for t in (0.0, 0.1, 0.2)]}
 open(OUT, "w", encoding="utf-8").write(
-    "// Baked by build_data.py from ValaQuenta/modules/clay_millennium (Clean House 2026-11-29) and mpmath. Do not edit.\nwindow.CLAYDATA = " + json.dumps(data, separators=(",", ":")) + ";\n")
+    "// Baked by build_data.py from ValaQuenta/engines/riemann_and_primes/clay_millennium (Clean House 2026-11-29) and mpmath. Do not edit.\nwindow.CLAYDATA = " + json.dumps(data, separators=(",", ":")) + ";\n")
 print("wrote clay_data.js:", {k: len(json.dumps(v)) for k, v in data.items()}, "bytes")

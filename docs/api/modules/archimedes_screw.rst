@@ -3,7 +3,7 @@
 
 The Archimedes Screw (Prime Coordinate Engine)
 
-.. automodule:: ValaQuenta.modules.archimedes_screw
+.. automodule:: ValaQuenta.engines.riemann_and_primes.archimedes_screw
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ The Archimedes Screw (Prime Coordinate Engine)
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.archimedes_screw.maths
+.. automodule:: ValaQuenta.engines.riemann_and_primes.archimedes_screw.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.archimedes_screw.tools
+.. automodule:: ValaQuenta.engines.riemann_and_primes.archimedes_screw.tools
    :members:
    :undoc-members:
    :show-inheritance:

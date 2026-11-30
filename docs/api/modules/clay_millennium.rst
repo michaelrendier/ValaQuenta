@@ -3,7 +3,7 @@
 
 Clay Millennium Problems — Σ_RB derivations
 
-.. automodule:: ValaQuenta.modules.clay_millennium
+.. automodule:: ValaQuenta.engines.riemann_and_primes.clay_millennium
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ Clay Millennium Problems — Σ_RB derivations
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.clay_millennium.maths
+.. automodule:: ValaQuenta.engines.riemann_and_primes.clay_millennium.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.clay_millennium.tools
+.. automodule:: ValaQuenta.engines.riemann_and_primes.clay_millennium.tools
    :members:
    :undoc-members:
    :show-inheritance:

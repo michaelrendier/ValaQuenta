@@ -4,7 +4,7 @@
 **Version:** 0.2 · **Confidence floor:** THEORETICAL · **Equations:** 12 · **Paper:** [section 14 of the engineering paper (engine 11)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [6 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/circle_atlas/index.html) · **Toolbox:** [every equation with its parameters](toolbox/49_circle_atlas.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/circle_atlas/` (`maths.py`, `tools.py`, `manifest.json`)
+**Module:** `engines/foundations/circle_atlas/` (`maths.py`, `tools.py`, `manifest.json`)
 **Class:** `CircleAtlasModule`
 **Notebook:** [notebooks/engines/22_circle_atlas.ipynb](../notebooks/engines/22_circle_atlas.ipynb) · **Proof locale:** `engine/proof_locale/circle_atlas.json` · **Ainulindale:** `wiki/137_the_circle_atlas.md`
 **Tests:** `tests/test_circle_atlas.py` (35)
@@ -46,7 +46,7 @@
 TO (enter fixed-point space): the stated transformation applied to the viewport's own object; `residual` is the departure from |z| = 1 (or closure). A viewport that does not close raw sets `ok False` and, if a transformation fixes it, `ok_transformed` (only `berry_keating`). FROM (exit): the construction back, with `fibre` stating what has to be chosen; FROM is a relation, not the inverse function.
 
 ## Reused machinery (modify, never reinvent)
-`modules/tier8_sedenion.cd_mul` · `modules/box_kite.zero_divisor_pairs` · `modules/hypergon_constructibility.is_constructible` · `modules/pi_derivations`. The sedenion battery that motivated it is `FourthAgePapers/TheInterface/02_sedenion_battery.py`, `03_sign_test.py`.
+`engines/sedenion_algebra/tier8_sedenion.cd_mul` · `engines/sedenion_algebra/box_kite.zero_divisor_pairs` · `engines/sedenion_algebra/hypergon_constructibility.is_constructible` · `engines/foundations/pi_derivations`. The sedenion battery that motivated it is `FourthAgePapers/TheInterface/02_sedenion_battery.py`, `03_sign_test.py`.
 
 ## Measured (2026-11-16, executed in notebook 22)
 Residuals from the circle: waveform 7e-14, Hamiltonian 6e-15, Lagrangian 9e-6 (discrete action), cardioid multiplier 3e-16, Smith 4e-16, Apollonian tangency 1e-16, inversion 3e-15, Hopf 4e-16, roots of unity 2e-14, sedenion 2e-16 (15 axes, 84 zero-divisor circles, 336 annihilating ordered pairs, 0/300 random circle-point pairs multiply to zero), ADD:SCALE:SIGN 4e-15 (SIGN carriers e₈…e₁₅), prime wheels 2e-16 (Euler product vs Dirichlet at s = 2+3i: 1e-5 level), ring 3e-4, BAO ring (constructed) 3e-3, polygons 3e-8 at 12 doublings, retraction 5e-16, winding 4e-16. **Berry–Keating H = xp raw: residual 6.4 (hyperbola); after t → it: 2e-16.**
@@ -82,7 +82,7 @@ The circular null orbit of Schwarzschild at r = 3M (G = c = 1). Integrating u'' 
 
 ## Gamma function: the n-ball (added 2026-11-27)
 
-Gamma appears in this engine (see the code for where). It is also the bookkeeping of a hypersphere: the Gaussian integral of e^(−|x|²) over n dimensions is (√π)^n = (S/2)·Γ(n/2), so the unit ball has volume V(n) = π^(n/2)/Γ(n/2 + 1) and the unit sphere area S(n) = 2π^(n/2)/Γ(n/2) = n·V(n) for every real n. At n = 2 these are π and 2π, the circle. V peaks at n = 5.2569464 and S at n = 7.2569464 (`bell_curve.nball_peak`, which is the `n* ≈ 5.257` of the Ainulindale texts; its identification with the BAO freeze point is THEORETICAL, not computed). Machinery: `ValaQuenta/modules/bell_curve/maths.py` (`nball_volume`, `nsphere_area`, `nball_peak`); pictures: `gallery/hypergon_constructibility/canvas2d_nball.html` (the curves, the poles of Γ at 0, −1, −2, …) and `canvas2d_frame3d.html` (the curve in the frame n, V, S).
+Gamma appears in this engine (see the code for where). It is also the bookkeeping of a hypersphere: the Gaussian integral of e^(−|x|²) over n dimensions is (√π)^n = (S/2)·Γ(n/2), so the unit ball has volume V(n) = π^(n/2)/Γ(n/2 + 1) and the unit sphere area S(n) = 2π^(n/2)/Γ(n/2) = n·V(n) for every real n. At n = 2 these are π and 2π, the circle. V peaks at n = 5.2569464 and S at n = 7.2569464 (`bell_curve.nball_peak`, which is the `n* ≈ 5.257` of the Ainulindale texts; its identification with the BAO freeze point is THEORETICAL, not computed). Machinery: `ValaQuenta/engines/statistics_and_signal/bell_curve/maths.py` (`nball_volume`, `nsphere_area`, `nball_peak`); pictures: `gallery/hypergon_constructibility/canvas2d_nball.html` (the curves, the poles of Γ at 0, −1, −2, …) and `canvas2d_frame3d.html` (the curve in the frame n, V, S).
 
 
 ---

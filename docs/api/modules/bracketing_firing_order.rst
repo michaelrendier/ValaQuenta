@@ -3,7 +3,7 @@
 
 Bracketing, Firing Order, and Set Membership
 
-.. automodule:: ValaQuenta.modules.bracketing_firing_order
+.. automodule:: ValaQuenta.engines.foundations.bracketing_firing_order
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ Bracketing, Firing Order, and Set Membership
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.bracketing_firing_order.maths
+.. automodule:: ValaQuenta.engines.foundations.bracketing_firing_order.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.bracketing_firing_order.tools
+.. automodule:: ValaQuenta.engines.foundations.bracketing_firing_order.tools
    :members:
    :undoc-members:
    :show-inheritance:

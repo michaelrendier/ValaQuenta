@@ -16,7 +16,7 @@ import html
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MOD = os.path.join(HERE, "..", "..", "modules", "h_rb_hat")
+MOD = os.path.join(HERE, "..", "..", "engines", "operators", "h_rb_hat")
 FILES = [("maths.py", "maths.py — the scalar operator"), ("oblique_sigma_rb.py", "oblique_sigma_rb.py — the documented sigma_rb map"),
          ("sigma16.py", "sigma16.py — exploratory lifts"), ("tools.py", "tools.py — registry face")]
 nodes, calls = {}, []
@@ -107,7 +107,7 @@ CONTACT = src.split("CONTACT = (")[1].split(")\nFOOT")[0]
 CONTACT = eval("(" + CONTACT + ")")
 FOOT = eval("(" + src.split("FOOT = (")[1].split(")\nDSTAR")[0] + ")")
 DSTAR = src.split('DSTAR = """')[1].split('"""')[0]
-GH = "https://github.com/michaelrendier/ValaQuenta/blob/main/modules/h_rb_hat/"
+GH = "https://github.com/michaelrendier/ValaQuenta/blob/main/engines/operators/h_rb_hat/"
 body = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>h_rb_hat code flow chart</title>
 <link rel="icon" type="image/png" href="favicon.png"><style>{CSS}</style></head><body>{CONTACT}
 <header><div class="nav"><a href="index.html">← H_RB gallery</a><button onclick="hrbTheme('dark')">dark</button> <button onclick="hrbTheme('light')">light</button></div>

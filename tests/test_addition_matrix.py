@@ -7,7 +7,7 @@ from math import gcd
 
 import pytest
 
-from ValaQuenta.modules.addition_matrix import maths as M
+from ValaQuenta.engines.number_theory_and_crypto.addition_matrix import maths as M
 
 
 def test_matrix_matches_python_product_and_carries_are_bits():

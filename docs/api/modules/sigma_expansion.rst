@@ -3,7 +3,7 @@
 
 Sigma Expansion — J_red/J_blue Balance Curve
 
-.. automodule:: ValaQuenta.modules.sigma_expansion
+.. automodule:: ValaQuenta.engines.operators.sigma_expansion
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ Sigma Expansion — J_red/J_blue Balance Curve
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.sigma_expansion.maths
+.. automodule:: ValaQuenta.engines.operators.sigma_expansion.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.sigma_expansion.tools
+.. automodule:: ValaQuenta.engines.operators.sigma_expansion.tools
    :members:
    :undoc-members:
    :show-inheritance:

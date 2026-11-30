@@ -4,7 +4,7 @@
 **Version:** 0.2 · **Confidence floor:** THEORETICAL · **Equations:** 11 · **Toolbox:** [every equation with its parameters](toolbox/47_ptycho_weak_lensing.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/ptycho_weak_lensing/` (`maths.py`, `shapes.py`, `tools.py`, `manifest.json`)
+**Module:** `engines/physics/ptycho_weak_lensing/` (`maths.py`, `shapes.py`, `tools.py`, `manifest.json`)
 **Class:** `PtychoWeakLensingModule`
 **Notebook:** [notebooks/engines/21_ptycho_weak_lensing.ipynb](../notebooks/engines/21_ptycho_weak_lensing.ipynb) · **Proof locale:** `engine/proof_locale/ptycho_weak_lensing.json` · **Ainulindale:** `wiki/132_ptycho_weak_lensing.md`
 **Tests:** `tests/test_ptycho_weak_lensing.py` (7), `tests/test_ptycho_weak_lensing_shapes.py` (11)

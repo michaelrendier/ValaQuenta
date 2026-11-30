@@ -4,11 +4,11 @@
 **Version:** 0.2 · **Confidence floor:** ESTABLISHED · **Equations:** 5 · **Paper:** [section 13 of the engineering paper (engine 10)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [7 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/pi_derivations/index.html) · **Toolbox:** [every equation with its parameters](toolbox/48_pi_derivations.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/pi_derivations/` (`maths.py`, `tools.py`, `manifest.json`)
+**Module:** `engines/foundations/pi_derivations/` (`maths.py`, `tools.py`, `manifest.json`)
 **Class:** `PiDerivationsModule`
 **Notebook:** [notebooks/engines/23_pi_derivations.ipynb](../notebooks/engines/23_pi_derivations.ipynb) · **Proof locale:** `engine/proof_locale/pi_derivations.json` · **Ainulindale:** `wiki/138_the_pi_derivation_toolset.md`
 **Tests:** `tests/test_pi_derivations.py` (19)
-Kept beside the 0_RB toolset (`modules/h_rb_hat`).
+Kept beside the 0_RB toolset (`engines/operators/h_rb_hat`).
 
 ## API
 
@@ -53,7 +53,7 @@ Rule: the route bodies never read `math.pi` (a test greps the source).
 
 ## Gamma function: the n-ball (added 2026-11-27)
 
-Gamma appears in this engine (see the code for where). It is also the bookkeeping of a hypersphere: the Gaussian integral of e^(−|x|²) over n dimensions is (√π)^n = (S/2)·Γ(n/2), so the unit ball has volume V(n) = π^(n/2)/Γ(n/2 + 1) and the unit sphere area S(n) = 2π^(n/2)/Γ(n/2) = n·V(n) for every real n. At n = 2 these are π and 2π, the circle. V peaks at n = 5.2569464 and S at n = 7.2569464 (`bell_curve.nball_peak`, which is the `n* ≈ 5.257` of the Ainulindale texts; its identification with the BAO freeze point is THEORETICAL, not computed). Machinery: `ValaQuenta/modules/bell_curve/maths.py` (`nball_volume`, `nsphere_area`, `nball_peak`); pictures: `gallery/hypergon_constructibility/canvas2d_nball.html` (the curves, the poles of Γ at 0, −1, −2, …) and `canvas2d_frame3d.html` (the curve in the frame n, V, S).
+Gamma appears in this engine (see the code for where). It is also the bookkeeping of a hypersphere: the Gaussian integral of e^(−|x|²) over n dimensions is (√π)^n = (S/2)·Γ(n/2), so the unit ball has volume V(n) = π^(n/2)/Γ(n/2 + 1) and the unit sphere area S(n) = 2π^(n/2)/Γ(n/2) = n·V(n) for every real n. At n = 2 these are π and 2π, the circle. V peaks at n = 5.2569464 and S at n = 7.2569464 (`bell_curve.nball_peak`, which is the `n* ≈ 5.257` of the Ainulindale texts; its identification with the BAO freeze point is THEORETICAL, not computed). Machinery: `ValaQuenta/engines/statistics_and_signal/bell_curve/maths.py` (`nball_volume`, `nsphere_area`, `nball_peak`); pictures: `gallery/hypergon_constructibility/canvas2d_nball.html` (the curves, the poles of Γ at 0, −1, −2, …) and `canvas2d_frame3d.html` (the curve in the frame n, V, S).
 
 
 ---

@@ -1,7 +1,7 @@
 # The Translator v2 — VSA / hyperdimensional (bind.bundle.permute)
 
-**Module:** `ValaQuenta.modules.translator_vsa`
-**Import:** `from ValaQuenta.modules.translator_vsa.tools import VSATranslatorModule`
+**Module:** `ValaQuenta.engines.language_and_semantics.translator_vsa`
+**Import:** `from ValaQuenta.engines.language_and_semantics.translator_vsa.tools import VSATranslatorModule`
 **Theory page:** [`../translator_vsa.md`](../translator_vsa.md)
 
 ---
@@ -43,7 +43,7 @@ Direct callables for the QTermWidget shell interface:
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.translator_vsa.tools import VSATranslatorModule
+from ValaQuenta.engines.language_and_semantics.translator_vsa.tools import VSATranslatorModule
 
 m = VSATranslatorModule()
 m.formulary()                              # list every Equation this module exposes

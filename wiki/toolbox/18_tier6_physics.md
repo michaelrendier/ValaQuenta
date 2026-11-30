@@ -1,7 +1,7 @@
 # Tier 6 — Full Physics: QM + Standard Model
 
-**Module:** `ValaQuenta.modules.tier6_physics`
-**Import:** `from ValaQuenta.modules.tier6_physics.tools import Tier6PhysicsModule`
+**Module:** `ValaQuenta.engines.physics.tier6_physics`
+**Import:** `from ValaQuenta.engines.physics.tier6_physics.tools import Tier6PhysicsModule`
 **Theory page:** [`../tier6_physics.md`](../tier6_physics.md)
 
 ---
@@ -73,7 +73,7 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.tier6_physics.tools import Tier6PhysicsModule
+from ValaQuenta.engines.physics.tier6_physics.tools import Tier6PhysicsModule
 
 m = Tier6PhysicsModule()
 m.formulary()                              # list every Equation this module exposes

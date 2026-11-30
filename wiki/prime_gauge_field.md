@@ -4,7 +4,7 @@
 **Version:** 0.1 · **Confidence floor:** THEORETICAL · **Equations:** 5 · **Toolbox:** [every equation with its parameters](toolbox/35_prime_gauge_field.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/prime_gauge_field/` (`maths.py`, `tools.py`)
+**Module:** `engines/operators/prime_gauge_field/` (`maths.py`, `tools.py`)
 **Class:** `PrimeGaugeFieldModule`
 **Notebook:** [notebooks/engines/20_prime_gauge_field.ipynb](../notebooks/engines/20_prime_gauge_field.ipynb)
 **Related paper:** `FourthAgePapers/FastInverse/README.md`
@@ -15,7 +15,7 @@ the pre-registered prediction about where the second one goes flat is
 *partially* right, checked honestly rather than fitted after the fact.
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/35_prime_gauge_field.md) · API — [prime_gauge_field](https://michaelrendier.github.io/ValaQuenta/api/modules/prime_gauge_field.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/35_prime_gauge_field.md) · API — [prime_gauge_field](https://michaelrendier.github.io/ValaQuenta/api/engines/operators/prime_gauge_field.html). This page is the record; it holds no API.
 
 ---
 
@@ -71,7 +71,7 @@ now that the computation is in hand.
 ## Reproduce
 
 ```python
-from ValaQuenta.modules.prime_gauge_field.maths import report, verify, prediction_check
+from ValaQuenta.engines.operators.prime_gauge_field.maths import report, verify, prediction_check
 
 report(0.5 + 0.1j)     # Gamma, the connection, both curvatures, the zero-locus check
 verify()                # the three self-checks in one call
@@ -101,4 +101,4 @@ Moved from the module docstring: a docstring instructs the caller and holds no h
 
 ## Gamma function: the n-ball (added 2026-11-27)
 
-Gamma appears in this engine (see the code for where). It is also the bookkeeping of a hypersphere: the Gaussian integral of e^(−|x|²) over n dimensions is (√π)^n = (S/2)·Γ(n/2), so the unit ball has volume V(n) = π^(n/2)/Γ(n/2 + 1) and the unit sphere area S(n) = 2π^(n/2)/Γ(n/2) = n·V(n) for every real n. At n = 2 these are π and 2π, the circle. V peaks at n = 5.2569464 and S at n = 7.2569464 (`bell_curve.nball_peak`, which is the `n* ≈ 5.257` of the Ainulindale texts; its identification with the BAO freeze point is THEORETICAL, not computed). Machinery: `ValaQuenta/modules/bell_curve/maths.py` (`nball_volume`, `nsphere_area`, `nball_peak`); pictures: `gallery/hypergon_constructibility/canvas2d_nball.html` (the curves, the poles of Γ at 0, −1, −2, …) and `canvas2d_frame3d.html` (the curve in the frame n, V, S).
+Gamma appears in this engine (see the code for where). It is also the bookkeeping of a hypersphere: the Gaussian integral of e^(−|x|²) over n dimensions is (√π)^n = (S/2)·Γ(n/2), so the unit ball has volume V(n) = π^(n/2)/Γ(n/2 + 1) and the unit sphere area S(n) = 2π^(n/2)/Γ(n/2) = n·V(n) for every real n. At n = 2 these are π and 2π, the circle. V peaks at n = 5.2569464 and S at n = 7.2569464 (`bell_curve.nball_peak`, which is the `n* ≈ 5.257` of the Ainulindale texts; its identification with the BAO freeze point is THEORETICAL, not computed). Machinery: `ValaQuenta/engines/statistics_and_signal/bell_curve/maths.py` (`nball_volume`, `nsphere_area`, `nball_peak`); pictures: `gallery/hypergon_constructibility/canvas2d_nball.html` (the curves, the poles of Γ at 0, −1, −2, …) and `canvas2d_frame3d.html` (the curve in the frame n, V, S).

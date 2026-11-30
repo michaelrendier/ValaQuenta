@@ -1,6 +1,6 @@
 # Engine: Noether Currents  ∂_μJ^μ = 0
 
-**Module:** `modules/noether/`  
+**Module:** `engines/physics/noether/`  
 **Version:** 0.111  
 **Confidence floor:** THEORETICAL  
 **Notebooks:** [core/05_noether.ipynb](../notebooks/core/05_noether.ipynb)  
@@ -12,7 +12,7 @@
 
 Emmy Noether theorem applied to L_NN. Symmetry → conserved current. Violation = |∂_μJ^μ| — the training diagnostic with no GD analog. Blockchain ledger records every violation event. Resonance artifact detection identifies boundary oscillations.
 
-This is `modules/noether/`, distinct from the top-level `noether.py` engine documented in [noether.md](noether.md). This one is the **diagnostic**: it measures violation rather than deriving σ.
+This is `engines/physics/noether/`, distinct from the top-level `noether.py` engine documented in [noether.md](noether.md). This one is the **diagnostic**: it measures violation rather than deriving σ.
 
 `violation_scan` walks ℝ, ℂ, ℍ, 𝕆 and reports violation 0.0 / PASS at each. `blockchain_verify` returns `valid: True`.
 

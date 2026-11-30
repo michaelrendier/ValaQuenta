@@ -121,13 +121,11 @@ for name in TOPLEVEL:
         bad(f'ValaQuenta.{name}', f'{e.__class__.__name__}: {e}')
 
 print('\n[4] Engine modules')
-MODULES = sorted(
-    d.name for d in (pathlib.Path(__file__).resolve().parent / 'modules').iterdir()
-    if d.is_dir() and (d / '__init__.py').exists()
-)
+from ValaQuenta.engine.layout import engine_dirs, category_of
+MODULES = sorted(engine_dirs())
 for name in MODULES:
     try:
-        importlib.import_module(f'ValaQuenta.modules.{name}')
+        importlib.import_module(f'ValaQuenta.engines.{category_of(name)}.{name}')
         ok(f'modules.{name}')
     except Exception as e:
         bad(f'modules.{name}', f'{e.__class__.__name__}: {e}')
@@ -135,7 +133,7 @@ for name in MODULES:
 # ── 5. The arithmetic actually runs ──────────────────────────────────────────
 print('\n[5] Known results')
 try:
-    from ValaQuenta.modules.inductive_onset_residual import maths as bmg
+    from ValaQuenta.engines.operators.inductive_onset_residual import maths as bmg
 
     # Recompute from the definition instead of trusting the stored value.
     gap = bmg.A_PI - bmg.D_STAR_RUN * bmg.LN10
@@ -188,7 +186,7 @@ print(f'{GREEN}All checks passed.{RESET}'
          if warnings else ''))
 print("""
 Next:
-    python3 -c "from ValaQuenta.modules.inductive_onset_residual.maths import validate; validate()"
+    python3 -c "from ValaQuenta.engines.operators.inductive_onset_residual.maths import validate; validate()"
     python3 -m ValaQuenta --info
     jupyter lab notebooks/
 

@@ -1,7 +1,7 @@
 # Derivation Chain — Tiers 1–5
 
-**Module:** `ValaQuenta.modules.derivation_chain`
-**Import:** `from ValaQuenta.modules.derivation_chain.tools import DerivationChainModule`
+**Module:** `ValaQuenta.engines.riemann_and_primes.derivation_chain`
+**Import:** `from ValaQuenta.engines.riemann_and_primes.derivation_chain.tools import DerivationChainModule`
 **Theory page:** [derivation_chain.md](../derivation_chain.md)
 
 ---

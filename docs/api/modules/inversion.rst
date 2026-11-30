@@ -3,7 +3,7 @@
 
 Inside-Out Inversion Engine (I|O)
 
-.. automodule:: ValaQuenta.modules.inversion
+.. automodule:: ValaQuenta.engines.operators.inversion
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ Inside-Out Inversion Engine (I|O)
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.inversion.maths
+.. automodule:: ValaQuenta.engines.operators.inversion.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.inversion.tools
+.. automodule:: ValaQuenta.engines.operators.inversion.tools
    :members:
    :undoc-members:
    :show-inheritance:

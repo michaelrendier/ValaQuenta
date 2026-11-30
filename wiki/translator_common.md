@@ -1,6 +1,6 @@
 # Engine: Translator Common
 
-**Module:** `modules/translator_common/`  
+**Module:** `engines/language_and_semantics/translator_common/`  
 **Claim:** The shared substrate both Translator versions are built on: the derived vector space, the prime-channel encoder, and the combination harness.
 
 ---

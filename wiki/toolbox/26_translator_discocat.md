@@ -1,7 +1,7 @@
 # The Translator v1 — DisCoCat (pregroup . tensor)
 
-**Module:** `ValaQuenta.modules.translator_discocat`
-**Import:** `from ValaQuenta.modules.translator_discocat.tools import DisCoCatTranslatorModule`
+**Module:** `ValaQuenta.engines.language_and_semantics.translator_discocat`
+**Import:** `from ValaQuenta.engines.language_and_semantics.translator_discocat.tools import DisCoCatTranslatorModule`
 **Theory page:** [`../translator_discocat.md`](../translator_discocat.md)
 
 ---
@@ -40,7 +40,7 @@ Direct callables for the QTermWidget shell interface:
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.translator_discocat.tools import DisCoCatTranslatorModule
+from ValaQuenta.engines.language_and_semantics.translator_discocat.tools import DisCoCatTranslatorModule
 
 m = DisCoCatTranslatorModule()
 m.formulary()                              # list every Equation this module exposes

@@ -6,8 +6,8 @@ import math
 
 import pytest
 
-from ValaQuenta.modules.derivation_chain import maths as D
-from ValaQuenta.modules.derivation_chain.tools import DerivationChainModule
+from ValaQuenta.engines.riemann_and_primes.derivation_chain import maths as D
+from ValaQuenta.engines.riemann_and_primes.derivation_chain.tools import DerivationChainModule
 from ValaQuenta.engine.registry import weakest_tier
 
 RETIRED = ('yang_mills_dropout', 'berry_keating_dropout', 'noether_dropout', 'navier_stokes_dropout', 'langlands_dropout', 'bsd_dropout',

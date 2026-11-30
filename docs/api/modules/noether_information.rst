@@ -3,7 +3,7 @@
 
 J_info Information Current
 
-.. automodule:: ValaQuenta.modules.noether_information
+.. automodule:: ValaQuenta.engines.physics.noether_information
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ J_info Information Current
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.noether_information.maths
+.. automodule:: ValaQuenta.engines.physics.noether_information.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.noether_information.tools
+.. automodule:: ValaQuenta.engines.physics.noether_information.tools
    :members:
    :undoc-members:
    :show-inheritance:

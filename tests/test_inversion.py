@@ -6,7 +6,7 @@ import math
 import pytest
 
 from ValaQuenta.engine import constants as C
-from ValaQuenta.modules.inversion import maths as M
+from ValaQuenta.engines.operators.inversion import maths as M
 
 
 def J(z):
@@ -100,7 +100,7 @@ def test_four_horizons_are_claims_not_results():
 
 
 def test_engine_is_registered_and_floor_is_theoretical():
-    from ValaQuenta.modules.inversion.tools import InversionModule
+    from ValaQuenta.engines.operators.inversion.tools import InversionModule
     m = InversionModule()
     assert m.confidence_floor == "THEORETICAL" and m.version == "0.2"
     names = {e.name for e in m.formulary()}

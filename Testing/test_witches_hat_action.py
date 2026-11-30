@@ -1,4 +1,4 @@
-"""Test suite for ``ValaQuenta.modules.witches_hat.action`` (the path of action, mapped).
+"""Test suite for ``ValaQuenta.engines.physics.witches_hat.action`` (the path of action, mapped).
 
 Closed forms first (free particle, harmonic oscillator and its Euclidean twin), then the two independent routes to the same
 quantity on the real hat (boundary-value stationary path against the shooting family), then the Euclidean bounce against an
@@ -13,8 +13,8 @@ import math
 import numpy as np
 from scipy import integrate
 
-from ValaQuenta.modules.witches_hat import action as A
-from ValaQuenta.modules.witches_hat import maths as M
+from ValaQuenta.engines.physics.witches_hat import action as A
+from ValaQuenta.engines.physics.witches_hat import maths as M
 
 
 def harmonic(w):

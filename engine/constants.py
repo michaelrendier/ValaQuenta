@@ -16,7 +16,7 @@ PI    = math.pi                          # Python's own value. The (I|O)
                                           # horizon's pi/2 rotation is DERIVED
                                           # from this (Basel pi / Hurwitz-4),
                                           # not the other way around -- see
-                                          # modules/inversion/maths.py's
+                                          # engines/operators/inversion/maths.py's
                                           # derive_horizon_rotation(). This
                                           # line does not itself derive
                                           # anything; corrected 2026-07-22,

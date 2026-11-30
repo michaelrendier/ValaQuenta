@@ -26,7 +26,7 @@ Computed from the repository by `tools/doc_facts.py` (every value is `:CALCULATE
 | registered engines | 51 | `python3 -c 'from ValaQuenta.__main__ import _register_all; print(len(_register_all().list_modules()))'` |
 | registered equations | 596 | `sum of len(registry.list_equations(m)) over registry.list_modules()` |
 | confidence floors of the engines | CONJECTURE 1, ESTABLISHED 16, OPEN 12, THEORETICAL 22 | `registry.get_module(m).confidence_floor over registry.list_modules()` |
-| module directories with a manifest | 51 | `ls modules/*/manifest.json | wc -l` |
+| module directories with a manifest | 51 | `ls engines/*/*/manifest.json | wc -l` |
 | library directories (no manifest, imported by engines) | `sigma_cavitation`, `spherical`, `translator_common` | `directories of modules/ without manifest.json` |
 | wiki pages | 81 | `ls wiki/*.md | wc -l` |
 | toolbox pages (one per engine, generated) | 51 | `ls wiki/toolbox/*.md | wc -l, less the index` |
@@ -35,7 +35,7 @@ Computed from the repository by `tools/doc_facts.py` (every value is `:CALCULATE
 | Clay Millennium Problems gallery (its own gallery) | 35 pages | `ls gallery/clay_millennium/canvas2d_*.html | wc -l` |
 | papers | 1 engineering paper (26 numbered sections, 20 of them engine sections) and 7 Clay problem papers | `grep -c '^## [0-9]' paper/*.md; grep -c '^## [0-9]*[.] Engine' paper/*.md; ls paper/clay/*/PAPER.md` |
 | test files | 35 | `ls tests/test_*.py | wc -l` |
-| tests collected | 715 | `python3 -m pytest --collect-only -q` |
+| tests collected | 677 | `python3 -m pytest --collect-only -q` |
 
 <!-- facts:end -->
 
@@ -65,10 +65,10 @@ A session at the registry. The prompt is a literal `>>>`; the output is what it
 printed.
 
 ```python
->>> from ValaQuenta.noether import NoetherCurrents
+>>> from ValaQuenta.working.engines_pending.noether import NoetherCurrents
 >>> NoetherCurrents().forced_sigma(1000.0, sigma_0=-3.0)   # any E, any σ₀
 0.5
->>> from ValaQuenta.hamiltonian import HamiltonianXP
+>>> from ValaQuenta.working.engines_pending.hamiltonian import HamiltonianXP
 >>> HamiltonianXP().scale_check(2, 3, lam=2.0)             # H(λx, p/λ) = H(x, p)
 True
 >>> from ValaQuenta.__main__ import _register_all
@@ -83,10 +83,25 @@ True
 ('PASS', True)
 ```
 
+## Repository layout (restructured 2026-11-30)
+
+```
+ValaQuenta/
+  engines/<category>/<engine>/   every engine: maths.py, tools.py, manifest.json, data/   (import: ValaQuenta.engines.<category>.<engine>)
+    foundations  sedenion_algebra  operators  riemann_and_primes  physics
+    number_theory_and_crypto  language_and_semantics  statistics_and_signal  chemistry
+  engine/                        the framework the engines stand on (registry, manifest, constants, layout, proof_locale)
+  working/                       unfinished: engines_pending/ (loose engine files awaiting a port), noether_engine/, experiments/
+  misc/                          stragglers that fit no group (ZeroLattice/, addenda/)
+  tests/  notebooks/  wiki/  docs/  gallery/  paper/  tools/  schema/  examples/  data/  archive/
+  PythonPath/  Testing/          standing paths named in the author's protocols (unchanged)
+```
+
+`ENGINES.md` says what every engine does; `ENGINE_ACCOUNTING.md` lists tests, notebook, wiki and Clean House status for each. The old import names (`ValaQuenta.modules.<engine>`, `ValaQuenta.<loose file>`) still work for one release through `ValaQuenta/_aliases.py`; new code uses the new names. `tools/restructure.py` is the script that did the move; `engine/layout.py` finds an engine's directory by name.
+
 ## API: Code Reference
 
-Two kinds of code. **Standalone engines** are single files you import by name.
-**Registry modules** live in `modules/<name>/` and share one contract; each has
+Two kinds of code. **Registry engines** live in `engines/<category>/<engine>/` and share one contract (the layout is below). **Standalone engines** are single files not yet ported, in `working/engines_pending/`. Each registry engine has
 `maths.py` (the mathematics, plain functions), `tools.py` (the `EquationModule`
 class that publishes them as a formulary), and `manifest.json` (provenance and
 UI registration).
@@ -95,20 +110,20 @@ UI registration).
 
 | Import | What it is | Public API | Results |
 |---|---|---|---|
-| `ValaQuenta.modules.inductive_onset_residual` | Inductive onset residual | `induction`, `onset_residual`, `hub_fiber`, `couplings`, `explicit_formula`, `census`, `validate`, `delta_vs_typed_d_star`, `gap_vs_inverse_sqrt2`, `explicit_formula_convergence` | [wiki](wiki/inductive_onset_residual.md) |
-| `ValaQuenta.capacitor` | Capacitor — The semantic low-pass filter. | `Capacitor` | [wiki](wiki/capacitor.md) |
-| `ValaQuenta.corpus` | CorpusProcessor — Feed any text archive to the ValaQuenta. | `CorpusProcessor` | [wiki](wiki/corpus.md) |
-| `ValaQuenta.fixed_point` | Fixed Point Engine — The Boundary | `v_nball`, `v_nball_peak`, `transformer_profile`, `FixedPoint`, `two_fixed_points`, `angular_quantum_sequence` … | [wiki](wiki/fixed_point.md) |
-| `ValaQuenta.galactic_cavity` | Galactic Particle Derivation Engine | `CavityMode`, `CosmologicalSMIG` | [wiki](wiki/galactic_cavity.md) |
-| `ValaQuenta.hamiltonian` | HamiltonianXP — H = xp (Berry & Keating, 1999) | `HamiltonianXP`, `FermatEllipticHamiltonian`, `RedBlueHamiltonian` | [wiki](wiki/hamiltonian.md) |
-| `ValaQuenta.lexicon` | Lexicon — The accumulated experience of the ValaQuenta. | `Lexicon` | [wiki](wiki/lexicon.md) |
-| `ValaQuenta.noether` | Forward and backward Noether currents from one symmetry. | `NoetherCurrents` | [wiki](wiki/noether.md) |
-| `ValaQuenta.prime_gate` | PrimeGate — the Boundary-Crossing Alarm | `sieve`, `BoundaryAlarm`, `sigma_half_alarm`, `PrimeGateEngine` | [wiki](wiki/prime_gate.md) |
-| `ValaQuenta.semantic_domain` | SemanticDomain — The description bounds the semantic space. | `SemanticDomain` | [wiki](wiki/semantic_domain.md) |
-| `ValaQuenta.semantic_word` | SemanticWord — A word is its multidimensional context. | `SemanticWord` | [wiki](wiki/semantic_word.md) |
-| `ValaQuenta.telperion` | The Swimming Engine  v0.100 | `m87_compression`, `BellPhase`, `GalaxyType`, `LindbladMode`, `BaoTowerMapping`, `ResonanceCoupling` … | [wiki](wiki/telperion.md) |
-| `ValaQuenta.understand` | Understand — Read, Listen, Ponder, Calculate, Understand. | `Understand` | [wiki](wiki/understand.md) |
-| `ValaQuenta.zero_lattice` | Zero Lattice Engine — Telperion | `build_mul_table`, `multiply`, `norm_sq`, `e_k`, `find_zd_pairs`, `classify_zd_pairs` … | [wiki](wiki/zero_lattice.md) |
+| `ValaQuenta.engines.operators.inductive_onset_residual` | Inductive onset residual | `induction`, `onset_residual`, `hub_fiber`, `couplings`, `explicit_formula`, `census`, `validate`, `delta_vs_typed_d_star`, `gap_vs_inverse_sqrt2`, `explicit_formula_convergence` | [wiki](wiki/inductive_onset_residual.md) |
+| `ValaQuenta.working.engines_pending.capacitor` | Capacitor — The semantic low-pass filter. | `Capacitor` | [wiki](wiki/capacitor.md) |
+| `ValaQuenta.working.engines_pending.corpus` | CorpusProcessor — Feed any text archive to the ValaQuenta. | `CorpusProcessor` | [wiki](wiki/corpus.md) |
+| `ValaQuenta.working.engines_pending.fixed_point` | Fixed Point Engine — The Boundary | `v_nball`, `v_nball_peak`, `transformer_profile`, `FixedPoint`, `two_fixed_points`, `angular_quantum_sequence` … | [wiki](wiki/fixed_point.md) |
+| `ValaQuenta.working.engines_pending.galactic_cavity` | Galactic Particle Derivation Engine | `CavityMode`, `CosmologicalSMIG` | [wiki](wiki/galactic_cavity.md) |
+| `ValaQuenta.working.engines_pending.hamiltonian` | HamiltonianXP — H = xp (Berry & Keating, 1999) | `HamiltonianXP`, `FermatEllipticHamiltonian`, `RedBlueHamiltonian` | [wiki](wiki/hamiltonian.md) |
+| `ValaQuenta.working.engines_pending.lexicon` | Lexicon — The accumulated experience of the ValaQuenta. | `Lexicon` | [wiki](wiki/lexicon.md) |
+| `ValaQuenta.working.engines_pending.noether` | Forward and backward Noether currents from one symmetry. | `NoetherCurrents` | [wiki](wiki/noether.md) |
+| `ValaQuenta.working.engines_pending.prime_gate` | PrimeGate — the Boundary-Crossing Alarm | `sieve`, `BoundaryAlarm`, `sigma_half_alarm`, `PrimeGateEngine` | [wiki](wiki/prime_gate.md) |
+| `ValaQuenta.working.engines_pending.semantic_domain` | SemanticDomain — The description bounds the semantic space. | `SemanticDomain` | [wiki](wiki/semantic_domain.md) |
+| `ValaQuenta.working.engines_pending.semantic_word` | SemanticWord — A word is its multidimensional context. | `SemanticWord` | [wiki](wiki/semantic_word.md) |
+| `ValaQuenta.working.engines_pending.telperion` | The Swimming Engine  v0.100 | `m87_compression`, `BellPhase`, `GalaxyType`, `LindbladMode`, `BaoTowerMapping`, `ResonanceCoupling` … | [wiki](wiki/telperion.md) |
+| `ValaQuenta.working.engines_pending.understand` | Understand — Read, Listen, Ponder, Calculate, Understand. | `Understand` | [wiki](wiki/understand.md) |
+| `ValaQuenta.working.engines_pending.zero_lattice` | Zero Lattice Engine — Telperion | `build_mul_table`, `multiply`, `norm_sq`, `e_k`, `find_zd_pairs`, `classify_zd_pairs` … | [wiki](wiki/zero_lattice.md) |
 
 ### Registry modules
 
@@ -197,7 +212,7 @@ Each registered engine `<name>` has the same set of artefacts, and every one of 
 
 | artefact | where | what it is |
 |---|---|---|
-| function reference | [API pages](https://michaelrendier.github.io/ValaQuenta/api/engines.html), `docs/api/` (Sphinx autodoc of `modules/<name>/`) | every function, its parameters and return values, from the docstrings |
+| function reference | [API pages](https://michaelrendier.github.io/ValaQuenta/api/engines.html), `docs/api/` (Sphinx autodoc of `engines/<category>/<engine>/`) | every function, its parameters and return values, from the docstrings |
 | results page | `wiki/<name>.md` | the results the engine prints, the retractions and the open items; the header (version, floor, equation count, paper section, gallery, toolbox) is written by `tools/doc_facts.py` |
 | toolbox page | `wiki/toolbox/NN_<name>.md` | every equation with its parameters, confidence tier and a worked call (`tools/gen_toolbox.py`) |
 | notebook | `notebooks/` (indexed in `NOTEBOOK_CATALOG.ipynb`) | the derivation, executed; the outcome of the last run is in `docs/NOTEBOOK_RUN.json` |
@@ -311,8 +326,8 @@ the system libraries some entries imply.
 ## Run
 
 ```bash
-python3 -c "from ValaQuenta.modules.inductive_onset_residual.maths import validate; validate()"
-python3 -c "from ValaQuenta.understand import Understand; u=Understand(); print(u.process('the prime'))"
+python3 -c "from ValaQuenta.engines.operators.inductive_onset_residual.maths import validate; validate()"
+python3 -c "from ValaQuenta.working.engines_pending.understand import Understand; u=Understand(); print(u.process('the prime'))"
 python3 -m ValaQuenta --info        # registry summary
 python3 -m ValaQuenta --curses      # THE DERIVATION BROWSER, no Qt needed
 ```

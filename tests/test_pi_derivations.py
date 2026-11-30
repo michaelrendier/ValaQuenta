@@ -3,7 +3,7 @@ import inspect
 import math
 import re
 
-from ValaQuenta.modules.pi_derivations import maths as M
+from ValaQuenta.engines.foundations.pi_derivations import maths as M
 
 
 def test_every_route_within_tolerance():

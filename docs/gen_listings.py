@@ -22,7 +22,7 @@ LISTINGS = [
     dict(
         key="horner", module="hyperwebster",
         title="Text to address: the Horner bijection",
-        file="modules/hyperwebster/maths.py",
+        file="engines/language_and_semantics/hyperwebster/maths.py",
         names=("US_KEYBOARD_CHARS", "VOCAB_BASE", "_CHAR_TO_IDX", "_IDX_TO_CHAR", "char_to_idx",
                "idx_to_char", "horner_encode", "horner_decode"),
         header="from typing import Dict\n",
@@ -34,7 +34,7 @@ LISTINGS = [
     dict(
         key="p1", module="udeo_crypto",
         title="Word to Riemann-zero index: the P1 hash",
-        file="modules/udeo_crypto/maths.py",
+        file="engines/number_theory_and_crypto/udeo_crypto/maths.py",
         span=("_P1_PRIME_CAP", "p1_zero_index"),
         header="from typing import List\n",
         prose=("A word is hashed by Horner's rule in base 95, the hash is taken to the next prime "
@@ -45,7 +45,7 @@ LISTINGS = [
     dict(
         key="channel", module="translator_common",
         title="Token to sixteen prime channels",
-        file="modules/translator_common/maths.py",
+        file="engines/language_and_semantics/translator_common/maths.py",
         names=("PRIME_CHANNELS", "channel_signature"),
         header="import math\nfrom typing import List\n",
         prose=("The Dirichlet-weighted cosine projection of a token's character codes onto the "
@@ -55,7 +55,7 @@ LISTINGS = [
     dict(
         key="collisions", module="bracketing_firing_order",
         title="A process that remembers where it has been",
-        file="modules/bracketing_firing_order/maths.py",
+        file="engines/foundations/bracketing_firing_order/maths.py",
         names=("trajectory", "visited_positions", "collisions"),
         header="from typing import Callable, Dict, List, Sequence, Tuple\n",
         prose=("The set-membership test behind Recamán's rule, for any sequence of steps: "
@@ -66,7 +66,7 @@ LISTINGS = [
     dict(
         key="sigma", module="noether",
         title="Solving the balance in one step",
-        file="noether.py",
+        file="working/engines_pending/noether.py",
         method=("NoetherCurrents", "forced_sigma"),
         header="",
         prose=("The forward and backward currents balance where E·(1 − 2σ) = 0. That is linear in "
@@ -191,10 +191,10 @@ def main():
         obj = ", ".join(spec.get("names", ()) + spec.get("extra", ())) or (
             f"{spec['method'][0]}.{spec['method'][1]}" if "method" in spec else "{} … {}".format(*spec["span"]))
         doc.append(f"*Source:* ``{spec['file']}`` (``{obj}``). *Extracted*, docstrings removed; "
-                   f"{nlines} lines. Module: :mod:`ValaQuenta.modules.{spec['module']}.maths`.\n\n"
-                   if "modules" in spec["file"] else
+                   f"{nlines} lines. Module: :mod:`ValaQuenta.engines.{spec['file'].split('/')[1]}.{spec['module']}.maths`.\n\n"
+                   if spec["file"].startswith("engines/") else
                    f"*Source:* ``{spec['file']}`` (``{obj}``). *Extracted*, docstrings removed; "
-                   f"{nlines} lines. Module: :mod:`ValaQuenta.{spec['module']}`.\n\n")
+                   f"{nlines} lines. Module: :mod:`ValaQuenta.working.engines_pending.{spec['module']}`.\n\n")
         doc.append(".. code-block:: python\n\n" + textwrap.indent(code.rstrip("\n"), "   ") + "\n\n")
         doc.append("Run cold:\n\n.. code-block:: pycon\n\n" + textwrap.indent(out, "   ") + "\n\n")
     OUT.write_text("".join(doc))

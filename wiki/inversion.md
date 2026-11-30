@@ -7,12 +7,12 @@
 > **Retraction banner (2026-11-29, ACA-006).** The claims below that J_N is an involution with fixed point r = 1, that the rotation π/2 is *derived* (Hurwitz + Basel), that H/4 = (π/2)ħ_NN is a confirmed result, and that GradientFlow is a gradient flow with a Noether action are retracted. Computed instead (`ValaQuenta/tests/test_inversion.py`): J_N(z) = i/z̄ has **order 4** (J∘J = −z), **no fixed point** (the unit circle is invariant, rotated by a quarter turn, not fixed), H/4 = (π/2)ħ_NN is an identity of the definition ħ = H/2π, and φ = π/2 is an **assigned input**. Record: `ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md` ACA-006, `ContextPlease/INFRACTIONS.md`. The text below is kept as written.
 
 
-**Module:** `modules/inversion/`  
+**Module:** `engines/operators/inversion/`  
 **Notebooks:** [core/03_inversion.ipynb](../notebooks/core/03_inversion.ipynb)  
 **Claim as recorded (RETRACTED 2026-11-29, ACA-006):** The map J_N: (r,θ) → (1/r, θ+π/2) is an involution whose fixed point r=1 is simultaneously four physical horizons. **Computed:** J_N has order 4, no fixed point, and the four horizons are a table of claims.
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/07_inversion.md) · API — [inversion](https://michaelrendier.github.io/ValaQuenta/api/modules/inversion.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/07_inversion.md) · API — [inversion](https://michaelrendier.github.io/ValaQuenta/api/engines/operators/inversion.html). This page is the record; it holds no API.
 
 ---
 

@@ -5,8 +5,8 @@ import math
 
 import pytest
 
-from ValaQuenta.modules.clay_millennium import maths as M
-from ValaQuenta.modules.clay_millennium.tools import ClayMillenniumModule
+from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as M
+from ValaQuenta.engines.riemann_and_primes.clay_millennium.tools import ClayMillenniumModule
 
 
 # ---- Riemann: computed ----------------------------------------------------------------------------------

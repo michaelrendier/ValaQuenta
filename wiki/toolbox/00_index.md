@@ -41,57 +41,57 @@ in the order found.
 
 | Page | Tool | Date | Covers |
 |------|------|------|--------|
-| [01_bracketing_firing_order.md](01_bracketing_firing_order.md) | Bracketing, Firing Order, Set Membership | 2026-09-27 | `modules/bracketing_firing_order/` |
-| [02_add_scale_sign.md](02_add_scale_sign.md) | ADD:SCALE:SIGN (the tier-0 datatype) | 2026-09-28 | `modules/add_scale_sign/` |
-| [03_constants.md](03_constants.md) | Tier 0 Constants — π φ e √ i derived from H_RB | 2026-09-27 | `modules/constants/` |
-| [04_derivation_chain.md](04_derivation_chain.md) | Derivation Chain — Tiers 1–5 | 2026-09-27 | `modules/derivation_chain/` |
-| [05_h_rb_hat.md](05_h_rb_hat.md) | Σ_RB  RedBlue Summed Integral | 2026-09-27 | `modules/h_rb_hat/` |
-| [06_berry_keating.md](06_berry_keating.md) | H_NN  Berry-Keating Operator | 2026-09-27 | `modules/berry_keating/` |
-| [07_inversion.md](07_inversion.md) | Inside-Out Inversion Engine  (I\|O) | 2026-09-27 | `modules/inversion/` |
-| [08_lagrangian.md](08_lagrangian.md) | L_NN  Ainulindale Lagrangian | 2026-09-27 | `modules/lagrangian/` |
-| [09_noether.md](09_noether.md) | Noether Currents  ∂_μJ^μ = 0 | 2026-09-27 | `modules/noether/` |
-| [10_noether_information.md](10_noether_information.md) | J_info  Information Current | 2026-09-27 | `modules/noether_information/` |
-| [11_inductive_onset_residual.md](11_inductive_onset_residual.md) | The inductive onset residual | 2026-09-27 | `modules/inductive_onset_residual/` |
-| [12_clay_millennium.md](12_clay_millennium.md) | Clay Millennium Problems — Σ_RB derivations | 2026-09-27 | `modules/clay_millennium/` |
-| [13_turing_diagonal.md](13_turing_diagonal.md) | Turing Diagonal Engine — i²=-1 = Cantor = Gödel = Enigma = UDOE | 2026-09-27 | `modules/turing_diagonal/` |
-| [14_singularity_null.md](14_singularity_null.md) | Singularity-NULL Engine — the singularity IS identity | 2026-09-27 | `modules/singularity_null/` |
-| [15_hyperwebster.md](15_hyperwebster.md) | HyperWebster  Horner Bijection | 2026-09-27 | `modules/hyperwebster/` |
-| [16_oblique_gear.md](16_oblique_gear.md) | The Oblique Gear Across Scale (Black Hole / Galaxy) | 2026-09-27 | `modules/oblique_gear/` |
-| [17_spectral_primes.md](17_spectral_primes.md) | Spectral Representation of the Primes (Spin / Wobble) | 2026-09-27 | `modules/spectral_primes/` |
-| [18_tier6_physics.md](18_tier6_physics.md) | Tier 6 — Full Physics: QM + Standard Model | 2026-09-27 | `modules/tier6_physics/` |
-| [19_tier7_cosmos.md](19_tier7_cosmos.md) | Tier 7 — Cosmology + Mathematics + Standard Model from H_RB | 2026-09-27 | `modules/tier7_cosmos/` |
-| [20_tier8_sedenion.md](20_tier8_sedenion.md) | Tier 8 — D-CS: Sedenion Self-Organisation Paper | 2026-09-27 | `modules/tier8_sedenion/` |
-| [21_tier9_chem.md](21_tier9_chem.md) | Tier 9 — D-CHEM: Cancer Drugs from Algebraic Signature | 2026-09-27 | `modules/tier9_chem/` |
-| [22_jwst.md](22_jwst.md) | JWST  Spectral Pixel → 𝕆 | 2026-09-27 | `modules/jwst/` |
-| [23_desitter_cavitation.md](23_desitter_cavitation.md) | De Sitter Cavitation Engine — No Singularity | 2026-09-27 | `modules/desitter_cavitation/` |
-| [24_emerger.md](24_emerger.md) | The Emerger (Sedenion Bracketing & Firing Order) | 2026-09-27 | `modules/emerger/` |
-| [25_sonification.md](25_sonification.md) | Sonification  ω = pitch | 2026-09-27 | `modules/sonification/` |
-| [26_translator_discocat.md](26_translator_discocat.md) | The Translator v1 — DisCoCat (pregroup · tensor) | 2026-09-27 | `modules/translator_discocat/` |
-| [27_translator_vsa.md](27_translator_vsa.md) | The Translator v2 — VSA / hyperdimensional | 2026-09-27 | `modules/translator_vsa/` |
-| [28_box_kite.md](28_box_kite.md) | The Box-Kite Debugger (ZD Geometry) | 2026-09-27 | `modules/box_kite/` |
-| [29_archimedes_screw.md](29_archimedes_screw.md) | The Archimedes Screw (Prime Coordinate Engine) | 2026-09-27 | `modules/archimedes_screw/` |
-| [30_angular_rank.md](30_angular_rank.md) | The 16D Oscilloscope (Angular Rank) | 2026-09-27 | `modules/angular_rank/` |
-| [31_scale.md](31_scale.md) | The Scale (Decompositional Analysis) | 2026-09-27 | `modules/scale/` |
-| [32_units.md](32_units.md) | Units (The Equation Index) | 2026-09-27 | `modules/units/` |
-| [33_hypergon_constructibility.md](33_hypergon_constructibility.md) | Hypergon Constructibility — Gauss–Wantzel + Factorization | 2026-09-27 | `modules/hypergon_constructibility/` |
-| [34_l_io_photon_path.md](34_l_io_photon_path.md) | L_(I\|O) Photon Path Engine (GR) | 2026-09-27 | `modules/l_io_photon_path/` |
-| [35_prime_gauge_field.md](35_prime_gauge_field.md) | The Prime Gauge Field | 2026-09-27 | `modules/prime_gauge_field/` |
-| [36_sigma_expansion.md](36_sigma_expansion.md) | Sigma Expansion — J_red/J_blue Balance Curve | 2026-09-27 | `modules/sigma_expansion/` |
-| [37_t32_nilpotency.md](37_t32_nilpotency.md) | T32 Nilpotency — Hyperwebster Address Primitives | 2026-09-27 | `modules/t32_nilpotency/` |
-| [38_udeo_crypto.md](38_udeo_crypto.md) | UDEO RSA Key-Recovery — Five Candidate Mechanisms | 2026-09-27 | `modules/udeo_crypto/` |
-| [39_basile.md](39_basile.md) | Basile — Invertible Location Maps (Library of Babel / Babelia) | 2026-09-30 | `modules/basile/` |
-| [40_addition_matrix.md](40_addition_matrix.md) | Addition Matrix: Columns as Rotors, the Law of the Factor Search | 2026-10-14 | `modules/addition_matrix/` |
-| [41_witches_hat.md](41_witches_hat.md) | The Witch's Hat Engine (virtual brim, hat potential, paths of action) | 2026-11-19 | `modules/witches_hat/` |
-| [42_lagrangian_sm.md](42_lagrangian_sm.md) | L_SM: the Standard Model Lagrangian | 2026-11-19 | `modules/lagrangian_sm/` |
-| [43_relativity.md](43_relativity.md) | Relativity: Minkowski, curved, tangent and metric spaces | 2026-11-19 | `modules/relativity/` |
-| [44_bell_curve.md](44_bell_curve.md) | The Bell Curve (Statistics, Probability, Statistical Mechanics) | 2026-11-22 | `modules/bell_curve/` |
-| [45_aizawa_attractor.md](45_aizawa_attractor.md) | The Aizawa Attractor (rotation with a radial driver) | 2026-11-24 | `modules/aizawa_attractor/` |
-| [46_zeta_uns_path.md](46_zeta_uns_path.md) | The Zeta Pathway in Universal Native Space (rotation, spring, primes) | 2026-11-24 | `modules/zeta_uns_path/` |
-| [47_ptycho_weak_lensing.md](47_ptycho_weak_lensing.md) | Ptycho-Weak-Lensing (shear, mass map, pointings, polarization) | 2026-11-28 | `modules/ptycho_weak_lensing/` |
-| [48_pi_derivations.md](48_pi_derivations.md) | Pi Derivations (every route to π, labelled by what of the circle it already holds) | 2026-11-28 | `modules/pi_derivations/` |
-| [49_circle_atlas.md](49_circle_atlas.md) | The Circle Atlas (H_hat_RB and the Complete Shape of Mathematics) | 2026-11-28 | `modules/circle_atlas/` |
-| [50_nightmare_group.md](50_nightmare_group.md) | The Nightmare Group: the Monster and its 70 siblings (Fermat's Monster) | 2026-11-30 | `modules/nightmare_group/` |
-| [51_two_trees.md](51_two_trees.md) | The Two Trees: Telperion (the primes) and Laurelin (the factors) | 2026-11-30 | `modules/two_trees/` |
+| [01_bracketing_firing_order.md](01_bracketing_firing_order.md) | Bracketing, Firing Order, Set Membership | 2026-09-27 | `engines/foundations/bracketing_firing_order/` |
+| [02_add_scale_sign.md](02_add_scale_sign.md) | ADD:SCALE:SIGN (the tier-0 datatype) | 2026-09-28 | `engines/foundations/add_scale_sign/` |
+| [03_constants.md](03_constants.md) | Tier 0 Constants — π φ e √ i derived from H_RB | 2026-09-27 | `engines/foundations/constants/` |
+| [04_derivation_chain.md](04_derivation_chain.md) | Derivation Chain — Tiers 1–5 | 2026-09-27 | `engines/riemann_and_primes/derivation_chain/` |
+| [05_h_rb_hat.md](05_h_rb_hat.md) | Σ_RB  RedBlue Summed Integral | 2026-09-27 | `engines/operators/h_rb_hat/` |
+| [06_berry_keating.md](06_berry_keating.md) | H_NN  Berry-Keating Operator | 2026-09-27 | `engines/riemann_and_primes/berry_keating/` |
+| [07_inversion.md](07_inversion.md) | Inside-Out Inversion Engine  (I\|O) | 2026-09-27 | `engines/operators/inversion/` |
+| [08_lagrangian.md](08_lagrangian.md) | L_NN  Ainulindale Lagrangian | 2026-09-27 | `engines/physics/lagrangian/` |
+| [09_noether.md](09_noether.md) | Noether Currents  ∂_μJ^μ = 0 | 2026-09-27 | `engines/physics/noether/` |
+| [10_noether_information.md](10_noether_information.md) | J_info  Information Current | 2026-09-27 | `engines/physics/noether_information/` |
+| [11_inductive_onset_residual.md](11_inductive_onset_residual.md) | The inductive onset residual | 2026-09-27 | `engines/operators/inductive_onset_residual/` |
+| [12_clay_millennium.md](12_clay_millennium.md) | Clay Millennium Problems — Σ_RB derivations | 2026-09-27 | `engines/riemann_and_primes/clay_millennium/` |
+| [13_turing_diagonal.md](13_turing_diagonal.md) | Turing Diagonal Engine — i²=-1 = Cantor = Gödel = Enigma = UDOE | 2026-09-27 | `engines/number_theory_and_crypto/turing_diagonal/` |
+| [14_singularity_null.md](14_singularity_null.md) | Singularity-NULL Engine — the singularity IS identity | 2026-09-27 | `engines/operators/singularity_null/` |
+| [15_hyperwebster.md](15_hyperwebster.md) | HyperWebster  Horner Bijection | 2026-09-27 | `engines/language_and_semantics/hyperwebster/` |
+| [16_oblique_gear.md](16_oblique_gear.md) | The Oblique Gear Across Scale (Black Hole / Galaxy) | 2026-09-27 | `engines/operators/oblique_gear/` |
+| [17_spectral_primes.md](17_spectral_primes.md) | Spectral Representation of the Primes (Spin / Wobble) | 2026-09-27 | `engines/riemann_and_primes/spectral_primes/` |
+| [18_tier6_physics.md](18_tier6_physics.md) | Tier 6 — Full Physics: QM + Standard Model | 2026-09-27 | `engines/physics/tier6_physics/` |
+| [19_tier7_cosmos.md](19_tier7_cosmos.md) | Tier 7 — Cosmology + Mathematics + Standard Model from H_RB | 2026-09-27 | `engines/physics/tier7_cosmos/` |
+| [20_tier8_sedenion.md](20_tier8_sedenion.md) | Tier 8 — D-CS: Sedenion Self-Organisation Paper | 2026-09-27 | `engines/sedenion_algebra/tier8_sedenion/` |
+| [21_tier9_chem.md](21_tier9_chem.md) | Tier 9 — D-CHEM: Cancer Drugs from Algebraic Signature | 2026-09-27 | `engines/chemistry/tier9_chem/` |
+| [22_jwst.md](22_jwst.md) | JWST  Spectral Pixel → 𝕆 | 2026-09-27 | `engines/physics/jwst/` |
+| [23_desitter_cavitation.md](23_desitter_cavitation.md) | De Sitter Cavitation Engine — No Singularity | 2026-09-27 | `engines/physics/desitter_cavitation/` |
+| [24_emerger.md](24_emerger.md) | The Emerger (Sedenion Bracketing & Firing Order) | 2026-09-27 | `engines/sedenion_algebra/emerger/` |
+| [25_sonification.md](25_sonification.md) | Sonification  ω = pitch | 2026-09-27 | `engines/statistics_and_signal/sonification/` |
+| [26_translator_discocat.md](26_translator_discocat.md) | The Translator v1 — DisCoCat (pregroup · tensor) | 2026-09-27 | `engines/language_and_semantics/translator_discocat/` |
+| [27_translator_vsa.md](27_translator_vsa.md) | The Translator v2 — VSA / hyperdimensional | 2026-09-27 | `engines/language_and_semantics/translator_vsa/` |
+| [28_box_kite.md](28_box_kite.md) | The Box-Kite Debugger (ZD Geometry) | 2026-09-27 | `engines/sedenion_algebra/box_kite/` |
+| [29_archimedes_screw.md](29_archimedes_screw.md) | The Archimedes Screw (Prime Coordinate Engine) | 2026-09-27 | `engines/riemann_and_primes/archimedes_screw/` |
+| [30_angular_rank.md](30_angular_rank.md) | The 16D Oscilloscope (Angular Rank) | 2026-09-27 | `engines/sedenion_algebra/angular_rank/` |
+| [31_scale.md](31_scale.md) | The Scale (Decompositional Analysis) | 2026-09-27 | `engines/foundations/scale/` |
+| [32_units.md](32_units.md) | Units (The Equation Index) | 2026-09-27 | `engines/foundations/units/` |
+| [33_hypergon_constructibility.md](33_hypergon_constructibility.md) | Hypergon Constructibility — Gauss–Wantzel + Factorization | 2026-09-27 | `engines/sedenion_algebra/hypergon_constructibility/` |
+| [34_l_io_photon_path.md](34_l_io_photon_path.md) | L_(I\|O) Photon Path Engine (GR) | 2026-09-27 | `engines/physics/l_io_photon_path/` |
+| [35_prime_gauge_field.md](35_prime_gauge_field.md) | The Prime Gauge Field | 2026-09-27 | `engines/operators/prime_gauge_field/` |
+| [36_sigma_expansion.md](36_sigma_expansion.md) | Sigma Expansion — J_red/J_blue Balance Curve | 2026-09-27 | `engines/operators/sigma_expansion/` |
+| [37_t32_nilpotency.md](37_t32_nilpotency.md) | T32 Nilpotency — Hyperwebster Address Primitives | 2026-09-27 | `engines/foundations/t32_nilpotency/` |
+| [38_udeo_crypto.md](38_udeo_crypto.md) | UDEO RSA Key-Recovery — Five Candidate Mechanisms | 2026-09-27 | `engines/number_theory_and_crypto/udeo_crypto/` |
+| [39_basile.md](39_basile.md) | Basile — Invertible Location Maps (Library of Babel / Babelia) | 2026-09-30 | `engines/language_and_semantics/basile/` |
+| [40_addition_matrix.md](40_addition_matrix.md) | Addition Matrix: Columns as Rotors, the Law of the Factor Search | 2026-10-14 | `engines/number_theory_and_crypto/addition_matrix/` |
+| [41_witches_hat.md](41_witches_hat.md) | The Witch's Hat Engine (virtual brim, hat potential, paths of action) | 2026-11-19 | `engines/physics/witches_hat/` |
+| [42_lagrangian_sm.md](42_lagrangian_sm.md) | L_SM: the Standard Model Lagrangian | 2026-11-19 | `engines/physics/lagrangian_sm/` |
+| [43_relativity.md](43_relativity.md) | Relativity: Minkowski, curved, tangent and metric spaces | 2026-11-19 | `engines/physics/relativity/` |
+| [44_bell_curve.md](44_bell_curve.md) | The Bell Curve (Statistics, Probability, Statistical Mechanics) | 2026-11-22 | `engines/statistics_and_signal/bell_curve/` |
+| [45_aizawa_attractor.md](45_aizawa_attractor.md) | The Aizawa Attractor (rotation with a radial driver) | 2026-11-24 | `engines/riemann_and_primes/aizawa_attractor/` |
+| [46_zeta_uns_path.md](46_zeta_uns_path.md) | The Zeta Pathway in Universal Native Space (rotation, spring, primes) | 2026-11-24 | `engines/riemann_and_primes/zeta_uns_path/` |
+| [47_ptycho_weak_lensing.md](47_ptycho_weak_lensing.md) | Ptycho-Weak-Lensing (shear, mass map, pointings, polarization) | 2026-11-28 | `engines/physics/ptycho_weak_lensing/` |
+| [48_pi_derivations.md](48_pi_derivations.md) | Pi Derivations (every route to π, labelled by what of the circle it already holds) | 2026-11-28 | `engines/foundations/pi_derivations/` |
+| [49_circle_atlas.md](49_circle_atlas.md) | The Circle Atlas (H_hat_RB and the Complete Shape of Mathematics) | 2026-11-28 | `engines/foundations/circle_atlas/` |
+| [50_nightmare_group.md](50_nightmare_group.md) | The Nightmare Group: the Monster and its 70 siblings (Fermat's Monster) | 2026-11-30 | `engines/number_theory_and_crypto/nightmare_group/` |
+| [51_two_trees.md](51_two_trees.md) | The Two Trees: Telperion (the primes) and Laurelin (the factors) | 2026-11-30 | `engines/riemann_and_primes/two_trees/` |
 
 **Not carried here** (no `tools.py`, so no tool-level API to document —
 see each one's own theory page for the maths): `hamiltonian.py`,

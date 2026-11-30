@@ -16,7 +16,7 @@ PROBLEM = dict(
     engine="p_vs_np, sat_random_3sat, sat_verify, sat_dpll, sat_count_models, sat_phase_transition, sat_walksat, sat_landscape",
 )
 SOURCES = [
-    ("https://github.com/michaelrendier/ValaQuenta/blob/main/modules/clay_millennium/maths.py", "ValaQuenta/modules/clay_millennium/maths.py", "the SAT functions; the retired Red/Blue definition kept and labelled"),
+    ("https://github.com/michaelrendier/ValaQuenta/blob/main/engines/riemann_and_primes/clay_millennium/maths.py", "ValaQuenta/engines/riemann_and_primes/clay_millennium/maths.py", "the SAT functions; the retired Red/Blue definition kept and labelled"),
     ("https://github.com/michaelrendier/ValaQuenta/blob/main/tests/test_clay_millennium.py", "ValaQuenta/tests/test_clay_millennium.py", "the tests: DPLL against enumeration, the cost of verification, the landscape"),
     ("https://github.com/michaelrendier/ValaQuenta/blob/main/paper/clay/pnp/PAPER.md", "ValaQuenta/paper/clay/pnp/PAPER.md", "the P versus NP paper and its code flow chart"),
     ("https://github.com/michaelrendier/ContextPlease/blob/main/AI_CONSTRUCTION_ARTEFACTS.md", "ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md", "ACA-015: the retired Red/Blue definition of P and NP"),

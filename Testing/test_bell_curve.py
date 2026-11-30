@@ -1,9 +1,9 @@
-"""Tests for the Bell Curve engine, ValaQuenta.modules.bell_curve (v1.0, 2026-11-22).
+"""Tests for the Bell Curve engine, ValaQuenta.engines.statistics_and_signal.bell_curve (v1.0, 2026-11-22).
 Every distribution and test is cross-checked against scipy 1.18 where scipy has it; closed forms are checked exactly."""
 import math, os, random, sys
 import pytest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-from ValaQuenta.modules.bell_curve import maths as M
+from ValaQuenta.engines.statistics_and_signal.bell_curve import maths as M
 sp = pytest.importorskip('scipy.stats')
 import numpy as np
 from scipy import special
@@ -214,7 +214,7 @@ def test_circular_statistics():
 
 
 def test_registered_module_contract():
-    from ValaQuenta.modules.bell_curve import BellCurveModule
+    from ValaQuenta.engines.statistics_and_signal.bell_curve import BellCurveModule
     m = BellCurveModule()
     assert m.name == 'bell_curve' and m.version == '1.2' and len(m.formulary()) >= 14
     for e in m.formulary():

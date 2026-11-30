@@ -3,7 +3,7 @@
 
 Derivation Chain — Tiers 1–5
 
-.. automodule:: ValaQuenta.modules.derivation_chain
+.. automodule:: ValaQuenta.engines.riemann_and_primes.derivation_chain
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ Derivation Chain — Tiers 1–5
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.derivation_chain.maths
+.. automodule:: ValaQuenta.engines.riemann_and_primes.derivation_chain.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.derivation_chain.tools
+.. automodule:: ValaQuenta.engines.riemann_and_primes.derivation_chain.tools
    :members:
    :undoc-members:
    :show-inheritance:

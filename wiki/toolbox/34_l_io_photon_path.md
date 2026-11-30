@@ -1,7 +1,7 @@
 # L_(I|O) Photon Path Engine (GR)
 
-**Module:** `ValaQuenta.modules.l_io_photon_path`
-**Import:** `from ValaQuenta.modules.l_io_photon_path.tools import LIOPhotonPathModule`
+**Module:** `ValaQuenta.engines.physics.l_io_photon_path`
+**Import:** `from ValaQuenta.engines.physics.l_io_photon_path.tools import LIOPhotonPathModule`
 **Theory page:** [`../l_io_photon_path.md`](../l_io_photon_path.md)
 
 ---
@@ -43,7 +43,7 @@ Direct callables for the QTermWidget shell interface:
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.l_io_photon_path.tools import LIOPhotonPathModule
+from ValaQuenta.engines.physics.l_io_photon_path.tools import LIOPhotonPathModule
 
 m = LIOPhotonPathModule()
 m.formulary()                              # list every Equation this module exposes

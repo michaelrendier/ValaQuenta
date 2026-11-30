@@ -6,7 +6,7 @@ tools/propagate.py -- ValaQuenta is the code root: a change made here is carried
     python3 tools/propagate.py --changed [--apply]          # engines touched by the last ValaQuenta commit (used by the post-commit hook)
 
 What "uses an engine" means: a file outside ValaQuenta that imports it (`ValaQuenta.modules.X`, `modules/X`, `modules.X.maths|tools`),
-or a top-level ValaQuenta engine file (`ValaQuenta.zero_lattice`, ...). What "out of date" means today: the file uses d* in any form and
+or a top-level ValaQuenta engine file (`ValaQuenta.working.engines_pending.zero_lattice`, ...). What "out of date" means today: the file uses d* in any form and
 lacks the four-faces block (tools/dstar_block.py); symbol/name drift is reported, not rewritten (it needs reading, engine by engine).
 
 Safety: only .py and .md files are edited, only in the working tree, never committed or pushed from here; a file with

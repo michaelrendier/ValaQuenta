@@ -1,7 +1,7 @@
 # J_info  Information Current
 
-**Module:** `ValaQuenta.modules.noether_information`
-**Import:** `from ValaQuenta.modules.noether_information.tools import NoetherInformationModule`
+**Module:** `ValaQuenta.engines.physics.noether_information`
+**Import:** `from ValaQuenta.engines.physics.noether_information.tools import NoetherInformationModule`
 **Theory page:** [`../noether_information.md`](../noether_information.md)
 
 ---
@@ -37,7 +37,7 @@ Direct callables for the QTermWidget shell interface:
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.noether_information.tools import NoetherInformationModule
+from ValaQuenta.engines.physics.noether_information.tools import NoetherInformationModule
 
 m = NoetherInformationModule()
 m.formulary()                              # list every Equation this module exposes

@@ -1,7 +1,7 @@
 # The Oblique Gear Across Scale (Black Hole / Galaxy)
 
-**Module:** `ValaQuenta.modules.oblique_gear`
-**Import:** `from ValaQuenta.modules.oblique_gear.tools import ObliqueGearModule`
+**Module:** `ValaQuenta.engines.operators.oblique_gear`
+**Import:** `from ValaQuenta.engines.operators.oblique_gear.tools import ObliqueGearModule`
 **Theory page:** [oblique_gear.md](../oblique_gear.md)
 
 ---

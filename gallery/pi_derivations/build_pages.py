@@ -9,9 +9,9 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 GH = "https://github.com/michaelrendier"
 SOURCES = [
-    (f"{GH}/ValaQuenta/blob/main/modules/pi_derivations/maths.py", "ValaQuenta/modules/pi_derivations/maths.py", "the 43 routes, KIND, FACE and NON_ROUTES"),
+    (f"{GH}/ValaQuenta/blob/main/engines/foundations/pi_derivations/maths.py", "ValaQuenta/engines/foundations/pi_derivations/maths.py", "the 43 routes, KIND, FACE and NON_ROUTES"),
     (f"{GH}/ValaQuenta/blob/main/wiki/pi_derivations.md", "ValaQuenta/wiki/pi_derivations.md", "the record page: what each route is, what the pass found"),
-    (f"{GH}/ValaQuenta/blob/main/modules/circle_atlas/maths.py", "ValaQuenta/modules/circle_atlas/maths.py", "the Circle Atlas: gasket, Smith chart, inversion, photon sphere, BAO ring"),
+    (f"{GH}/ValaQuenta/blob/main/engines/foundations/circle_atlas/maths.py", "ValaQuenta/engines/foundations/circle_atlas/maths.py", "the Circle Atlas: gasket, Smith chart, inversion, photon sphere, BAO ring"),
     (f"{GH}/ValaQuenta/blob/main/wiki/circle_atlas.md", "ValaQuenta/wiki/circle_atlas.md", "the record page for the atlas pass of 2026-11-28"),
     (f"{GH}/ValaQuenta/blob/main/tests/test_pi_derivations.py", "ValaQuenta/tests/test_pi_derivations.py", "the tests (19), among them the one that makes math.pi wrong"),
     (f"{GH}/ValaQuenta/blob/main/tests/test_circle_atlas.py", "ValaQuenta/tests/test_circle_atlas.py", "the atlas tests (35), negative controls included"),

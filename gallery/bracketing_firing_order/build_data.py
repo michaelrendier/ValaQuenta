@@ -11,8 +11,8 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..", "..")))
-from ValaQuenta.modules.bracketing_firing_order import maths as bf
-from ValaQuenta.modules.h_rb_hat import sigma16
+from ValaQuenta.engines.foundations.bracketing_firing_order import maths as bf
+from ValaQuenta.engines.operators.h_rb_hat import sigma16
 
 A = (1, 2, 0, 1, 0, 0, 3, 0, 0, 1, 0, 0, 2, 0, 0, 1)
 B = (0, 1, 1, 0, 2, 0, 0, 1, 0, 0, 1, 0, 0, 0, -1, 0)

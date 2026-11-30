@@ -1,7 +1,7 @@
 # Relativity: Minkowski, curved, tangent and metric spaces
 
-**Module:** `ValaQuenta.modules.relativity`
-**Import:** `from ValaQuenta.modules.relativity.tools import RelativityModule`
+**Module:** `ValaQuenta.engines.physics.relativity`
+**Import:** `from ValaQuenta.engines.physics.relativity.tools import RelativityModule`
 **Theory page:** [relativity.md](../relativity.md)
 
 ---

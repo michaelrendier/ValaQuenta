@@ -1,6 +1,6 @@
 # Engine: Sigma Cavitation
 
-**Module:** `modules/sigma_cavitation/`  
+**Module:** `engines/physics/sigma_cavitation/`  
 **Claim:** σ-parameterised sedenion cavitation, rendered directly to SVG.
 
 ---

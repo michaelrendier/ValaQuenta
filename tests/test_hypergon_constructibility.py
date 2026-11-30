@@ -1,7 +1,7 @@
 """hypergon_constructibility (engine 4): Gauss-Wantzel, the Niemeier gap, the Moonshine fill, and the factoring control."""
 import math
 
-from ValaQuenta.modules.hypergon_constructibility import maths as hg
+from ValaQuenta.engines.sedenion_algebra.hypergon_constructibility import maths as hg
 
 
 def test_sixteen_sedenion_primes_four_constructible():

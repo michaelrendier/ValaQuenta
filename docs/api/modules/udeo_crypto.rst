@@ -3,7 +3,7 @@
 
 UDEO RSA Key-Recovery — Five Candidate Mechanisms, Honestly Scored
 
-.. automodule:: ValaQuenta.modules.udeo_crypto
+.. automodule:: ValaQuenta.engines.number_theory_and_crypto.udeo_crypto
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ UDEO RSA Key-Recovery — Five Candidate Mechanisms, Honestly Scored
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.udeo_crypto.maths
+.. automodule:: ValaQuenta.engines.number_theory_and_crypto.udeo_crypto.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.udeo_crypto.tools
+.. automodule:: ValaQuenta.engines.number_theory_and_crypto.udeo_crypto.tools
    :members:
    :undoc-members:
    :show-inheritance:

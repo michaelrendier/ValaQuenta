@@ -3,7 +3,7 @@
 
 Turing Diagonal Engine — i²=-1 = Cantor = Gödel = Enigma = UDOE
 
-.. automodule:: ValaQuenta.modules.turing_diagonal
+.. automodule:: ValaQuenta.engines.number_theory_and_crypto.turing_diagonal
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ Turing Diagonal Engine — i²=-1 = Cantor = Gödel = Enigma = UDOE
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.turing_diagonal.maths
+.. automodule:: ValaQuenta.engines.number_theory_and_crypto.turing_diagonal.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.turing_diagonal.tools
+.. automodule:: ValaQuenta.engines.number_theory_and_crypto.turing_diagonal.tools
    :members:
    :undoc-members:
    :show-inheritance:

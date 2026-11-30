@@ -18,9 +18,9 @@ def test_listing_runs_cold(spec):
 
 
 def test_listing_matches_module():
-    from ValaQuenta.modules.hyperwebster import maths as hw
-    from ValaQuenta.modules.udeo_crypto import maths as ud
-    from ValaQuenta.noether import NoetherCurrents
+    from ValaQuenta.engines.language_and_semantics.hyperwebster import maths as hw
+    from ValaQuenta.engines.number_theory_and_crypto.udeo_crypto import maths as ud
+    from ValaQuenta.working.engines_pending.noether import NoetherCurrents
     ns = {}
     exec(g.build(next(s for s in g.LISTINGS if s["key"] == "horner")), ns)
     for word in ("prime", "a", "Hello, World!", "  tab\tnl\n"):

@@ -9,7 +9,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 GH = "https://github.com/michaelrendier"
 SOURCES = [
-    (f"{GH}/ValaQuenta/blob/main/modules/oblique_gear/maths.py", "ValaQuenta/modules/oblique_gear/maths.py", "the comparison, the Wankel geometry and waveform functions, the SPARC re-measurement; retracted lines kept and labelled"),
+    (f"{GH}/ValaQuenta/blob/main/engines/operators/oblique_gear/maths.py", "ValaQuenta/engines/operators/oblique_gear/maths.py", "the comparison, the Wankel geometry and waveform functions, the SPARC re-measurement; retracted lines kept and labelled"),
     (f"{GH}/ValaQuenta/blob/main/tests/test_oblique_gear.py", "ValaQuenta/tests/test_oblique_gear.py", "the tests (23): the computed results and the specimen tests that pin the retractions"),
     (f"{GH}/ValaQuenta/blob/main/wiki/oblique_gear.md", "ValaQuenta/wiki/oblique_gear.md", "the record page, with the real-world example and its sources"),
     (f"{GH}/ContextPlease/blob/main/AI_CONSTRUCTION_ARTEFACTS.md", "ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md", "ACA-009: what was claimed of the SPARC premise and why it fails"),

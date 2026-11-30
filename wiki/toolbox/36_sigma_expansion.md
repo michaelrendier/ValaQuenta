@@ -1,7 +1,7 @@
 # Sigma Expansion — J_red/J_blue Balance Curve
 
-**Module:** `ValaQuenta.modules.sigma_expansion`
-**Import:** `from ValaQuenta.modules.sigma_expansion.tools import SigmaExpansionModule`
+**Module:** `ValaQuenta.engines.operators.sigma_expansion`
+**Import:** `from ValaQuenta.engines.operators.sigma_expansion.tools import SigmaExpansionModule`
 **Theory page:** [`../sigma_expansion.md`](../sigma_expansion.md)
 
 ---
@@ -47,7 +47,7 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.sigma_expansion.tools import SigmaExpansionModule
+from ValaQuenta.engines.operators.sigma_expansion.tools import SigmaExpansionModule
 
 m = SigmaExpansionModule()
 m.formulary()                              # list every Equation this module exposes

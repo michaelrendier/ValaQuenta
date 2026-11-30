@@ -4,7 +4,7 @@ import random
 
 import pytest
 
-from ValaQuenta.modules.box_kite import maths as bk
+from ValaQuenta.engines.sedenion_algebra.box_kite import maths as bk
 
 
 def cd_mul(x, y):

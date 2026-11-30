@@ -8,7 +8,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 GH = "https://github.com/michaelrendier"
 SOURCES = [
-    (f"{GH}/ValaQuenta/blob/main/modules/tier8_sedenion/maths.py", "ValaQuenta/modules/tier8_sedenion/maths.py", "the engine and claim_census, gnarl_exact, zeta_mean_square, desitter_omega_lambda, acoustic_scale"),
+    (f"{GH}/ValaQuenta/blob/main/engines/sedenion_algebra/tier8_sedenion/maths.py", "ValaQuenta/engines/sedenion_algebra/tier8_sedenion/maths.py", "the engine and claim_census, gnarl_exact, zeta_mean_square, desitter_omega_lambda, acoustic_scale"),
     (f"{GH}/ValaQuenta/blob/main/wiki/tier8_sedenion.md", "ValaQuenta/wiki/tier8_sedenion.md", "the record page with the claim table C1 to C10"),
     (f"{GH}/ValaQuenta/blob/main/tests/test_tier8_sedenion.py", "ValaQuenta/tests/test_tier8_sedenion.py", "the tests (16), which pin the failures as measured"),
     (f"{GH}/ValaQuenta/blob/main/notebooks/engines/30_tier8_sedenion.ipynb", "ValaQuenta/notebooks/engines/30_tier8_sedenion.ipynb", "the executed notebook"),

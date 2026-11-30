@@ -1,6 +1,6 @@
 # Yang–Mills in ValaQuenta: gauge theory computed, and where the mass gap stays open
 
-**Draft 1 (2026-11-29).** Second of seven papers on the engine `clay_millennium`, one per Clay problem. Code: [`modules/clay_millennium/maths.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/clay_millennium/maths.py) (`yang_mills_mass_gap` and the `ym_*` functions); tests: [`tests/test_clay_millennium.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/tests/test_clay_millennium.py); code flow chart: `yangmills_flow.svg` beside this file.
+**Draft 1 (2026-11-29).** Second of seven papers on the engine `clay_millennium`, one per Clay problem. Code: [`engines/riemann_and_primes/clay_millennium/maths.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/riemann_and_primes/clay_millennium/maths.py) (`yang_mills_mass_gap` and the `ym_*` functions); tests: [`tests/test_clay_millennium.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/tests/test_clay_millennium.py); code flow chart: `yangmills_flow.svg` beside this file.
 
 > **Assistant note.** This paper was written by a transformer model, Claude Sonnet 5.5 (`claude-sonnet-5-5`, Anthropic), working in Claude Code with the `cs-paper-code-conventions` skill, from the code and the measurements in this repository. The author does not tell the assistant the result he hopes for. Labels: `ESTABLISHED` (literature), `OURS`, `THEORETICAL`, `OPEN`, and the suffix `:CALCULATED` for a result this code reproduces. Every number below is a fresh run (Monte Carlo runs are seeded); `make_clay_papers.py --check` fails if it drifts.
 
@@ -17,7 +17,7 @@ For any compact simple gauge group G, a non-trivial quantum Yang–Mills theory 
 **the steps and their labels**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> for k, claim, label in CM.YM_STEPS:
     print(k, '|', label)
 1 | ESTABLISHED; the BPST instanton checked here :CALCULATED (ym_instanton)
@@ -34,7 +34,7 @@ For any compact simple gauge group G, a non-trivial quantum Yang–Mills theory 
 **the instanton of size 1.3: three checks**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> r = CM.ym_instanton(1.3)
 >>> print('%.1e %.1e' % (r['field_strength_residual'], r['self_duality_residual']))
 >>> print(round(r['action'], 6), round(r['eight_pi_squared'], 6), round(r['charge'], 12))
@@ -49,7 +49,7 @@ In regular gauge A^a_μ = 2 η^a_{μν} x_ν/(x² + ρ²). The field strength co
 **one loop, SU(2) and SU(3)**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> for N in (2, 3):
     r = CM.ym_running_coupling(N)
     print(N, round(r['b0'], 6), [round(g, 4) for m, g in r['flow']], '%.0e' % r['lambda_invariance_residual'])
@@ -61,7 +61,7 @@ The coupling falls with the scale (asymptotic freedom), and the single scale Λ 
 
 ### 3.3 Area law, exactly and by Monte Carlo `ESTABLISHED:CALCULATED`
 
-**Listing 1 — the exact 2D plaquette of U(1) and the string tension** (`modules/clay_millennium/maths.py: _bessel_ratio`; extracted, 6 lines, executed cold)
+**Listing 1 — the exact 2D plaquette of U(1) and the string tension** (`engines/riemann_and_primes/clay_millennium/maths.py: _bessel_ratio`; extracted, 6 lines, executed cold)
 
 ```python
 import math
@@ -82,7 +82,7 @@ print(round(r, 7), round(-math.log(r), 7), round(r ** 4, 5))
 **2D U(1), β = 1.5: exact against Monte Carlo**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> u = CM.ym_u1_2d(1.5, L=8, sweeps=900, therm=200)
 >>> for k in ((1, 1), (1, 2), (2, 2), (2, 3)):
     v = u['loops'][k]
@@ -101,7 +101,7 @@ In two dimensions the plaquettes are independent, so ⟨W(R, T)⟩ = (I₁/I₀)
 
 ```
 >>> from scipy.special import iv
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> r2 = CM.ym_su2_lattice(1.0, L=8, sweeps=400, therm=80, d=2)
 >>> print(round(r2['plaquette'][0], 4), round(r2['plaquette'][1], 4), round(iv(2, 1.0) / iv(1, 1.0), 4))
 >>> r4 = CM.ym_su2_lattice(1.5, L=4, sweeps=120, therm=30, d=4)

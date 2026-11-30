@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """tools/clay_flowchart.py -- one code flow chart per Clay problem, written next to that problem's paper (paper/clay/<problem>/<problem>_flow.svg and .png).
 
-The chart is derived from ``modules/clay_millennium/maths.py`` by ``tools/flowchart.py`` restricted to the public functions of one problem
+The chart is derived from ``engines/riemann_and_primes/clay_millennium/maths.py`` by ``tools/flowchart.py`` restricted to the public functions of one problem
 (``PROBLEMS`` below); nothing is drawn by hand.
 
     python3 tools/clay_flowchart.py            # every problem
@@ -16,7 +16,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import flowchart as fc  # noqa: E402
 
-MATHS = os.path.join(ROOT, "modules", "clay_millennium", "maths.py")
+MATHS = os.path.join(ROOT, "engines", "riemann_and_primes", "clay_millennium", "maths.py")
 PROBLEMS = {
     "riemann": ["riemann_hypothesis", "riemann_hypothesis_before_2026_11_29", "rh_pi_factor_symmetry", "rh_zero_phase", "rh_gram_points", "rh_flow_sign", "rh_hadamard_heartbeat",
                 "rh_cayley_equator", "rh_ledger", "rh_proof_stone", "rh_proof_wiles_conjugate", "rh_noether_balance_scan", "rh_spectral_decomposition"],

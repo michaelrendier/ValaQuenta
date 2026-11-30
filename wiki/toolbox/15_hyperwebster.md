@@ -1,7 +1,7 @@
 # HyperWebster  Horner Bijection
 
-**Module:** `ValaQuenta.modules.hyperwebster`
-**Import:** `from ValaQuenta.modules.hyperwebster.tools import HyperWebsterModule`
+**Module:** `ValaQuenta.engines.language_and_semantics.hyperwebster`
+**Import:** `from ValaQuenta.engines.language_and_semantics.hyperwebster.tools import HyperWebsterModule`
 **Theory page:** [`../hyperwebster.md`](../hyperwebster.md)
 
 ---
@@ -43,7 +43,7 @@ Direct callables for the QTermWidget shell interface:
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.hyperwebster.tools import HyperWebsterModule
+from ValaQuenta.engines.language_and_semantics.hyperwebster.tools import HyperWebsterModule
 
 m = HyperWebsterModule()
 m.formulary()                              # list every Equation this module exposes

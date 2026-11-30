@@ -55,10 +55,10 @@ plt.rcParams.update({'figure.dpi': 120, 'font.size': 11,
                      'axes.spines.top': False, 'axes.spines.right': False})
 
 def load_maths(tier):
-    paths = {7: '../../modules/tier7_cosmos/maths.py',
-             8: '../../modules/tier8_sedenion/maths.py',
-             9: '../../modules/tier9_chem/maths.py',
-             'udeo_crypto': '../../modules/udeo_crypto/maths.py'}
+    paths = {7: '../../engines/physics/tier7_cosmos/maths.py',
+             8: '../../engines/sedenion_algebra/tier8_sedenion/maths.py',
+             9: '../../engines/chemistry/tier9_chem/maths.py',
+             'udeo_crypto': '../../engines/number_theory_and_crypto/udeo_crypto/maths.py'}
     spec = importlib.util.spec_from_file_location(f't{tier}', paths[tier])
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     return m
@@ -902,7 +902,7 @@ ENGINES = [
 # ── UDEO_CRYPTO engines/plots ───────────────────────────────────────────────────
 # Five candidate RSA key-recovery mechanisms, each honestly scored against a
 # random-guess control -- plus the one proven (d = e mod 4) result. See
-# ValaQuenta/modules/udeo_crypto/maths.py for the full engine.
+# ValaQuenta/engines/number_theory_and_crypto/udeo_crypto/maths.py for the full engine.
 
 PLOTS_UDEO = {
 

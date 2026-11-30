@@ -4,7 +4,7 @@
 **Version:** 1.3 · **Confidence floor:** ESTABLISHED · **Equations:** 17 · **Toolbox:** [every equation with its parameters](toolbox/39_basile.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/basile/` (`maths.py`, `tools.py`)
+**Module:** `engines/language_and_semantics/basile/` (`maths.py`, `tools.py`)
 **Class:** `BasileModule` · **Version:** 1.3 (the empty word is at address −1)
 **Claim:** the Library of Babel family joins a location (a number) to a page or image by an invertible pseudo-random map, so nothing is stored. The published recipe (an LCG, then shift/XOR steps, inverted by the modular inverse and the shifts undone in reverse) is exact and invertible; run on Basile's published constants it also shows that the image reads fewer bits than the location space holds, so an image is shown at about 7×10⁴ locations on average.
 **Status:** `ESTABLISHED` (each result below is computed by the code, exhaustively where the range allows).
@@ -89,7 +89,7 @@ The published `m` is exactly `3^2,015,755`; with `gcd(c, m) = 1` and `3 | a − 
 
 ## Reference
 
-Every equation with its parameters: [toolbox](toolbox/39_basile.md) · API: [basile](https://michaelrendier.github.io/ValaQuenta/api/modules/basile.html) · notebooks: `notebooks/basile/` (4).
+Every equation with its parameters: [toolbox](toolbox/39_basile.md) · API: [basile](https://michaelrendier.github.io/ValaQuenta/api/engines/language_and_semantics/basile.html) · notebooks: `notebooks/basile/` (4).
 
 ---
 

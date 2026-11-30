@@ -3,7 +3,7 @@
 
 De Sitter Cavitation Engine — No Singularity: the Abrikosov-Vortex Core
 
-.. automodule:: ValaQuenta.modules.desitter_cavitation
+.. automodule:: ValaQuenta.engines.physics.desitter_cavitation
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ De Sitter Cavitation Engine — No Singularity: the Abrikosov-Vortex Core
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.desitter_cavitation.maths
+.. automodule:: ValaQuenta.engines.physics.desitter_cavitation.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.desitter_cavitation.tools
+.. automodule:: ValaQuenta.engines.physics.desitter_cavitation.tools
    :members:
    :undoc-members:
    :show-inheritance:

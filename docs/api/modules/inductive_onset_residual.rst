@@ -3,7 +3,7 @@
 
 Inductive onset residual
 
-.. automodule:: ValaQuenta.modules.inductive_onset_residual
+.. automodule:: ValaQuenta.engines.operators.inductive_onset_residual
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ Inductive onset residual
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.inductive_onset_residual.maths
+.. automodule:: ValaQuenta.engines.operators.inductive_onset_residual.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.inductive_onset_residual.tools
+.. automodule:: ValaQuenta.engines.operators.inductive_onset_residual.tools
    :members:
    :undoc-members:
    :show-inheritance:

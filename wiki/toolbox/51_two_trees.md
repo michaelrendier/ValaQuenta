@@ -1,7 +1,7 @@
 # The Two Trees: Telperion (the primes) and Laurelin (the factors)
 
-**Module:** `ValaQuenta.modules.two_trees`
-**Import:** `from ValaQuenta.modules.two_trees.tools import TwoTreesModule`
+**Module:** `ValaQuenta.engines.riemann_and_primes.two_trees`
+**Import:** `from ValaQuenta.engines.riemann_and_primes.two_trees.tools import TwoTreesModule`
 **Theory page:** [two_trees.md](../two_trees.md)
 
 ---

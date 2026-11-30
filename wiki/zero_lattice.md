@@ -5,7 +5,7 @@
 **Claim:** In 𝕊 there exist non-zero a, b with a·b = 0, and their lattice has exactly 84 directed / 42 unordered zero-divisor pairs.
 
 
-**Reference:** API — [zero_lattice](https://michaelrendier.github.io/ValaQuenta/api/engines.html#module-ValaQuenta.zero_lattice). This page is the record; it holds no API.
+**Reference:** API — [zero_lattice](https://michaelrendier.github.io/ValaQuenta/api/engines.html#module-ValaQuenta.working.engines_pending.zero_lattice). This page is the record; it holds no API.
 
 ---
 
@@ -52,7 +52,7 @@ Telperion, the tree: ℝ is the leaf at σ=1, ℍ the equator at σ=½, 𝕊 the
 
 ## Entry points
 
-See the [API reference](https://michaelrendier.github.io/ValaQuenta/api/engines.html#module-ValaQuenta.zero_lattice).
+See the [API reference](https://michaelrendier.github.io/ValaQuenta/api/engines.html#module-ValaQuenta.working.engines_pending.zero_lattice).
 
 ## Prediction P2 fails
 

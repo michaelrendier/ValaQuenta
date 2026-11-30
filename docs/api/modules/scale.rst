@@ -3,7 +3,7 @@
 
 The Scale (Decompositional Analysis, Forwards and Backwards)
 
-.. automodule:: ValaQuenta.modules.scale
+.. automodule:: ValaQuenta.engines.foundations.scale
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ The Scale (Decompositional Analysis, Forwards and Backwards)
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.scale.maths
+.. automodule:: ValaQuenta.engines.foundations.scale.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.scale.tools
+.. automodule:: ValaQuenta.engines.foundations.scale.tools
    :members:
    :undoc-members:
    :show-inheritance:

@@ -1,7 +1,7 @@
 # Spectral Representation of the Primes (Spin / Wobble)
 
-**Module:** `ValaQuenta.modules.spectral_primes`
-**Import:** `from ValaQuenta.modules.spectral_primes.tools import SpectralPrimesModule`
+**Module:** `ValaQuenta.engines.riemann_and_primes.spectral_primes`
+**Import:** `from ValaQuenta.engines.riemann_and_primes.spectral_primes.tools import SpectralPrimesModule`
 **Theory page:** *(page pending — see `wiki/00_index.md`)*
 
 ---
@@ -60,7 +60,7 @@ Direct callables for the QTermWidget shell interface:
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.spectral_primes.tools import SpectralPrimesModule
+from ValaQuenta.engines.riemann_and_primes.spectral_primes.tools import SpectralPrimesModule
 
 m = SpectralPrimesModule()
 m.formulary()                              # list every Equation this module exposes

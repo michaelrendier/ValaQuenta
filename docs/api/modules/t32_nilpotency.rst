@@ -3,7 +3,7 @@
 
 T32 Nilpotency — Hyperwebster Address Primitives
 
-.. automodule:: ValaQuenta.modules.t32_nilpotency
+.. automodule:: ValaQuenta.engines.foundations.t32_nilpotency
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ T32 Nilpotency — Hyperwebster Address Primitives
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.t32_nilpotency.maths
+.. automodule:: ValaQuenta.engines.foundations.t32_nilpotency.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.t32_nilpotency.tools
+.. automodule:: ValaQuenta.engines.foundations.t32_nilpotency.tools
    :members:
    :undoc-members:
    :show-inheritance:

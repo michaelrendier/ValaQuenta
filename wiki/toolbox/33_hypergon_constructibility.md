@@ -1,7 +1,7 @@
 # Hypergon Constructibility — Gauss-Wantzel + Factorization Test
 
-**Module:** `ValaQuenta.modules.hypergon_constructibility`
-**Import:** `from ValaQuenta.modules.hypergon_constructibility.tools import HypergonConstructibilityModule`
+**Module:** `ValaQuenta.engines.sedenion_algebra.hypergon_constructibility`
+**Import:** `from ValaQuenta.engines.sedenion_algebra.hypergon_constructibility.tools import HypergonConstructibilityModule`
 **Theory page:** [hypergon_constructibility.md](../hypergon_constructibility.md)
 
 ---

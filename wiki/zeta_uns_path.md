@@ -4,7 +4,7 @@
 **Version:** 1.0 · **Confidence floor:** ESTABLISHED · **Equations:** 7 · **Toolbox:** [every equation with its parameters](toolbox/46_zeta_uns_path.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/zeta_uns_path/` (`maths.py`, `tools.py`, `manifest.json`)
+**Module:** `engines/riemann_and_primes/zeta_uns_path/` (`maths.py`, `tools.py`, `manifest.json`)
 **Class:** `ZetaUNSPathModule`
 **Notebook:** [notebooks/engines/29_zeta_uns_path.ipynb](../notebooks/engines/29_zeta_uns_path.ipynb) · **Proof locale:** `engine/proof_locale/zeta_uns_path.json`
 **Tests:** `Testing/test_zeta_uns_path.py` (20; five need `RiemannHypothesisProof/data/zeros_25000_hp.tsv` and skip without it) · **Toolbox:** [toolbox/46_zeta_uns_path.md](toolbox/46_zeta_uns_path.md)
@@ -52,4 +52,4 @@ The critical-line path t -> zeta(1/2 + it) = exp(-i theta(t)) Z(t) (Hardy). A ro
 
 ## Gamma function: the n-ball (added 2026-11-27)
 
-Gamma appears in this engine (see the code for where). It is also the bookkeeping of a hypersphere: the Gaussian integral of e^(−|x|²) over n dimensions is (√π)^n = (S/2)·Γ(n/2), so the unit ball has volume V(n) = π^(n/2)/Γ(n/2 + 1) and the unit sphere area S(n) = 2π^(n/2)/Γ(n/2) = n·V(n) for every real n. At n = 2 these are π and 2π, the circle. V peaks at n = 5.2569464 and S at n = 7.2569464 (`bell_curve.nball_peak`, which is the `n* ≈ 5.257` of the Ainulindale texts; its identification with the BAO freeze point is THEORETICAL, not computed). Machinery: `ValaQuenta/modules/bell_curve/maths.py` (`nball_volume`, `nsphere_area`, `nball_peak`); pictures: `gallery/hypergon_constructibility/canvas2d_nball.html` (the curves, the poles of Γ at 0, −1, −2, …) and `canvas2d_frame3d.html` (the curve in the frame n, V, S). In this engine's own use, the Riemann–Siegel theta is Im ln Γ(1/4 + it/2) − (t/2) ln π, and `theta` evaluates its Stirling series.
+Gamma appears in this engine (see the code for where). It is also the bookkeeping of a hypersphere: the Gaussian integral of e^(−|x|²) over n dimensions is (√π)^n = (S/2)·Γ(n/2), so the unit ball has volume V(n) = π^(n/2)/Γ(n/2 + 1) and the unit sphere area S(n) = 2π^(n/2)/Γ(n/2) = n·V(n) for every real n. At n = 2 these are π and 2π, the circle. V peaks at n = 5.2569464 and S at n = 7.2569464 (`bell_curve.nball_peak`, which is the `n* ≈ 5.257` of the Ainulindale texts; its identification with the BAO freeze point is THEORETICAL, not computed). Machinery: `ValaQuenta/engines/statistics_and_signal/bell_curve/maths.py` (`nball_volume`, `nsphere_area`, `nball_peak`); pictures: `gallery/hypergon_constructibility/canvas2d_nball.html` (the curves, the poles of Γ at 0, −1, −2, …) and `canvas2d_frame3d.html` (the curve in the frame n, V, S). In this engine's own use, the Riemann–Siegel theta is Im ln Γ(1/4 + it/2) − (t/2) ln π, and `theta` evaluates its Stirling series.

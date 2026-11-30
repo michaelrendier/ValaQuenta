@@ -4,7 +4,7 @@
 **Version:** 0.1 · **Confidence floor:** THEORETICAL · **Equations:** 8 · **Toolbox:** [every equation with its parameters](toolbox/24_emerger.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/emerger/` (`maths.py`, `tools.py`)
+**Module:** `engines/sedenion_algebra/emerger/` (`maths.py`, `tools.py`)
 **Class:** `EmergerModule`
 **Notebook:** [notebooks/engines/19_emerger.ipynb](../notebooks/engines/19_emerger.ipynb)
 **Claim:** the grouping of imaginary sedenion units into brackets creates
@@ -13,7 +13,7 @@ firing *order* of emergence; σ_RB's tilt-phase picks the entry point into that
 order. The ascent-dual of Generational Lineage.
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/24_emerger.md) · API — [emerger](https://michaelrendier.github.io/ValaQuenta/api/modules/emerger.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/24_emerger.md) · API — [emerger](https://michaelrendier.github.io/ValaQuenta/api/engines/sedenion_algebra/emerger.html). This page is the record; it holds no API.
 
 ---
 
@@ -134,7 +134,7 @@ The Emerger is the general form of the sedenion-bracketing done ad hoc across
 
 | TuringStack | what it does | Emerger relation |
 |---|---|---|
-| `the_emerger.py` | the first-pass numpy prototype of this engine | superseded by `modules/emerger/` |
+| `the_emerger.py` | the first-pass numpy prototype of this engine | superseded by `engines/sedenion_algebra/emerger/` |
 | `wiki/ZD-locus-equatorial-geodesic-2026-09-01.md` | spinning Telperion sweeps `S¹⁴`; the ZD locus is its balance equator | the `{8:8}` bracket's `on_zd_equator` test |
 | `fermat_sedenion_test.py` | do the Fermat coords `a=(p+q)/2, b=(q−p)/2` land on T32 ZD pairs? | a `{8:8}` + equator query on an RSA embedding |
 | `hypercomplex_laplacian.py` | `Lₓ` IS the CD Laplacian; ZD pairs are its nodal lines; `dS/dn` across scales | the exact `left_matrix` / `mat_rank` here; the dynamic-lens sweep |

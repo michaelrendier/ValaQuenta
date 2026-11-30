@@ -4,7 +4,7 @@ gallery/hrb/experiments.py -- the data behind the Ĥ_RB gallery. Every number is
 
     cd <ThePlace> && PYTHONPATH=. ValaQuenta/.venv/bin/python ValaQuenta/gallery/hrb/experiments.py
 
-All results are CALCULATED. The two lifts are definitions (OPEN), see modules/h_rb_hat/sigma16.py.
+All results are CALCULATED. The two lifts are definitions (OPEN), see engines/operators/h_rb_hat/sigma16.py.
 
 d* faces (all four are needed to chart ln(10) in Universal Native Space):
   d*         = 0.24600          the value the code runs with (Boundary, σ_ζ=½ plane)
@@ -20,8 +20,8 @@ import time
 import numpy as np
 
 from ValaQuenta.engine import constants as C
-from ValaQuenta.modules.h_rb_hat import maths as M
-from ValaQuenta.modules.h_rb_hat import sigma16 as S
+from ValaQuenta.engines.operators.h_rb_hat import maths as M
+from ValaQuenta.engines.operators.h_rb_hat import sigma16 as S
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 os.makedirs(OUT, exist_ok=True)
@@ -194,10 +194,10 @@ if os.path.exists(cen):
 D["deps"] = {"h_rb_hat": ["clay_millennium", "constants", "derivation_chain", "oblique_gear", "inductive_onset_residual"], "downstream_repos": ["Ainulindale", "VAPMIP", "FourthAgePapers", "GenerationalLineage", "PtolemyDesktop", "RiemannHypothesisProof", "SedenionSpectralRelativity", "TuringStack"]}
 
 
-# E12 -- the DOCUMENTED sigma_rb map (modules/h_rb_hat/oblique_sigma_rb.py): psi (16) in, sigma_rb (16) out
+# E12 -- the DOCUMENTED sigma_rb map (engines/operators/h_rb_hat/oblique_sigma_rb.py): psi (16) in, sigma_rb (16) out
 import math as _m
 import random as _r
-from ValaQuenta.modules.h_rb_hat import oblique_sigma_rb as O
+from ValaQuenta.engines.operators.h_rb_hat import oblique_sigma_rb as O
 def _rpsi(seed, scale=1.0):
     r = _r.Random(seed); return [complex(r.gauss(0, scale), r.gauss(0, scale)) for _ in range(16)]
 PSI = _rpsi(20260831); tl, ax, srb = O.tilt_axis(PSI)

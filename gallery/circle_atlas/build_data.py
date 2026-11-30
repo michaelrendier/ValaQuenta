@@ -10,8 +10,8 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..", "..")))
-from ValaQuenta.modules.circle_atlas import maths as A
-from ValaQuenta.modules.pi_derivations import maths as P
+from ValaQuenta.engines.foundations.circle_atlas import maths as A
+from ValaQuenta.engines.foundations.pi_derivations import maths as P
 
 vps = []
 for e in A.atlas():
@@ -29,11 +29,11 @@ inv = {"points": [[float(p.real), float(p.imag)] for p in pts], "images": [[floa
        "inside_residue": P.enclosure_residue(0j), "outside_residue": P.enclosure_residue(3 + 0j), "pi_route_error": P.derive("residue_inversion")["error"]}
 poly = A._from_polygon(); card = A._from_cardioid()
 ph = A.entry("photon_sphere")["to"]
-bao = json.load(open(os.path.join(HERE, "..", "..", "modules", "circle_atlas", "data", "bao_camb.json")))
+bao = json.load(open(os.path.join(HERE, "..", "..", "engines", "foundations", "circle_atlas", "data", "bao_camb.json")))
 bao_to = A.entry("bao_ring")
 data = {"viewports": vps, "grassmannian": grass, "hopf": hop, "inversion": inv, "polygon": {"constructible": [n for n in range(3, 201) if (lambda m: m & (m - 1) == 0)(A._phi(n))], "agree": bool(poly["agree_with_is_constructible"])},
         "cardioid": {"preimages": card["preimages_per_point"], "fourier_terms": card["fourier_terms"]},
         "photon": {"bcrit_measured": ph["critical_impact_parameter_measured"], "bcrit_closed": 3 * math.sqrt(3), "turning": float(ph["turning_radius_over_M_measured"]), "growth": {str(k): v for k, v in ph["growth_over_cosh_phi"].items()}},
         "bao": {**bao, "ap_ratio": bao_to["from"]["recovered_stretch"]}}
-open(os.path.join(HERE, "ca_data.js"), "w", encoding="utf-8").write("// Baked by build_data.py from ValaQuenta/modules/circle_atlas (0.2) and pi_derivations (0.2). Do not edit.\nwindow.CADATA = " + json.dumps(data, default=str) + ";\n")
+open(os.path.join(HERE, "ca_data.js"), "w", encoding="utf-8").write("// Baked by build_data.py from ValaQuenta/engines/foundations/circle_atlas (0.2) and pi_derivations (0.2). Do not edit.\nwindow.CADATA = " + json.dumps(data, default=str) + ";\n")
 print("wrote ca_data.js:", len(vps), "viewports")

@@ -1,7 +1,7 @@
 # Sonification  ω = pitch
 
-**Module:** `ValaQuenta.modules.sonification`
-**Import:** `from ValaQuenta.modules.sonification.tools import SonificationModule`
+**Module:** `ValaQuenta.engines.statistics_and_signal.sonification`
+**Import:** `from ValaQuenta.engines.statistics_and_signal.sonification.tools import SonificationModule`
 **Theory page:** [`../sonification.md`](../sonification.md)
 
 ---
@@ -158,7 +158,7 @@ Direct callables for the QTermWidget shell interface:
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.sonification.tools import SonificationModule
+from ValaQuenta.engines.statistics_and_signal.sonification.tools import SonificationModule
 
 m = SonificationModule()
 m.formulary()                              # list every Equation this module exposes

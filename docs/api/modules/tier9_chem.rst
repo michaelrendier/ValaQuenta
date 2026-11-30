@@ -3,7 +3,7 @@
 
 Tier 9 — D-CHEM: Cancer Drugs from Algebraic Signature (Erika Schafer)
 
-.. automodule:: ValaQuenta.modules.tier9_chem
+.. automodule:: ValaQuenta.engines.chemistry.tier9_chem
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ Tier 9 — D-CHEM: Cancer Drugs from Algebraic Signature (Erika Schafer)
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.tier9_chem.maths
+.. automodule:: ValaQuenta.engines.chemistry.tier9_chem.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.tier9_chem.tools
+.. automodule:: ValaQuenta.engines.chemistry.tier9_chem.tools
    :members:
    :undoc-members:
    :show-inheritance:

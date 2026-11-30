@@ -3,7 +3,7 @@
 
 Tier 6 — Full Physics: QM + Standard Model
 
-.. automodule:: ValaQuenta.modules.tier6_physics
+.. automodule:: ValaQuenta.engines.physics.tier6_physics
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ Tier 6 — Full Physics: QM + Standard Model
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.tier6_physics.maths
+.. automodule:: ValaQuenta.engines.physics.tier6_physics.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.tier6_physics.tools
+.. automodule:: ValaQuenta.engines.physics.tier6_physics.tools
    :members:
    :undoc-members:
    :show-inheritance:

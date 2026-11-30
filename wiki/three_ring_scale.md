@@ -9,7 +9,7 @@ boundary is full but write-once (forward-lossy), the future boundary is empty
 and uncomputable (forward-divergent), and the now is the fixed point of the
 inversion that exchanges them.
 
-Theory page for a future `ValaQuenta/modules/scale/three_ring_chart`. Companion
+Theory page for a future `ValaQuenta/engines/foundations/scale/three_ring_chart`. Companion
 to [scale.md](scale.md), [inversion.md](inversion.md), [add_scale_sign.md](add_scale_sign.md),
 `.claude/scratchpad/2026-08-28_scale-selector-smith-charts/`.
 
@@ -350,7 +350,7 @@ are forced by the multiplication table.
 3. **`i⁰` ⟷ the ZD crossing.** The direction-dependent limits at spatial
    infinity `[Geroch1972, AshtekarHansen1978]` should map to the
    angular-statistics structure of the zero-divisor crossing (the box-kite
-   charts; `ValaQuenta/modules/angular_rank/`), *not* to a single point — a
+   charts; `ValaQuenta/engines/sedenion_algebra/angular_rank/`), *not* to a single point — a
    concrete check that the `i⁰` blow-up and the ZD "hole = portal" reading are
    the same object.
 4. **The extended chart ⟷ `i⁺`.** Show that the `|Γ| > 1` (active,

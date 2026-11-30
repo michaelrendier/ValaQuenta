@@ -5,9 +5,9 @@ import math
 
 import pytest
 
-from ValaQuenta.modules.nightmare_group import data as D
-from ValaQuenta.modules.nightmare_group import maths as M
-from ValaQuenta.modules.nightmare_group.tools import NightmareGroupModule
+from ValaQuenta.engines.number_theory_and_crypto.nightmare_group import data as D
+from ValaQuenta.engines.number_theory_and_crypto.nightmare_group import maths as M
+from ValaQuenta.engines.number_theory_and_crypto.nightmare_group.tools import NightmareGroupModule
 
 
 # ---- the 71 entries ------------------------------------------------------------------------------------------------------------------------

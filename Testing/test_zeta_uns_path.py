@@ -1,10 +1,10 @@
-"""Tests for the zeta pathway engine, ValaQuenta.modules.zeta_uns_path (v1.0, 2026-11-24).  The 25,000-zero tests need RiemannHypothesisProof/data/zeros_25000_hp.tsv and skip without it."""
+"""Tests for the zeta pathway engine, ValaQuenta.engines.riemann_and_primes.zeta_uns_path (v1.0, 2026-11-24).  The 25,000-zero tests need RiemannHypothesisProof/data/zeros_25000_hp.tsv and skip without it."""
 import math, os, sys
 import numpy as np
 import pytest
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, ROOT)
-from ValaQuenta.modules.zeta_uns_path import maths as M
-from ValaQuenta.modules.zeta_uns_path.tools import ZetaUNSPathModule
+from ValaQuenta.engines.riemann_and_primes.zeta_uns_path import maths as M
+from ValaQuenta.engines.riemann_and_primes.zeta_uns_path.tools import ZetaUNSPathModule
 ZF = os.path.join(ROOT, 'RiemannHypothesisProof', 'data', 'zeros_25000_hp.tsv')
 need_zeros = pytest.mark.skipif(not os.path.exists(ZF), reason='zero table not present')
 def zeros():

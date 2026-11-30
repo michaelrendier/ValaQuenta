@@ -8,9 +8,9 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 GH = "https://github.com/michaelrendier"
 SOURCES = [
-    (f"{GH}/ValaQuenta/blob/main/modules/relativity/maths.py", "ValaQuenta/modules/relativity/maths.py", "the four spaces and their jurisdictions (SPACES, jurisdiction_check, crossing_table)"),
-    (f"{GH}/ValaQuenta/blob/main/modules/relativity/minkowski.py", "ValaQuenta/modules/relativity/minkowski.py", "boosts, rapidity, the Thomas-Wigner rotation"),
-    (f"{GH}/ValaQuenta/blob/main/modules/relativity/curved.py", "ValaQuenta/modules/relativity/curved.py", "the orbit and light-ray equations, Peters' formula and BINARY_PULSAR_REFERENCE"),
+    (f"{GH}/ValaQuenta/blob/main/engines/physics/relativity/maths.py", "ValaQuenta/engines/physics/relativity/maths.py", "the four spaces and their jurisdictions (SPACES, jurisdiction_check, crossing_table)"),
+    (f"{GH}/ValaQuenta/blob/main/engines/physics/relativity/minkowski.py", "ValaQuenta/engines/physics/relativity/minkowski.py", "boosts, rapidity, the Thomas-Wigner rotation"),
+    (f"{GH}/ValaQuenta/blob/main/engines/physics/relativity/curved.py", "ValaQuenta/engines/physics/relativity/curved.py", "the orbit and light-ray equations, Peters' formula and BINARY_PULSAR_REFERENCE"),
     (f"{GH}/ValaQuenta/blob/main/wiki/relativity.md", "ValaQuenta/wiki/relativity.md", "the record page, including the 2026-11-28 binary-pulsar finding"),
     (f"{GH}/ValaQuenta/blob/main/Testing/test_relativity.py", "ValaQuenta/Testing/test_relativity.py", "the tests (32)"),
     (f"{GH}/Ainulindale/blob/main/wiki/143_relativity_four_spaces.md", "Ainulindale/wiki/143_relativity_four_spaces.md", "the narrative page"),

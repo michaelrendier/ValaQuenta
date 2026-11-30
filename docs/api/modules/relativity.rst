@@ -3,7 +3,7 @@
 
 Relativity: Minkowski, curved, tangent and metric spaces
 
-.. automodule:: ValaQuenta.modules.relativity
+.. automodule:: ValaQuenta.engines.physics.relativity
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ Relativity: Minkowski, curved, tangent and metric spaces
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.relativity.maths
+.. automodule:: ValaQuenta.engines.physics.relativity.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.relativity.tools
+.. automodule:: ValaQuenta.engines.physics.relativity.tools
    :members:
    :undoc-members:
    :show-inheritance:
@@ -27,7 +27,7 @@ tools
 bridge
 ------
 
-.. automodule:: ValaQuenta.modules.relativity.bridge
+.. automodule:: ValaQuenta.engines.physics.relativity.bridge
    :members:
    :undoc-members:
    :show-inheritance:
@@ -35,7 +35,7 @@ bridge
 checks
 ------
 
-.. automodule:: ValaQuenta.modules.relativity.checks
+.. automodule:: ValaQuenta.engines.physics.relativity.checks
    :members:
    :undoc-members:
    :show-inheritance:
@@ -43,7 +43,7 @@ checks
 crossings
 ---------
 
-.. automodule:: ValaQuenta.modules.relativity.crossings
+.. automodule:: ValaQuenta.engines.physics.relativity.crossings
    :members:
    :undoc-members:
    :show-inheritance:
@@ -51,7 +51,7 @@ crossings
 curved
 ------
 
-.. automodule:: ValaQuenta.modules.relativity.curved
+.. automodule:: ValaQuenta.engines.physics.relativity.curved
    :members:
    :undoc-members:
    :show-inheritance:
@@ -59,7 +59,7 @@ curved
 metric
 ------
 
-.. automodule:: ValaQuenta.modules.relativity.metric
+.. automodule:: ValaQuenta.engines.physics.relativity.metric
    :members:
    :undoc-members:
    :show-inheritance:
@@ -67,7 +67,7 @@ metric
 minkowski
 ---------
 
-.. automodule:: ValaQuenta.modules.relativity.minkowski
+.. automodule:: ValaQuenta.engines.physics.relativity.minkowski
    :members:
    :undoc-members:
    :show-inheritance:
@@ -75,7 +75,7 @@ minkowski
 tangent
 -------
 
-.. automodule:: ValaQuenta.modules.relativity.tangent
+.. automodule:: ValaQuenta.engines.physics.relativity.tangent
    :members:
    :undoc-members:
    :show-inheritance:

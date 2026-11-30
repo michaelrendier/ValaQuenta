@@ -1,7 +1,7 @@
 # The Bell Curve (Statistics, Probability, Statistical Mechanics)
 
-**Module:** `ValaQuenta.modules.bell_curve`
-**Import:** `from ValaQuenta.modules.bell_curve.tools import BellCurveModule`
+**Module:** `ValaQuenta.engines.statistics_and_signal.bell_curve`
+**Import:** `from ValaQuenta.engines.statistics_and_signal.bell_curve.tools import BellCurveModule`
 **Theory page:** [bell_curve.md](../bell_curve.md)
 
 ---

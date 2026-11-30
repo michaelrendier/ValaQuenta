@@ -4,12 +4,12 @@
 **Version:** 0.200 · **Confidence floor:** OPEN · **Equations:** 7 · **Paper:** [section 7 of the engineering paper (engine 4)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [4 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/hypergon_constructibility/index.html) · **Toolbox:** [every equation with its parameters](toolbox/33_hypergon_constructibility.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**File:** `modules/hypergon_constructibility/maths.py`
+**File:** `engines/sedenion_algebra/hypergon_constructibility/maths.py`
 **Class:** `HypergonConstructibilityModule`
 **Claim:** Of the 16 sedenion basis primes, only 4 are geometrically constructible (Gauss-Wantzel). Phase 22's corrected factorization conjecture (nilpotent split of p,q) does NOT survive a magnitude-matched control — re-tested honestly, not assumed. Version 0.200 (2026-11-27) adds Part 4, the Niemeier gap: the one finite theorem under the "N-shape" claim, proved and enumerated.
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/33_hypergon_constructibility.md) · API — [hypergon_constructibility](https://michaelrendier.github.io/ValaQuenta/api/modules/hypergon_constructibility.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/33_hypergon_constructibility.md) · API — [hypergon_constructibility](https://michaelrendier.github.io/ValaQuenta/api/engines/sedenion_algebra/hypergon_constructibility.html). This page is the record; it holds no API.
 
 ---
 

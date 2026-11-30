@@ -1,7 +1,7 @@
 # Inductive onset residual
 
-**Module:** `ValaQuenta.modules.inductive_onset_residual`
-**Import:** `from ValaQuenta.modules.inductive_onset_residual.tools import InductiveOnsetResidualModule`
+**Module:** `ValaQuenta.engines.operators.inductive_onset_residual`
+**Import:** `from ValaQuenta.engines.operators.inductive_onset_residual.tools import InductiveOnsetResidualModule`
 **Theory page:** [inductive_onset_residual.md](../inductive_onset_residual.md)
 
 ---

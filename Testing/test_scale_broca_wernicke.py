@@ -1,4 +1,4 @@
-"""Tests for the Broca-Wernicke Rings Scale in ValaQuenta.modules.scale (2026-11-21)."""
+"""Tests for the Broca-Wernicke Rings Scale in ValaQuenta.engines.foundations.scale (2026-11-21)."""
 import cmath
 import math
 import os
@@ -6,7 +6,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from ValaQuenta.modules.scale import (
+from ValaQuenta.engines.foundations.scale import (
     BW_CONVENTION, broca_wernicke_ring_chart, broca_wernicke_ring_series, two_pathways,
     spiral_similarity, verify_spiral_is_add_in_log_chart, custom_ring_chart, cross_ratio,
     mobius_fold, polar_decompose)

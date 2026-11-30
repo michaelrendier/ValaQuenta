@@ -11,8 +11,8 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..", "..")))
-from ValaQuenta.modules.inversion import maths as IV
-from ValaQuenta.modules.circle_atlas import maths as A
+from ValaQuenta.engines.operators.inversion import maths as IV
+from ValaQuenta.engines.foundations.circle_atlas import maths as A
 
 im = IV.InversionMap()
 # 1: the image of the unit circle under the inversion of radius 1 about a point P (the engine's helpers: three points of the circle, inverted, then the circle through them)
@@ -36,5 +36,5 @@ g0 = complex(0.4, -0.3); quarter = [[g0.real, g0.imag], [(g0 * 1j).real, (g0 * 1
 Ms = [0.5, 1.0, 2.0, 5.0, 10.0, 50.0]
 kt = [[M, 48 * M ** 2 / (2 * M) ** 6, 1 / (2 * M) ** 2] for M in Ms]
 data = {"images": imgs, "orbit": orbit, "order": im.order(), "fixed": {"min": fs["min_displacement"], "circle": fs["min_displacement_on_unit_circle"]}, "cayley": cay, "quarter": quarter, "K": kt}
-open(os.path.join(HERE, "iv_data.js"), "w", encoding="utf-8").write("// Baked by build_data.py from ValaQuenta/modules/inversion (0.2) and circle_atlas (0.2). Do not edit.\nwindow.IVDATA = " + json.dumps(data) + ";\n")
+open(os.path.join(HERE, "iv_data.js"), "w", encoding="utf-8").write("// Baked by build_data.py from ValaQuenta/engines/operators/inversion (0.2) and circle_atlas (0.2). Do not edit.\nwindow.IVDATA = " + json.dumps(data) + ";\n")
 print("wrote iv_data.js:", len(imgs), "image circles,", len(orbit), "orbit points")

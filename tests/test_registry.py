@@ -5,27 +5,30 @@ import pathlib
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MODULES = ROOT / "modules"
+import sys
+sys.path.insert(0, str(ROOT.parent))
+from ValaQuenta.engine.layout import engine_dirs  # noqa: E402
+MODULES = ROOT / "engines"
 LIBRARY_ONLY = {"spherical", "sigma_cavitation", "translator_common"}
 
 
 def module_dirs():
-    return sorted(d.name for d in MODULES.iterdir() if d.is_dir() and (d / "__init__.py").exists())
+    return sorted(engine_dirs())
 
 
 def test_every_tools_module_is_registered(registry):
-    with_tools = {n for n in module_dirs() if (MODULES / n / "tools.py").exists()}
+    with_tools = {n for n in module_dirs() if (pathlib.Path(engine_dirs()[n]) / "tools.py").exists()}
     assert with_tools == set(registry.list_modules())
 
 
 def test_library_modules_are_exactly_the_maths_only_ones():
-    without_tools = {n for n in module_dirs() if not (MODULES / n / "tools.py").exists()}
+    without_tools = {n for n in module_dirs() if not (pathlib.Path(engine_dirs()[n]) / "tools.py").exists()}
     assert without_tools == LIBRARY_ONLY
 
 
 def test_every_registered_module_has_a_manifest_and_gpl(registry):
     for name in registry.list_modules():
-        man = json.loads((MODULES / name / "manifest.json").read_text())
+        man = json.loads((pathlib.Path(engine_dirs()[name]) / "manifest.json").read_text())
         assert man["license"] == "GPL-3.0-only", name
         assert man["name"] == name
 

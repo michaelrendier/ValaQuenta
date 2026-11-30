@@ -4,7 +4,7 @@ import os
 import numpy as np
 import pytest
 
-from ValaQuenta.modules.witches_hat import maths as M
+from ValaQuenta.engines.physics.witches_hat import maths as M
 
 ZEROS = os.path.expanduser("~/Projects/ThePlace/RiemannHypothesisProof/data/zeros_1_to_3600.csv")
 

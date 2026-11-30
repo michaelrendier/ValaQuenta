@@ -4,12 +4,12 @@
 **Version:** 0.111 · **Confidence floor:** THEORETICAL · **Equations:** 5 · **Toolbox:** [every equation with its parameters](toolbox/22_jwst.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/jwst/`  
+**Module:** `engines/physics/jwst/`  
 **Notebooks:** [core/10_jwst.ipynb](../notebooks/core/10_jwst.ipynb)  
 **Claim:** A JWST spectral pixel maps to an octonion, giving every pixel an address in the Cayley-Dickson tower.
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/22_jwst.md) · API — [jwst](https://michaelrendier.github.io/ValaQuenta/api/modules/jwst.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/22_jwst.md) · API — [jwst](https://michaelrendier.github.io/ValaQuenta/api/engines/physics/jwst.html). This page is the record; it holds no API.
 
 ---
 

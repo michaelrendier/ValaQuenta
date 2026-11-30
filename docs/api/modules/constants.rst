@@ -3,7 +3,7 @@
 
 Tier 0 Constants — π φ e √ i derived from H_RB
 
-.. automodule:: ValaQuenta.modules.constants
+.. automodule:: ValaQuenta.engines.foundations.constants
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ Tier 0 Constants — π φ e √ i derived from H_RB
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.constants.maths
+.. automodule:: ValaQuenta.engines.foundations.constants.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.constants.tools
+.. automodule:: ValaQuenta.engines.foundations.constants.tools
    :members:
    :undoc-members:
    :show-inheritance:

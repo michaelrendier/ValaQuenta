@@ -3,7 +3,7 @@
 
 Pi Derivations (every route to π, labelled by what of the circle it already holds)
 
-.. automodule:: ValaQuenta.modules.pi_derivations
+.. automodule:: ValaQuenta.engines.foundations.pi_derivations
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ Pi Derivations (every route to π, labelled by what of the circle it already hol
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.pi_derivations.maths
+.. automodule:: ValaQuenta.engines.foundations.pi_derivations.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.pi_derivations.tools
+.. automodule:: ValaQuenta.engines.foundations.pi_derivations.tools
    :members:
    :undoc-members:
    :show-inheritance:

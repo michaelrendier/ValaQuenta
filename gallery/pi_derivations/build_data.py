@@ -8,8 +8,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..", "..")))
-from ValaQuenta.modules.pi_derivations import maths as P
-from ValaQuenta.modules.circle_atlas import maths as A
+from ValaQuenta.engines.foundations.pi_derivations import maths as P
+from ValaQuenta.engines.foundations.circle_atlas import maths as A
 
 routes = []
 for k in P.ROUTES:
@@ -46,5 +46,5 @@ data = {"routes": routes, "series": series, "archimedes": archimedes, "gauss_cir
         "smith": {"chain_bends": sm["chain_bends"], "direct_map_residual": sm["direct_map_residual"], "tangencies_residual": sm["tangencies_on_r1_circle_residual"]},
         "kind_counts": {k: len(v) for k, v in P.kind_audit().items()}}
 open(os.path.join(HERE, "pd_data.js"), "w", encoding="utf-8").write(
-    "// Baked by build_data.py from ValaQuenta/modules/pi_derivations (0.2) and circle_atlas (0.2). Do not edit.\nwindow.PDDATA = " + json.dumps(data, default=str) + ";\n")
+    "// Baked by build_data.py from ValaQuenta/engines/foundations/pi_derivations (0.2) and circle_atlas (0.2). Do not edit.\nwindow.PDDATA = " + json.dumps(data, default=str) + ";\n")
 print("wrote pd_data.js:", len(routes), "routes,", len(zeros), "zeros,", len(V), "ball volumes")

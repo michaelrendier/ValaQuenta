@@ -8,8 +8,8 @@
 > Full story of d*: Ainulindale/wiki/17_alpha_omega_d_star.md; ~/.clauderc_canonical_maths @RCCM_FOUR_DSTAR; FourthAgePapers/DStarRG  
 
 
-**Module:** `ValaQuenta.modules.h_rb_hat`
-**Import:** `from ValaQuenta.modules.h_rb_hat.tools import SigmaRBModule`
+**Module:** `ValaQuenta.engines.operators.h_rb_hat`
+**Import:** `from ValaQuenta.engines.operators.h_rb_hat.tools import SigmaRBModule`
 **Theory page:** [h_rb_hat.md](../h_rb_hat.md)
 
 ---

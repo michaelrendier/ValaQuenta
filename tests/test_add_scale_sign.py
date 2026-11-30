@@ -5,7 +5,7 @@ from itertools import product
 
 import pytest
 
-from ValaQuenta.modules.add_scale_sign import ASS, CAMSHAFT, compose, group_laws_exact, word
+from ValaQuenta.engines.foundations.add_scale_sign import ASS, CAMSHAFT, compose, group_laws_exact, word
 
 A, S, G = ASS.ADD(3), ASS.SCALE(2), ASS.SIGN(-1)
 

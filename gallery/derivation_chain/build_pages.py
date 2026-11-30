@@ -9,7 +9,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 GH = "https://github.com/michaelrendier"
 SOURCES = [
-    (f"{GH}/ValaQuenta/blob/main/modules/derivation_chain/maths.py", "ValaQuenta/modules/derivation_chain/maths.py", "the chain as written (retracted lines kept and labelled), the computed functions, CLAIMS and OUTCOMES"),
+    (f"{GH}/ValaQuenta/blob/main/engines/riemann_and_primes/derivation_chain/maths.py", "ValaQuenta/engines/riemann_and_primes/derivation_chain/maths.py", "the chain as written (retracted lines kept and labelled), the computed functions, CLAIMS and OUTCOMES"),
     (f"{GH}/ValaQuenta/blob/main/tests/test_derivation_chain.py", "ValaQuenta/tests/test_derivation_chain.py", "the tests (31): the computed results and the specimen tests that pin the retractions"),
     (f"{GH}/ValaQuenta/blob/main/wiki/derivation_chain.md", "ValaQuenta/wiki/derivation_chain.md", "the record page: computed tables, claims DC-1 to DC-14, outcome of each function"),
     (f"{GH}/ContextPlease/blob/main/AI_CONSTRUCTION_ARTEFACTS.md", "ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md", "ACA-008: what was claimed in this engine and why it fails"),

@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from ValaQuenta.modules.ptycho_weak_lensing import maths as M
+from ValaQuenta.engines.physics.ptycho_weak_lensing import maths as M
 
 
 def test_verify_checks():
@@ -56,7 +56,7 @@ def test_modulus_sign_ambiguity():
 
 
 def test_registered_module_runs():
-    from ValaQuenta.modules.ptycho_weak_lensing import PtychoWeakLensingModule
+    from ValaQuenta.engines.physics.ptycho_weak_lensing import PtychoWeakLensingModule
     m = PtychoWeakLensingModule(); assert m.name == "ptycho_weak_lensing"
     r = m.run("verify", {})["result"]; assert r["|D| = 1 for k ≠ 0"] is True
     assert {e.name for e in m.formulary()} >= {"verify", "forward", "reconstruct", "null_tests", "calibrate", "ptycho", "modulus", "polarization", "efficiency"}

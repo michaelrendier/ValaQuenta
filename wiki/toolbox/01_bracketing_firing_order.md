@@ -1,7 +1,7 @@
 # Bracketing, Firing Order, and Set Membership
 
-**Module:** `ValaQuenta.modules.bracketing_firing_order`
-**Import:** `from ValaQuenta.modules.bracketing_firing_order.tools import BracketingFiringOrderModule`
+**Module:** `ValaQuenta.engines.foundations.bracketing_firing_order`
+**Import:** `from ValaQuenta.engines.foundations.bracketing_firing_order.tools import BracketingFiringOrderModule`
 **Theory page:** [bracketing_firing_order.md](../bracketing_firing_order.md)
 
 ---

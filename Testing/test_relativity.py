@@ -1,4 +1,4 @@
-"""Test suite for ``ValaQuenta.modules.relativity`` (Einstein's relativity as four spaces with their own jurisdictions).
+"""Test suite for ``ValaQuenta.engines.physics.relativity`` (Einstein's relativity as four spaces with their own jurisdictions).
 
 Each test states the physical fact it checks.  Numbers are compared with measurement or with a closed form at a stated tolerance; the
 symbolic identities are exact.  Run (the working directory does not matter)::
@@ -10,14 +10,14 @@ from fractions import Fraction
 
 import numpy as np
 
-from ValaQuenta.modules.relativity import maths as R
-from ValaQuenta.modules.relativity import minkowski as Mk
-from ValaQuenta.modules.relativity import curved as Cv
-from ValaQuenta.modules.relativity import tangent as Tg
-from ValaQuenta.modules.relativity import metric as Me
-from ValaQuenta.modules.relativity import crossings as Cr
-from ValaQuenta.modules.relativity import bridge as Br
-from ValaQuenta.modules.relativity import checks as Ck
+from ValaQuenta.engines.physics.relativity import maths as R
+from ValaQuenta.engines.physics.relativity import minkowski as Mk
+from ValaQuenta.engines.physics.relativity import curved as Cv
+from ValaQuenta.engines.physics.relativity import tangent as Tg
+from ValaQuenta.engines.physics.relativity import metric as Me
+from ValaQuenta.engines.physics.relativity import crossings as Cr
+from ValaQuenta.engines.physics.relativity import bridge as Br
+from ValaQuenta.engines.physics.relativity import checks as Ck
 
 
 # ------------------------------------------------------------------ the jurisdictions
@@ -218,7 +218,7 @@ def test_binary_pulsar_against_the_published_tables():
 
 def test_interior_swap():
     """HC-3 (FourthAgePapers/PiFromAbove/NOTES_2026-11-28_horizon_unwrapping.md): inside r < 2M, t is spacelike and r timelike; r cannot stay constant; the infall takes 4M/3 (E = 1)."""
-    from ValaQuenta.modules.relativity import curved as Cv
+    from ValaQuenta.engines.physics.relativity import curved as Cv
     d = Cv.schwarzschild_interior(1.0, 1.0, 20000)
     for r, s in d["signs"].items():
         inside = r < 2.0

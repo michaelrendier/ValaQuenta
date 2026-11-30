@@ -68,7 +68,7 @@ def main():
     for d, n, name in ENGINES:
         title, sub, pages = read(d)
         total += len(pages)
-        man = json.load(open(os.path.join(HERE, "..", "modules", name, "manifest.json"), encoding="utf-8"))
+        man = json.load(open(os.path.join(__import__("glob").glob(os.path.join(HERE, "..", "engines", "*", name))[0], "manifest.json"), encoding="utf-8"))
         flow = f"../docs/flowcharts/{name}_flow.svg"
         has_flow = os.path.exists(os.path.join(HERE, "thumbs", f"{d}_flow.png"))
         img = f'<a class="hdr" href="{d}/index.html"><img src="thumbs/{d}.jpg" alt="{html.escape(title)}"></a>' if os.path.exists(os.path.join(HERE, "thumbs", f"{d}.jpg")) else f'<a class="hdr" href="{d}/index.html"></a>'

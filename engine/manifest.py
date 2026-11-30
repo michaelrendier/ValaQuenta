@@ -82,7 +82,7 @@ MANIFEST_NAME = "manifest.json"
 _HERE = pathlib.Path(__file__).resolve().parent          # .../ValaQuenta/engine
 _VQ = _HERE.parent                                       # .../ValaQuenta
 _PLACE = _VQ.parent                                      # .../ThePlace
-_MODULES = _VQ / "modules"
+from .layout import engine_dirs as _engine_dirs  # noqa: E402  (engines/<category>/<engine>/)
 
 _CACHE: Dict[str, Optional[Dict[str, Any]]] = {}
 
@@ -96,12 +96,12 @@ _GLOBAL_LENSES = ["emerge", "spectral", "lineage", "calibrate"]
 #  load
 # ─────────────────────────────────────────────────────────────────────────────
 def _manifest_path(engine: str) -> pathlib.Path:
-    return _MODULES / engine / MANIFEST_NAME
+    return pathlib.Path(_engine_dirs()[engine]) / MANIFEST_NAME
 
 
 def available() -> List[str]:
     """Engine names that have a manifest.json on disk."""
-    return sorted(p.parent.name for p in _MODULES.glob(f"*/{MANIFEST_NAME}"))
+    return sorted(n for n, d in _engine_dirs().items() if (pathlib.Path(d) / MANIFEST_NAME).exists())
 
 
 def load(engine: str) -> Optional[Dict[str, Any]]:

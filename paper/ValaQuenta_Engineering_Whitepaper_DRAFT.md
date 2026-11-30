@@ -121,7 +121,7 @@ The four faces chart ln(10) in radial complex spherical coordinates (Universal N
 
 ## 4. Engine 1 · `h_rb_hat` — Ĥ_RB, the Noether Current Operator `THEORETICAL` (floor) · mechanisms `ESTABLISHED:CALCULATED`
 
-Module [`modules/h_rb_hat/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/h_rb_hat/): `maths.py` (the scalar operator, 16 equations), `oblique_sigma_rb.py` (the sigma_rb map), `sigma16.py` (exploratory), `tools.py` (`SigmaRBModule`). The operator, in the author's notation and in the code's:
+Module [`engines/operators/h_rb_hat/`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/operators/h_rb_hat/): `maths.py` (the scalar operator, 16 equations), `oblique_sigma_rb.py` (the sigma_rb map), `sigma16.py` (exploratory), `tools.py` (`SigmaRBModule`). The operator, in the author's notation and in the code's:
 
 ```
 Ĥ_RB = Σ_p p^(−sigma_riemann) [ R̂_p ⊗ ∂̂_∂M + ∂̂†_∂M ⊗ B̂_p ]      R̂_p = xp (red_energy)      B̂_p = ½p² + ℘(x; g₂, g₃) (blue_energy)
@@ -148,7 +148,7 @@ Yang–Mills and Navier–Stokes share one value, and so do Quantum Mechanics an
 
 The sedenion input ψ (16 real or native-complex components) goes in; the sedenion sigma_rb comes out. The pairing ⊕4 is 0↔4, 1↔5, 2↔6, 3↔7, 8↔12, 9↔13, 10↔14, 11↔15. The map is documented and tested in `ContextPlease/claude/scratchpad/2026-08-31_oblique-gear/` (7/7) and ported to the repository on 2026-11-25. `OURS`.
 
-**Listing 2 — sigma_rb_map and tilt_axis** (`modules/h_rb_hat/oblique_sigma_rb.py`; extracted, 9 lines, executed cold)
+**Listing 2 — sigma_rb_map and tilt_axis** (`engines/operators/h_rb_hat/oblique_sigma_rb.py`; extracted, 9 lines, executed cold)
 
 ```python
 SED = 16
@@ -178,7 +178,7 @@ max |sigma_rb[k+4] - conj sigma_rb[k]| = 0.0
 
 The output is two 8-vectors: `sigma_rb_tilt` = Re (⊕4-even, the driven part) and `sigma_rb_axis` = Im (⊕4-odd, the conserved anchor). The numbers are those recorded in `oblique_gear_output.txt` (2026-08-31). Sixteen components carry eight values; for a real ψ the output is real and still carries eight. Figures: R1, R2.
 
-**Listing 3 — a lone component is invisible; a ⊕4 pair is not** (`modules/h_rb_hat/oblique_sigma_rb.py`; extracted, 18 lines, executed cold)
+**Listing 3 — a lone component is invisible; a ⊕4 pair is not** (`engines/operators/h_rb_hat/oblique_sigma_rb.py`; extracted, 18 lines, executed cold)
 
 ```python
 SED = 16
@@ -219,7 +219,7 @@ Cycling the input through the sedenion: every lone basis element sits at sigma_s
 
 ### 4.3 sigma_self and the 1 + 7 split — Convention B
 
-**Listing 4 — sigma_self = ½ + Σ tilt/(p_red + p_blue)** (`modules/h_rb_hat/oblique_sigma_rb.py`; extracted, 22 lines, executed cold)
+**Listing 4 — sigma_self = ½ + Σ tilt/(p_red + p_blue)** (`engines/operators/h_rb_hat/oblique_sigma_rb.py`; extracted, 22 lines, executed cold)
 
 ```python
 SED = 16
@@ -266,7 +266,7 @@ sigma_self is the scalar point-shadow of the 16-vector: it keeps the mean of the
 
 ### 4.4 Gear rotation and balance — Convention B
 
-**Listing 5 — rot_pair, balance_angle, balanced** (`modules/h_rb_hat/oblique_sigma_rb.py`; extracted, 42 lines, executed cold)
+**Listing 5 — rot_pair, balance_angle, balanced** (`engines/operators/h_rb_hat/oblique_sigma_rb.py`; extracted, 42 lines, executed cold)
 
 ```python
 SED = 16
@@ -338,7 +338,7 @@ The axis of a rotated pair does not change; the tilt follows cos2θ·tilt + ½ s
 
 Δ = A_π − d*·ln10 = 0.000707357533. Typed into the tilt as the mean across the eight struts with each pair energy fixed at E, sigma_self does not depend on how the tilt is distributed:
 
-**Listing 6 — sigma_self = ½ + Δ/E for any strut distribution** (`modules/h_rb_hat/oblique_sigma_rb.py`; extracted, 34 lines, executed cold)
+**Listing 6 — sigma_self = ½ + Δ/E for any strut distribution** (`engines/operators/h_rb_hat/oblique_sigma_rb.py`; extracted, 34 lines, executed cold)
 
 ```python
 SED = 16
@@ -462,12 +462,12 @@ The first four rows are failures of the code or its record and they stay in the 
 
 ## 5. Engine 2 · `constants` — Tier 0: π, φ, e, √, i, A_π, α, d\*, Λ read at their σ-facets `ESTABLISHED` (identities) · `THEORETICAL` (floor: α and the outputs reading)
 
-Module [`modules/constants/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/constants/) (0.130): eleven argument-free equations, one per constant plus `euler_identity` and `all_constants`, each returning the value with its σ-facet and a derivation chain. Convention A: the file is 1,300 lines; the page points at it. Two rulings from the record apply. **The identities are ESTABLISHED; the reading that the constants are outputs rather than inputs is THEORETICAL** (Ainulindale wiki 22 §6: π enters through the 2/π prefactor, i through the complex plane, e through the exponential flow, φ through the recursion; the derivations rewrite those inputs, they do not remove them), so the engine's confidence floor is THEORETICAL, set by `derive_alpha_fermat`. **`derive_d_star` returns the four faces** from `engine/constants.py` (§3); an earlier reading as a Cayley-Dickson tower sum d*_ℝ+d*_ℂ+d*_ℍ+d*_𝕆 → ln 10, and the label "BAO first acoustic peak" on d\*·ln 10 = 0.56644, are withdrawn and named in the function's `superseded` key. What remains of that arithmetic is the working value's rounding residual, A_π − d\*·ln 10 = 0.000707.
+Module [`engines/foundations/constants/`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/foundations/constants/) (0.130): eleven argument-free equations, one per constant plus `euler_identity` and `all_constants`, each returning the value with its σ-facet and a derivation chain. Convention A: the file is 1,300 lines; the page points at it. Two rulings from the record apply. **The identities are ESTABLISHED; the reading that the constants are outputs rather than inputs is THEORETICAL** (Ainulindale wiki 22 §6: π enters through the 2/π prefactor, i through the complex plane, e through the exponential flow, φ through the recursion; the derivations rewrite those inputs, they do not remove them), so the engine's confidence floor is THEORETICAL, set by `derive_alpha_fermat`. **`derive_d_star` returns the four faces** from `engine/constants.py` (§3); an earlier reading as a Cayley-Dickson tower sum d*_ℝ+d*_ℂ+d*_ℍ+d*_𝕆 → ln 10, and the label "BAO first acoustic peak" on d\*·ln 10 = 0.56644, are withdrawn and named in the function's `superseded` key. What remains of that arithmetic is the working value's rounding residual, A_π − d\*·ln 10 = 0.000707.
 
 **the four faces, read through the engine (executed cold)**
 
 ```
->>> from ValaQuenta.modules.constants.maths import derive_d_star
+>>> from ValaQuenta.engines.foundations.constants.maths import derive_d_star
 >>> r = derive_d_star()
 >>> print({k: v['value'] for k, v in r['faces'].items() if isinstance(v, dict)})
 >>> print(r['residual']['A_π − d*·ln10'], r['confidence'])
@@ -479,13 +479,13 @@ Module [`modules/constants/`](https://github.com/michaelrendier/ValaQuenta/blob/
 
 ## 6. Engine 3 · `t32_nilpotency` — Hyperwebster address, T32/GF(2) multiplication, the square law `ESTABLISHED:CALCULATED` (primitives, law, detector) · uses `OPEN`
 
-Module [`modules/t32_nilpotency/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/t32_nilpotency/) (0.130): `maths.py` (15 public names), `tools.py` (`T32NilpotencyModule`, three equations: `prime_nilpotency_report`, `radical_census`, `nilpotency_control`). One verified implementation of the primitives, imported by `hypergon_constructibility` and by `FourthAgePapers/FermatMonster/engine/fermat_monster_engine.py` instead of being copied (an earlier pair of copies each carried a transcription bug, §6.6). The code flow chart derived from the source is [`docs/flowcharts/t32_nilpotency_flow.svg`](https://github.com/michaelrendier/ValaQuenta/blob/main/docs/flowcharts/t32_nilpotency_flow.svg); the interactive pages are in §6.5.
+Module [`engines/foundations/t32_nilpotency/`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/foundations/t32_nilpotency/) (0.130): `maths.py` (15 public names), `tools.py` (`T32NilpotencyModule`, three equations: `prime_nilpotency_report`, `radical_census`, `nilpotency_control`). One verified implementation of the primitives, imported by `hypergon_constructibility` and by `FourthAgePapers/FermatMonster/engine/fermat_monster_engine.py` instead of being copied (an earlier pair of copies each carried a transcription bug, §6.6). The code flow chart derived from the source is [`docs/flowcharts/t32_nilpotency_flow.svg`](https://github.com/michaelrendier/ValaQuenta/blob/main/docs/flowcharts/t32_nilpotency_flow.svg); the interactive pages are in §6.5.
 
 ### 6.1 The address: `hw_address`, `hw_to_t32` — Convention B
 
 A decimal string is read as a bijective base-97 number over a 97-character QWERTY-row table (digits '1'…'9','0' have indices 1…10); the 0-based address is cut to its low 32 bits, which is the word. The table is copied by `repr()` from the module, not retyped.
 
-**Listing 7 — integer → Hyperwebster address → 32-bit word** (`modules/t32_nilpotency/maths.py: hw_address, hw_to_t32`; extracted, 13 lines, executed cold)
+**Listing 7 — integer → Hyperwebster address → 32-bit word** (`engines/foundations/t32_nilpotency/maths.py: hw_address, hw_to_t32`; extracted, 13 lines, executed cold)
 
 ```python
 _HW_CHARS = '`1234567890-=\tqwertyuiop[]\\asdfghjkl;\'\nzxcvbnm,./ ~!@#$%^&*()_+QWERTYUIOP{}|ASDFGHJKL:"ZXCVBNM<>?'
@@ -519,7 +519,7 @@ The mapping from integers to words is not injective once the address passes 2³�
 
 Cayley-Dickson doubling over GF(2): a word of d bits is a pair of words of d/2 bits, and (a₁, a₂)(b₁, b₂) = (a₁b₁ ⊕ b₂a₂, b₂a₁ ⊕ a₂b₁), with the one-bit product being AND. This is the construction that gives ℝ → ℂ → ℍ → 𝕆 → 𝕊 over the reals, one doubling further, over a field of two elements.
 
-**Listing 8 — Cayley-Dickson multiplication over GF(2), and the whole table at d = 2** (`modules/t32_nilpotency/maths.py: t32_mul`; extracted, 12 lines, executed cold)
+**Listing 8 — Cayley-Dickson multiplication over GF(2), and the whole table at d = 2** (`engines/foundations/t32_nilpotency/maths.py: t32_mul`; extracted, 12 lines, executed cold)
 
 ```python
 
@@ -552,7 +552,7 @@ The whole d = 2 table is the exhaustive small case: four words, 16 products, 1 o
 
 Every word w satisfies w·w ∈ {0, e₀} (e₀ is the word 1): w is nilpotent, or an involutory unit. The detector Δ(w) = w·𝟏, with 𝟏 the all-ones word, vanishes exactly when w·w = 0. 𝟏 is not an annihilator (e₀·𝟏 = 𝟏); the earlier lemma that it is, in the UDEO white paper, is retracted (2026-08-22).
 
-**Listing 9 — the square law, the detector, the census** (`modules/t32_nilpotency/maths.py: ones, trace_laplacian, square_class, radical_census`; extracted, 38 lines, executed cold)
+**Listing 9 — the square law, the detector, the census** (`engines/foundations/t32_nilpotency/maths.py: ones, trace_laplacian, square_class, radical_census`; extracted, 38 lines, executed cold)
 
 ```python
 
@@ -617,7 +617,7 @@ d = 32: w*w == weight_parity(w) for all True ; w*1 == parity*ones for all True
 
 The earlier page compared the five Niemeier-gap primes (11, 17, 31, 47, 59), all nilpotent, with a "70 % baseline" that was the observed rate of the other Moonshine primes. That is not a chance rate. By the square law a random word is nilpotent half the time; the controls below are the magnitude-matched kind that the factoring use of this mechanism had failed (`hypergon_constructibility`).
 
-**Listing 10 — primes against composites by decimal length, and the prime-matched control** (`modules/t32_nilpotency/maths.py: sieve, t32_mul, is_nilpotent, hw_address, hw_to_t32, nilpotency_window, matched_prime_control`; extracted, 60 lines, executed cold)
+**Listing 10 — primes against composites by decimal length, and the prime-matched control** (`engines/foundations/t32_nilpotency/maths.py: sieve, t32_mul, is_nilpotent, hw_address, hw_to_t32, nilpotency_window, matched_prime_control`; extracted, 60 lines, executed cold)
 
 ```python
 from typing import List
@@ -733,13 +733,13 @@ Reading, `:CALCULATED`: from three digits up, primes and composites are both nil
 
 ## 7. Engine 4 · `hypergon_constructibility` — Gauss-Wantzel over the sixteen positions, the Niemeier gap `ESTABLISHED` (theorem) · `OURS`/`THEORETICAL` (its readings)
 
-Module [`modules/hypergon_constructibility/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/hypergon_constructibility/) (0.200): `maths.py` (14 public names), `tools.py` (`HypergonConstructibilityModule`, seven equations), tests `tests/test_hypergon_constructibility.py` (9). It asks which of the sixteen sedenion basis positions, each tied to a prime, are regular polygons one can construct, whether the nilpotency of §6 separates real factor pairs from random ones, and what is a theorem and what only arithmetic in the "N-shape" claim of `FourthAgePapers/FermatMonster`. The Gamma function reaches this engine through the n-ball in `bell_curve` (§7.5).
+Module [`engines/sedenion_algebra/hypergon_constructibility/`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/sedenion_algebra/hypergon_constructibility/) (0.200): `maths.py` (14 public names), `tools.py` (`HypergonConstructibilityModule`, seven equations), tests `tests/test_hypergon_constructibility.py` (9). It asks which of the sixteen sedenion basis positions, each tied to a prime, are regular polygons one can construct, whether the nilpotency of §6 separates real factor pairs from random ones, and what is a theorem and what only arithmetic in the "N-shape" claim of `FourthAgePapers/FermatMonster`. The Gamma function reaches this engine through the n-ball in `bell_curve` (§7.5).
 
 ### 7.1 Gauss-Wantzel over the sixteen positions: `is_constructible`, `sedenion_hypergon_sweep` — Convention A for the theorem, B for the table (F)
 
 A regular n-gon is constructible with straightedge and compass exactly when n = 2^k times a product of distinct Fermat primes (Gauss 1801, Wantzel 1837; `ESTABLISHED`, cited, not re-derived). The code applies it to the sixteen primes 2 … 53 and prints all sixteen rows, the exhaustive small case.
 
-**Listing 11 — the sixteen hyper-N-gons** (`modules/hypergon_constructibility/maths.py: is_fermat_prime, is_power_of_two, sedenion_hypergon_sweep`; extracted, 19 lines, executed cold)
+**Listing 11 — the sixteen hyper-N-gons** (`engines/sedenion_algebra/hypergon_constructibility/maths.py: is_fermat_prime, is_power_of_two, sedenion_hypergon_sweep`; extracted, 19 lines, executed cold)
 
 ```python
 KNOWN_FERMAT_PRIMES = {3, 5, 17, 257, 65537}
@@ -800,7 +800,7 @@ The claim under the N-shape is one finite fact about the numbers 24 and 16. Take
 
 The listing does not type in the 23: it generates them from the defining condition (a coin-change over the components with a given h) and then checks each step of the proof against what it found.
 
-**Listing 12 — the 23 Niemeier root systems, generated, and the gap** (`modules/hypergon_constructibility/maths.py: _components, niemeier_root_systems, niemeier_gap_theorem`; extracted, 42 lines, executed cold)
+**Listing 12 — the 23 Niemeier root systems, generated, and the gap** (`engines/sedenion_algebra/hypergon_constructibility/maths.py: _components, niemeier_root_systems, niemeier_gap_theorem`; extracted, 42 lines, executed cold)
 
 ```python
 from typing import Any, Dict, List, Tuple
@@ -871,7 +871,7 @@ The 15 primes that divide the order of the Monster (2, 3, 5, 7, 11, 13, 17, 19, 
 **the fill and the exact control**
 
 ```
->>> from ValaQuenta.modules.hypergon_constructibility import maths as hg
+>>> from ValaQuenta.engines.sedenion_algebra.hypergon_constructibility import maths as hg
 >>> fill = hg.moonshine_gap_fill()
 >>> print(fill['by_residue'])
 >>> print('gap filled:', fill['gap_filled'], '; all eight odd residues:', fill['odd_residues_all_covered'])
@@ -893,7 +893,7 @@ cover the gap: 68.0%; cover all eight odd residues: 45.4%
 **what the close pairs are made of**
 
 ```
->>> from ValaQuenta.modules.hypergon_constructibility import maths as hg
+>>> from ValaQuenta.engines.sedenion_algebra.hypergon_constructibility import maths as hg
 >>> v = hg.verify_nilpotent_split_conjecture()
 >>> for k in ('close_prime_pairs', 'far_apart_prime_pairs', 'random_pair_control', 'close_pairs_distinct_primes'):
     print(k, v[k])
@@ -911,7 +911,7 @@ The 110 close pairs are built from 25 distinct primes (7 to 107), each counted w
 
 Gamma reaches this engine as the bookkeeping of a hypersphere. The Gaussian integral of e^(−|x|²) over R^n is (√π)^n; in spherical coordinates it equals (S/2)·Γ(n/2), where S is the area of the unit sphere. So S(n) = 2π^(n/2)/Γ(n/2) and the unit ball has volume V(n) = π^(n/2)/Γ(n/2 + 1) = S(n)/n, for every real n (`ESTABLISHED`). At n = 2 these are π and 2π, the circle. The three functions live in `bell_curve` because that engine is the one stdlib-only home of the special functions (`math.lgamma`), and every engine that uses Gamma imports it from there.
 
-**Listing 13 — the unit n-ball and its peak** (`modules/bell_curve/maths.py: nball_volume, nsphere_area, nball_peak`; extracted, 19 lines, executed cold)
+**Listing 13 — the unit n-ball and its peak** (`engines/statistics_and_signal/bell_curve/maths.py: nball_volume, nsphere_area, nball_peak`; extracted, 19 lines, executed cold)
 
 ```python
 import math
@@ -984,13 +984,13 @@ The code flow chart of the engine is derived from the source by `ast` (`docs/flo
 
 ## 8. Engine 5 · `box_kite` — the 42 assessors, the seven box-kites, the associator and the labelled group `ESTABLISHED` (de Marrais) · `OURS` (the enumerations)
 
-Module [`modules/box_kite/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/box_kite/) (0.4): `maths.py` (the Cayley–Dickson table by doubling and everything derived from it), `tools.py` (`BoxKiteModule`), tests `tests/test_box_kite.py` (9), notebook `notebooks/engines/15_box_kite.ipynb`. The zero-divisors of the sedenions (the 16-dimensional Cayley–Dickson algebra) come in 42 planes called assessors, which fall into seven octahedral families, the box-kites (de Marrais 2000, `ESTABLISHED`; first named for these objects there). The engine derives all of it from the multiplication table: nothing is read from the literature, which is used as a check. Its distinguishing rule is that e₀ lies outside the geometry it generates.
+Module [`engines/sedenion_algebra/box_kite/`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/sedenion_algebra/box_kite/) (0.4): `maths.py` (the Cayley–Dickson table by doubling and everything derived from it), `tools.py` (`BoxKiteModule`), tests `tests/test_box_kite.py` (9), notebook `notebooks/engines/15_box_kite.ipynb`. The zero-divisors of the sedenions (the 16-dimensional Cayley–Dickson algebra) come in 42 planes called assessors, which fall into seven octahedral families, the box-kites (de Marrais 2000, `ESTABLISHED`; first named for these objects there). The engine derives all of it from the multiplication table: nothing is read from the literature, which is used as a check. Its distinguishing rule is that e₀ lies outside the geometry it generates.
 
 ### 8.1 The table, the associator and the census — Convention B
 
 The product is built by doubling: a pair (a, b) of elements of the lower algebra multiplies as (a, b)(c, d) = (ac − d̄b, da + b c̄). Listing 14 is the doubling written as a function on indices (e_i · e_j = ± e_k), then the associator [e_i, e_j, e_k] = (e_i e_j) e_k − e_i (e_j e_k) the engine calls the curvature, then its census over all 16³ triples.
 
-**Listing 14 — the sedenion table by doubling, the associator, the census** (`modules/box_kite/maths.py: cd_multiplication_table, basis_mul, is_zero, associator, associator_census`; extracted, 51 lines, executed cold)
+**Listing 14 — the sedenion table by doubling, the associator, the census** (`engines/sedenion_algebra/box_kite/maths.py: cd_multiplication_table, basis_mul, is_zero, associator, associator_census`; extracted, 51 lines, executed cold)
 
 ```python
 from typing import Dict, Tuple
@@ -1064,7 +1064,7 @@ print(associator_census())
 **the counts the literature states, computed**
 
 ```
->>> from ValaQuenta.modules.box_kite import maths as bk
+>>> from ValaQuenta.engines.sedenion_algebra.box_kite import maths as bk
 >>> r = bk.verify_counts()
 >>> print({k: r[k] for k in ('assessors', 'diagonals', 'unit_points', 'ordered_zd_pairs', 'kills_per_diagonal', 'box_kites')})
 >>> print('strut of (3, 2) =', bk.strut(3, 2), '; kite 1 =', bk.box_kites()[1])
@@ -1079,7 +1079,7 @@ strut of (3, 2) = 1 ; kite 1 = [(2, 3), (3, 2), (4, 5), (5, 4), (6, 7), (7, 6)]
 **one box-kite is an octahedron**
 
 ```
->>> from ValaQuenta.modules.box_kite import maths as bk
+>>> from ValaQuenta.engines.sedenion_algebra.box_kite import maths as bk
 >>> g = bk.box_kite_graph(1)
 >>> print(g['vertices'])
 >>> print(len(g['edges']), 'edges; 4-regular:', g['is_4_regular'], '; octahedron:', g['is_octahedron'])
@@ -1100,7 +1100,7 @@ The six assessors are the vertices, an edge joins two whose diagonals annihilate
 **the group of the labelled octonions**
 
 ```
->>> from ValaQuenta.modules.box_kite import maths as bk
+>>> from ValaQuenta.engines.sedenion_algebra.box_kite import maths as bk
 >>> r = bk.labelled_automorphisms()
 >>> print(r['signed_automorphisms'], '=', r['sign_kernel'], '*', r['quotient_order'])
 >>> print('extends to the sedenions:', r['extend_to_sedenions'], '; orbits on the', r['unit_points'], 'unit points:', r['orbits_on_unit_points'], '; stabiliser', r['point_stabiliser'])
@@ -1148,18 +1148,18 @@ The OpenSCAD companion `gallery/box_kite/box_kite_octahedron.scad` is a printabl
 
 ## 9. Engine 6 · `add_scale_sign` — the tier-0 value type `ASS` `ESTABLISHED` (the group) · `OURS` (the datatype, the word and the Long Path)
 
-Module [`modules/add_scale_sign/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/add_scale_sign/) (0.3): `maths.py` (`ASS`, `ASSWord`, `group_laws_exact`), `tools.py` (`AddScaleSignModule`, 7 equations), tests `tests/test_add_scale_sign.py` (17; the engine had none before this pass). The type is an element of the affine group Aff(1, ℝ) = ℝ ⋊ (ℝ>0 × ℤ/2): the map x ↦ sign·scale·x + add, composed with `@` (the right factor fires first), inverted with `~`, applied by calling. The naming `ASS` (Add : Scale : Sign) is locked by the author (see the header of `maths.py`).
+Module [`engines/foundations/add_scale_sign/`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/foundations/add_scale_sign/) (0.3): `maths.py` (`ASS`, `ASSWord`, `group_laws_exact`), `tools.py` (`AddScaleSignModule`, 7 equations), tests `tests/test_add_scale_sign.py` (17; the engine had none before this pass). The type is an element of the affine group Aff(1, ℝ) = ℝ ⋊ (ℝ>0 × ℤ/2): the map x ↦ sign·scale·x + add, composed with `@` (the right factor fires first), inverted with `~`, applied by calling. The naming `ASS` (Add : Scale : Sign) is locked by the author (see the header of `maths.py`).
 
 ### 9.1 The group laws, exactly — Convention B
 
 Convention A applies to the class itself (about 250 lines, `ASS` and `ASSWord`: not excerpted). What the paper shows is the one function that tests it: `group_laws_exact` builds eighteen elements from `fractions.Fraction` and checks associativity over all 5832 triples, identity, the two-sided inverse, that SIGN and SCALE commute, and that the group commutators of ADD with SCALE and with SIGN are pure translations. No float appears anywhere in it.
 
-**Listing 15 — the group laws on an exact grid** (`modules/add_scale_sign/maths.py: group_laws_exact`; extracted, 18 lines, executed cold)
+**Listing 15 — the group laws on an exact grid** (`engines/foundations/add_scale_sign/maths.py: group_laws_exact`; extracted, 18 lines, executed cold)
 
 ```python
 from typing import Any, Dict
 
-from ValaQuenta.modules.add_scale_sign import ASS
+from ValaQuenta.engines.foundations.add_scale_sign import ASS
 
 def group_laws_exact():
     from fractions import Fraction as Fr
@@ -1190,7 +1190,7 @@ print(group_laws_exact())
 **the commutator of ADD with SCALE and with SIGN**
 
 ```
->>> from ValaQuenta.modules.add_scale_sign import ASS
+>>> from ValaQuenta.engines.foundations.add_scale_sign import ASS
 >>> A, S, G = ASS.ADD(3), ASS.SCALE(2), ASS.SIGN(-1)
 >>> comm = lambda x, y: ~x @ ~y @ x @ y
 >>> print(comm(A, S), comm(A, G), comm(S, G))
@@ -1206,7 +1206,7 @@ The group commutator x⁻¹y⁻¹xy of ADD(a) with SCALE(s) is the translation a
 **u of a composite against the sum of u**
 
 ```
->>> from ValaQuenta.modules.add_scale_sign import ASS
+>>> from ValaQuenta.engines.foundations.add_scale_sign import ASS
 >>> a, b = ASS(1.5, 2.0, 1), ASS(0.5, 3.0, -1)
 >>> print(round((a @ b).u(), 6), round(a.u() + b.u(), 6))
 >>> w = (a @ b).lineage('chrono')
@@ -1249,13 +1249,13 @@ The word u = g·ln s + a is a number read off one element; it does not add under
 
 ## 10. Engine 7 · `bracketing_firing_order` — bracketing, firing order and set membership, on a 16-component vector `ESTABLISHED` (counts) · `OURS` (the four orderings, the plan layer)
 
-Module [`modules/bracketing_firing_order/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/bracketing_firing_order/) (0.2): `maths.py` (the three tools and the plan layer), `tools.py` (`BracketingFiringOrderModule`, 9 equations), tests `tests/test_bracketing_firing_order.py` (17; the engine had none before this pass). Three general tools, kept apart: **bracketing** (how many ways to group n things), **firing order** (how many ways to sequence them) and **set membership** (has a position been visited; is an operation in an object's own set). Version 0.2 adds the plan layer: brackets that carry firing orders, run on 16-component vectors in exact `Fraction` arithmetic, with the input and the output of every plan kept side by side. Ĥ_RB has the same shape: one 16-component σ_RB in, one 16-component sedenion out.
+Module [`engines/foundations/bracketing_firing_order/`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/foundations/bracketing_firing_order/) (0.2): `maths.py` (the three tools and the plan layer), `tools.py` (`BracketingFiringOrderModule`, 9 equations), tests `tests/test_bracketing_firing_order.py` (17; the engine had none before this pass). Three general tools, kept apart: **bracketing** (how many ways to group n things), **firing order** (how many ways to sequence them) and **set membership** (has a position been visited; is an operation in an object's own set). Version 0.2 adds the plan layer: brackets that carry firing orders, run on 16-component vectors in exact `Fraction` arithmetic, with the input and the output of every plan kept side by side. Ĥ_RB has the same shape: one 16-component σ_RB in, one 16-component sedenion out.
 
 ### 10.1 The sedenion product and the counts — Convention B
 
 The element reading of a plan multiplies sedenions, so the module carries its own exact Cayley–Dickson product (module independence: no import from another engine). Listing 16 is that product on any power-of-two length; Listing 17 is the exact number of plans of each of the four kinds.
 
-**Listing 16 — the exact Cayley–Dickson product** (`modules/bracketing_firing_order/maths.py: sedenion_mul (with its conjugate)`; extracted, 18 lines, executed cold)
+**Listing 16 — the exact Cayley–Dickson product** (`engines/foundations/bracketing_firing_order/maths.py: sedenion_mul (with its conjugate)`; extracted, 18 lines, executed cold)
 
 ```python
 from fractions import Fraction as F
@@ -1287,7 +1287,7 @@ print([int(v) for v in sedenion_mul(e(2), e(1))])
 [0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 ```
 
-**Listing 17 — the number of plans of each kind** (`modules/bracketing_firing_order/maths.py: mode_counts`; extracted, 8 lines, executed cold)
+**Listing 17 — the number of plans of each kind** (`engines/foundations/bracketing_firing_order/maths.py: mode_counts`; extracted, 8 lines, executed cold)
 
 ```python
 import math
@@ -1317,8 +1317,8 @@ print(mode_counts(16))
 **how many plans, and how many different outputs**
 
 ```
->>> from ValaQuenta.modules.bracketing_firing_order import maths as bf
->>> from ValaQuenta.modules.bracketing_firing_order.tools import _A, _B, _C, _X
+>>> from ValaQuenta.engines.foundations.bracketing_firing_order import maths as bf
+>>> from ValaQuenta.engines.foundations.bracketing_firing_order.tools import _A, _B, _C, _X
 >>> el = bf.compare_modes([_A, _B, _C])
 >>> op = bf.compare_modes([_A, _B, _C], 'operator', _X)
 >>> print({m: (el[m]['plans'], el[m]['distinct_outputs']) for m in 'ABCD'})
@@ -1336,8 +1336,8 @@ Two readings of every plan. In the **operator** reading each item is its left-mu
 **the input, the vector after each item fires, the output**
 
 ```
->>> from ValaQuenta.modules.bracketing_firing_order import maths as bf
->>> from ValaQuenta.modules.bracketing_firing_order.tools import _A, _B, _C, _X
+>>> from ValaQuenta.engines.foundations.bracketing_firing_order import maths as bf
+>>> from ValaQuenta.engines.foundations.bracketing_firing_order.tools import _A, _B, _C, _X
 >>> leaves = {n: bf.Leaf.of(n, v) for n, v in zip('ABC', (_A, _B, _C))}
 >>> plan = bf.parse_plan('((A B | 2 1) C | 2 1)', leaves)
 >>> steps = bf.evolve_operator(plan, _X)
@@ -1387,7 +1387,7 @@ A      [-7, 1, -28, 12, 30, 3] ...
 
 ## 11. Engine 8 · `relativity` — four spaces, each with its own jurisdiction `ESTABLISHED` (the physics) · `THEORETICAL` (the prime-boost reading)
 
-Module [`modules/relativity/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/relativity/) (0.2): `maths.py` (the four spaces and `jurisdiction_check`), `minkowski.py`, `curved.py`, `tangent.py`, `metric.py`, `crossings.py`, `bridge.py`, `checks.py`, `tools.py` (`RelativityModule`, 37 equations), tests `Testing/test_relativity.py` (32). Special and general relativity are organised by **space**, not by field: Minkowski, curved spacetime, the tangent space and the space of metrics each declare their points, axes, motions, invariant, views and acceptance test, and a **jurisdiction**: the set of operations legal there. The test is set membership, the same `jurisdiction_violation` of `bracketing_firing_order`; an operation legal in one space and illegal in another is a *crossing*, and using one space's language in the other is the error.
+Module [`engines/physics/relativity/`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/physics/relativity/) (0.2): `maths.py` (the four spaces and `jurisdiction_check`), `minkowski.py`, `curved.py`, `tangent.py`, `metric.py`, `crossings.py`, `bridge.py`, `checks.py`, `tools.py` (`RelativityModule`, 37 equations), tests `Testing/test_relativity.py` (32). Special and general relativity are organised by **space**, not by field: Minkowski, curved spacetime, the tangent space and the space of metrics each declare their points, axes, motions, invariant, views and acceptance test, and a **jurisdiction**: the set of operations legal there. The test is set membership, the same `jurisdiction_violation` of `bracketing_firing_order`; an operation legal in one space and illegal in another is a *crossing*, and using one space's language in the other is the error.
 
 ### 11.1 What the engine computes — Convention A
 
@@ -1396,7 +1396,7 @@ Every mechanism here is textbook and cited, so the paper names the function and 
 **the binary pulsar against the published tables**
 
 ```
->>> from ValaQuenta.modules.relativity import curved as Cv
+>>> from ValaQuenta.engines.physics.relativity import curved as Cv
 >>> r = Cv.binary_pulsar_pdot()
 >>> print(r['Pbdot'], r['published_GR_WNT2010'])
 >>> print(r['published_observed_raw_WH2016'], r['published_observed_intrinsic_WH2016'])
@@ -1437,14 +1437,14 @@ Every mechanism here is textbook and cited, so the paper names the function and 
 
 ## 12. Engine 9 · `tier8_sedenion` — the D-CS sedenion paper, measured `ESTABLISHED` (the arithmetic) · `THEORETICAL` (the reading) · seven claims `FAIL`
 
-Module [`modules/tier8_sedenion/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/tier8_sedenion/) (0.2): `maths.py` (eight original engines and the Clean House measurements `gnarl_exact`, `zeta_mean_square`, `desitter_omega_lambda`, `acoustic_scale`, `claim_census`), `tools.py` (`Tier8SedenionModule`, 10 equations), tests `tests/test_tier8_sedenion.py` (16; the engine had none). The module was written in claude.ai sessions (June 2026) as a set of 'zero-free-parameter' demonstrations. This section is the record of re-running it: every headline claim against an independent computation or a cited reference. The original functions and their output stay (Prime Directive 2), with `Oops:` labels; the failures are pinned by tests.
+Module [`engines/sedenion_algebra/tier8_sedenion/`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/sedenion_algebra/tier8_sedenion/) (0.2): `maths.py` (eight original engines and the Clean House measurements `gnarl_exact`, `zeta_mean_square`, `desitter_omega_lambda`, `acoustic_scale`, `claim_census`), `tools.py` (`Tier8SedenionModule`, 10 equations), tests `tests/test_tier8_sedenion.py` (16; the engine had none). The module was written in claude.ai sessions (June 2026) as a set of 'zero-free-parameter' demonstrations. This section is the record of re-running it: every headline claim against an independent computation or a cited reference. The original functions and their output stay (Prime Directive 2), with `Oops:` labels; the failures are pinned by tests.
 
 ### 12.1 The claim census — Convention D
 
 **the census, computed on each call**
 
 ```
->>> from ValaQuenta.modules.tier8_sedenion import maths as T
+>>> from ValaQuenta.engines.sedenion_algebra.tier8_sedenion import maths as T
 >>> for r in T.claim_census():
     print(r['id'], r['outcome'][:30], '|', r['claim'][:70])
 C1 FAILS | 16 operators self-organise to sigma = 1/2 by prime hash alone, zero fr
@@ -1501,7 +1501,7 @@ The arithmetic and the cited theorems: the Cayley–Dickson product, W(1) = Ω a
 
 ## 13. Engine 10 · `pi_derivations` — every route to π, emergent or constructed `ESTABLISHED` (the routes) · `INTERPRETATION` (the faces)
 
-Module [`modules/pi_derivations/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/pi_derivations/) (0.2): `maths.py` (43 routes, `KIND`, `FACE`, `NON_ROUTES`), `tools.py` (`PiDerivationsModule`), tests `tests/test_pi_derivations.py` (19). Written 2026-11-16 with 28 routes; this section is the record of the 2026-11-28 pass. Rule from the author: there are two kinds of π. **Emergent** π arrives with no circle drawn (a period, a zero, an exponent, an integral). **Constructed** π is built from a circle, a polygon, a ball or squares. Both are kept; the constructed routes are labelled, not discarded.
+Module [`engines/foundations/pi_derivations/`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/foundations/pi_derivations/) (0.2): `maths.py` (43 routes, `KIND`, `FACE`, `NON_ROUTES`), `tools.py` (`PiDerivationsModule`), tests `tests/test_pi_derivations.py` (19). Written 2026-11-16 with 28 routes; this section is the record of the 2026-11-28 pass. Rule from the author: there are two kinds of π. **Emergent** π arrives with no circle drawn (a period, a zero, an exponent, an integral). **Constructed** π is built from a circle, a polygon, a ball or squares. Both are kept; the constructed routes are labelled, not discarded.
 
 ### 13.1 The two kinds, mechanically
 
@@ -1510,7 +1510,7 @@ Module [`modules/pi_derivations/`](https://github.com/michaelrendier/ValaQuenta/
 **the audit, computed on each call**
 
 ```
->>> from ValaQuenta.modules.pi_derivations import maths as PD
+>>> from ValaQuenta.engines.foundations.pi_derivations import maths as PD
 >>> ka = PD.kind_audit()
 >>> print({k: len(v) for k, v in ka.items()})
 >>> print(ka['constructed'])
@@ -1522,7 +1522,7 @@ Module [`modules/pi_derivations/`](https://github.com/michaelrendier/ValaQuenta/
 
 The n-ball is built from the (n−1)-balls cut from it. Nothing in the recurrence is π; V₂ is the first place π appears, and V₄ = V₂²/2, V₆ = V₂³/6 are checks that no input was π.
 
-**Listing 18 — the volume curve by slicing** (`modules/pi_derivations/maths.py `ball_volumes``; extracted, 11 lines, executed cold)
+**Listing 18 — the volume curve by slicing** (`engines/foundations/pi_derivations/maths.py `ball_volumes``; extracted, 11 lines, executed cold)
 
 ```python
 import numpy as np
@@ -1571,7 +1571,7 @@ print(V[4] / V[2] ** 2, V[6] / V[2] ** 3)
 
 ## 14. Engine 11 · `circle_atlas` — every way the project's mathematics meets a circle, with the way in and the way out measured `ESTABLISHED` (the closures) · `THEORETICAL` (the framing)
 
-Module [`modules/circle_atlas/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/circle_atlas/) (0.2): `maths.py` (25 viewports, `gasket_smith_chart`, `gasket_count`, `apollonian_area_identity`, the computed FROM helpers), `data/bao_camb.json`, `tools.py` (`CircleAtlasModule`), tests `tests/test_circle_atlas.py` (35), ledger `CLEAN_HOUSE_LEDGER.md`. Written 2026-11-16 as a map: each viewport (waveform, Hamiltonian, Lagrangian, Berry–Keating, cardioid, Smith chart, Apollonian gasket, inversion, Hopf fibre, sedenion, prime wheels, BAO ring, photon sphere, …) is run and answers two questions. **TO**: what takes it to a circle, and does the result close on |z| = 1 to numerical zero. **FROM**: what takes the circle back, and how many choices that needs; FROM is a relation, so the fibre is measured, not asserted.
+Module [`engines/foundations/circle_atlas/`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/foundations/circle_atlas/) (0.2): `maths.py` (25 viewports, `gasket_smith_chart`, `gasket_count`, `apollonian_area_identity`, the computed FROM helpers), `data/bao_camb.json`, `tools.py` (`CircleAtlasModule`), tests `tests/test_circle_atlas.py` (35), ledger `CLEAN_HOUSE_LEDGER.md`. Written 2026-11-16 as a map: each viewport (waveform, Hamiltonian, Lagrangian, Berry–Keating, cardioid, Smith chart, Apollonian gasket, inversion, Hopf fibre, sedenion, prime wheels, BAO ring, photon sphere, …) is run and answers two questions. **TO**: what takes it to a circle, and does the result close on |z| = 1 to numerical zero. **FROM**: what takes the circle back, and how many choices that needs; FROM is a relation, so the fibre is measured, not asserted.
 
 ### 14.1 What the Clean House pass found in the engine itself
 
@@ -1582,7 +1582,7 @@ Fourteen FROM results had been written as `"ok": True, "residual": 0.0` with a s
 **the unrouted rings and the unchecked exits, computed on each call**
 
 ```
->>> from ValaQuenta.modules.circle_atlas import maths as CA
+>>> from ValaQuenta.engines.foundations.circle_atlas import maths as CA
 >>> g = CA.gaps()
 >>> print(g['no_pi_route'])
 >>> print(g['from_stated_not_computed'])
@@ -1597,7 +1597,7 @@ The gasket is checked by independent constructions: the next circle by geometry 
 **the gasket and the Smith chart, computed**
 
 ```
->>> from ValaQuenta.modules.circle_atlas import maths as CA
+>>> from ValaQuenta.engines.foundations.circle_atlas import maths as CA
 >>> g = CA.gasket_smith_chart()
 >>> print(g['direct_map_gasket_to_smith_chart'], g['chain_bends'][:9])
 >>> c = CA.gasket_count(1499)
@@ -1625,14 +1625,14 @@ Geometry and topology (Möbius maps, fibrations, Grassmannians, spectra of the c
 
 ## 15. Engine 12 · `inversion` — the map J_N, what it computes and what was claimed of it `THEORETICAL` · retractions recorded (ACA-006)
 
-Module [`modules/inversion/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/inversion/) (0.2): `maths.py` (`InversionMap`, `RecursionAttractor`, `GradientFlow`, `derive_horizon_rotation`), `tools.py`, tests `tests/test_inversion.py` (14; the engine had none), ledger `CLEAN_HOUSE_LEDGER.md`. The map is J_N: (r, θ) → (1/r, θ + π/2), that is z → i/z̄: the inversion z → 1/z̄ followed by a quarter turn.
+Module [`engines/operators/inversion/`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/operators/inversion/) (0.2): `maths.py` (`InversionMap`, `RecursionAttractor`, `GradientFlow`, `derive_horizon_rotation`), `tools.py`, tests `tests/test_inversion.py` (14; the engine had none), ledger `CLEAN_HOUSE_LEDGER.md`. The map is J_N: (r, θ) → (1/r, θ + π/2), that is z → i/z̄: the inversion z → 1/z̄ followed by a quarter turn.
 
 ### 15.1 What it computes
 
 **the order and the fixed set of J_N, computed on each call**
 
 ```
->>> from ValaQuenta.modules.inversion import maths as IV
+>>> from ValaQuenta.engines.operators.inversion import maths as IV
 >>> im = IV.InversionMap()
 >>> print(im.order())
 >>> f = im.fixed_set(90)
@@ -1650,7 +1650,7 @@ J_N∘J_N(z) = −z, so r closes after two strokes but θ has moved by π: J_N h
 **the perturbation: n = 3, 4, 5**
 
 ```
->>> from ValaQuenta.modules.inversion import maths as IV
+>>> from ValaQuenta.engines.operators.inversion import maths as IV
 >>> for n in (3, 4, 5):
     print(n, round(IV.derive_horizon_rotation(n_division_algebras=n)['phi_derived'], 6))
 3 2.094392
@@ -1677,14 +1677,14 @@ Dynamics and algebra of one map: its order, invariant set and attractor. The phy
 
 ## 16. Engine 13 · `berry_keating` — the xp operator, what it computes and what was claimed of it `OPEN:CALCULATED` · retractions recorded (ACA-007)
 
-Module [`modules/berry_keating/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/berry_keating/) (0.2): `maths.py`, `tools.py`, tests `tests/test_berry_keating.py` (11; the engine had none), notebook `notebooks/core/07_berry_keating.ipynb` (re-executed), ledger `CLEAN_HOUSE_LEDGER.md`, record `ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md` (ACA-007). The engine does not decide the Riemann hypothesis: it computes the quantities named below from a data file of 3,066 zeros (`modules/pi_derivations/data/zeros_1_to_3600.csv`).
+Module [`engines/riemann_and_primes/berry_keating/`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/riemann_and_primes/berry_keating/) (0.2): `maths.py`, `tools.py`, tests `tests/test_berry_keating.py` (11; the engine had none), notebook `notebooks/core/07_berry_keating.ipynb` (re-executed), ledger `CLEAN_HOUSE_LEDGER.md`, record `ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md` (ACA-007). The engine does not decide the Riemann hypothesis: it computes the quantities named below from a data file of 3,066 zeros (`engines/foundations/pi_derivations/data/zeros_1_to_3600.csv`).
 
 ### 16.1 What it computes
 
 **the xp spectrum on a periodic log-box, computed**
 
 ```
->>> from ValaQuenta.modules.berry_keating import maths as BK
+>>> from ValaQuenta.engines.riemann_and_primes.berry_keating import maths as BK
 >>> for L in (10.0, 20.0, 40.0):
     d = BK.dilation_spectrum(L)
     print(L, round(d['mean_spacing'], 6), round(d['two_pi_hbar_over_L'], 6))
@@ -1698,7 +1698,7 @@ With ψ(x) = x^(−1/2) φ(u), u = ln x, the symmetric xp operator is −iħ∂�
 **the cutoff phase-space count against the smooth zero count and the zeros**
 
 ```
->>> from ValaQuenta.modules.berry_keating import maths as BK
+>>> from ValaQuenta.engines.riemann_and_primes.berry_keating import maths as BK
 >>> c = BK.count_comparison()
 >>> for r in c['rows']:
     print(r['E'], round(r['cutoff_minus_smooth'], 6), r['zeros'])
@@ -1719,7 +1719,7 @@ The count is the area under xp < E with x > ℓx, p > ℓp, divided by 2πħ: (E
 **s → 1 − s̄ is the pure inversion, by two routes**
 
 ```
->>> from ValaQuenta.modules.inversion import maths as IV
+>>> from ValaQuenta.engines.operators.inversion import maths as IV
 >>> r = IV.critical_line_reflection()
 >>> print(r['n_samples'], r['reflection_vs_inversion_residual'] < 1e-12, round(r['J_N_min_displacement_on_the_line_images'], 4))
 25 True 1.4142
@@ -1735,14 +1735,14 @@ Spectra and counting: an operator's spectrum on a box, and a phase-space area ov
 
 ## 17. Engine 14 · `derivation_chain` — the author's chain of claims, what was computed and what failed `CONJECTURE:CALCULATED` · retractions recorded (ACA-008)
 
-Module [`modules/derivation_chain/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/derivation_chain/) (0.2): `maths.py`, `tools.py` (25 equations), tests `tests/test_derivation_chain.py` (31; the engine had none), notebook `notebooks/core/02_derivation_chain.ipynb` (re-executed), ledger `CLEAN_HOUSE_LEDGER.md`, record `ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md` (ACA-008). The engine holds the author's Tiers 1–5 as written; the interpretive statements are claims DC-1 … DC-14 (`maths.CLAIMS`), none with machinery here. It does not decide the Riemann hypothesis, the Yang–Mills mass gap, Navier–Stokes regularity, Langlands or BSD.
+Module [`engines/riemann_and_primes/derivation_chain/`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/riemann_and_primes/derivation_chain/) (0.2): `maths.py`, `tools.py` (25 equations), tests `tests/test_derivation_chain.py` (31; the engine had none), notebook `notebooks/core/02_derivation_chain.ipynb` (re-executed), ledger `CLEAN_HOUSE_LEDGER.md`, record `ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md` (ACA-008). The engine holds the author's Tiers 1–5 as written; the interpretive statements are claims DC-1 … DC-14 (`maths.CLAIMS`), none with machinery here. It does not decide the Riemann hypothesis, the Yang–Mills mass gap, Navier–Stokes regularity, Langlands or BSD.
 
 ### 17.1 What it computes
 
 **the functional equations, computed independently**
 
 ```
->>> from ValaQuenta.modules.derivation_chain import maths as DC
+>>> from ValaQuenta.engines.riemann_and_primes.derivation_chain import maths as DC
 >>> fe = DC.functional_equation_census()
 >>> print(fe['xi_residual'] < 1e-15, fe['conjugate_symmetry'], round(fe['truncated_euler_at_gamma1'], 4))
 >>> print(fe['pari']['zeta']['centre'], fe['pari']['E_x3_minus_x']['centre'])
@@ -1755,7 +1755,7 @@ True 0.0 0.1026
 **the rounding of d*, and the ranks**
 
 ```
->>> from ValaQuenta.modules.derivation_chain import maths as DC
+>>> from ValaQuenta.engines.riemann_and_primes.derivation_chain import maths as DC
 >>> for r in DC.d_star_rounding()['rows']:
     print(round(r['d_star'], 7), '%+.3e' % r['gap'])
 >>> for r in DC.bsd_curve_table()['rows']:
@@ -1773,7 +1773,7 @@ y²=x³−x²−2x 96 0 0 1
 
 The "mass gap" A_PI − d*·ln 10 equals ln 10 times the rounding of the typed d* = 0.246 (ACA-001) and is 0 at d* = Ω/ln 10. Ranks come from PARI (cypari): y² = x³ − x (conductor 32) rank 0, y² + y = x³ − x (37) rank 1, y² + y = x³ − 7x + 6 (5077) rank 3, each equal to its analytic rank; the curve typed as rank 1, y² = x³ − x² − 2x, has conductor 96 and rank 0. The explicit formula for ψ(x) with the 3,066 bundled zeros agrees with Σ ln p to within 0.07 at x ≤ 300.5. A look-elsewhere count over thirteen simple weight functions gives a closest distance of 0.157 from ln 10, and 59% of random targets in [1, 4] are reached as closely: the d* tower sum equal to ln 10 stays an open claim (DC-13) with no evidence from the search.
 
-**Listing 19 — the rounding of d*, as a function** (`modules/derivation_chain/maths.py: d_star_rounding`; extracted, 11 lines, executed cold)
+**Listing 19 — the rounding of d*, as a function** (`engines/riemann_and_primes/derivation_chain/maths.py: d_star_rounding`; extracted, 11 lines, executed cold)
 
 ```python
 import math
@@ -1800,7 +1800,7 @@ print([round(x['gap'], 7) for x in r['rows']])
 
 Listing 19 is the whole mechanism: one subtraction, taken as a function of the typed d*. It is a straight line of slope −ln 10 through zero at Ω/ln 10, so the sign of the "gap" is the sign of a rounding.
 
-**Listing 20 — scale invariance does not single out xp** (`modules/derivation_chain/maths.py: scale_invariant_candidates`; extracted, 9 lines, executed cold)
+**Listing 20 — scale invariance does not single out xp** (`engines/riemann_and_primes/derivation_chain/maths.py: scale_invariant_candidates`; extracted, 9 lines, executed cold)
 
 ```python
 import math
@@ -1847,14 +1847,14 @@ A chain of claims over many kinds of mathematics (functional equations, scale sy
 
 ## 18. Engine 15 · `oblique_gear` — one angle against another, with a real-world gauge `OPEN:CALCULATED` · retractions recorded (ACA-009)
 
-Module [`modules/oblique_gear/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/oblique_gear/) (0.2): `maths.py`, `tools.py` (14 equations), tests `tests/test_oblique_gear.py` (23; the engine had none), notebook `notebooks/engines/31_oblique_gear.ipynb` (new, executed), ledger `CLEAN_HOUSE_LEDGER.md`, record `ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md` (ACA-009). The engine compares two angles: a design angle set by the typed constant d* (θ_crank = arctan d*, 13.820°) and the tangent of the galaxy rotation curve (2/π) arctan(r/r_t) at r = r_t (arctan(1/π), 17.657°).
+Module [`engines/operators/oblique_gear/`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/operators/oblique_gear/) (0.2): `maths.py`, `tools.py` (14 equations), tests `tests/test_oblique_gear.py` (23; the engine had none), notebook `notebooks/engines/31_oblique_gear.ipynb` (new, executed), ledger `CLEAN_HOUSE_LEDGER.md`, record `ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md` (ACA-009). The engine compares two angles: a design angle set by the typed constant d* (θ_crank = arctan d*, 13.820°) and the tangent of the galaxy rotation curve (2/π) arctan(r/r_t) at r = r_t (arctan(1/π), 17.657°).
 
 ### 18.1 What it computes
 
 **the two angles, and the comparison as a gauge**
 
 ```
->>> from ValaQuenta.modules.oblique_gear import maths as OG
+>>> from ValaQuenta.engines.operators.oblique_gear import maths as OG
 >>> c = OG.crank_vs_galaxy_tangent_check()
 >>> print(round(c['theta_crank_deg'], 4), round(c['theta_galaxy_at_rt_deg'], 4), round(c['difference_deg'], 4))
 >>> g = OG.engine_gauge_check()
@@ -1865,7 +1865,7 @@ Module [`modules/oblique_gear/`](https://github.com/michaelrendier/ValaQuenta/bl
 
 The angles differ by 3.836°, a data point; the tolerance that the three-digit rounding of d* alone allows is 0.027°, so the deviation is 142 times the tolerance and a gauge would reject. The comparison has the shape of a gear inspection, where a measured helix is compared with the design helix inside a tolerance class (ISO 1328). Listing 21 is the same inspection on a Wankel gear: an internal ring gear of pitch radius 3E on a fixed pinion of radius 2E gives one rotor turn for three shaft turns, and the ratio is checked by moving the mechanism, not by re-deriving it.
 
-**Listing 21 — the Wankel gear ratio, checked by moving the mechanism** (`modules/oblique_gear/maths.py: wankel_contact_speed`; extracted, 9 lines, executed cold)
+**Listing 21 — the Wankel gear ratio, checked by moving the mechanism** (`engines/operators/oblique_gear/maths.py: wankel_contact_speed`; extracted, 9 lines, executed cold)
 
 ```python
 import math
@@ -1909,7 +1909,7 @@ Geometry and measurement: an angle set by a constant against an angle measured f
 
 ## 19. Engine 16 · `angular_rank` — angular content and kernel occupancy on a frozen datum `THEORETICAL:CALCULATED` · retractions recorded (ACA-010)
 
-Module [`modules/angular_rank/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/angular_rank/) (0.2): `maths.py`, `tools.py` (15 equations), tests `tests/test_angular_rank.py` (15; the engine had none), notebook `notebooks/engines/16_angular_rank.ipynb` (37 cells, executed), ledger `CLEAN_HOUSE_LEDGER.md`, record `ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md` (ACA-010). A signal is embedded in 16 dimensions and frozen into a content-stamped datum; three numbers are read from it: the angular residual (how much direction is left after the common mode), the numerical rank, and the fraction of energy inside the kernel of L_a, the left multiplication by a sedenion zero divisor a.
+Module [`engines/sedenion_algebra/angular_rank/`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/sedenion_algebra/angular_rank/) (0.2): `maths.py`, `tools.py` (15 equations), tests `tests/test_angular_rank.py` (15; the engine had none), notebook `notebooks/engines/16_angular_rank.ipynb` (37 cells, executed), ledger `CLEAN_HOUSE_LEDGER.md`, record `ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md` (ACA-010). A signal is embedded in 16 dimensions and frozen into a content-stamped datum; three numbers are read from it: the angular residual (how much direction is left after the common mode), the numerical rank, and the fraction of energy inside the kernel of L_a, the left multiplication by a sedenion zero divisor a.
 
 ### 19.1 What it computes
 
@@ -1917,7 +1917,7 @@ Module [`modules/angular_rank/`](https://github.com/michaelrendier/ValaQuenta/bl
 
 ```
 >>> import math
->>> from ValaQuenta.modules.angular_rank import maths as AR
+>>> from ValaQuenta.engines.sedenion_algebra.angular_rank import maths as AR
 >>> v = AR.verify_null_space()
 >>> print(v['nullity'], v['rank'], v['singular_counts'], v['matches_published'])
 >>> a = [0.0] * 16
@@ -1942,14 +1942,14 @@ Linear algebra on a fixed 16-dimensional algebra: the kernel and image of one op
 
 ## 20. Engine 17 · `inductive_onset_residual` — the rate of x ↦ e^(−x) against the typed d* `OPEN:CALCULATED` · checks relabelled (ACA-011)
 
-Module [`modules/inductive_onset_residual/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/inductive_onset_residual/) (0.3): `maths.py`, `tools.py` (13 equations), tests `tests/test_inductive_onset_residual.py` (19; 8 before), notebook `notebooks/core/19_inductive_onset_residual.ipynb` (13 cells, executed), ledger `CLEAN_HOUSE_LEDGER.md`, record `ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md` (ACA-011). Iterating x ↦ e^(−x) converges to W(1) = 0.5671…, gaining −log₁₀ W(1) digits per step; because ln W(1) = −W(1) that rate is W(1)/ln 10 = 0.24631, which this repository defines as d* (Boundary). The engine compares that rate with the three-digit 0.246 the code runs with; their difference Δ = 0.000707 is the rounding of the typed d*.
+Module [`engines/operators/inductive_onset_residual/`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/operators/inductive_onset_residual/) (0.3): `maths.py`, `tools.py` (13 equations), tests `tests/test_inductive_onset_residual.py` (19; 8 before), notebook `notebooks/core/19_inductive_onset_residual.ipynb` (13 cells, executed), ledger `CLEAN_HOUSE_LEDGER.md`, record `ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md` (ACA-011). Iterating x ↦ e^(−x) converges to W(1) = 0.5671…, gaining −log₁₀ W(1) digits per step; because ln W(1) = −W(1) that rate is W(1)/ln 10 = 0.24631, which this repository defines as d* (Boundary). The engine compares that rate with the three-digit 0.246 the code runs with; their difference Δ = 0.000707 is the rounding of the typed d*.
 
 ### 20.1 What it computes
 
 **the induced rate, and the residual against the typed d***
 
 ```
->>> from ValaQuenta.modules.inductive_onset_residual import maths as IO
+>>> from ValaQuenta.engines.operators.inductive_onset_residual import maths as IO
 >>> r = IO.induction()
 >>> print(round(r['digits_per_step_exact'], 10), round(r['omega_by_induction'], 12))
 >>> d = IO.delta_vs_typed_d_star()
@@ -1972,14 +1972,14 @@ A fixed-point iteration, its contraction rate, and the discipline of reading a r
 
 ## 21. Engine 18 · `clay_millennium` — the seven Clay Millennium Problems: a statement, a label on every step, and computations `OPEN` (floor) · one theorem (Poincaré) cited · every Σ_RB derivation retracted (ACA-012 to ACA-018)
 
-Module [`modules/clay_millennium/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/clay_millennium/): `maths.py` (the seven records and about sixty computing functions), `tools.py` (the registry, 49 equations), version 0.2. The engine was written in June 2026 to restate each Clay problem as a "facet" of the operator Ĥ_RB. The Clean House pass of 2026-11-29/30 reran it and found that none of the seven restatements computed the object its problem is about: the Riemann record tabulated the primes, the Yang–Mills record the couplings p⁻¹, the Navier–Stokes record a sound speed, the P versus NP record defined the two classes by a Red and a Blue channel, the Hodge record one algebraic cycle per prime, the BSD record a "Blue Euler product", and the Poincaré record declared that the solved theorem validated the framework. Each old function is kept, labelled, as `<problem>_before_2026_11_29` with a `retracted` key and its old confidence; the original wording is in `ContextPlease/INFRACTIONS.md`; and each problem is rebuilt as the statement, a label on every step (ESTABLISHED, cited, computed `:CALCULATED`, or `OPEN`), and the computations that the problem's own mathematics asks for. The engine is based on the author's work, not on the Alpöge–Claude proof of the Riemann hypothesis; no scope reminder is attached to any problem, and a computed-result honesty (the register, the nulls, the perturbation tests) stays.
+Module [`engines/riemann_and_primes/clay_millennium/`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/riemann_and_primes/clay_millennium/): `maths.py` (the seven records and about sixty computing functions), `tools.py` (the registry, 49 equations), version 0.2. The engine was written in June 2026 to restate each Clay problem as a "facet" of the operator Ĥ_RB. The Clean House pass of 2026-11-29/30 reran it and found that none of the seven restatements computed the object its problem is about: the Riemann record tabulated the primes, the Yang–Mills record the couplings p⁻¹, the Navier–Stokes record a sound speed, the P versus NP record defined the two classes by a Red and a Blue channel, the Hodge record one algebraic cycle per prime, the BSD record a "Blue Euler product", and the Poincaré record declared that the solved theorem validated the framework. Each old function is kept, labelled, as `<problem>_before_2026_11_29` with a `retracted` key and its old confidence; the original wording is in `ContextPlease/INFRACTIONS.md`; and each problem is rebuilt as the statement, a label on every step (ESTABLISHED, cited, computed `:CALCULATED`, or `OPEN`), and the computations that the problem's own mathematics asks for. The engine is based on the author's work, not on the Alpöge–Claude proof of the Riemann hypothesis; no scope reminder is attached to any problem, and a computed-result honesty (the register, the nulls, the perturbation tests) stays.
 
 Each problem has its own paper and its own code flow chart in [`paper/clay/<problem>/`](https://github.com/michaelrendier/ValaQuenta/blob/main/paper/clay/), generated like this one with a `--check` mode, and its own box in the Clay gallery: the box opens with the statement of the problem and holds that problem's pages. This section summarises the seven; the problem papers carry the listings and transcripts.
 
 **a cheap computation from each of five problems, fresh**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> r = CM.ym_instanton()
 >>> print(round(r['action'], 6), round(r['eight_pi_squared'], 6), r['charge'])
 >>> cl = CM.sat_random_3sat(20, 80, 3)
@@ -2095,7 +2095,7 @@ The engine computes the objects the problems are about; it decides none of the s
 
 ## 22. Engine 19 · `nightmare_group` — the Monster and its 70 siblings: the 71 holomorphic c = 24 vertex operator algebras and the Fermat side `ESTABLISHED:CALCULATED` (the cited tables reproduced) · `OPEN` (the Fermat reading)
 
-Module [`modules/nightmare_group/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/nightmare_group/): `maths.py`, `data.py` (the cited tables), `tools.py` (25 equations), version 0.1, written 2026-11-30 under the Full Engine Protocol from the author's earlier code (`FourthAgePapers/MonsterSiblings/engine/nightmare_engine.py`, `FermatMonster/engine/fermat_monster_engine.py`) and from the files named in five tree listings (Fermat, Ĥ_RB, Monster, Nightmare, Riemann); the notes on each file are in `ContextPlease/claude/scratchpad/2026-11-30_nightmare_group/NOTES.md`. The Niemeier gap and the Moonshine fill are engine 4 (§7) and are imported, not copied.
+Module [`engines/number_theory_and_crypto/nightmare_group/`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/number_theory_and_crypto/nightmare_group/): `maths.py`, `data.py` (the cited tables), `tools.py` (25 equations), version 0.1, written 2026-11-30 under the Full Engine Protocol from the author's earlier code (`FourthAgePapers/MonsterSiblings/engine/nightmare_engine.py`, `FermatMonster/engine/fermat_monster_engine.py`) and from the files named in five tree listings (Fermat, Ĥ_RB, Monster, Nightmare, Riemann); the notes on each file are in `ContextPlease/claude/scratchpad/2026-11-30_nightmare_group/NOTES.md`. The Niemeier gap and the Moonshine fill are engine 4 (§7) and are imported, not copied.
 
 ### 22.1 What the Nightmare Group is, and how the cited tables are checked — Convention D
 
@@ -2104,7 +2104,7 @@ The Monster is the automorphism group of the moonshine module V♮, the holomorp
 **the table against two identities and the Niemeier root systems**
 
 ```
->>> from ValaQuenta.modules.nightmare_group import maths as NG
+>>> from ValaQuenta.engines.number_theory_and_crypto.nightmare_group import maths as NG
 >>> c = NG.schellekens_census()
 >>> print(c['entries'], c['non_abelian'], c['dim_ok'], c['strange_ok'])
 >>> print(len(c['lattice_entries']), len(c['non_lattice_entries']))
@@ -2121,7 +2121,7 @@ For each of the 69 non-abelian entries the dimension computed from the algebra e
 **the Leech kissing number, the universal dim V₂, and the Monster from its degrees**
 
 ```
->>> from ValaQuenta.modules.nightmare_group import maths as NG
+>>> from ValaQuenta.engines.number_theory_and_crypto.nightmare_group import maths as NG
 >>> print(NG.leech_kissing_number())
 >>> u = NG.universal_weight_two(7)
 >>> print(u['distinct_q1'], u['all_equal_j_plus_N'])
@@ -2148,7 +2148,7 @@ The theta function of a Niemeier lattice with R roots is E4³ + (R − 720)Δ, s
 **the gap and the fill with the exact control, and the slot map**
 
 ```
->>> from ValaQuenta.modules.nightmare_group import maths as NG
+>>> from ValaQuenta.engines.number_theory_and_crypto.nightmare_group import maths as NG
 >>> g = NG.gap_and_fill()
 >>> print(g['gap'], g['niemeier_count'], g['prime_count'], g['overlap'], g['union_is_all_16'])
 >>> print(g['primes_in_gap'], g['control_cover_gap'], g['control_subsets'])
@@ -2171,7 +2171,7 @@ The Niemeier Coxeter numbers reach 13 residues modulo 16 and miss {1, 11, 15}; t
 **Fermat curves, the Fermat cubic, Heegner values and the old locality test**
 
 ```
->>> from ValaQuenta.modules.nightmare_group import maths as NG
+>>> from ValaQuenta.engines.number_theory_and_crypto.nightmare_group import maths as NG
 >>> c = NG.fermat_curve_counts((3, 4, 5), 120)
 >>> print(c['all_jacobi_agree'], c['all_within_weil'], {n: round(v['max_weil_ratio'], 3) for n, v in c['curves'].items()})
 >>> print(NG.fermat_exceptional_primes(3)['exceptional_primes'], NG.fermat_exceptional_primes(4)['exceptional_primes'])

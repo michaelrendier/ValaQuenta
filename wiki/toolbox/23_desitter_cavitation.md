@@ -1,7 +1,7 @@
 # De Sitter Cavitation Engine — No Singularity: the Abrikosov-Vortex Core
 
-**Module:** `ValaQuenta.modules.desitter_cavitation`
-**Import:** `from ValaQuenta.modules.desitter_cavitation.tools import DeSitterCavitationModule`
+**Module:** `ValaQuenta.engines.physics.desitter_cavitation`
+**Import:** `from ValaQuenta.engines.physics.desitter_cavitation.tools import DeSitterCavitationModule`
 **Theory page:** [`../desitter_cavitation.md`](../desitter_cavitation.md)
 
 ---
@@ -69,7 +69,7 @@ Direct callables for the QTermWidget shell interface:
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.desitter_cavitation.tools import DeSitterCavitationModule
+from ValaQuenta.engines.physics.desitter_cavitation.tools import DeSitterCavitationModule
 
 m = DeSitterCavitationModule()
 m.formulary()                              # list every Equation this module exposes

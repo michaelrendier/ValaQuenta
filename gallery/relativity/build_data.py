@@ -8,9 +8,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..", "..")))
-from ValaQuenta.modules.relativity import curved as Cv
-from ValaQuenta.modules.relativity import maths as R
-from ValaQuenta.modules.relativity import minkowski as Mk
+from ValaQuenta.engines.physics.relativity import curved as Cv
+from ValaQuenta.engines.physics.relativity import maths as R
+from ValaQuenta.engines.physics.relativity import minkowski as Mk
 
 spaces = {k: {"legal": sorted(v["legal"]), "illegal": sorted(v["illegal"]), "points": v["points"], "invariant": v["invariant"], "status": v["status"]}
           for k, v in R.SPACES.items()}
@@ -28,5 +28,5 @@ data = {"spaces": spaces, "crossing": crossing, "boosts": boosts, "orbit": orbit
         "const": {"G": R.G, "C": R.C, "GM_SUN": R.GM_SUN, "ARCSEC": R.ARCSEC},
         "mercury_arcsec_per_century": Cv.mercury_arcsec_per_century(), "solar_limb_arcsec": Cv.solar_deflection_arcsec()}
 open(os.path.join(HERE, "rel_data.js"), "w", encoding="utf-8").write(
-    "// Baked by build_data.py from ValaQuenta/modules/relativity (version 0.2). Do not edit.\nwindow.RELDATA = " + json.dumps(data, indent=1) + ";\n")
+    "// Baked by build_data.py from ValaQuenta/engines/physics/relativity (version 0.2). Do not edit.\nwindow.RELDATA = " + json.dumps(data, indent=1) + ";\n")
 print("wrote rel_data.js:", len(crossing), "operations,", len(boosts), "boost pairs,", len(orbit), "orbits,", len(light), "rays")

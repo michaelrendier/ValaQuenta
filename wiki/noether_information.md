@@ -4,12 +4,12 @@
 **Version:** 0.111 · **Confidence floor:** CONJECTURE · **Equations:** 4 · **Toolbox:** [every equation with its parameters](toolbox/10_noether_information.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/noether_information/`  
+**Module:** `engines/physics/noether_information/`  
 **Notebooks:** [core/06_noether_information.ipynb](../notebooks/core/06_noether_information.ipynb)  
 **Claim:** An information current J_info accompanies the Noether currents, and its conservation defect gives the entropic arrow.
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/10_noether_information.md) · API — [noether_information](https://michaelrendier.github.io/ValaQuenta/api/modules/noether_information.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/10_noether_information.md) · API — [noether_information](https://michaelrendier.github.io/ValaQuenta/api/engines/physics/noether_information.html). This page is the record; it holds no API.
 
 ---
 

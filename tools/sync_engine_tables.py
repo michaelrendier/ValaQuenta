@@ -30,9 +30,10 @@ sys.path.insert(0, PARENT)
 def registry_rows():
     """Return {engine: (version, n_equations, floor)} for every engine whose manifest names a registry class."""
     out, skipped = {}, []
-    mdir = os.path.join(ROOT, "modules")
-    for name in sorted(os.listdir(mdir)):
-        mf = os.path.join(mdir, name, "manifest.json")
+    sys.path.insert(0, os.path.dirname(ROOT))
+    from ValaQuenta.engine.layout import engine_dirs
+    for name, d in sorted(engine_dirs().items()):
+        mf = os.path.join(d, "manifest.json")
         if not os.path.isfile(mf):
             continue
         try:

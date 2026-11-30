@@ -5,7 +5,7 @@ import json, os, sys
 from itertools import permutations
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..", "..")))
-from ValaQuenta.modules.box_kite import maths as bk
+from ValaQuenta.engines.sedenion_algebra.box_kite import maths as bk
 
 tab, dim = bk.cd_multiplication_table(4)
 table = [[tab[(i, j)][0], tab[(i, j)][1]] for i in range(16) for j in range(16)]

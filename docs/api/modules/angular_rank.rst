@@ -3,7 +3,7 @@
 
 The 16D Oscilloscope (Angular Rank)
 
-.. automodule:: ValaQuenta.modules.angular_rank
+.. automodule:: ValaQuenta.engines.sedenion_algebra.angular_rank
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ The 16D Oscilloscope (Angular Rank)
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.angular_rank.maths
+.. automodule:: ValaQuenta.engines.sedenion_algebra.angular_rank.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.angular_rank.tools
+.. automodule:: ValaQuenta.engines.sedenion_algebra.angular_rank.tools
    :members:
    :undoc-members:
    :show-inheritance:

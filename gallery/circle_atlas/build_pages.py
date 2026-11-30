@@ -9,11 +9,11 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 GH = "https://github.com/michaelrendier"
 SOURCES = [
-    (f"{GH}/ValaQuenta/blob/main/modules/circle_atlas/maths.py", "ValaQuenta/modules/circle_atlas/maths.py", "the 25 viewports, TO and FROM, the computed fibres"),
+    (f"{GH}/ValaQuenta/blob/main/engines/foundations/circle_atlas/maths.py", "ValaQuenta/engines/foundations/circle_atlas/maths.py", "the 25 viewports, TO and FROM, the computed fibres"),
     (f"{GH}/ValaQuenta/blob/main/wiki/circle_atlas.md", "ValaQuenta/wiki/circle_atlas.md", "the record page: what was wrong in 0.1, what is measured now"),
     (f"{GH}/ValaQuenta/blob/main/tests/test_circle_atlas.py", "ValaQuenta/tests/test_circle_atlas.py", "the tests (35): negative controls, measured fibres, no math.pi"),
     (f"{GH}/ValaQuenta/blob/main/CLEAN_HOUSE_LEDGER.md", "ValaQuenta/CLEAN_HOUSE_LEDGER.md", "one line per viewport claim: outcome and evidence"),
-    (f"{GH}/ValaQuenta/blob/main/modules/pi_derivations/maths.py", "ValaQuenta/modules/pi_derivations/maths.py", "the π routes the viewports use (residue_inversion, hopf_fibre_period, …)"),
+    (f"{GH}/ValaQuenta/blob/main/engines/foundations/pi_derivations/maths.py", "ValaQuenta/engines/foundations/pi_derivations/maths.py", "the π routes the viewports use (residue_inversion, hopf_fibre_period, …)"),
     (f"{GH}/ValaQuenta/blob/main/gallery/pi_derivations/index.html", "ValaQuenta/gallery/pi_derivations/", "the sister gallery: 43 routes to π, and the gasket unwrapped into the Smith chart"),
     (f"{GH}/ContextPlease/blob/main/INFRACTIONS.md", "ContextPlease/INFRACTIONS.md", "every statement replaced in this pass, with its original text"),
 ]

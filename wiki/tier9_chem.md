@@ -4,11 +4,11 @@
 **Version:** 0.100 · **Confidence floor:** THEORETICAL · **Equations:** 6 · **Toolbox:** [every equation with its parameters](toolbox/21_tier9_chem.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/tier9_chem/`  
+**Module:** `engines/chemistry/tier9_chem/`  
 **Claim:** Cancer as a zero-divisor signature; the drug as its algebraic adjoint. Healthy tissue sits at A_R/A_B = A_PI.
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/21_tier9_chem.md) · API — [tier9_chem](https://michaelrendier.github.io/ValaQuenta/api/modules/tier9_chem.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/21_tier9_chem.md) · API — [tier9_chem](https://michaelrendier.github.io/ValaQuenta/api/engines/chemistry/tier9_chem.html). This page is the record; it holds no API.
 
 ---
 

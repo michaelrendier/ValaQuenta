@@ -1,7 +1,7 @@
 # The 16D Oscilloscope (Angular Rank)
 
-**Module:** `ValaQuenta.modules.angular_rank`
-**Import:** `from ValaQuenta.modules.angular_rank.tools import AngularRankModule`
+**Module:** `ValaQuenta.engines.sedenion_algebra.angular_rank`
+**Import:** `from ValaQuenta.engines.sedenion_algebra.angular_rank.tools import AngularRankModule`
 **Theory page:** [angular_rank.md](../angular_rank.md)
 
 ---

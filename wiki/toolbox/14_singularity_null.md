@@ -1,7 +1,7 @@
 # Singularity-NULL Engine — The Singularity IS Identity. Tower Collapses.
 
-**Module:** `ValaQuenta.modules.singularity_null`
-**Import:** `from ValaQuenta.modules.singularity_null.tools import SingularityNullModule`
+**Module:** `ValaQuenta.engines.operators.singularity_null`
+**Import:** `from ValaQuenta.engines.operators.singularity_null.tools import SingularityNullModule`
 **Theory page:** [`../singularity_null.md`](../singularity_null.md)
 
 ---
@@ -54,7 +54,7 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.singularity_null.tools import SingularityNullModule
+from ValaQuenta.engines.operators.singularity_null.tools import SingularityNullModule
 
 m = SingularityNullModule()
 m.formulary()                              # list every Equation this module exposes

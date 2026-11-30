@@ -1,4 +1,6 @@
-# Proposed restructure of ValaQuenta (for the author to approve; nothing moved yet)
+# Restructure of ValaQuenta: proposal, EXECUTED 2026-11-30
+
+> Approved by the author and carried out by `tools/restructure.py` (see `RESTRUCTURE_CHANGELOG.md`). Differences from the proposal below: category directories have no numeric prefix (a Python package name cannot start with a digit); `engine/` keeps its name (it is the framework; `core/` would break every downstream import); `PythonPath/` and `Testing/` stay; helpers sit beside their parent engine; `two_trees` is in `riemann_and_primes`.
 
 Goal: one place for every engine, organised by kind of mathematics, with `working/` for unfinished work and `misc/` for stragglers.
 
@@ -148,7 +150,7 @@ ValaQuenta/
 | `modules/sigma_cavitation/` | `working/engines_pending/sigma_cavitation/` (then beside its parent) |
 | `modules/spherical/` | `working/engines_pending/spherical/` (then beside its parent) |
 | `modules/translator_common/` | `working/engines_pending/translator_common/` (then beside its parent) |
-| `code/` | `working/` (noether_engine) and `misc/` (the rest) |
+| `working/noether_engine` | `working/` (noether_engine) and `misc/` (the rest) |
 | `ZeroLattice/`, `build/`, `valaquenta.egg-info/` | `misc/` or deleted from git if generated (build, egg-info) |
 
 ## What moving costs (decide before approving)

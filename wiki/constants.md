@@ -12,12 +12,12 @@
 > Full story of d*: Ainulindale/wiki/17_alpha_omega_d_star.md; ~/.clauderc_canonical_maths @RCCM_FOUR_DSTAR; FourthAgePapers/DStarRG  
 
 
-**Module:** `modules/constants/`  
+**Module:** `engines/foundations/constants/`  
 **Notebooks:** [core/01_constants.ipynb](../notebooks/core/01_constants.ipynb)  
 **Claim:** π, φ, e, √, i and Λ are each read as a σ-facet of Ĥ_RB. The identities are ESTABLISHED; that the engine produces the constants rather than rewriting inputs it supplies is THEORETICAL and not demonstrated ([Ainulindale wiki 22 §6](https://github.com/michaelrendier/Ainulindale/blob/main/wiki/22_constant_facets.md)).
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/03_constants.md) · API — [constants](https://michaelrendier.github.io/ValaQuenta/api/modules/constants.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/03_constants.md) · API — [constants](https://michaelrendier.github.io/ValaQuenta/api/engines/foundations/constants.html). This page is the record; it holds no API.
 
 ---
 

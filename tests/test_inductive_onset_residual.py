@@ -5,7 +5,7 @@ import os
 import pytest
 
 from ValaQuenta.engine import constants as C
-from ValaQuenta.modules.inductive_onset_residual import maths as m
+from ValaQuenta.engines.operators.inductive_onset_residual import maths as m
 
 
 def test_induction_rate_is_omega_over_ln10_not_the_running_value():

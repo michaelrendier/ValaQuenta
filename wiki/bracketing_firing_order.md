@@ -4,10 +4,10 @@
 **Version:** 0.2 · **Confidence floor:** ESTABLISHED · **Equations:** 9 · **Paper:** [section 10 of the engineering paper (engine 7)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [5 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/bracketing_firing_order/index.html) · **Toolbox:** [every equation with its parameters](toolbox/01_bracketing_firing_order.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/bracketing_firing_order/`
+**Module:** `engines/foundations/bracketing_firing_order/`
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/01_bracketing_firing_order.md) · API — [bracketing_firing_order](https://michaelrendier.github.io/ValaQuenta/api/modules/bracketing_firing_order.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/01_bracketing_firing_order.md) · API — [bracketing_firing_order](https://michaelrendier.github.io/ValaQuenta/api/engines/foundations/bracketing_firing_order.html). This page is the record; it holds no API.
 
 ---
 
@@ -183,9 +183,9 @@ functionality now.
 
 ## Related
 
-- `modules/add_scale_sign/` — the 3-generator consumer; `CAMSHAFT`,
+- `engines/foundations/add_scale_sign/` — the 3-generator consumer; `CAMSHAFT`,
   `[SCALE,ADD]=ADD`, and the `ASSWord` methods this engine generalizes.
-- `modules/emerger/` — the 16-component sedenion bracket consumer.
+- `engines/sedenion_algebra/emerger/` — the 16-component sedenion bracket consumer.
 - `GenerationalLineage/engine/lines.py` — the real "two jurisdictions"
   (`TOOLSETS`, `DECOMPOSITION_LINE`, `EMERGER_LINE`) that §3b's
   `jurisdiction_violation` is grounded in.

@@ -1,7 +1,7 @@
 # Tier 8 — D-CS: Sedenion Self-Organisation Paper
 
-**Module:** `ValaQuenta.modules.tier8_sedenion`
-**Import:** `from ValaQuenta.modules.tier8_sedenion.tools import Tier8SedenionModule`
+**Module:** `ValaQuenta.engines.sedenion_algebra.tier8_sedenion`
+**Import:** `from ValaQuenta.engines.sedenion_algebra.tier8_sedenion.tools import Tier8SedenionModule`
 **Theory page:** [tier8_sedenion.md](../tier8_sedenion.md)
 
 ---

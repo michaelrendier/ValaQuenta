@@ -1,7 +1,7 @@
 """n-ball volume, sphere area and their peaks (bell_curve 1.2): the Gamma function as the bookkeeping of a hypersphere."""
 import math
 
-from ValaQuenta.modules.bell_curve import maths as bc
+from ValaQuenta.engines.statistics_and_signal.bell_curve import maths as bc
 
 
 def test_integer_dimensions_are_the_familiar_shapes():

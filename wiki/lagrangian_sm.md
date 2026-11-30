@@ -4,14 +4,14 @@
 **Version:** 0.1 · **Confidence floor:** ESTABLISHED · **Equations:** 21 · **Toolbox:** [every equation with its parameters](toolbox/42_lagrangian_sm.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/lagrangian_sm/` (`maths.py`, `compare.py`, `tools.py`, `manifest.json`)
+**Module:** `engines/physics/lagrangian_sm/` (`maths.py`, `compare.py`, `tools.py`, `manifest.json`)
 **Class:** `LagrangianSMModule`
 **Notebook:** [notebooks/engines/25_lagrangian_sm.ipynb](../notebooks/engines/25_lagrangian_sm.ipynb) · **Proof locale:** `engine/proof_locale/lagrangian_sm.json`
 **Tests:** `Testing/test_lagrangian_sm.py` (22) · **Toolbox:** [toolbox/42_lagrangian_sm.md](toolbox/42_lagrangian_sm.md)
 **Narrative:** `Ainulindale/wiki/139_three_lagrangians.md`
 **External packages:** `numpy`, `scipy`, `sympy`, `particle` (PDG tables, installed 2026-11-19 with `uncertainties`)
 
-The engine builds the Standard Model Lagrangian from its gauge group and field content and checks it against measured numbers. It is the control for L_NN (`modules/lagrangian`) and L_(I|O) (`modules/l_io_photon_path`). It uses no framework constant.
+The engine builds the Standard Model Lagrangian from its gauge group and field content and checks it against measured numbers. It is the control for L_NN (`engines/physics/lagrangian`) and L_(I|O) (`engines/physics/l_io_photon_path`). It uses no framework constant.
 
 ## `maths.py`
 

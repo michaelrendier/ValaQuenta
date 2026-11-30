@@ -1,7 +1,7 @@
 # ADD:SCALE:SIGN (the tier-0 datatype)
 
-**Module:** `ValaQuenta.modules.add_scale_sign`
-**Import:** `from ValaQuenta.modules.add_scale_sign.tools import AddScaleSignModule`
+**Module:** `ValaQuenta.engines.foundations.add_scale_sign`
+**Import:** `from ValaQuenta.engines.foundations.add_scale_sign.tools import AddScaleSignModule`
 **Theory page:** [add_scale_sign.md](../add_scale_sign.md)
 
 ---

@@ -3,7 +3,7 @@
 
 The Oblique Gear Across Scale (Black Hole / Galaxy)
 
-.. automodule:: ValaQuenta.modules.oblique_gear
+.. automodule:: ValaQuenta.engines.operators.oblique_gear
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ The Oblique Gear Across Scale (Black Hole / Galaxy)
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.oblique_gear.maths
+.. automodule:: ValaQuenta.engines.operators.oblique_gear.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.oblique_gear.tools
+.. automodule:: ValaQuenta.engines.operators.oblique_gear.tools
    :members:
    :undoc-members:
    :show-inheritance:

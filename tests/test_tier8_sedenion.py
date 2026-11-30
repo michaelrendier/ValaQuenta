@@ -1,4 +1,4 @@
-"""Tests for ``ValaQuenta.modules.tier8_sedenion`` (the D-CS sedenion engine paper), written in the Clean House pass of 2026-11-28.
+"""Tests for ``ValaQuenta.engines.sedenion_algebra.tier8_sedenion`` (the D-CS sedenion engine paper), written in the Clean House pass of 2026-11-28.
 
 The engine was written in claude.ai sessions; several of its headline claims fail when measured.  These tests pin the MEASURED outcomes, failures included
 (Prime Directive 2): a claim that fails stays failing in the record, with its number.
@@ -7,8 +7,8 @@ import math
 
 import numpy as np
 
-from ValaQuenta.modules.tier8_sedenion import maths as T
-from ValaQuenta.modules.tier8_sedenion import Tier8SedenionModule
+from ValaQuenta.engines.sedenion_algebra.tier8_sedenion import maths as T
+from ValaQuenta.engines.sedenion_algebra.tier8_sedenion import Tier8SedenionModule
 
 
 def test_the_module_lists_ten_equations_and_runs_the_census():

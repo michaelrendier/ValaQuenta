@@ -4,12 +4,12 @@
 **Version:** 0.2 · **Confidence floor:** OPEN · **Equations:** 25 · **Paper:** [section 17 of the engineering paper (engine 14)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [5 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/derivation_chain/index.html) · **Toolbox:** [every equation with its parameters](toolbox/04_derivation_chain.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/derivation_chain/`  
+**Module:** `engines/riemann_and_primes/derivation_chain/`  
 **Notebooks:** [core/02_derivation_chain.ipynb](../notebooks/core/02_derivation_chain.ipynb)  
 **Claim (as recorded on 2026-06-28; see the banner below):** Tiers 1–5 form a single ordered chain: from Alpha_F + A_PI to d*, to Riemann=Fermat, to the Tier-2 dropouts, to H_RB.
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/04_derivation_chain.md) · API — [derivation_chain](https://michaelrendier.github.io/ValaQuenta/api/modules/derivation_chain.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/04_derivation_chain.md) · API — [derivation_chain](https://michaelrendier.github.io/ValaQuenta/api/engines/riemann_and_primes/derivation_chain.html). This page is the record; it holds no API.
 
 ---
 

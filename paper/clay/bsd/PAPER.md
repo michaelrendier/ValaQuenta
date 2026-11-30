@@ -1,6 +1,6 @@
 # Birch and Swinnerton-Dyer in ValaQuenta: L-functions, ranks and the BSD quotient of four curves, computed
 
-**Draft 1 (2026-11-29).** Sixth of seven papers on the engine `clay_millennium`, one per Clay problem. Code: [`modules/clay_millennium/maths.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/clay_millennium/maths.py) (`birch_swinnerton_dyer` and the `ec_*` functions); tests: [`tests/test_clay_millennium.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/tests/test_clay_millennium.py); code flow chart: `bsd_flow.svg` beside this file.
+**Draft 1 (2026-11-29).** Sixth of seven papers on the engine `clay_millennium`, one per Clay problem. Code: [`engines/riemann_and_primes/clay_millennium/maths.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/riemann_and_primes/clay_millennium/maths.py) (`birch_swinnerton_dyer` and the `ec_*` functions); tests: [`tests/test_clay_millennium.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/tests/test_clay_millennium.py); code flow chart: `bsd_flow.svg` beside this file.
 
 > **Assistant note.** This paper was written by a transformer model, Claude Sonnet 5.5 (`claude-sonnet-5-5`, Anthropic), working in Claude Code with the `cs-paper-code-conventions` skill, from the code and the measurements in this repository. The author does not tell the assistant the result he hopes for. Labels: `ESTABLISHED` (literature), `OURS`, `THEORETICAL`, `OPEN`, and the suffix `:CALCULATED` for a result this code reproduces. Every number in a transcript is a fresh run; numbers in the prose come from the gallery bake (`gallery/clay_millennium/build_data.py bsd`); `make_clay_papers.py --check` fails if a transcript drifts.
 
@@ -17,7 +17,7 @@ For an elliptic curve E over ℚ, the group E(ℚ) of rational points is finitel
 **the steps and their labels**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> for k, claim, label in CM.BSD_STEPS:
     print(k, '|', label)
 1 | ESTABLISHED (cited)
@@ -35,7 +35,7 @@ Mordell's theorem, modularity, Gross–Zagier and Kolyvagin and Coates–Wiles a
 
 ### 3.1 Traces and the coefficients of L `ESTABLISHED:CALCULATED`
 
-**Listing 1 — the number of points of a Weierstrass cubic modulo p and the trace** (`modules/clay_millennium/maths.py: _legendre, ec_count_points, ec_ap`; extracted, 22 lines, executed cold)
+**Listing 1 — the number of points of a Weierstrass cubic modulo p and the trace** (`engines/riemann_and_primes/clay_millennium/maths.py: _legendre, ec_count_points, ec_ap`; extracted, 22 lines, executed cold)
 
 ```python
 
@@ -76,7 +76,7 @@ The six traces of 37a1 are the classical −2, −3, −2, −1, −5, −2 and 
 **the root number of 37a1, found from the cut-off independence, and its analytic rank**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> r = CM.ec_root_number(CM.EC_CURVES['37a1'], 37)
 >>> print(r['w'], '%.1e' % r['mismatch_plus'], '%.1e' % r['mismatch_minus'])
 >>> a = CM.ec_analytic_rank(CM.EC_CURVES['37a1'], 37)
@@ -93,7 +93,7 @@ With θ(y) = Σ aₙ e^{−2πny/√N} and the modular relation θ(1/y) = w y² 
 
 ```
 >>> from fractions import Fraction as F
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> a = CM.EC_CURVES['37a1']
 >>> for n in (4, 6, 8, 10):
     print(n, round(CM.ec_canonical_height((F(0), F(0)), a, n), 9))
@@ -113,7 +113,7 @@ The canonical height is ĥ(P) = lim h(x(2ⁿP))/4ⁿ with h = log max(|numerator
 **both sides of the formula for 37a1**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> r = CM.ec_bsd('37a1')
 >>> for k in ('analytic_rank', 'points_found', 'rank_agrees', 'leading_coefficient', 'real_period', 'regulator', 'tamagawa', 'torsion_order'):
     print(k, r[k])
@@ -136,7 +136,7 @@ The real period is the integral of dx/√(4x³ + b₂x² + 2b₄x + b₆) over E
 **the experiment of 1965 on 8,000 primes: the slope of log ∏ Nₚ/p against log log x**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> for k in ('11a3', '37a1', '389a1', '5077a1'):
     g = CM.ec_np_growth(CM.EC_CURVES[k], 8000, 200)
     print(k, g['primes'], round(g['slope'], 2))

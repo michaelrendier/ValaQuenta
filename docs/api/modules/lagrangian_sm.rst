@@ -3,7 +3,7 @@
 
 L_SM: the Standard Model Lagrangian
 
-.. automodule:: ValaQuenta.modules.lagrangian_sm
+.. automodule:: ValaQuenta.engines.physics.lagrangian_sm
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ L_SM: the Standard Model Lagrangian
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.lagrangian_sm.maths
+.. automodule:: ValaQuenta.engines.physics.lagrangian_sm.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.lagrangian_sm.tools
+.. automodule:: ValaQuenta.engines.physics.lagrangian_sm.tools
    :members:
    :undoc-members:
    :show-inheritance:
@@ -27,7 +27,7 @@ tools
 compare
 -------
 
-.. automodule:: ValaQuenta.modules.lagrangian_sm.compare
+.. automodule:: ValaQuenta.engines.physics.lagrangian_sm.compare
    :members:
    :undoc-members:
    :show-inheritance:

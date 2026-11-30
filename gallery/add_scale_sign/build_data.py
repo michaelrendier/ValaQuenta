@@ -9,7 +9,7 @@ from fractions import Fraction as Fr
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..", "..")))
-from ValaQuenta.modules.add_scale_sign import ASS, compose, group_laws_exact
+from ValaQuenta.engines.foundations.add_scale_sign import ASS, compose, group_laws_exact
 
 els = [ASS(Fr(a), Fr(s), g) for a in (-2, 0, Fr(3, 2)) for s in (Fr(1, 2), 1, 3) for g in (-1, 1)]
 key = lambda e: (e.add, e.scale, e.sign)

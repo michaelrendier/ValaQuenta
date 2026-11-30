@@ -1,7 +1,7 @@
 # The Zeta Pathway in Universal Native Space (rotation, spring, primes)
 
-**Module:** `ValaQuenta.modules.zeta_uns_path`
-**Import:** `from ValaQuenta.modules.zeta_uns_path.tools import ZetaUNSPathModule`
+**Module:** `ValaQuenta.engines.riemann_and_primes.zeta_uns_path`
+**Import:** `from ValaQuenta.engines.riemann_and_primes.zeta_uns_path.tools import ZetaUNSPathModule`
 **Theory page:** [zeta_uns_path.md](../zeta_uns_path.md)
 
 ---

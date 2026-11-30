@@ -1,6 +1,6 @@
 # The Poincaré conjecture in ValaQuenta: fundamental groups, homology and the Ricci flow, computed around a theorem
 
-**Draft 1 (2026-11-29).** Last of seven papers on the engine `clay_millennium`, one per Clay problem. Code: [`modules/clay_millennium/maths.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/clay_millennium/maths.py) (`poincare_conjecture` and the `pc_*` functions); tests: [`tests/test_clay_millennium.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/tests/test_clay_millennium.py); code flow chart: `poincare_flow.svg` beside this file.
+**Draft 1 (2026-11-29).** Last of seven papers on the engine `clay_millennium`, one per Clay problem. Code: [`engines/riemann_and_primes/clay_millennium/maths.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/riemann_and_primes/clay_millennium/maths.py) (`poincare_conjecture` and the `pc_*` functions); tests: [`tests/test_clay_millennium.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/tests/test_clay_millennium.py); code flow chart: `poincare_flow.svg` beside this file.
 
 > **Assistant note.** This paper was written by a transformer model, Claude Sonnet 5.5 (`claude-sonnet-5-5`, Anthropic), working in Claude Code with the `cs-paper-code-conventions` skill, from the code and the measurements in this repository. The author does not tell the assistant the result he hopes for. Labels: `ESTABLISHED` (literature), `OURS`, `THEORETICAL`, `OPEN`, and the suffix `:CALCULATED` for a result this code reproduces. Every number in a transcript is a fresh run; numbers in the prose come from the gallery bake (`gallery/clay_millennium/build_data.py poincare`); `make_clay_papers.py --check` fails if a transcript drifts.
 
@@ -17,7 +17,7 @@ Every closed simply-connected 3-manifold is homeomorphic to the 3-sphere. (Poinc
 **the steps and their labels**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> for k, claim, label in CM.PC_STEPS:
     print(k, '|', label)
 1 | ESTABLISHED (definition); the group of a presentation is computed :CALCULATED (pc_todd_coxeter)
@@ -34,7 +34,7 @@ Step 6, the theorem, is cited and not recomputed. The engine has no status `OPEN
 
 ### 3.1 Groups from presentations `ESTABLISHED:CALCULATED`
 
-**Listing 1 — the abelianisation of a presentation by Smith normal form** (`modules/clay_millennium/maths.py: pc_smith_invariants`; extracted, 49 lines, executed cold)
+**Listing 1 — the abelianisation of a presentation by Smith normal form** (`engines/riemann_and_primes/clay_millennium/maths.py: pc_smith_invariants`; extracted, 49 lines, executed cold)
 
 ```python
 from typing import List
@@ -99,7 +99,7 @@ print(pc_smith_invariants([[0, 0]]))
 **order and H₁ of seven groups: the 3-sphere, two lens spaces, and the binary groups**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> for name, (ng, rels) in CM.PC_GROUPS.items():
     r = CM.pc_todd_coxeter(ng, rels)
     print(name, r['index'], r['cosets_defined'], CM.pc_abelianization(ng, rels)['factors'])
@@ -119,7 +119,7 @@ The coset enumeration (Todd–Coxeter, HLT strategy with coincidence processing)
 **the round 3-sphere in closed form, and the volume identity**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> r = CM.pc_round_sphere(1.0, 0.1)
 >>> print(round(r['radius'], 6), round(r['singular_time'], 4), round(r['scalar_curvature'], 6))
 >>> print(round(r['dV_dt'], 6), round(r['minus_R_V'], 6))
@@ -129,7 +129,7 @@ The coset enumeration (Todd–Coxeter, HLT strategy with coincidence processing)
 
 For the round sphere Ric = (2/r²) g gives d(r²)/dt = −4, so the sphere shrinks to a point at T = r₀²/4, with scalar curvature 6/r² and volume 2π²r³; Hamilton's identity dV/dt = −∫R dV holds (the two sides are computed by differentiating V(t) and from R V).
 
-**Listing 2 — the right-hand sides of the Ricci flow of a rotationally symmetric metric (the Angenent–Knopf equations, periodic grid)** (`modules/clay_millennium/maths.py: _rf_rhs`; extracted, 17 lines, executed cold)
+**Listing 2 — the right-hand sides of the Ricci flow of a rotationally symmetric metric (the Angenent–Knopf equations, periodic grid)** (`engines/riemann_and_primes/clay_millennium/maths.py: _rf_rhs`; extracted, 17 lines, executed cold)
 
 ```python
 from typing import List
@@ -163,7 +163,7 @@ print(_rf_rhs(phi, psi, h, 2)[0][:3])
 **the neck pinches: a bulb of radius 1.1, a neck of radius 0.2, 64 points**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> r = CM.pc_ricci_flow('neck', 64, 0.03, 20, stop_phi_min=0.1)
 >>> print(round(r['t_final'], 5), r['steps'])
 >>> print([round(v, 4) for v in r['phi_min'][::6]])

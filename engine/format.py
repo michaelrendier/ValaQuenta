@@ -337,7 +337,7 @@ def discover(paths: Optional[List[str]] = None) -> List[PluginInfo]:
         man = _mf.load(eng)
         if man is None:
             continue
-        mpath = _VQ / "modules" / eng / _mf.MANIFEST_NAME
+        mpath = _mf._manifest_path(eng)
         found.append(_info_from_manifest(man, mpath, "builtin", name_hint=eng))
 
     found += _scan_dir_of_plugins(_EXAMPLES, "example")
@@ -395,7 +395,7 @@ def upgrade(write: bool = False) -> List[str]:
     """
     out: List[str] = []
     for eng in _mf.available():
-        mpath = _VQ / "modules" / eng / _mf.MANIFEST_NAME
+        mpath = _mf._manifest_path(eng)
         current = mpath.read_text()
         m = normalise(json.loads(current), name=eng, path=mpath)
         # verify the guessed entry resolves; fix the class name if it missed

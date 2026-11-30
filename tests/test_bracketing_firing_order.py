@@ -7,8 +7,8 @@ from fractions import Fraction as F
 import numpy as np
 import pytest
 
-from ValaQuenta.modules.bracketing_firing_order import maths as bf
-from ValaQuenta.modules.h_rb_hat import sigma16
+from ValaQuenta.engines.foundations.bracketing_firing_order import maths as bf
+from ValaQuenta.engines.operators.h_rb_hat import sigma16
 
 
 def unit(k):

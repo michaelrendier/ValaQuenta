@@ -4,7 +4,7 @@
 **Version:** 0.111 · **Confidence floor:** OPEN · **Equations:** 6 · **Toolbox:** [every equation with its parameters](toolbox/27_translator_vsa.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/translator_vsa/`
+**Module:** `engines/language_and_semantics/translator_vsa/`
 **Class:** `VSATranslator`
 **Notebook:** [notebooks/translator/02_vsa.ipynb](../notebooks/translator/02_vsa.ipynb)
 **Claim:** Non-commutative bind, superposing bundle, and cyclic permute compose a 4096-dim sentence hypervector that folds to the same 16-dim space as version 1.
@@ -12,7 +12,7 @@
 Version 2 of two. Source: *The Algebraic Geodesics of Language and Interfacial Physics*, Part A.2 — Pentti Kanerva. See [translator_discocat.md](translator_discocat.md) for version 1.
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/27_translator_vsa.md) · API — [translator_vsa](https://michaelrendier.github.io/ValaQuenta/api/modules/translator_vsa.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/27_translator_vsa.md) · API — [translator_vsa](https://michaelrendier.github.io/ValaQuenta/api/engines/language_and_semantics/translator_vsa.html). This page is the record; it holds no API.
 
 ---
 

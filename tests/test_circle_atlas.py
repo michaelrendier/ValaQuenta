@@ -2,7 +2,7 @@
 import math
 import pytest
 
-from ValaQuenta.modules.circle_atlas import maths as M
+from ValaQuenta.engines.foundations.circle_atlas import maths as M
 
 
 def test_verify_all_checks_pass():
@@ -41,7 +41,7 @@ def test_inversion_fixes_the_unit_circle():
 
 
 def test_every_viewport_pi_route_is_a_real_route():
-    from ValaQuenta.modules.pi_derivations import maths as PI
+    from ValaQuenta.engines.foundations.pi_derivations import maths as PI
     for k, v in M.VIEWPORTS.items():
         assert v["pi"] is None or v["pi"] in PI.ROUTES, k
 
@@ -206,7 +206,7 @@ def test_photon_sphere_measured_critical_orbit_and_control():
 
 
 def test_every_viewport_pi_route_exists_and_says_why():
-    from ValaQuenta.modules.pi_derivations import maths as PI
+    from ValaQuenta.engines.foundations.pi_derivations import maths as PI
     for k, v in M.VIEWPORTS.items():
         assert v["pi"] is None or v["pi"] in PI.ROUTES, k
         assert v["pi_why"], k

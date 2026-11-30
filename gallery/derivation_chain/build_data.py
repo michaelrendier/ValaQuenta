@@ -10,8 +10,8 @@ import mpmath as mp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..", "..")))
-from ValaQuenta.modules.derivation_chain import maths as D
-from ValaQuenta.modules.h_rb_hat import maths as H
+from ValaQuenta.engines.riemann_and_primes.derivation_chain import maths as D
+from ValaQuenta.engines.operators.h_rb_hat import maths as H
 
 mp.mp.dps = 30
 LN10 = math.log(10.0)
@@ -116,5 +116,5 @@ land["gap_per_step"] = D.GAP
 
 data = {"conj": conj, "gap": gap, "tower": tower, "ranks": ranks, "land": land}
 open(os.path.join(HERE, "dc_data.js"), "w", encoding="utf-8").write(
-    "// Baked by build_data.py from ValaQuenta/modules/derivation_chain (0.2). Do not edit.\nwindow.DCDATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    "// Baked by build_data.py from ValaQuenta/engines/riemann_and_primes/derivation_chain (0.2). Do not edit.\nwindow.DCDATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
 print("wrote dc_data.js:", len(ts), "t-samples,", len(names), "weights,", len(curves), "curves,", sum(len(c["points"]) for c in curves), "rational points")

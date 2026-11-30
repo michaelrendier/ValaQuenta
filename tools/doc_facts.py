@@ -23,6 +23,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARENT = os.path.dirname(ROOT)
 sys.path.insert(0, PARENT)
+from ValaQuenta.engine.layout import engine_dirs as _engine_dirs  # noqa: E402
 BEGIN, END = "<!-- facts:begin -->", "<!-- facts:end -->"
 TARGETS = [os.path.join(ROOT, "README.md"), os.path.join(ROOT, "wiki", "00_index.md")]
 
@@ -77,8 +78,8 @@ def facts(quick: bool = False) -> list:
     for m in mods:
         fl = reg.get_module(m).confidence_floor
         floors[fl] = floors.get(fl, 0) + 1
-    manifests = _count("modules/*/manifest.json")
-    libs = sorted(d for d in os.listdir(os.path.join(ROOT, "modules")) if os.path.isdir(os.path.join(ROOT, "modules", d)) and d != "__pycache__" and not os.path.exists(os.path.join(ROOT, "modules", d, "manifest.json")))
+    manifests = _count("engines/*/*/manifest.json")
+    libs = sorted(n for n, d in _engine_dirs().items() if not os.path.exists(os.path.join(d, "manifest.json")))
     spec = importlib.util.spec_from_file_location("vq_gi", os.path.join(ROOT, "gallery", "build_index.py"))
     gi = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gi)
@@ -88,7 +89,7 @@ def facts(quick: bool = False) -> list:
         ("registered engines", str(len(mods)), "python3 -c 'from ValaQuenta.__main__ import _register_all; print(len(_register_all().list_modules()))'"),
         ("registered equations", str(eqs), "sum of len(registry.list_equations(m)) over registry.list_modules()"),
         ("confidence floors of the engines", ", ".join(f"{k} {v}" for k, v in sorted(floors.items())), "registry.get_module(m).confidence_floor over registry.list_modules()"),
-        ("module directories with a manifest", str(manifests), "ls modules/*/manifest.json | wc -l"),
+        ("module directories with a manifest", str(manifests), "ls engines/*/*/manifest.json | wc -l"),
         ("library directories (no manifest, imported by engines)", ", ".join(f"`{x}`" for x in libs), "directories of modules/ without manifest.json"),
         ("wiki pages", str(_count("wiki/*.md")), "ls wiki/*.md | wc -l"),
         ("toolbox pages (one per engine, generated)", str(_count("wiki/toolbox/*.md") - 1), "ls wiki/toolbox/*.md | wc -l, less the index"),

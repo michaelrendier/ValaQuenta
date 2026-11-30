@@ -10,7 +10,7 @@ Listing 1 — Text to address: the Horner bijection
 
 A word is an integer. Each character is an index into a 97-character keyboard map, and the text is read as a numeral in base 97. The map is one-to-one, so the address decodes back to the text exactly.
 
-*Source:* ``modules/hyperwebster/maths.py`` (``US_KEYBOARD_CHARS, VOCAB_BASE, _CHAR_TO_IDX, _IDX_TO_CHAR, char_to_idx, idx_to_char, horner_encode, horner_decode``). *Extracted*, docstrings removed; 34 lines. Module: :mod:`ValaQuenta.modules.hyperwebster.maths`.
+*Source:* ``engines/language_and_semantics/hyperwebster/maths.py`` (``US_KEYBOARD_CHARS, VOCAB_BASE, _CHAR_TO_IDX, _IDX_TO_CHAR, char_to_idx, idx_to_char, horner_encode, horner_decode``). *Extracted*, docstrings removed; 34 lines. Module: :mod:`ValaQuenta.engines.language_and_semantics.hyperwebster.maths`.
 
 .. code-block:: python
 
@@ -64,7 +64,7 @@ Listing 2 — Word to Riemann-zero index: the P1 hash
 
 A word is hashed by Horner's rule in base 95, the hash is taken to the next prime p ≤ 65536, and π(p) is the index of a Riemann zero. Everything is integer arithmetic.
 
-*Source:* ``modules/udeo_crypto/maths.py`` (``_P1_PRIME_CAP … p1_zero_index``). *Extracted*, docstrings removed; 37 lines. Module: :mod:`ValaQuenta.modules.udeo_crypto.maths`.
+*Source:* ``engines/number_theory_and_crypto/udeo_crypto/maths.py`` (``_P1_PRIME_CAP … p1_zero_index``). *Extracted*, docstrings removed; 37 lines. Module: :mod:`ValaQuenta.engines.number_theory_and_crypto.udeo_crypto.maths`.
 
 .. code-block:: python
 
@@ -120,7 +120,7 @@ Listing 3 — Token to sixteen prime channels
 
 The Dirichlet-weighted cosine projection of a token's character codes onto the sixteen prime channels. Deterministic, with no parameters.
 
-*Source:* ``modules/translator_common/maths.py`` (``PRIME_CHANNELS, channel_signature``). *Extracted*, docstrings removed; 15 lines. Module: :mod:`ValaQuenta.modules.translator_common.maths`.
+*Source:* ``engines/language_and_semantics/translator_common/maths.py`` (``PRIME_CHANNELS, channel_signature``). *Extracted*, docstrings removed; 15 lines. Module: :mod:`ValaQuenta.engines.language_and_semantics.translator_common.maths`.
 
 .. code-block:: python
 
@@ -152,7 +152,7 @@ Listing 4 — A process that remembers where it has been
 
 The set-membership test behind Recamán's rule, for any sequence of steps: record every position the process reaches and report each revisit.
 
-*Source:* ``modules/bracketing_firing_order/maths.py`` (``trajectory, visited_positions, collisions``). *Extracted*, docstrings removed; 29 lines. Module: :mod:`ValaQuenta.modules.bracketing_firing_order.maths`.
+*Source:* ``engines/foundations/bracketing_firing_order/maths.py`` (``trajectory, visited_positions, collisions``). *Extracted*, docstrings removed; 29 lines. Module: :mod:`ValaQuenta.engines.foundations.bracketing_firing_order.maths`.
 
 .. code-block:: python
 
@@ -201,7 +201,7 @@ Listing 5 — Solving the balance in one step
 
 The forward and backward currents balance where E·(1 − 2σ) = 0. That is linear in σ, so one Newton step reaches ½ from any real starting σ₀. The method is shown inside its class; it uses nothing else from the class.
 
-*Source:* ``noether.py`` (``NoetherCurrents.forced_sigma``). *Extracted*, docstrings removed; 13 lines. Module: :mod:`ValaQuenta.noether`.
+*Source:* ``working/engines_pending/noether.py`` (``NoetherCurrents.forced_sigma``). *Extracted*, docstrings removed; 13 lines. Module: :mod:`ValaQuenta.working.engines_pending.noether`.
 
 .. code-block:: python
 

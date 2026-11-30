@@ -1,7 +1,7 @@
 # The Emerger (Sedenion Bracketing & Firing Order)
 
-**Module:** `ValaQuenta.modules.emerger`
-**Import:** `from ValaQuenta.modules.emerger.tools import EmergerModule`
+**Module:** `ValaQuenta.engines.sedenion_algebra.emerger`
+**Import:** `from ValaQuenta.engines.sedenion_algebra.emerger.tools import EmergerModule`
 **Theory page:** [`../emerger.md`](../emerger.md)
 
 ---
@@ -81,7 +81,7 @@ Direct callables for the QTermWidget shell interface:
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.emerger.tools import EmergerModule
+from ValaQuenta.engines.sedenion_algebra.emerger.tools import EmergerModule
 
 m = EmergerModule()
 m.formulary()                              # list every Equation this module exposes

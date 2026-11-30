@@ -4,12 +4,12 @@
 **Version:** 0.2 · **Confidence floor:** OPEN · **Equations:** 49 · **Paper:** [section 21 of the engineering paper (engine 18)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [the Clay Millennium Problems gallery](https://michaelrendier.github.io/ValaQuenta/gallery/clay_millennium/index.html) (a gallery of its own) · **Toolbox:** [every equation with its parameters](toolbox/12_clay_millennium.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/clay_millennium/`  
+**Module:** `engines/riemann_and_primes/clay_millennium/`  
 **Notebooks:** [core/12_clay_millennium.ipynb](../notebooks/core/12_clay_millennium.ipynb)  
 **Claim:** The seven Clay problems, each with its statement, a label on every step and computations. One is a theorem (Poincaré, Perelman, cited); six are open. The earlier Σ_RB derivations are retracted and kept (ACA-012 to ACA-018).
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/12_clay_millennium.md) · API — [clay_millennium](https://michaelrendier.github.io/ValaQuenta/api/modules/clay_millennium.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/12_clay_millennium.md) · API — [clay_millennium](https://michaelrendier.github.io/ValaQuenta/api/engines/riemann_and_primes/clay_millennium.html). This page is the record; it holds no API.
 
 ---
 

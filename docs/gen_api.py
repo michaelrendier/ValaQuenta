@@ -5,6 +5,7 @@ One page per registry module, one for the standalone engines, one for the
 engine/ infrastructure. Pages only name modules; autodoc reads the docstrings.
 """
 import ast
+import sys
 import json
 import pathlib
 
@@ -38,7 +39,7 @@ def write(path, text):
 
 def standalone():
     out = title("Standalone engines")
-    out += ("Single files, imported by name: ``from ValaQuenta.noether import "
+    out += ("Single files, imported by name: ``from ValaQuenta.working.engines_pending.noether import "
             "NoetherCurrents``.\n\n")
     for p in sorted(ROOT.glob("*.py")):
         if p.stem in STANDALONE_SKIP:
@@ -61,7 +62,9 @@ def infrastructure():
 
 def modules():
     names = []
-    for d in sorted((ROOT / "modules").iterdir()):
+    sys.path.insert(0, str(ROOT.parent))
+    from ValaQuenta.engine.layout import engine_dirs, category_of
+    for d in [pathlib.Path(p) for _, p in sorted(engine_dirs().items())]:
         if not (d.is_dir() and (d / "__init__.py").exists()):
             continue
         man = d / "manifest.json"
@@ -69,15 +72,15 @@ def modules():
         display = " ".join(display.split())
         out = title(f"``{d.name}``")
         out += f"{display}\n\n"
-        out += automodule(f"ValaQuenta.modules.{d.name}")
+        out += automodule(f"ValaQuenta.engines.{category_of(d.name)}.{d.name}")
         for sub in ("maths", "tools"):
             if (d / f"{sub}.py").exists():
                 out += title(sub, "-")
-                out += automodule(f"ValaQuenta.modules.{d.name}.{sub}")
+                out += automodule(f"ValaQuenta.engines.{category_of(d.name)}.{d.name}.{sub}")
         for extra in sorted(d.glob("*.py")):
             if extra.stem not in {"__init__", "maths", "tools"}:
                 out += title(extra.stem, "-")
-                out += automodule(f"ValaQuenta.modules.{d.name}.{extra.stem}")
+                out += automodule(f"ValaQuenta.engines.{category_of(d.name)}.{d.name}.{extra.stem}")
         write(API / "modules" / f"{d.name}.rst", out)
         names.append((d.name, display))
     return names

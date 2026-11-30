@@ -3,7 +3,7 @@
 
 spherical
 
-.. automodule:: ValaQuenta.modules.spherical
+.. automodule:: ValaQuenta.engines.physics.spherical
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ spherical
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.spherical.maths
+.. automodule:: ValaQuenta.engines.physics.spherical.maths
    :members:
    :undoc-members:
    :show-inheritance:

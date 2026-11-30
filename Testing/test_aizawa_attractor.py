@@ -1,10 +1,10 @@
-"""Tests for the Aizawa attractor engine, ValaQuenta.modules.aizawa_attractor (v1.0, 2026-11-24)."""
+"""Tests for the Aizawa attractor engine, ValaQuenta.engines.riemann_and_primes.aizawa_attractor (v1.0, 2026-11-24)."""
 import math, os, sys
 import numpy as np
 import pytest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-from ValaQuenta.modules.aizawa_attractor import maths as M
-from ValaQuenta.modules.aizawa_attractor.tools import AizawaAttractorModule
+from ValaQuenta.engines.riemann_and_primes.aizawa_attractor import maths as M
+from ValaQuenta.engines.riemann_and_primes.aizawa_attractor.tools import AizawaAttractorModule
 
 ORB = M.orbit(3000)
 

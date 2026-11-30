@@ -3,7 +3,7 @@
 
 Singularity-NULL Engine — The Singularity IS Identity. Tower Collapses.
 
-.. automodule:: ValaQuenta.modules.singularity_null
+.. automodule:: ValaQuenta.engines.operators.singularity_null
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ Singularity-NULL Engine — The Singularity IS Identity. Tower Collapses.
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.singularity_null.maths
+.. automodule:: ValaQuenta.engines.operators.singularity_null.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.singularity_null.tools
+.. automodule:: ValaQuenta.engines.operators.singularity_null.tools
    :members:
    :undoc-members:
    :show-inheritance:

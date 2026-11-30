@@ -8,7 +8,7 @@ reuses one name for two things, the row says so and the fix is queued. "seen" = 
 | symbol | meaning | code name | note |
 |---|---|---|---|
 | α_fs | fine-structure constant 1/137.036. In this project also the SOURCE of the rule that a quantity must say the same thing in every version of the maths (the error-check discipline) | `ALPHA_FS` | was `A_PI` before 2026-11-21. Never an ingredient of the horizon mechanism (RHP glossary, 2026-11-12) |
-| α_NN | neural fine-structure constant: the neural-network calibration / error-check coupling, defined to say the same thing at every tower layer; α_NN(r) running coupling | `ALPHA_NN` (const, to confirm), `alpha_nn_from_r`, tool `alpha_nn_running` (`modules/lagrangian`) | a different object from α_fs and from A_π; row added 2026-11-26 |
+| α_NN | neural fine-structure constant: the neural-network calibration / error-check coupling, defined to say the same thing at every tower layer; α_NN(r) running coupling | `ALPHA_NN` (const, to confirm), `alpha_nn_from_r`, tool `alpha_nn_running` (`engines/physics/lagrangian`) | a different object from α_fs and from A_π; row added 2026-11-26 |
 | A_π (A_Fermat) | Lambert W fixed point W(1) = 0.5671432904 (Fermat side: inertia, speed of causality) | `A_PI` (`OMEGA_ZS` = deprecated alias) | not the standard "omega constant" |
 | Ω_ζΣ = Ω_RZ | = d* (Riemann side: Hagedorn ceiling, entropy) | `OMEGA_ZETA_SIGMA` (= `D_STAR_TAUT`) | `OMEGA_ZS` once named A_π's value |
 | d* | the value the code runs with, 0.24600 | `D_STAR` | |
@@ -155,7 +155,7 @@ Value sphere, t < 400, 19,975 samples: Re ζ > 0 for 81.9% (76% at 25,000 zeros 
 ## `nilpotent` and `t32_nilpotency` (engine 3, 2026-11-26)
 | name | meaning | where | note |
 |---|---|---|---|
-| `t32_nilpotency` (ValaQuenta) | a 32-bit WORD w is nilpotent when w·w = 0 under Cayley–Dickson multiplication over GF(2); the Hyperwebster address mod 2³² is read as the word | `ValaQuenta/modules/t32_nilpotency` | square law w² ∈ {0, e₀}; detector Δ(w) = w·𝟏 = 0 ⟺ w² = 0 |
+| `t32_nilpotency` (ValaQuenta) | a 32-bit WORD w is nilpotent when w·w = 0 under Cayley–Dickson multiplication over GF(2); the Hyperwebster address mod 2³² is read as the word | `ValaQuenta/engines/foundations/t32_nilpotency` | square law w² ∈ {0, e₀}; detector Δ(w) = w·𝟏 = 0 ⟺ w² = 0 |
 | `t32_nilpotency` (GenerationalLineage) | an address PATH is nilpotent when its base-97 digit path ends in a zero digit | `GenerationalLineage/engine/toolsets/t32_nilpotency.py` | same name and address, different notion; counts are not comparable; note added to the GL docstring and wiki page (2026-11-26) |
 | `𝟏` | the all-ones word 2^d − 1 | `ones(dim)` | NOT an annihilator (e₀·𝟏 = 𝟏); the "global annihilator" statement is retracted everywhere (TuringStack and FourthAgePapers/CryptoVulnerability `sha1_demonstration.md` corrected 2026-11-26) |
 | "null subalgebra" / "zero-ideal" | the SHA-1 IVs have all mutual products 0; the algebra is non-associative, so "ideal" is not used | `sha1_demonstration.md`, UDEO paper | "zero-ideal" removed from the two `sha1_demonstration.md` copies and the SHA-256 demo comments |

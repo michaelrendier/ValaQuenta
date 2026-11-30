@@ -1,7 +1,7 @@
 # The Prime Gauge Field
 
-**Module:** `ValaQuenta.modules.prime_gauge_field`
-**Import:** `from ValaQuenta.modules.prime_gauge_field.tools import PrimeGaugeFieldModule`
+**Module:** `ValaQuenta.engines.operators.prime_gauge_field`
+**Import:** `from ValaQuenta.engines.operators.prime_gauge_field.tools import PrimeGaugeFieldModule`
 **Theory page:** [`../prime_gauge_field.md`](../prime_gauge_field.md)
 
 ---
@@ -60,7 +60,7 @@ Direct callables for the QTermWidget shell interface:
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.prime_gauge_field.tools import PrimeGaugeFieldModule
+from ValaQuenta.engines.operators.prime_gauge_field.tools import PrimeGaugeFieldModule
 
 m = PrimeGaugeFieldModule()
 m.formulary()                              # list every Equation this module exposes

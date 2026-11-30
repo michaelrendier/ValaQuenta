@@ -3,7 +3,7 @@
 
 The Witch's Hat Engine (virtual brim, hat potential, paths of action)
 
-.. automodule:: ValaQuenta.modules.witches_hat
+.. automodule:: ValaQuenta.engines.physics.witches_hat
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ The Witch's Hat Engine (virtual brim, hat potential, paths of action)
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.witches_hat.maths
+.. automodule:: ValaQuenta.engines.physics.witches_hat.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.witches_hat.tools
+.. automodule:: ValaQuenta.engines.physics.witches_hat.tools
    :members:
    :undoc-members:
    :show-inheritance:
@@ -27,7 +27,7 @@ tools
 action
 ------
 
-.. automodule:: ValaQuenta.modules.witches_hat.action
+.. automodule:: ValaQuenta.engines.physics.witches_hat.action
    :members:
    :undoc-members:
    :show-inheritance:
@@ -35,7 +35,7 @@ action
 length_time
 -----------
 
-.. automodule:: ValaQuenta.modules.witches_hat.length_time
+.. automodule:: ValaQuenta.engines.physics.witches_hat.length_time
    :members:
    :undoc-members:
    :show-inheritance:
@@ -43,7 +43,7 @@ length_time
 semiclassical
 -------------
 
-.. automodule:: ValaQuenta.modules.witches_hat.semiclassical
+.. automodule:: ValaQuenta.engines.physics.witches_hat.semiclassical
    :members:
    :undoc-members:
    :show-inheritance:

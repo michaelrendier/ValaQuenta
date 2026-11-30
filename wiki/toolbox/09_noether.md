@@ -1,7 +1,7 @@
 # Noether Currents  ∂_μJ^μ = 0
 
-**Module:** `ValaQuenta.modules.noether`
-**Import:** `from ValaQuenta.modules.noether.tools import NoetherModule`
+**Module:** `ValaQuenta.engines.physics.noether`
+**Import:** `from ValaQuenta.engines.physics.noether.tools import NoetherModule`
 **Theory page:** [`../noether_diagnostic.md`](../noether_diagnostic.md)
 
 ---
@@ -51,7 +51,7 @@ Direct callables for the QTermWidget shell interface:
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.noether.tools import NoetherModule
+from ValaQuenta.engines.physics.noether.tools import NoetherModule
 
 m = NoetherModule()
 m.formulary()                              # list every Equation this module exposes

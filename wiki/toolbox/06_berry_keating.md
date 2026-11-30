@@ -1,7 +1,7 @@
 # H_NN  Berry-Keating Operator
 
-**Module:** `ValaQuenta.modules.berry_keating`
-**Import:** `from ValaQuenta.modules.berry_keating.tools import BerryKeatingModule`
+**Module:** `ValaQuenta.engines.riemann_and_primes.berry_keating`
+**Import:** `from ValaQuenta.engines.riemann_and_primes.berry_keating.tools import BerryKeatingModule`
 **Theory page:** [berry_keating.md](../berry_keating.md)
 
 ---

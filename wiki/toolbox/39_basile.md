@@ -1,7 +1,7 @@
 # Basile: Invertible Location Maps (Library of Babel / Babelia)
 
-**Module:** `ValaQuenta.modules.basile`
-**Import:** `from ValaQuenta.modules.basile.tools import BasileModule`
+**Module:** `ValaQuenta.engines.language_and_semantics.basile`
+**Import:** `from ValaQuenta.engines.language_and_semantics.basile.tools import BasileModule`
 **Theory page:** [basile.md](../basile.md)
 
 ---

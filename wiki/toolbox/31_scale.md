@@ -1,7 +1,7 @@
 # The Scale (Decompositional Analysis, Forwards and Backwards)
 
-**Module:** `ValaQuenta.modules.scale`
-**Import:** `from ValaQuenta.modules.scale.tools import ScaleModule`
+**Module:** `ValaQuenta.engines.foundations.scale`
+**Import:** `from ValaQuenta.engines.foundations.scale.tools import ScaleModule`
 **Theory page:** [`../scale.md`](../scale.md)
 
 ---
@@ -92,7 +92,7 @@ Direct callables for the QTermWidget shell interface:
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.scale.tools import ScaleModule
+from ValaQuenta.engines.foundations.scale.tools import ScaleModule
 
 m = ScaleModule()
 m.formulary()                              # list every Equation this module exposes

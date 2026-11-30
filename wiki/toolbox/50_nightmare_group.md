@@ -1,7 +1,7 @@
 # The Nightmare Group: the Monster and its 70 siblings (Fermat's Monster)
 
-**Module:** `ValaQuenta.modules.nightmare_group`
-**Import:** `from ValaQuenta.modules.nightmare_group.tools import NightmareGroupModule`
+**Module:** `ValaQuenta.engines.number_theory_and_crypto.nightmare_group`
+**Import:** `from ValaQuenta.engines.number_theory_and_crypto.nightmare_group.tools import NightmareGroupModule`
 **Theory page:** [nightmare_group.md](../nightmare_group.md)
 
 ---

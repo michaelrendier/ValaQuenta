@@ -3,7 +3,7 @@
 
 H_NN Berry-Keating Operator
 
-.. automodule:: ValaQuenta.modules.berry_keating
+.. automodule:: ValaQuenta.engines.riemann_and_primes.berry_keating
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ H_NN Berry-Keating Operator
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.berry_keating.maths
+.. automodule:: ValaQuenta.engines.riemann_and_primes.berry_keating.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.berry_keating.tools
+.. automodule:: ValaQuenta.engines.riemann_and_primes.berry_keating.tools
    :members:
    :undoc-members:
    :show-inheritance:

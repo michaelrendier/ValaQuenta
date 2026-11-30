@@ -1,7 +1,7 @@
 """tests/test_two_trees.py -- the Two Trees engine: each check is computed from a definition, and the specimen tests perturb the inputs the claims rest on."""
 import math
 import pytest
-from ValaQuenta.modules.two_trees import maths as T
+from ValaQuenta.engines.riemann_and_primes.two_trees import maths as T
 
 
 def test_partition_two_methods_agree_and_sum():

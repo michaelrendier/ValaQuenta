@@ -9,7 +9,7 @@ Ties to [box_kite.md](box_kite.md), [add_scale_sign.md](add_scale_sign.md),
 
 ## The one-paragraph version
 
-A box kite is a 6-vertex figure in the sedenions (`modules/box_kite/`): an
+A box kite is a 6-vertex figure in the sedenions (`engines/sedenion_algebra/box_kite/`): an
 octahedron `K₂,₂,₂` of Assessors, three struts, eight sails, held together by
 zero-divisor products. It carries an octonion's worth of independent structure
 (8 DOF — `e10` R2). The **Pencil HyperString** is the claim that you do not
@@ -33,7 +33,7 @@ lossy projection of the box kite; it is the box kite plus the knowledge that it
 | ingredient | what it is | source |
 |---|---|---|
 | **the pencil** | fix one edge-relation `r`; the pencil is the **7 ways to factor it into two others**: `1 = 2⊕3 = 4⊕5 = 6⊕7 = 8⊕9 = 10⊕11 = 12⊕13 = 14⊕15`. 105 incidences / 15 relations = 7. | PG(3,2); `generational-lineage` skill §0b |
-| **the box kite** | for strut `s`, the six Assessors `(a, (a⊕s)+8)`, `a ≠ s`; octahedron `K₂,₂,₂`; chart Laplacian spectrum **{0, 4, 4, 4, 6, 6}** | de Marrais (2000); `modules/box_kite/maths.py` (`box_kites`, `strut`, `chart_spectrum`, `assessor_coordinates`) |
+| **the box kite** | for strut `s`, the six Assessors `(a, (a⊕s)+8)`, `a ≠ s`; octahedron `K₂,₂,₂`; chart Laplacian spectrum **{0, 4, 4, 4, 6, 6}** | de Marrais (2000); `engines/sedenion_algebra/box_kite/maths.py` (`box_kites`, `strut`, `chart_spectrum`, `assessor_coordinates`) |
 | **the wind law** | the string's equilibrium under distributed aerodynamic load; the shape map is a **Joukowsky-family** transform — the same operator as `J_N` inversion (`z + 1/z`, circle ↔ airfoil) | classical elastica; Kutta–Joukowsky `L = ρ v Γ`; [inversion.md](inversion.md) |
 
 **Pencil** because the string threads the seven factorisations of the anchor
@@ -193,7 +193,7 @@ inherited, what is assembled from other fields, and what is first stated here.
 |---|---|---|
 | **the box kite** — 42 Assessors, seven octahedra, the *sail / strut / vent / trip-triplet / catamaran* vocabulary, the kite metaphor itself, and **twisted** box kites | **Robert P. C. de Marrais** | *"The 42 Assessors and the Box-Kites they fly: Diagonal Axis-Pair Systems of Zero-Divisors in the Sedenions' 16 Dimensions"*, arXiv:math/0011260 (2000); and the *"Flying Higher Than a Box-Kite"* / *"Placeholder Substructures"* series on higher `2^N` ("Nybbles") |
 | ZD set ≅ G₂ (the *continuous* shadow the finite object corrects) | **G. Moreno** | *"The zero divisors of the Cayley–Dickson algebras over the real numbers"* (1997/98) |
-| the exact object is **PSL(2,7)** / GL(3,2), not G₂; the {0,4,4,4,6,6} spectrum; zero cross-strut edges | this project | [box_kite.md](box_kite.md), `modules/box_kite/maths.py` — derived, not asserted |
+| the exact object is **PSL(2,7)** / GL(3,2), not G₂; the {0,4,4,4,6,6} spectrum; zero cross-strut edges | this project | [box_kite.md](box_kite.md), `engines/sedenion_algebra/box_kite/maths.py` — derived, not asserted |
 | the **pencil** (7 factorisations of one relation), PG(3,2), 35 lines, 7 pencils | projective geometry (classical); stated for this use in | `generational-lineage` skill §0b |
 | `J_N` ↔ **Joukowsky** `z + 1/z` (circle ↔ airfoil) as one operator family | classical (Joukowsky 1910); the identification | [inversion.md](inversion.md), `PtolemyDesktop/wiki/UF_JoukowskyTransform.md` |
 | σ_self (the lossy scalar shadow) vs σ_RB (the 8 DOF); "reading converges, writing fans out" | this project | `VAPMIP/engines/e10_generational_lineage.py` (R1, R2) |

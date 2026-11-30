@@ -1,0 +1,131 @@
+{
+  "schema": "valaquenta.plugin/1",
+  "format_version": 1,
+  "id": "org.ainulindale.hyperwebster",
+  "type": "engine",
+  "name": "hyperwebster",
+  "display": "HyperWebster  Horner Bijection",
+  "version": "0.111",
+  "summary": "HyperWebster hypergallery.",
+  "confidence_floor": "THEORETICAL",
+  "license": "GPL-3.0-only",
+  "entry": {
+    "module": "ValaQuenta.engines.language_and_semantics.hyperwebster",
+    "class": "HyperWebsterModule"
+  },
+  "permissions": [],
+  "dependencies": {},
+  "provenance": {
+    "origin": "First committed to this repository on 2026-06-28. Claim as recorded in the wiki: Zipf's law and the Prime Number Theorem are the same statement. Every word has an exact integer address via a Horner bijection.",
+    "authors": [
+      "Cody Michael Allison"
+    ],
+    "created": "2026-06-28",
+    "status_label": "THEORETICAL",
+    "predecessors": [],
+    "citations": [],
+    "wiki": {
+      "ainulindale": "Ainulindale/wiki/09_hyperwebster_engine.md",
+      "valaquenta": "ValaQuenta/wiki/hyperwebster.md"
+    },
+    "notebook": "ValaQuenta/notebooks/core/09_hyperwebster.ipynb",
+    "proof_locale": "",
+    "_draft": "origin and created are machine-drafted from git history and the wiki claim; the author has not yet reviewed them"
+  },
+  "environment": {
+    "constants": [],
+    "native_space": "spherical complex radial polar",
+    "arithmetic": "fractions.Fraction exact; float only at output boundary",
+    "requires_engines": [],
+    "external": []
+  },
+  "ui": {
+    "menu": {
+      "label": "HyperWebster  Horner Bijection",
+      "group": "Primes · number theory",
+      "order": 100,
+      "blurb": "HyperWebster hypergallery."
+    },
+    "tools": [
+      {
+        "name": "horner_encode",
+        "equation": "horner_encode",
+        "label": "Horner Encode",
+        "desc": "Horner base-97 bijection: text → integer address  [process= not set]",
+        "params": [
+          "text"
+        ]
+      },
+      {
+        "name": "fano_encode",
+        "equation": "fano_encode",
+        "label": "Fano Encode",
+        "desc": "Fano base-7 octonion path address  [process= not set]",
+        "params": [
+          "text"
+        ]
+      },
+      {
+        "name": "semantic_word",
+        "equation": "semantic_word",
+        "label": "Semantic Word",
+        "desc": "SemanticWord — Horner + Fano + hash  [process= not set]",
+        "params": [
+          "text"
+        ]
+      },
+      {
+        "name": "monad_address",
+        "equation": "monad_address",
+        "label": "Monad Address",
+        "desc": "Monad: word → algebra tower coordinates  [process= not set]",
+        "params": [
+          "text",
+          "algebra"
+        ]
+      },
+      {
+        "name": "address_range",
+        "equation": "address_range",
+        "label": "Address Range",
+        "desc": "n consecutive Horner addresses from start_text  [process= not set]",
+        "params": [
+          "text",
+          "n"
+        ]
+      },
+      {
+        "name": "fano_path",
+        "equation": "fano_path",
+        "label": "Fano Path",
+        "desc": "Fano generator path → nearest keyword  [process= not set]",
+        "params": [
+          "text"
+        ]
+      }
+    ],
+    "display_modes": [
+      "text",
+      "fano",
+      "3d_cartesian"
+    ],
+    "analysis_lenses": [
+      "emerge",
+      "spectral",
+      "lineage",
+      "calibrate"
+    ],
+    "proof": {
+      "guided": false,
+      "academic": false
+    },
+    "desktop": {
+      "window": "PDesktopWindow",
+      "surface": "svg",
+      "opengl": true,
+      "pgui_widgets": []
+    }
+  },
+  "engine": "hyperwebster",
+  "_scaffolded": true
+}

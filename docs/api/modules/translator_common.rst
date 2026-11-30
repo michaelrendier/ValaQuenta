@@ -3,7 +3,7 @@
 
 translator_common
 
-.. automodule:: ValaQuenta.modules.translator_common
+.. automodule:: ValaQuenta.engines.language_and_semantics.translator_common
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ translator_common
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.translator_common.maths
+.. automodule:: ValaQuenta.engines.language_and_semantics.translator_common.maths
    :members:
    :undoc-members:
    :show-inheritance:

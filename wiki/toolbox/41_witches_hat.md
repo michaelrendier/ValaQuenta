@@ -1,7 +1,7 @@
 # The Witch's Hat Engine (virtual brim, hat potential, paths of action)
 
-**Module:** `ValaQuenta.modules.witches_hat`
-**Import:** `from ValaQuenta.modules.witches_hat.tools import WitchesHatModule`
+**Module:** `ValaQuenta.engines.physics.witches_hat`
+**Import:** `from ValaQuenta.engines.physics.witches_hat.tools import WitchesHatModule`
 **Theory page:** [witches_hat.md](../witches_hat.md)
 
 ---

@@ -3,7 +3,7 @@
 
 The Emerger (Sedenion Bracketing & Firing Order)
 
-.. automodule:: ValaQuenta.modules.emerger
+.. automodule:: ValaQuenta.engines.sedenion_algebra.emerger
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ The Emerger (Sedenion Bracketing & Firing Order)
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.emerger.maths
+.. automodule:: ValaQuenta.engines.sedenion_algebra.emerger.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.emerger.tools
+.. automodule:: ValaQuenta.engines.sedenion_algebra.emerger.tools
    :members:
    :undoc-members:
    :show-inheritance:

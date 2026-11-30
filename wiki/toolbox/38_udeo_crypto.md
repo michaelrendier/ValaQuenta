@@ -1,7 +1,7 @@
 # UDEO RSA Key-Recovery — Five Candidate Mechanisms, Honestly Scored
 
-**Module:** `ValaQuenta.modules.udeo_crypto`
-**Import:** `from ValaQuenta.modules.udeo_crypto.tools import UDEOCryptoModule`
+**Module:** `ValaQuenta.engines.number_theory_and_crypto.udeo_crypto`
+**Import:** `from ValaQuenta.engines.number_theory_and_crypto.udeo_crypto.tools import UDEOCryptoModule`
 **Theory page:** *(page pending — see `wiki/00_index.md`)*
 
 ---
@@ -75,7 +75,7 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.udeo_crypto.tools import UDEOCryptoModule
+from ValaQuenta.engines.number_theory_and_crypto.udeo_crypto.tools import UDEOCryptoModule
 
 m = UDEOCryptoModule()
 m.formulary()                              # list every Equation this module exposes

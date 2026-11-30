@@ -4,7 +4,7 @@
 **Version:** 0.1 · **Confidence floor:** OPEN · **Equations:** 14 · **Toolbox:** [every equation with its parameters](toolbox/51_two_trees.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/two_trees/` (`maths.py`, `tools.py`)
+**Module:** `engines/riemann_and_primes/two_trees/` (`maths.py`, `tools.py`)
 **Class:** `TwoTreesModule`
 **Claim:** the integers are exactly the primes (Telperion, "what cannot be decomposed"), the composites (Laurelin, the factors, "what is decomposed") and {0, 1} (the Mingling); the engine counts each statement from its definition and records which parts are identities, which are assigned inputs and which are open.
 

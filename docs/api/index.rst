@@ -40,6 +40,7 @@ Each module has ``maths.py`` (the mathematics as plain functions) and, when regi
    modules/l_io_photon_path
    modules/lagrangian
    modules/lagrangian_sm
+   modules/nightmare_group
    modules/noether
    modules/noether_information
    modules/oblique_gear
@@ -63,6 +64,7 @@ Each module has ``maths.py`` (the mathematics as plain functions) and, when regi
    modules/translator_discocat
    modules/translator_vsa
    modules/turing_diagonal
+   modules/two_trees
    modules/udeo_crypto
    modules/units
    modules/witches_hat

@@ -3,8 +3,8 @@ import numpy as np
 import pytest
 from scipy.spatial import cKDTree
 
-from ValaQuenta.modules.ptycho_weak_lensing import maths as M
-from ValaQuenta.modules.ptycho_weak_lensing import shapes as S
+from ValaQuenta.engines.physics.ptycho_weak_lensing import maths as M
+from ValaQuenta.engines.physics.ptycho_weak_lensing import shapes as S
 
 
 def test_shape_matrix_is_area_preserving_and_has_the_right_axis_ratio():

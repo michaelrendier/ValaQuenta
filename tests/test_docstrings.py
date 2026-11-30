@@ -13,7 +13,7 @@ FIELD = re.compile(r"^\s*:(param|returns?|raises)\b", re.M)
 def package_files():
     files = [p for p in ROOT.glob("*.py") if p.name not in {"__main__.py", "verify_install.py"}]
     files += list((ROOT / "engine").glob("*.py"))
-    files += list((ROOT / "modules").glob("*/*.py"))
+    files += list((ROOT / "engines").glob("*/*/*.py")) + list((ROOT / "working" / "engines_pending").glob("*.py"))
     return sorted(files)
 
 

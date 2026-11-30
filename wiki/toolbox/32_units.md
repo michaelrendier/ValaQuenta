@@ -1,7 +1,7 @@
 # Units (The Equation Index)
 
-**Module:** `ValaQuenta.modules.units`
-**Import:** `from ValaQuenta.modules.units.tools import UnitsModule`
+**Module:** `ValaQuenta.engines.foundations.units`
+**Import:** `from ValaQuenta.engines.foundations.units.tools import UnitsModule`
 **Theory page:** [`../units.md`](../units.md)
 
 ---
@@ -45,7 +45,7 @@ Direct callables for the QTermWidget shell interface:
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.units.tools import UnitsModule
+from ValaQuenta.engines.foundations.units.tools import UnitsModule
 
 m = UnitsModule()
 m.formulary()                              # list every Equation this module exposes

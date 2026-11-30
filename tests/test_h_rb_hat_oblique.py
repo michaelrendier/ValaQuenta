@@ -4,7 +4,7 @@ import cmath
 import math
 import random
 
-from ValaQuenta.modules.h_rb_hat import oblique_sigma_rb as O
+from ValaQuenta.engines.operators.h_rb_hat import oblique_sigma_rb as O
 
 
 def rand_psi(seed, scale=1.0):

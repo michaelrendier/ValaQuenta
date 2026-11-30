@@ -3,7 +3,7 @@
 
 HyperWebster Horner Bijection
 
-.. automodule:: ValaQuenta.modules.hyperwebster
+.. automodule:: ValaQuenta.engines.language_and_semantics.hyperwebster
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ HyperWebster Horner Bijection
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.hyperwebster.maths
+.. automodule:: ValaQuenta.engines.language_and_semantics.hyperwebster.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.hyperwebster.tools
+.. automodule:: ValaQuenta.engines.language_and_semantics.hyperwebster.tools
    :members:
    :undoc-members:
    :show-inheritance:

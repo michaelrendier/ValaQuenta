@@ -3,7 +3,7 @@
 
 sigma_cavitation
 
-.. automodule:: ValaQuenta.modules.sigma_cavitation
+.. automodule:: ValaQuenta.engines.physics.sigma_cavitation
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ sigma_cavitation
 svg_gen
 -------
 
-.. automodule:: ValaQuenta.modules.sigma_cavitation.svg_gen
+.. automodule:: ValaQuenta.engines.physics.sigma_cavitation.svg_gen
    :members:
    :undoc-members:
    :show-inheritance:

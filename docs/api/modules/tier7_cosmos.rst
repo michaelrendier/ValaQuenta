@@ -3,7 +3,7 @@
 
 Tier 7 — Cosmology + Mathematics + Standard Model from H_RB
 
-.. automodule:: ValaQuenta.modules.tier7_cosmos
+.. automodule:: ValaQuenta.engines.physics.tier7_cosmos
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ Tier 7 — Cosmology + Mathematics + Standard Model from H_RB
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.tier7_cosmos.maths
+.. automodule:: ValaQuenta.engines.physics.tier7_cosmos.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.tier7_cosmos.tools
+.. automodule:: ValaQuenta.engines.physics.tier7_cosmos.tools
    :members:
    :undoc-members:
    :show-inheritance:

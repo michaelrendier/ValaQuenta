@@ -1,6 +1,6 @@
 # The Hodge conjecture in ValaQuenta: Hodge numbers, Hodge classes of Fermat varieties and of E × E, computed
 
-**Draft 1 (2026-11-29).** Fifth of seven papers on the engine `clay_millennium`, one per Clay problem. Code: [`modules/clay_millennium/maths.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/clay_millennium/maths.py) (`hodge_conjecture` and the `hodge_*` functions); tests: [`tests/test_clay_millennium.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/tests/test_clay_millennium.py); code flow chart: `hodge_flow.svg` beside this file.
+**Draft 1 (2026-11-29).** Fifth of seven papers on the engine `clay_millennium`, one per Clay problem. Code: [`engines/riemann_and_primes/clay_millennium/maths.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/riemann_and_primes/clay_millennium/maths.py) (`hodge_conjecture` and the `hodge_*` functions); tests: [`tests/test_clay_millennium.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/tests/test_clay_millennium.py); code flow chart: `hodge_flow.svg` beside this file.
 
 > **Assistant note.** This paper was written by a transformer model, Claude Sonnet 5.5 (`claude-sonnet-5-5`, Anthropic), working in Claude Code with the `cs-paper-code-conventions` skill, from the code and the measurements in this repository. The author does not tell the assistant the result he hopes for. Labels: `ESTABLISHED` (literature), `OURS`, `THEORETICAL`, `OPEN`, and the suffix `:CALCULATED` for a result this code reproduces. Every number below is a fresh run; `make_clay_papers.py --check` fails if it drifts.
 
@@ -17,7 +17,7 @@ On a non-singular complex projective variety X, H²ᵏ(X, ℚ) ∩ Hᵏ,ᵏ(X) i
 **the steps and their labels**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> for k, claim, label in CM.HODGE_STEPS:
     print(k, '|', label)
 1 | ESTABLISHED; checked on hypersurfaces :CALCULATED (hodge_hypersurface)
@@ -35,7 +35,7 @@ The Lefschetz, Atiyah–Hirzebruch, Grothendieck and Zucker statements were chec
 
 ### 3.1 Hodge numbers from the Jacobian ring `ESTABLISHED:CALCULATED`
 
-**Listing 1 — the graded dimensions of the Jacobian ring of the Fermat polynomial** (`modules/clay_millennium/maths.py: _jacobian_ring_dims`; extracted, 12 lines, executed cold)
+**Listing 1 — the graded dimensions of the Jacobian ring of the Fermat polynomial** (`engines/riemann_and_primes/clay_millennium/maths.py: _jacobian_ring_dims`; extracted, 12 lines, executed cold)
 
 ```python
 from typing import List
@@ -63,7 +63,7 @@ print(_jacobian_ring_dims(3, 5))
 **the Hodge numbers of the K3 surface, the quintic threefold and the cubic fourfold, and the two checks**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> for n, d in ((2, 4), (3, 5), (4, 3)):
     r = CM.hodge_hypersurface(n, d)
     print(n, d, r['hodge'], r['euler_from_hodge_numbers'], r['euler_from_chern_classes'], r['agree'], r['symmetric'])
@@ -76,11 +76,11 @@ For a smooth hypersurface of dimension n and degree d, the primitive part of H�
 
 ### 3.2 Hodge classes of Fermat varieties `ESTABLISHED:CALCULATED`
 
-**Listing 2 — the rational Hodge classes of the Fermat hypersurface by counting characters** (`modules/clay_millennium/maths.py: hodge_fermat_classes`; extracted, 22 lines, executed cold)
+**Listing 2 — the rational Hodge classes of the Fermat hypersurface by counting characters** (`engines/riemann_and_primes/clay_millennium/maths.py: hodge_fermat_classes`; extracted, 22 lines, executed cold)
 
 ```python
 from typing import Any, Dict
-from ValaQuenta.modules.clay_millennium.maths import hodge_hypersurface
+from ValaQuenta.engines.riemann_and_primes.clay_millennium.maths import hodge_hypersurface
 
 def hodge_fermat_classes(n=2, d=4):
     import itertools
@@ -112,7 +112,7 @@ print({k: v for k, v in hodge_fermat_classes(2, 5).items() if k != 'label'})
 **rational Hodge classes against h^{k,k}**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> for n, d in ((2, 3), (2, 4), (2, 5), (2, 6), (2, 7), (4, 3), (4, 5)):
     r = CM.hodge_fermat_classes(n, d)
     print(n, d, 'rank', r['hodge_rank_total'], 'h^{k,k}', r['h_kk'], 'not rational', r['transcendental_kk'])
@@ -129,7 +129,7 @@ The primitive cohomology of the Fermat hypersurface is a sum of one-dimensional 
 
 ### 3.3 The surface E × E `ESTABLISHED:CALCULATED`
 
-**Listing 3 — the Hodge classes of E × E by an integer-relation search** (`modules/clay_millennium/maths.py: hodge_exe`; extracted, 20 lines, executed cold)
+**Listing 3 — the Hodge classes of E × E by an integer-relation search** (`engines/riemann_and_primes/clay_millennium/maths.py: hodge_exe`; extracted, 20 lines, executed cold)
 
 ```python
 from typing import Any, Dict
@@ -167,7 +167,7 @@ print(hodge_exe(1j * math.pi / 3)['picard_number'])
 
 ```
 >>> import math, cmath
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> for name, t in (('i', 1j), ('e^(2 pi i/3)', complex(-.5, math.sqrt(3) / 2)), ('i sqrt 2', 1j * math.sqrt(2)), ('(1+i sqrt 7)/2', complex(.5, math.sqrt(7) / 2)), ('0.3+1.1i', complex(.3, 1.1)), ('pi i/3', 1j * math.pi / 3), ('e^(2i)', cmath.exp(2j))):
     r = CM.hodge_exe(t)
     print(name, r['cm'], r['relation'], r['discriminant'], r['picard_number'])

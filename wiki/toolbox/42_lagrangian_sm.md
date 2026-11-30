@@ -1,7 +1,7 @@
 # L_SM: the Standard Model Lagrangian
 
-**Module:** `ValaQuenta.modules.lagrangian_sm`
-**Import:** `from ValaQuenta.modules.lagrangian_sm.tools import LagrangianSMModule`
+**Module:** `ValaQuenta.engines.physics.lagrangian_sm`
+**Import:** `from ValaQuenta.engines.physics.lagrangian_sm.tools import LagrangianSMModule`
 **Theory page:** [lagrangian_sm.md](../lagrangian_sm.md)
 
 ---

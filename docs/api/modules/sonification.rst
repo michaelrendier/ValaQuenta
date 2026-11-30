@@ -3,7 +3,7 @@
 
 Sonification ω = pitch
 
-.. automodule:: ValaQuenta.modules.sonification
+.. automodule:: ValaQuenta.engines.statistics_and_signal.sonification
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ Sonification ω = pitch
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.sonification.maths
+.. automodule:: ValaQuenta.engines.statistics_and_signal.sonification.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.sonification.tools
+.. automodule:: ValaQuenta.engines.statistics_and_signal.sonification.tools
    :members:
    :undoc-members:
    :show-inheritance:

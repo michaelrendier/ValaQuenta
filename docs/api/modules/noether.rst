@@ -3,7 +3,7 @@
 
 Noether Currents ∂_μJ^μ = 0
 
-.. automodule:: ValaQuenta.modules.noether
+.. automodule:: ValaQuenta.engines.physics.noether
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ Noether Currents ∂_μJ^μ = 0
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.noether.maths
+.. automodule:: ValaQuenta.engines.physics.noether.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.noether.tools
+.. automodule:: ValaQuenta.engines.physics.noether.tools
    :members:
    :undoc-members:
    :show-inheritance:

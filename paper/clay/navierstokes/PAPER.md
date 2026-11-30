@@ -1,6 +1,6 @@
 # Navier–Stokes in ValaQuenta: fluid computations, and where regularity stays open
 
-**Draft 1 (2026-11-29).** Third of seven papers on the engine `clay_millennium`, one per Clay problem. Code: [`modules/clay_millennium/maths.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/clay_millennium/maths.py) (`navier_stokes_existence` and the `ns_*` functions); tests: [`tests/test_clay_millennium.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/tests/test_clay_millennium.py); code flow chart: `navierstokes_flow.svg` beside this file.
+**Draft 1 (2026-11-29).** Third of seven papers on the engine `clay_millennium`, one per Clay problem. Code: [`engines/riemann_and_primes/clay_millennium/maths.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/riemann_and_primes/clay_millennium/maths.py) (`navier_stokes_existence` and the `ns_*` functions); tests: [`tests/test_clay_millennium.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/tests/test_clay_millennium.py); code flow chart: `navierstokes_flow.svg` beside this file.
 
 > **Assistant note.** This paper was written by a transformer model, Claude Sonnet 5.5 (`claude-sonnet-5-5`, Anthropic), working in Claude Code with the `cs-paper-code-conventions` skill, from the code and the measurements in this repository. The author does not tell the assistant the result he hopes for. Labels: `ESTABLISHED` (literature), `OURS`, `THEORETICAL`, `OPEN`, and the suffix `:CALCULATED` for a result this code reproduces. Every number below is a fresh run; `make_clay_papers.py --check` fails if it drifts.
 
@@ -17,7 +17,7 @@ For smooth, divergence-free initial data on R³ with suitable decay, does u_t + 
 **the steps and their labels**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> for k, claim, label in CM.NS_STEPS:
     print(k, '|', label)
 1 | ESTABLISHED; scaling :CALCULATED (ns_scaling)
@@ -37,7 +37,7 @@ Leray's weak solutions, the Caffarelli–Kohn–Nirenberg partial regularity and
 **the 2D Taylor–Green vortex (ν = 0.1)**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> r = CM.ns_taylor_green_2d(0.1, 0.7)
 >>> print('%.1e %.1e' % (r['residual'], r['divergence']), round(r['energy_decay_rate_measured'], 9), r['energy_decay_rate_exact'])
 5.2e-09 1.5e-12 0.4 0.4
@@ -47,7 +47,7 @@ u = (cos x sin y, −sin x cos y) e^(−2νt) with p = −¼(cos 2x + cos 2y) e^
 
 ### 3.2 Burgers: the picture of a shock, and viscosity `ESTABLISHED:CALCULATED`
 
-**Listing 1 — the exact viscous Burgers solution from u(x, 0) = −sin x (the Hopf–Cole integral)** (`modules/clay_millennium/maths.py: ns_burgers_exact`; extracted, 15 lines, executed cold)
+**Listing 1 — the exact viscous Burgers solution from u(x, 0) = −sin x (the Hopf–Cole integral)** (`engines/riemann_and_primes/clay_millennium/maths.py: ns_burgers_exact`; extracted, 15 lines, executed cold)
 
 ```python
 import numpy as np
@@ -79,7 +79,7 @@ print(np.round(ns_burgers_exact(np.array([0.0, 3.0]), 1.5, 0.02), 5))
 **the spectral solver against the exact solution, and the largest slope for three viscosities**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> b = CM.ns_burgers(0.05, N=256, T=1.5, dt=5e-4)
 >>> print('%.1e' % b['max_error_vs_exact'], b['inviscid_shock_time'])
 >>> for nu in (0.1, 0.05, 0.02):
@@ -98,7 +98,7 @@ The exact solution is the Hopf–Cole integral u = ∫ (x − y)/t e^(−G/2ν) 
 **a 16³ run: the energy identity, the nonlinear transfer and the divergence**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> r = CM.ns_tg3d(0.02, N=16, T=2.0, dt=0.02)
 >>> print(r['E'][0], round(r['E'][-1], 5))
 >>> print('%.1e %.1e %.1e' % (r['energy_identity_residual'], r['nonlinear_energy_transfer'], r['divergence']))
@@ -115,7 +115,7 @@ The simulation is dealiased (2/3 rule) pseudo-spectral with RK4, in the rotation
 **the exponent of the L^p norm under u → λ u(λx, λ²t)**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> r = CM.ns_scaling()
 >>> print(r['L_p_exponents'], r['critical_L_p'], r['energy_exponent'], r['energy_is_supercritical'])
 {2: '-1/2', 3: '0', 4: '1/4', 6: '1/2', 12: '3/4'} [3] -1/2 True

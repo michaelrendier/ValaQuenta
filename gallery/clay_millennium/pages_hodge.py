@@ -16,7 +16,7 @@ PROBLEM = dict(
     engine="hodge_conjecture, hodge_hypersurface, hodge_fermat_classes, hodge_exe, hodge_cm_depth",
 )
 SOURCES = [
-    ("https://github.com/michaelrendier/ValaQuenta/blob/main/modules/clay_millennium/maths.py", "ValaQuenta/modules/clay_millennium/maths.py", "the Hodge functions; the retired \"one cycle per prime\" derivation kept and labelled"),
+    ("https://github.com/michaelrendier/ValaQuenta/blob/main/engines/riemann_and_primes/clay_millennium/maths.py", "ValaQuenta/engines/riemann_and_primes/clay_millennium/maths.py", "the Hodge functions; the retired \"one cycle per prime\" derivation kept and labelled"),
     ("https://github.com/michaelrendier/ValaQuenta/blob/main/tests/test_clay_millennium.py", "ValaQuenta/tests/test_clay_millennium.py", "the tests: Euler characteristic against Chern classes, Fermat ranks, E × E"),
     ("https://github.com/michaelrendier/ValaQuenta/blob/main/paper/clay/hodge/PAPER.md", "ValaQuenta/paper/clay/hodge/PAPER.md", "the Hodge paper and its code flow chart"),
     ("https://github.com/michaelrendier/ContextPlease/blob/main/AI_CONSTRUCTION_ARTEFACTS.md", "ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md", "ACA-016: the retired derivation from one algebraic cycle per prime"),

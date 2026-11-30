@@ -3,7 +3,7 @@
 
 Ptycho-Weak-Lensing (shear, mass map, pointings, polarization)
 
-.. automodule:: ValaQuenta.modules.ptycho_weak_lensing
+.. automodule:: ValaQuenta.engines.physics.ptycho_weak_lensing
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ Ptycho-Weak-Lensing (shear, mass map, pointings, polarization)
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.ptycho_weak_lensing.maths
+.. automodule:: ValaQuenta.engines.physics.ptycho_weak_lensing.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.ptycho_weak_lensing.tools
+.. automodule:: ValaQuenta.engines.physics.ptycho_weak_lensing.tools
    :members:
    :undoc-members:
    :show-inheritance:
@@ -27,7 +27,7 @@ tools
 shapes
 ------
 
-.. automodule:: ValaQuenta.modules.ptycho_weak_lensing.shapes
+.. automodule:: ValaQuenta.engines.physics.ptycho_weak_lensing.shapes
    :members:
    :undoc-members:
    :show-inheritance:

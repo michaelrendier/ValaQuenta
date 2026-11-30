@@ -6,14 +6,14 @@
 
 > **Atlas note (2026-11-09):** "the atlas" in this document is the **Box-Kite Atlas** (the 42-vertex sedenion graph glued at e₀). It is not the Riemann–Fermat Atlas (RiemannHypothesisProof) nor the Abrikosov Atlases (AbrikosovTree). Registry: `ContextPlease/claude/ATLAS_REGISTRY.md`.
 
-**File:** `modules/box_kite/maths.py`
+**File:** `engines/sedenion_algebra/box_kite/maths.py`
 **Class:** `BoxKiteModule`
 **Notebook:** `notebooks/engines/15_box_kite.ipynb`
 **Ainulindale wiki:** `Ainulindale/wiki/84_the_box_kite_debugger.md`
 **Claim:** The sedenion zero-divisor geometry is exactly enumerable, and its object is finite: the labelled octonion group of order 1344 = 8 · 168 whose quotient is **PSL(2,7)** (order 168, Aut(Fano) = GL(3,2)) — **not G₂**. Seven box-kites, each an **octahedron**, six Assessors apiece, 42 in all. Chart-level dispersion relation {0,4,4,4,6,6}. The associator is the curvature.
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/28_box_kite.md) · API — [box_kite](https://michaelrendier.github.io/ValaQuenta/api/modules/box_kite.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/28_box_kite.md) · API — [box_kite](https://michaelrendier.github.io/ValaQuenta/api/engines/sedenion_algebra/box_kite.html). This page is the record; it holds no API.
 
 ---
 

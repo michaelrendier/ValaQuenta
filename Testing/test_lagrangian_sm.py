@@ -1,7 +1,7 @@
-"""Test suite for ``ValaQuenta.modules.lagrangian_sm`` (L_SM, the Standard Model Lagrangian engine).
+"""Test suite for ``ValaQuenta.engines.physics.lagrangian_sm`` (L_SM, the Standard Model Lagrangian engine).
 
 The Standard Model side is checked against identities and measured numbers; the comparison side is checked against the code of
-``modules/lagrangian`` and the definition of L_(I|O) as they stand.  Where a test records a property of that code that differs from
+``engines/physics/lagrangian`` and the definition of L_(I|O) as they stand.  Where a test records a property of that code that differs from
 its docstring (the 1/phi on L_bias, the sign convention of mu^2), the test asserts the current state and names it a recorded finding:
 if the code is changed the test fails and the finding is revisited.
 Run from the scratchpad (the working directory does not matter)::
@@ -12,8 +12,8 @@ import math
 
 import numpy as np
 
-from ValaQuenta.modules.lagrangian_sm import maths as S
-from ValaQuenta.modules.lagrangian_sm import compare as C
+from ValaQuenta.engines.physics.lagrangian_sm import maths as S
+from ValaQuenta.engines.physics.lagrangian_sm import compare as C
 
 
 def test_content_and_anomalies():

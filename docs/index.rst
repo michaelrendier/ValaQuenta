@@ -10,7 +10,7 @@ Format that the derivation browser lists and runs.
 
 .. code-block:: python
 
-   >>> from ValaQuenta.noether import NoetherCurrents
+   >>> from ValaQuenta.working.engines_pending.noether import NoetherCurrents
    >>> NoetherCurrents().forced_sigma(1000.0, sigma_0=-3.0)   # any E, any σ₀
    0.5
 

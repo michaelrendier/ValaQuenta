@@ -1,7 +1,7 @@
 # Tier 9 — D-CHEM: Cancer Drugs from Algebraic Signature (Erika Schafer)
 
-**Module:** `ValaQuenta.modules.tier9_chem`
-**Import:** `from ValaQuenta.modules.tier9_chem.tools import Tier9ChemModule`
+**Module:** `ValaQuenta.engines.chemistry.tier9_chem`
+**Import:** `from ValaQuenta.engines.chemistry.tier9_chem.tools import Tier9ChemModule`
 **Theory page:** [`../tier9_chem.md`](../tier9_chem.md)
 
 ---
@@ -53,7 +53,7 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.tier9_chem.tools import Tier9ChemModule
+from ValaQuenta.engines.chemistry.tier9_chem.tools import Tier9ChemModule
 
 m = Tier9ChemModule()
 m.formulary()                              # list every Equation this module exposes

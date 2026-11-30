@@ -1,7 +1,7 @@
 # Tier 7 — Cosmology + Mathematics + Standard Model from H_RB
 
-**Module:** `ValaQuenta.modules.tier7_cosmos`
-**Import:** `from ValaQuenta.modules.tier7_cosmos.tools import Tier7CosmosModule`
+**Module:** `ValaQuenta.engines.physics.tier7_cosmos`
+**Import:** `from ValaQuenta.engines.physics.tier7_cosmos.tools import Tier7CosmosModule`
 **Theory page:** [`../tier7_cosmos.md`](../tier7_cosmos.md)
 
 ---
@@ -120,7 +120,7 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.tier7_cosmos.tools import Tier7CosmosModule
+from ValaQuenta.engines.physics.tier7_cosmos.tools import Tier7CosmosModule
 
 m = Tier7CosmosModule()
 m.formulary()                              # list every Equation this module exposes

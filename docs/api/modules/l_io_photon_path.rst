@@ -3,7 +3,7 @@
 
 L_(I|O) Photon Path Engine (GR)
 
-.. automodule:: ValaQuenta.modules.l_io_photon_path
+.. automodule:: ValaQuenta.engines.physics.l_io_photon_path
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ L_(I|O) Photon Path Engine (GR)
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.l_io_photon_path.maths
+.. automodule:: ValaQuenta.engines.physics.l_io_photon_path.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.l_io_photon_path.tools
+.. automodule:: ValaQuenta.engines.physics.l_io_photon_path.tools
    :members:
    :undoc-members:
    :show-inheritance:

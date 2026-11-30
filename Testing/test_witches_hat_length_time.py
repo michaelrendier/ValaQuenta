@@ -1,4 +1,4 @@
-"""Test suite for ``ValaQuenta.modules.witches_hat.length_time``: length and time as one thing, and the swap between them.
+"""Test suite for ``ValaQuenta.engines.physics.witches_hat.length_time``: length and time as one thing, and the swap between them.
 
 Each test is a claim of Ainulindale wiki 140.  The hat is the Standard-Model quartic with mu = lambda = 1 (brim radius 1, depth 1/4); energies are chosen so the speed field v = sqrt(2 (E - V)) is
 positive in the allowed region (E = 0.05) or, for the separatrix claims, exactly zero at the hilltop (E = 0).
@@ -10,9 +10,9 @@ import math
 
 import numpy as np
 
-from ValaQuenta.modules.witches_hat import action as A
-from ValaQuenta.modules.witches_hat import length_time as LT
-from ValaQuenta.modules.witches_hat import maths as M
+from ValaQuenta.engines.physics.witches_hat import action as A
+from ValaQuenta.engines.physics.witches_hat import length_time as LT
+from ValaQuenta.engines.physics.witches_hat import maths as M
 
 SM = M.lagrangian_sm(mu2=1.0, lam=1.0)
 

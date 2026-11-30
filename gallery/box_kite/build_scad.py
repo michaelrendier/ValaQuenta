@@ -6,7 +6,7 @@ Run from the repo root with .venv:  python3 ValaQuenta/gallery/box_kite/build_sc
 import os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..", "..")))
-from ValaQuenta.modules.box_kite import maths as bk
+from ValaQuenta.engines.sedenion_algebra.box_kite import maths as bk
 
 lab, ax = [], []
 for s in range(1, 8):

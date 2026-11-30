@@ -2,7 +2,7 @@
 import math
 
 from ValaQuenta.engine import constants as C
-from ValaQuenta.modules.h_rb_hat import maths as M
+from ValaQuenta.engines.operators.h_rb_hat import maths as M
 
 
 def test_four_faces_of_dstar():

@@ -4,7 +4,7 @@
 **Version:** 0.1 · **Confidence floor:** OPEN · **Equations:** 25 · **Paper:** [section 22 of the engineering paper (engine 19)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Toolbox:** [every equation with its parameters](toolbox/50_nightmare_group.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/nightmare_group/` (`maths.py`, `data.py`, `tools.py`)
+**Module:** `engines/number_theory_and_crypto/nightmare_group/` (`maths.py`, `data.py`, `tools.py`)
 **Class:** `NightmareGroupModule`
 **Claim:** the Monster is the automorphism group of the moonshine module V♮, the holomorphic vertex operator algebra of central charge 24 with V₁ = 0; its 70 siblings are the holomorphic c = 24 VOAs with V₁ ≠ 0: the 71 weight-one structures of Schellekens' list, the Nightmare Group. The author's reading (Fermat's Monster): these 71 are the complete map of the generalised Fermat equation, and the Monster's existence is forced. The engine computes what the mathematics around the claim allows and leaves the reading `OPEN`.
 

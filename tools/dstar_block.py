@@ -23,7 +23,9 @@ MARK = "d* faces (all four"
 
 
 def engine_files(name):
-    d = os.path.join(ROOT, "modules", name)
+    sys.path.insert(0, os.path.dirname(ROOT))
+    from ValaQuenta.engine.layout import engine_dirs
+    d = engine_dirs().get(name, os.path.join(ROOT, "modules", name))
     out = []
     if os.path.isdir(d):
         for dp, dn, fn in os.walk(d):
@@ -76,8 +78,8 @@ def run(name, apply):
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     apply = "--apply" in sys.argv
-    names = (sorted(n for n in os.listdir(os.path.join(ROOT, "modules")) if not n.startswith("__")
-                    and os.path.isdir(os.path.join(ROOT, "modules", n))) if "--all" in sys.argv else args)
+    from ValaQuenta.engine.layout import engine_dirs
+    names = sorted(engine_dirs()) if "--all" in sys.argv else args
     for n in names:
         for h in run(n, apply):
             print(("applied " if apply and not h.endswith(".ipynb") else "needs   ") + h)

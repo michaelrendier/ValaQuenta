@@ -37,8 +37,10 @@ def test_readme_links_resolve():
 
 
 def test_wiki_has_a_page_for_every_module_and_links_resolve():
-    modules = ROOT / "modules"
-    names = {d.name for d in modules.iterdir() if d.is_dir() and (d / "__init__.py").exists()}
+    import sys
+    sys.path.insert(0, str(ROOT.parent))
+    from ValaQuenta.engine.layout import engine_dirs
+    names = set(engine_dirs())
     missing_pages = sorted(n for n in names if not (ROOT / "wiki" / f"{n}.md").exists())
     assert missing_pages == []
     broken = []

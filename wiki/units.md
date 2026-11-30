@@ -4,7 +4,7 @@
 **Version:** 0.1 · **Confidence floor:** ESTABLISHED · **Equations:** 4 · **Toolbox:** [every equation with its parameters](toolbox/32_units.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-`modules/units/` · v0.1 · Status: **ESTABLISHED** (elementary dimensional
+`engines/foundations/units/` · v0.1 · Status: **ESTABLISHED** (elementary dimensional
 analysis — Buckingham Pi theorem territory — independently verified in this
 module, not a new theorem)
 
@@ -14,7 +14,7 @@ discipline: numbers ([[ring_theory]]'s side, factor_lineage), processes
 dimensions as the irreducible leaves.
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/32_units.md) · API — [units](https://michaelrendier.github.io/ValaQuenta/api/modules/units.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/32_units.md) · API — [units](https://michaelrendier.github.io/ValaQuenta/api/engines/foundations/units.html). This page is the record; it holds no API.
 
 ---
 
@@ -30,7 +30,7 @@ dimensions as the irreducible leaves.
 ## 1–3. The exponent-vector arithmetic
 
 ```python
-from ValaQuenta.modules.units import unit_vector, unit_mul, unit_div, SI_BASE
+from ValaQuenta.engines.foundations.units import unit_vector, unit_mul, unit_div, SI_BASE
 
 MOL    = unit_vector((0,0,0,0,0,1,0), name='mol')
 LITER  = unit_vector((0,3,0,0,0,0,0), name='L')
@@ -46,7 +46,7 @@ cancellation is a component landing on zero — no special-casing.
 ## Named compounds — an exact, traced lineage
 
 ```python
-from ValaQuenta.modules.units import LINEAGE_TABLE, verify_lineage_table
+from ValaQuenta.engines.foundations.units import LINEAGE_TABLE, verify_lineage_table
 verify_lineage_table()['holds']   # True — N, J, W, Pa, C, V, Ω, F, Wb, T, H all match
 ```
 
@@ -71,7 +71,7 @@ T <- Wb <- V <- W <- J <- N <- {kg, m, s}  (with signed exponents at every step)
 ## 4. The equation index — units as "word possibilities"
 
 ```python
-from ValaQuenta.modules.units import equation_index_lookup
+from ValaQuenta.engines.foundations.units import equation_index_lookup
 equation_index_lookup((1,2,-2,0,0,0,0))
 # ['kinetic energy: E = (1/2)*m*v^2', 'gravitational PE: E = m*g*h',
 #  'work: W = F*d', 'spring PE: E = (1/2)*k*x^2', 'heat: Q = m*c*dT']

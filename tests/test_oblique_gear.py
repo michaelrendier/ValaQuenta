@@ -6,8 +6,8 @@ import math
 
 import pytest
 
-from ValaQuenta.modules.oblique_gear import maths as M
-from ValaQuenta.modules.oblique_gear.tools import ObliqueGearModule
+from ValaQuenta.engines.operators.oblique_gear import maths as M
+from ValaQuenta.engines.operators.oblique_gear.tools import ObliqueGearModule
 
 needs_sparc = pytest.mark.skipif(M._sparc_dir() is None, reason='SPARC data not found (set SPARC_DIR)')
 

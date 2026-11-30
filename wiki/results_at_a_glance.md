@@ -5,7 +5,7 @@
 ---
 
 
-## modules/add_scale_sign/ — the tier-0 datatype
+## engines/foundations/add_scale_sign/ — the tier-0 datatype
 
 ```
 ASS(add, scale, sign)  =  x ↦ sign·scale·x + add   —  an element of

@@ -4,7 +4,7 @@ import random
 
 import pytest
 
-from ValaQuenta.modules.basile import maths as M
+from ValaQuenta.engines.language_and_semantics.basile import maths as M
 
 ALPHA26 = "abcdefghijklmnopqrstuvwxyz"
 

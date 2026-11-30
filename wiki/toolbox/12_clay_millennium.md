@@ -1,7 +1,7 @@
 # Clay Millennium Problems — Σ_RB derivations
 
-**Module:** `ValaQuenta.modules.clay_millennium`
-**Import:** `from ValaQuenta.modules.clay_millennium.tools import ClayMillenniumModule`
+**Module:** `ValaQuenta.engines.riemann_and_primes.clay_millennium`
+**Import:** `from ValaQuenta.engines.riemann_and_primes.clay_millennium.tools import ClayMillenniumModule`
 **Theory page:** [clay_millennium.md](../clay_millennium.md)
 
 ---

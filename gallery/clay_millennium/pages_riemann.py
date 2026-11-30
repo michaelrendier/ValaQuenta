@@ -9,7 +9,7 @@ PROBLEM = dict(
     engine="riemann_hypothesis, rh_pi_factor_symmetry, rh_zero_phase, rh_gram_points, rh_flow_sign, rh_hadamard_heartbeat, rh_cayley_equator, rh_ledger",
 )
 SOURCES = [
-    ("https://github.com/michaelrendier/ValaQuenta/blob/main/modules/clay_millennium/maths.py", "ValaQuenta/modules/clay_millennium/maths.py", "the Riemann functions (rh_*), the retracted earlier functions kept and labelled"),
+    ("https://github.com/michaelrendier/ValaQuenta/blob/main/engines/riemann_and_primes/clay_millennium/maths.py", "ValaQuenta/engines/riemann_and_primes/clay_millennium/maths.py", "the Riemann functions (rh_*), the retracted earlier functions kept and labelled"),
     ("https://github.com/michaelrendier/ValaQuenta/blob/main/tests/test_clay_millennium.py", "ValaQuenta/tests/test_clay_millennium.py", "the tests: computed results and the specimen tests that pin the retractions"),
     ("https://github.com/michaelrendier/RiemannHypothesisProof/blob/main/paper/PAPER.md", "RiemannHypothesisProof/paper/PAPER.md", "the paper whose computed results the Riemann functions reproduce (sections 3, 6, 7, 11)"),
     ("https://github.com/michaelrendier/RiemannHypothesisProof/blob/main/rhp/ledger.py", "RiemannHypothesisProof/rhp/ledger.py", "the executable ledger of 14 identities, run by rh_ledger"),

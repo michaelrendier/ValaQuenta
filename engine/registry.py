@@ -500,5 +500,5 @@ if __name__ == "__main__":
     print()
     print("No modules registered yet. Import and register modules to populate.")
     print("Example:")
-    print("  from ValaQuenta.modules.inversion import InversionModule")
+    print("  from ValaQuenta.engines.operators.inversion import InversionModule")
     print("  register(InversionModule())")

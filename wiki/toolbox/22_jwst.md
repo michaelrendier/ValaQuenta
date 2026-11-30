@@ -1,7 +1,7 @@
 # JWST  Spectral Pixel  →  𝕆
 
-**Module:** `ValaQuenta.modules.jwst`
-**Import:** `from ValaQuenta.modules.jwst.tools import JWSTModule`
+**Module:** `ValaQuenta.engines.physics.jwst`
+**Import:** `from ValaQuenta.engines.physics.jwst.tools import JWSTModule`
 **Theory page:** [`../jwst.md`](../jwst.md)
 
 ---
@@ -52,7 +52,7 @@ Direct callables for the QTermWidget shell interface:
 ### Running via the registry
 
 ```python
-from ValaQuenta.modules.jwst.tools import JWSTModule
+from ValaQuenta.engines.physics.jwst.tools import JWSTModule
 
 m = JWSTModule()
 m.formulary()                              # list every Equation this module exposes

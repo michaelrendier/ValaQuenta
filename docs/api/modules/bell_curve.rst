@@ -3,7 +3,7 @@
 
 The Bell Curve (Statistics, Probability, Statistical Mechanics)
 
-.. automodule:: ValaQuenta.modules.bell_curve
+.. automodule:: ValaQuenta.engines.statistics_and_signal.bell_curve
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ The Bell Curve (Statistics, Probability, Statistical Mechanics)
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.bell_curve.maths
+.. automodule:: ValaQuenta.engines.statistics_and_signal.bell_curve.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.bell_curve.tools
+.. automodule:: ValaQuenta.engines.statistics_and_signal.bell_curve.tools
    :members:
    :undoc-members:
    :show-inheritance:

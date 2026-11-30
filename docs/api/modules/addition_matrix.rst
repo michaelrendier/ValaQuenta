@@ -3,7 +3,7 @@
 
 Addition Matrix: Columns as Rotors, the Law of the Factor Search
 
-.. automodule:: ValaQuenta.modules.addition_matrix
+.. automodule:: ValaQuenta.engines.number_theory_and_crypto.addition_matrix
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ Addition Matrix: Columns as Rotors, the Law of the Factor Search
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.addition_matrix.maths
+.. automodule:: ValaQuenta.engines.number_theory_and_crypto.addition_matrix.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.addition_matrix.tools
+.. automodule:: ValaQuenta.engines.number_theory_and_crypto.addition_matrix.tools
    :members:
    :undoc-members:
    :show-inheritance:

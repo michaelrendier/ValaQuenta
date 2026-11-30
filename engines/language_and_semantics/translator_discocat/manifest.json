@@ -1,0 +1,123 @@
+{
+  "schema": "valaquenta.plugin/1",
+  "format_version": 1,
+  "id": "org.ainulindale.translator_discocat",
+  "type": "engine",
+  "name": "translator_discocat",
+  "display": "The Translator v1 — DisCoCat (pregroup . tensor)",
+  "version": "0.111",
+  "summary": "Version 1 of two Translator constructions.",
+  "confidence_floor": "OPEN",
+  "license": "GPL-3.0-only",
+  "entry": {
+    "module": "ValaQuenta.engines.language_and_semantics.translator_discocat",
+    "class": "DisCoCatTranslatorModule"
+  },
+  "permissions": [],
+  "dependencies": {},
+  "provenance": {
+    "origin": "First committed to this repository on 2026-07-29. Claim as recorded in the wiki: The pregroup reduction n·(nʳ·s·nˡ)·n → s maps functorially onto contraction of an order-3 verb tensor against subject and object vectors, composing a sentence vector in the 16-dim prime-channel space.",
+    "authors": [
+      "Cody Michael Allison"
+    ],
+    "created": "2026-07-29",
+    "status_label": "OPEN",
+    "predecessors": [],
+    "citations": [],
+    "wiki": {
+      "ainulindale": "",
+      "valaquenta": "ValaQuenta/wiki/translator_discocat.md"
+    },
+    "notebook": "",
+    "proof_locale": "",
+    "_draft": "origin and created are machine-drafted from git history and the wiki claim; the author has not yet reviewed them"
+  },
+  "environment": {
+    "constants": [],
+    "native_space": "spherical complex radial polar",
+    "arithmetic": "fractions.Fraction exact; float only at output boundary",
+    "requires_engines": [],
+    "external": []
+  },
+  "ui": {
+    "menu": {
+      "label": "The Translator v1 — DisCoCat (pregroup . tensor)",
+      "group": "UDEO · translation",
+      "order": 100,
+      "blurb": "Version 1 of two Translator constructions."
+    },
+    "tools": [
+      {
+        "name": "pregroup_reduction",
+        "equation": "pregroup_reduction",
+        "label": "Pregroup Reduction",
+        "desc": "Pregroup type reduction  x^(a) x^(a+1) -> 1  [process= not set]",
+        "params": [
+          "atoms"
+        ]
+      },
+      {
+        "name": "grammaticality",
+        "equation": "grammaticality",
+        "label": "Grammaticality",
+        "desc": "Transitive clause reduces to s  [process= not set]",
+        "params": []
+      },
+      {
+        "name": "functor_contraction",
+        "equation": "functor_contraction",
+        "label": "Functor Contraction",
+        "desc": "Functor: reduction -> tensor contraction  [process= not set]",
+        "params": [
+          "subject",
+          "verb",
+          "object"
+        ]
+      },
+      {
+        "name": "sentence_meaning",
+        "equation": "sentence_meaning",
+        "label": "Sentence Meaning",
+        "desc": "Composed sentence vector in S (16-dim)  [process= not set]",
+        "params": [
+          "subject",
+          "verb",
+          "object"
+        ]
+      },
+      {
+        "name": "word_order_sensitivity",
+        "equation": "word_order_sensitivity",
+        "label": "Word Order Sensitivity",
+        "desc": "DOG BITES MAN vs MAN BITES DOG  [process= not set]",
+        "params": [
+          "subject",
+          "verb",
+          "object"
+        ]
+      }
+    ],
+    "display_modes": [
+      "text",
+      "complex_plane"
+    ],
+    "analysis_lenses": [
+      "emerge",
+      "spectral",
+      "lineage",
+      "calibrate"
+    ],
+    "proof": {
+      "guided": false,
+      "academic": false
+    },
+    "desktop": {
+      "window": "PDesktopWindow",
+      "surface": "svg",
+      "opengl": true,
+      "pgui_widgets": []
+    }
+  },
+  "engine": "translator_discocat",
+  "_scaffolded": true
+}

@@ -4,7 +4,7 @@
 **Version:** 0.100 · **Confidence floor:** OPEN · **Equations:** 8 · **Toolbox:** [every equation with its parameters](toolbox/38_udeo_crypto.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/udeo_crypto/` (`maths.py`, `tools.py`)
+**Module:** `engines/number_theory_and_crypto/udeo_crypto/` (`maths.py`, `tools.py`)
 **Class:** `UDEOCryptoModule`
 **Claim tested:** whether a sedenion / zero-divisor / Zero-Lattice mechanism recovers an RSA private exponent d from the public key (n, e).
 **Status:** `OPEN` — no mechanism takes only (n, e) and outputs d. One classical result is `ESTABLISHED`.
@@ -34,7 +34,7 @@ Each method is scored as a percentile rank: how unusual the true d looks under t
 
 ## Reference
 
-Every equation with its parameters: [toolbox](toolbox/38_udeo_crypto.md) · API: [udeo_crypto](https://michaelrendier.github.io/ValaQuenta/api/modules/udeo_crypto.html).
+Every equation with its parameters: [toolbox](toolbox/38_udeo_crypto.md) · API: [udeo_crypto](https://michaelrendier.github.io/ValaQuenta/api/engines/number_theory_and_crypto/udeo_crypto.html).
 
 ---
 

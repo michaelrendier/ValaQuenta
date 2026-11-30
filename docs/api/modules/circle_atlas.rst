@@ -3,7 +3,7 @@
 
 The Circle Atlas (H_hat_RB and the Complete Shape of Mathematics)
 
-.. automodule:: ValaQuenta.modules.circle_atlas
+.. automodule:: ValaQuenta.engines.foundations.circle_atlas
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ The Circle Atlas (H_hat_RB and the Complete Shape of Mathematics)
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.circle_atlas.maths
+.. automodule:: ValaQuenta.engines.foundations.circle_atlas.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.circle_atlas.tools
+.. automodule:: ValaQuenta.engines.foundations.circle_atlas.tools
    :members:
    :undoc-members:
    :show-inheritance:

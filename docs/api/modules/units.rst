@@ -3,7 +3,7 @@
 
 Units (The Equation Index)
 
-.. automodule:: ValaQuenta.modules.units
+.. automodule:: ValaQuenta.engines.foundations.units
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ Units (The Equation Index)
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.units.maths
+.. automodule:: ValaQuenta.engines.foundations.units.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.units.tools
+.. automodule:: ValaQuenta.engines.foundations.units.tools
    :members:
    :undoc-members:
    :show-inheritance:

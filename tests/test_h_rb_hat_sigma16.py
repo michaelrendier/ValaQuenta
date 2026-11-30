@@ -1,8 +1,8 @@
 """The 16-component sigma_rb input of h_rb_hat (sigma16.py): exact identities and the measured direction classes. All CALCULATED."""
 import numpy as np
 
-from ValaQuenta.modules.h_rb_hat import maths as M
-from ValaQuenta.modules.h_rb_hat import sigma16 as S
+from ValaQuenta.engines.operators.h_rb_hat import maths as M
+from ValaQuenta.engines.operators.h_rb_hat import sigma16 as S
 
 E = np.eye(16)
 

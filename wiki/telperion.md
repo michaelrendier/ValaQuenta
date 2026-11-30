@@ -5,7 +5,7 @@
 **Claim:** Galactic bell geometry: the bar contracts to a Witches Hat and expands to a brim, and the bell never closes and never reaches the shell.
 
 
-**Reference:** API — [telperion](https://michaelrendier.github.io/ValaQuenta/api/engines.html#module-ValaQuenta.telperion). This page is the record; it holds no API.
+**Reference:** API — [telperion](https://michaelrendier.github.io/ValaQuenta/api/engines.html#module-ValaQuenta.working.engines_pending.telperion). This page is the record; it holds no API.
 
 ---
 
@@ -80,7 +80,7 @@ failed to produce a result.
 
 ## Entry points
 
-See the [API reference](https://michaelrendier.github.io/ValaQuenta/api/engines.html#module-ValaQuenta.telperion).
+See the [API reference](https://michaelrendier.github.io/ValaQuenta/api/engines.html#module-ValaQuenta.working.engines_pending.telperion).
 
 ## Open
 

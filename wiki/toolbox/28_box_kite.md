@@ -1,7 +1,7 @@
 # The Box-Kite Debugger (ZD Geometry)
 
-**Module:** `ValaQuenta.modules.box_kite`
-**Import:** `from ValaQuenta.modules.box_kite.tools import BoxKiteModule`
+**Module:** `ValaQuenta.engines.sedenion_algebra.box_kite`
+**Import:** `from ValaQuenta.engines.sedenion_algebra.box_kite.tools import BoxKiteModule`
 **Theory page:** [box_kite.md](../box_kite.md)
 
 ---

@@ -1,7 +1,7 @@
 # Pi Derivations (every route to π, labelled by what of the circle it already holds)
 
-**Module:** `ValaQuenta.modules.pi_derivations`
-**Import:** `from ValaQuenta.modules.pi_derivations.tools import PiDerivationsModule`
+**Module:** `ValaQuenta.engines.foundations.pi_derivations`
+**Import:** `from ValaQuenta.engines.foundations.pi_derivations.tools import PiDerivationsModule`
 **Theory page:** [pi_derivations.md](../pi_derivations.md)
 
 ---

@@ -1,6 +1,6 @@
 # The Riemann Hypothesis in ValaQuenta: what the code computes and where it stops
 
-**Draft 1 (2026-11-29).** One of seven papers on the engine `clay_millennium`, one per Clay problem. Code: [`modules/clay_millennium/maths.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/clay_millennium/maths.py) (the `rh_*` functions and `riemann_hypothesis`); tests: [`tests/test_clay_millennium.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/tests/test_clay_millennium.py); gallery: `gallery/clay_millennium/` (the Riemann box); code flow chart: `riemann_flow.svg` beside this file.
+**Draft 1 (2026-11-29).** One of seven papers on the engine `clay_millennium`, one per Clay problem. Code: [`engines/riemann_and_primes/clay_millennium/maths.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/engines/riemann_and_primes/clay_millennium/maths.py) (the `rh_*` functions and `riemann_hypothesis`); tests: [`tests/test_clay_millennium.py`](https://github.com/michaelrendier/ValaQuenta/blob/main/tests/test_clay_millennium.py); gallery: `gallery/clay_millennium/` (the Riemann box); code flow chart: `riemann_flow.svg` beside this file.
 
 > **Assistant note.** This paper was written by a transformer model, Claude Sonnet 5.5 (`claude-sonnet-5-5`, Anthropic), working in Claude Code with the `cs-paper-code-conventions` skill, from the code and the measurements in this repository and from the author's `RiemannHypothesisProof` paper and code. The author does not tell the assistant the result he hopes for. Labels: `ESTABLISHED` (literature), `OURS` (this project's construction), `THEORETICAL`, `OPEN`, and the suffix `:CALCULATED` for a result this code reproduces. Every number below is a fresh run; `make_clay_papers.py --check` fails if it drifts.
 
@@ -17,7 +17,7 @@ The Riemann zeta function ζ(s) = Σ n^(−s) (Re s > 1) continues analytically 
 **the steps of the argument and their labels**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> for k, claim, label in CM.RH_STEPS:
     print(k, '|', label)
 1 | ESTABLISHED (Riemann 1859); the role of pi :CALCULATED (rh_pi_factor_symmetry)
@@ -37,7 +37,7 @@ Step 3 is definitional: the amplitude Lagrangian L = e^(−σE) + e^(−(1−σ)
 **Ξ(s) = π^(−s/2)Γ(s/2)ζ(s) against Γ(s/2)ζ(s), at 30 digits**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> r = CM.rh_pi_factor_symmetry()
 >>> for x in r['rows']:
     print(x['s'], '%.2e' % x['with_pi'], '%.2e' % x['without_pi'])
@@ -56,7 +56,7 @@ With the factor the symmetry holds to 1e-32; without it the residual is 1e-5 to 
 **the phase offset at the zeros, and the first failures of Gram's law**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> z = CM.rh_zero_phase(30)
 >>> print(round(z['rows'][0]['offset'], 6), round(z['mean_offset'], 4), round(z['sd_offset'], 3), round(z['spacing_over_rvm_mean'], 4))
 >>> g = CM.rh_gram_points(300.0)
@@ -69,7 +69,7 @@ With the factor the symmetry holds to 1e-32; without it the residual is 1e-5 to 
 
 ### 3.3 The zero circles and the Cayley chart `ESTABLISHED:CALCULATED`
 
-**Listing 1 — the critical line as the unit circle, and the zeros it needs** (`modules/clay_millennium/maths.py: _zeros, rh_cayley_equator`; extracted, 16 lines, executed cold)
+**Listing 1 — the critical line as the unit circle, and the zeros it needs** (`engines/riemann_and_primes/clay_millennium/maths.py: _zeros, rh_cayley_equator`; extracted, 16 lines, executed cold)
 
 ```python
 import math
@@ -104,7 +104,7 @@ With w = (s − 1)/s the critical line is |w| = 1; the identity holds at the zer
 **parity and sign of the flow on a 600-point grid, and the RHP ledger**
 
 ```
->>> from ValaQuenta.modules.clay_millennium import maths as CM
+>>> from ValaQuenta.engines.riemann_and_primes.clay_millennium import maths as CM
 >>> f = CM.rh_flow_sign()
 >>> print(f['grid_points'], f['violations'], '%.1e' % f['parity_residual'], round(f['min_u_over_sigma_minus_half'], 4))
 >>> l = CM.rh_ledger()

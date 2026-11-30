@@ -4,12 +4,12 @@
 **Version:** 0.111 · **Confidence floor:** THEORETICAL · **Equations:** 6 · **Toolbox:** [every equation with its parameters](toolbox/15_hyperwebster.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/hyperwebster/`  
+**Module:** `engines/language_and_semantics/hyperwebster/`  
 **Notebooks:** [core/09_hyperwebster.ipynb](../notebooks/core/09_hyperwebster.ipynb)  
 **Claim:** Zipf's law and the Prime Number Theorem are the same statement. Every word has an exact integer address via a Horner bijection.
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/15_hyperwebster.md) · API — [hyperwebster](https://michaelrendier.github.io/ValaQuenta/api/modules/hyperwebster.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/15_hyperwebster.md) · API — [hyperwebster](https://michaelrendier.github.io/ValaQuenta/api/engines/language_and_semantics/hyperwebster.html). This page is the record; it holds no API.
 
 ---
 

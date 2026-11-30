@@ -4,12 +4,12 @@
 **Version:** 0.100 · **Confidence floor:** THEORETICAL · **Equations:** 5 · **Toolbox:** [every equation with its parameters](toolbox/14_singularity_null.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/singularity_null/`  
+**Module:** `engines/operators/singularity_null/`  
 **Notebooks:** [singularity_null/01_circle_null_and_tower_collapse.ipynb](../notebooks/singularity_null/01_circle_null_and_tower_collapse.ipynb), [singularity_null/02_bk_singularity_and_flt_primes.ipynb](../notebooks/singularity_null/02_bk_singularity_and_flt_primes.ipynb)  
 **Claim:** The Singularity IS identity. The circle says NULL exactly one way — the Ptolemy inversion — and the Cayley-Dickson tower collapses onto it.
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/14_singularity_null.md) · API — [singularity_null](https://michaelrendier.github.io/ValaQuenta/api/modules/singularity_null.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/14_singularity_null.md) · API — [singularity_null](https://michaelrendier.github.io/ValaQuenta/api/engines/operators/singularity_null.html). This page is the record; it holds no API.
 
 ---
 
@@ -69,4 +69,4 @@ Calibration: this verdict agrees with the page's stated status (**THEORETICAL**)
 
 ## Gamma function: the n-ball (added 2026-11-27)
 
-Gamma appears in this engine (see the code for where). It is also the bookkeeping of a hypersphere: the Gaussian integral of e^(−|x|²) over n dimensions is (√π)^n = (S/2)·Γ(n/2), so the unit ball has volume V(n) = π^(n/2)/Γ(n/2 + 1) and the unit sphere area S(n) = 2π^(n/2)/Γ(n/2) = n·V(n) for every real n. At n = 2 these are π and 2π, the circle. V peaks at n = 5.2569464 and S at n = 7.2569464 (`bell_curve.nball_peak`, which is the `n* ≈ 5.257` of the Ainulindale texts; its identification with the BAO freeze point is THEORETICAL, not computed). Machinery: `ValaQuenta/modules/bell_curve/maths.py` (`nball_volume`, `nsphere_area`, `nball_peak`); pictures: `gallery/hypergon_constructibility/canvas2d_nball.html` (the curves, the poles of Γ at 0, −1, −2, …) and `canvas2d_frame3d.html` (the curve in the frame n, V, S).
+Gamma appears in this engine (see the code for where). It is also the bookkeeping of a hypersphere: the Gaussian integral of e^(−|x|²) over n dimensions is (√π)^n = (S/2)·Γ(n/2), so the unit ball has volume V(n) = π^(n/2)/Γ(n/2 + 1) and the unit sphere area S(n) = 2π^(n/2)/Γ(n/2) = n·V(n) for every real n. At n = 2 these are π and 2π, the circle. V peaks at n = 5.2569464 and S at n = 7.2569464 (`bell_curve.nball_peak`, which is the `n* ≈ 5.257` of the Ainulindale texts; its identification with the BAO freeze point is THEORETICAL, not computed). Machinery: `ValaQuenta/engines/statistics_and_signal/bell_curve/maths.py` (`nball_volume`, `nsphere_area`, `nball_peak`); pictures: `gallery/hypergon_constructibility/canvas2d_nball.html` (the curves, the poles of Γ at 0, −1, −2, …) and `canvas2d_frame3d.html` (the curve in the frame n, V, S).

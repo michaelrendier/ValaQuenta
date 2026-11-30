@@ -8,8 +8,8 @@
 > Full story of d*: Ainulindale/wiki/17_alpha_omega_d_star.md; ~/.clauderc_canonical_maths @RCCM_FOUR_DSTAR; FourthAgePapers/DStarRG  
 
 
-**Module:** `ValaQuenta.modules.constants`
-**Import:** `from ValaQuenta.modules.constants.tools import ConstantsModule`
+**Module:** `ValaQuenta.engines.foundations.constants`
+**Import:** `from ValaQuenta.engines.foundations.constants.tools import ConstantsModule`
 **Theory page:** [constants.md](../constants.md)
 
 ---

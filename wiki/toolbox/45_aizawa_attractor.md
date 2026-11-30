@@ -1,7 +1,7 @@
 # The Aizawa Attractor (rotation with a radial driver)
 
-**Module:** `ValaQuenta.modules.aizawa_attractor`
-**Import:** `from ValaQuenta.modules.aizawa_attractor.tools import AizawaAttractorModule`
+**Module:** `ValaQuenta.engines.riemann_and_primes.aizawa_attractor`
+**Import:** `from ValaQuenta.engines.riemann_and_primes.aizawa_attractor.tools import AizawaAttractorModule`
 **Theory page:** [aizawa_attractor.md](../aizawa_attractor.md)
 
 ---

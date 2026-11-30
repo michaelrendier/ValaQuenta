@@ -9,7 +9,7 @@ Take the number W(1) = 0.5671… (the value x with x = e^(−x)). Starting anywh
 
 > **Clean House 2026-11-29 (ACA-011).** Measured and corrected below, nothing removed: the residual is the rounding of the typed d* (it follows the typed value); four of the ten `validate()` checks are definitional or self-comparisons; the explicit-formula check is one point at a loose tolerance; the near match to 1/(1000√2) is inside the input uncertainty; the census counts and one source path were stale. Tests: `tests/test_inductive_onset_residual.py` (19; 8 before), notebook `notebooks/core/19_inductive_onset_residual.ipynb` (13 cells, executed).
 
-**Module:** `ValaQuenta/modules/inductive_onset_residual` · `maths.py` + `tools.py` · **Registry name:** `inductive_onset_residual` · **Version:** 0.3 · **Equations:** 13 · **Status:** OPEN (floor); the arithmetic is ESTABLISHED:CALCULATED
+**Module:** `ValaQuenta/engines/operators/inductive_onset_residual` · `maths.py` + `tools.py` · **Registry name:** `inductive_onset_residual` · **Version:** 0.3 · **Equations:** 13 · **Status:** OPEN (floor); the arithmetic is ESTABLISHED:CALCULATED
 **Replaces:** `bao_mass_gap` (2026-11-21). The old name is retired because no BAO data, scale or measurement enters the residual.
 **Name:** from the Inductive Self-Adjoint Geometric Coupling Hamiltonian (Ĥ_RB); the primes are its inductive base cases, and the construction below is also an induction.
 
@@ -30,12 +30,12 @@ The first three readings (BAO residual, Yang–Mills mass gap, M-theory compacti
 
 ## Record
 - `experiments/inductive_onset_tests.py`: both readings of "inductive" tested against the numbers (predictions registered first).
-- Note on the Higgs VEV, the first-day near-identity and Ĥ_RB: `modules/h_rb_hat/NOTES_2026-11-21_d_star_and_the_vev.md`.
-- The previous engine's text is kept in `modules/inductive_onset_residual/NOTES_2026-08-31_bao_mass_gap_original.md`.
+- Note on the Higgs VEV, the first-day near-identity and Ĥ_RB: `engines/operators/h_rb_hat/NOTES_2026-11-21_d_star_and_the_vev.md`.
+- The previous engine's text is kept in `engines/operators/inductive_onset_residual/NOTES_2026-08-31_bao_mass_gap_original.md`.
 
 ## Use
 ```python
-from ValaQuenta.modules.inductive_onset_residual import maths as m
+from ValaQuenta.engines.operators.inductive_onset_residual import maths as m
 m.summary(); m.induction(); m.onset_residual(); m.census(); m.validate()
 ```
 

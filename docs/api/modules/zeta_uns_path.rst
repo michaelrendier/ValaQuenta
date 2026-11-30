@@ -3,7 +3,7 @@
 
 The Zeta Pathway in Universal Native Space (rotation, spring, primes)
 
-.. automodule:: ValaQuenta.modules.zeta_uns_path
+.. automodule:: ValaQuenta.engines.riemann_and_primes.zeta_uns_path
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,7 +11,7 @@ The Zeta Pathway in Universal Native Space (rotation, spring, primes)
 maths
 -----
 
-.. automodule:: ValaQuenta.modules.zeta_uns_path.maths
+.. automodule:: ValaQuenta.engines.riemann_and_primes.zeta_uns_path.maths
    :members:
    :undoc-members:
    :show-inheritance:
@@ -19,7 +19,7 @@ maths
 tools
 -----
 
-.. automodule:: ValaQuenta.modules.zeta_uns_path.tools
+.. automodule:: ValaQuenta.engines.riemann_and_primes.zeta_uns_path.tools
    :members:
    :undoc-members:
    :show-inheritance:

@@ -1,7 +1,7 @@
 # Inside-Out Inversion Engine  (I|O)
 
-**Module:** `ValaQuenta.modules.inversion`
-**Import:** `from ValaQuenta.modules.inversion.tools import InversionModule`
+**Module:** `ValaQuenta.engines.operators.inversion`
+**Import:** `from ValaQuenta.engines.operators.inversion.tools import InversionModule`
 **Theory page:** [inversion.md](../inversion.md)
 
 ---

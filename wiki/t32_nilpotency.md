@@ -4,12 +4,12 @@
 **Version:** 0.130 · **Confidence floor:** ESTABLISHED · **Equations:** 3 · **Paper:** [section 6 of the engineering paper (engine 3)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [5 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/t32_nilpotency/index.html) · **Toolbox:** [every equation with its parameters](toolbox/37_t32_nilpotency.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**File:** `modules/t32_nilpotency/maths.py`
+**File:** `engines/foundations/t32_nilpotency/maths.py`
 **Class:** `T32NilpotencyModule`  
 **Claim:** one verified-correct implementation of Hyperwebster address encoding + T32/GF(2) multiplication + nilpotency test, imported by `hypergon_constructibility` (ValaQuenta) and `fermat_monster_engine.py` (FourthAgePapers/FermatMonster, cross-repo), instead of being duplicated across both.
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/37_t32_nilpotency.md) · API — [t32_nilpotency](https://michaelrendier.github.io/ValaQuenta/api/modules/t32_nilpotency.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/37_t32_nilpotency.md) · API — [t32_nilpotency](https://michaelrendier.github.io/ValaQuenta/api/engines/foundations/t32_nilpotency.html). This page is the record; it holds no API.
 
 ---
 

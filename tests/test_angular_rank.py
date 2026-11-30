@@ -8,8 +8,8 @@ import sys
 import numpy as np
 import pytest
 
-from ValaQuenta.modules.angular_rank import maths as M
-from ValaQuenta.modules.angular_rank.tools import AngularRankModule
+from ValaQuenta.engines.sedenion_algebra.angular_rank import maths as M
+from ValaQuenta.engines.sedenion_algebra.angular_rank.tools import AngularRankModule
 
 A = [0.0] * 16
 A[1] = A[10] = 1.0 / math.sqrt(2.0)

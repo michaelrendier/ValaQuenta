@@ -5,7 +5,7 @@
 **Claim:** The Cayley-Dickson tower has two fixed points — The Unit (V(0)=1) and T_256 — and the gap between them is the onset residual.
 
 
-**Reference:** API — [fixed_point](https://michaelrendier.github.io/ValaQuenta/api/engines.html#module-ValaQuenta.fixed_point). This page is the record; it holds no API.
+**Reference:** API — [fixed_point](https://michaelrendier.github.io/ValaQuenta/api/engines.html#module-ValaQuenta.working.engines_pending.fixed_point). This page is the record; it holds no API.
 
 ---
 
@@ -58,7 +58,7 @@ failed to produce a result.
 
 ## Entry points
 
-See the [API reference](https://michaelrendier.github.io/ValaQuenta/api/engines.html#module-ValaQuenta.fixed_point).
+See the [API reference](https://michaelrendier.github.io/ValaQuenta/api/engines.html#module-ValaQuenta.working.engines_pending.fixed_point).
 
 ## Open
 

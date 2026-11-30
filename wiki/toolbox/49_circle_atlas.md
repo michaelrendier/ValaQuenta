@@ -1,7 +1,7 @@
 # The Circle Atlas (H_hat_RB and the Complete Shape of Mathematics)
 
-**Module:** `ValaQuenta.modules.circle_atlas`
-**Import:** `from ValaQuenta.modules.circle_atlas.tools import CircleAtlasModule`
+**Module:** `ValaQuenta.engines.foundations.circle_atlas`
+**Import:** `from ValaQuenta.engines.foundations.circle_atlas.tools import CircleAtlasModule`
 **Theory page:** [circle_atlas.md](../circle_atlas.md)
 
 ---
@@ -25,14 +25,14 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
   params: —  ·  confidence: `ESTABLISHED`  ·  signature: `()`
 ```python
 >>> module.run('atlas', {})['result']
-[{'id': 'waveform', 'name': 'Waveform (sinusoid)', 'source': 'ValaQuenta/modules/sonification; angular_rank', 'tier': 'ESTABLISHED', 'to': {'ok': True, 'residual': 7.3607 ...
+[{'id': 'waveform', 'name': 'Waveform (sinusoid)', 'source': 'ValaQuenta/engines/statistics_and_signal/sonification; angular_rank', 'tier': 'ESTABLISHED', 'to': {'ok': True, 'residual': 7.3607 ...
 ```
 
 **`entry`** — ONE VIEWPORT
   params: `name`  ·  confidence: `ESTABLISHED`  ·  signature: `(name='waveform')`
 ```python
 >>> module.run('entry', {})['result']
-{'id': 'waveform', 'name': 'Waveform (sinusoid)', 'source': 'ValaQuenta/modules/sonification; angular_rank', 'tier': 'ESTABLISHED', 'to': {'ok': True, 'residual': 7.36077 ...
+{'id': 'waveform', 'name': 'Waveform (sinusoid)', 'source': 'ValaQuenta/engines/statistics_and_signal/sonification; angular_rank', 'tier': 'ESTABLISHED', 'to': {'ok': True, 'residual': 7.36077 ...
 ```
 
 **`signposts`** — SIGN-POSTS: the road in, the road out, the pi route
@@ -95,7 +95,7 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
   params: —  ·  confidence: `ESTABLISHED`  ·  signature: `()`
 ```python
 >>> module.run('import_probe', {})['result']
-{'ok': ['ValaQuenta.modules.add_scale_sign', 'ValaQuenta.modules.addition_matrix', 'ValaQuenta.modules.aizawa_attractor', 'ValaQuenta.modules.angular_rank', 'ValaQuenta.m ...
+{'ok': ['ValaQuenta.engines.foundations.add_scale_sign', 'ValaQuenta.engines.number_theory_and_crypto.addition_matrix', 'ValaQuenta.engines.riemann_and_primes.aizawa_attractor', 'ValaQuenta.engines.sedenion_algebra.angular_rank', 'ValaQuenta.m ...
 ```
 
 ### Shell commands

@@ -4,11 +4,11 @@
 **Version:** 0.2 · **Confidence floor:** THEORETICAL · **Equations:** 10 · **Paper:** [section 12 of the engineering paper (engine 9)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [4 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/tier8_sedenion/index.html) · **Toolbox:** [every equation with its parameters](toolbox/20_tier8_sedenion.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/tier8_sedenion/`  
+**Module:** `engines/sedenion_algebra/tier8_sedenion/`  
 **Claim as first written (claude.ai era, June 2026):** Sixteen SMMIP operators self-organise to d*, σ=½ and D*=1 by prime hash alone — zero free parameters. **Oops: this claim FAILS when measured (see Clean House 2026-11-28 below); it is kept as the record of what was claimed.**
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/20_tier8_sedenion.md) · API — [tier8_sedenion](https://michaelrendier.github.io/ValaQuenta/api/modules/tier8_sedenion.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/20_tier8_sedenion.md) · API — [tier8_sedenion](https://michaelrendier.github.io/ValaQuenta/api/engines/sedenion_algebra/tier8_sedenion.html). This page is the record; it holds no API.
 
 ---
 
@@ -83,7 +83,7 @@ Sources: Planck 2018 results VI (Planck Collaboration, A&A 641, A6, arXiv:1807.0
 ### Defects found and fixed
 
 - **X-74** `hermite_timing_wheel`: the zero-finding bisection used `f(m)·f(a) < 0`; when the midpoint is itself a zero (x = 0 for odd n) the product is 0, `a` moved to it and the root slid to `b`. H₁ reported 0.004089 and H₃ 0.003165 instead of 0. Fixed (an exact zero ends the search) and tested.
-- **X-75** `orbit_trap_address`: the "zero-divisor pair" b = (e₄+e₇)/√2 is not a partner of a = (e₁+e₁₀)/√2 (‖ab‖ = 1, printed by the code itself beside the claim a·b = 0). The corrected pair (e₄−e₁₅)/√2 is used; the original is kept in the output as `claimed_pair`. The same pair appears in `modules/tier6_physics/maths.py:287`, to be corrected in that engine's own pass.
+- **X-75** `orbit_trap_address`: the "zero-divisor pair" b = (e₄+e₇)/√2 is not a partner of a = (e₁+e₁₀)/√2 (‖ab‖ = 1, printed by the code itself beside the claim a·b = 0). The corrected pair (e₄−e₁₅)/√2 is used; the original is kept in the output as `claimed_pair`. The same pair appears in `engines/physics/tier6_physics/maths.py:287`, to be corrected in that engine's own pass.
 
 ### What survives
 

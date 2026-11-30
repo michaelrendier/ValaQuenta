@@ -4,7 +4,7 @@
 **Version:** 0.111 · **Confidence floor:** OPEN · **Equations:** 5 · **Toolbox:** [every equation with its parameters](toolbox/26_translator_discocat.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
-**Module:** `modules/translator_discocat/`
+**Module:** `engines/language_and_semantics/translator_discocat/`
 **Classes:** `PregroupType`, `MeaningSpace`, `DisCoCatTranslator`
 **Notebook:** [notebooks/translator/01_discocat.ipynb](../notebooks/translator/01_discocat.ipynb)
 **Claim:** The pregroup reduction `n·(nʳ·s·nˡ)·n → s` maps functorially onto contraction of an order-3 verb tensor against subject and object vectors, composing a sentence vector in the 16-dim prime-channel space.
@@ -12,7 +12,7 @@
 Version 1 of two. Source: *The Algebraic Geodesics of Language and Interfacial Physics*, Part A.1 — Coecke, Clark & Grefenstette. See [translator_vsa.md](translator_vsa.md) for version 2.
 
 
-**Reference:** every equation with its parameters — [toolbox](toolbox/26_translator_discocat.md) · API — [translator_discocat](https://michaelrendier.github.io/ValaQuenta/api/modules/translator_discocat.html). This page is the record; it holds no API.
+**Reference:** every equation with its parameters — [toolbox](toolbox/26_translator_discocat.md) · API — [translator_discocat](https://michaelrendier.github.io/ValaQuenta/api/engines/language_and_semantics/translator_discocat.html). This page is the record; it holds no API.
 
 ---
 

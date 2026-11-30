@@ -5,8 +5,8 @@ import math
 
 import pytest
 
-from ValaQuenta.modules.berry_keating import maths as B
-from ValaQuenta.modules.berry_keating.tools import BerryKeatingModule
+from ValaQuenta.engines.riemann_and_primes.berry_keating import maths as B
+from ValaQuenta.engines.riemann_and_primes.berry_keating.tools import BerryKeatingModule
 
 
 # ---- computed (results treatment) ------------------------------------------------------------------

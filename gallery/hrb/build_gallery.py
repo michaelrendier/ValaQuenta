@@ -53,7 +53,7 @@ DSTAR = """<pre class="dstar">d* faces (all four are needed to chart ln(10) in U
   d*_ln(10)  = 0.5671432904   d*_taut·ln10 = A_π, the Translator (log bridge)
 Full story of d*: Ainulindale/wiki/17_alpha_omega_d_star.md; ~/.clauderc_canonical_maths @RCCM_FOUR_DSTAR; FourthAgePapers/DStarRG</pre>"""
 
-SRC_COMMON = [("modules/h_rb_hat/maths.py", "the scalar Ĥ_RB (facets, energies, σ_ζ sums)"), ("modules/h_rb_hat/oblique_sigma_rb.py", "the documented sigma_rb map (ψ 16 in, sigma_rb 16 out)"), ("modules/h_rb_hat/sigma16.py", "the two exploratory lifts (pages S1–S7 only)"),
+SRC_COMMON = [("engines/operators/h_rb_hat/maths.py", "the scalar Ĥ_RB (facets, energies, σ_ζ sums)"), ("engines/operators/h_rb_hat/oblique_sigma_rb.py", "the documented sigma_rb map (ψ 16 in, sigma_rb 16 out)"), ("engines/operators/h_rb_hat/sigma16.py", "the two exploratory lifts (pages S1–S7 only)"),
               ("gallery/hrb/experiments.py", "every number on this page")]
 LIT_COMMON = ["Moreno, G. (1998). The zero divisors of the Cayley–Dickson algebras over the real numbers. Bol. Soc. Mat. Mexicana 4, 13–28.",
               "Baez, J. C. (2002). The octonions. Bull. Amer. Math. Soc. 39, 145–205.",
@@ -105,7 +105,7 @@ L.table($('t1'),['class','count','rank(ad_û)','nullity(L_û)','singular values 
 ['(e_i±e_j)/√2, not zero divisor',nz.length,nz[0].rank_ad,nz[0].nullity_L,JSON.stringify(nz[0].sv_ad),JSON.stringify(nz[0].sv_L)],
 ['random û on S¹⁴ (4000)',D.random_classes.reduce((s,c)=>s+c.count,0),'14','0','a continuum: '+D.random_classes.length+' distinct classes','—']]);
 L.bars($('c1'),[{label:'basis e_k',v:basis.length},{label:'zero-divisor pairs',v:zd.length},{label:'other pairs',v:nz.length}],{ylabel:'directions',title:'the 210 pair directions split 84 / 126; the 15 basis directions are one class'});"""
-    , [("modules/box_kite/maths.py", "basis_mul: the sedenion structure constants")]))
+    , [("engines/sedenion_algebra/box_kite/maths.py", "basis_mul: the sedenion structure constants")]))
 
 P.append(page("gauge_lift_a", "S2", "Lift A: the direction is a gauge",
     "Lift A multiplies the real energies E_red, E_blue by p^(−sigma_rb). The output lies in the plane span(e₀, û); it depends on (sigma_riemann, τ) only. This page shows the spread of the output norm over random directions, and where the output sits when û is cycled through e₁…e₁₅.",
