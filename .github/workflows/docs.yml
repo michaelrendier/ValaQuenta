@@ -56,6 +56,8 @@ jobs:
           cp -r gallery/derivation_chain docs/_build/html/gallery/
           cp -r gallery/oblique_gear docs/_build/html/gallery/
           cp -r gallery/clay_millennium docs/_build/html/gallery/
+          cp -r gallery/hrb docs/_build/html/gallery/
+          cp gallery/index.html gallery/favicon.png docs/_build/html/gallery/
           cp -r docs/flowcharts docs/_build/html/docs/
       - uses: actions/upload-pages-artifact@v3
         with:

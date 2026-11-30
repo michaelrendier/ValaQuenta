@@ -288,3 +288,21 @@ Pass ordered by problem: Riemann (this section), then Yang–Mills, Navier–Sto
 | rank = analytic rank for every curve | OPEN (step 7) | `BSD_STEPS` | 2026-11-29 |
 | descent, additive reduction, composite conductors, Heegner points, p-adic L-function | NO-MACHINERY (`BSD_NOT_BUILT`) | `BSD_NOT_BUILT` | 2026-11-29 |
 | BSD gallery box: five pages (chord, L-function, growth, two sides, Hasse landscape) | HOLDS: JavaScript self-check 64 of 64 against the Python engine (a_p, a_n to 600, exact BigInt sums, root numbers, L-values, growth series) | `gallery/clay_millennium/canvas2d_bsd_*.html` | 2026-11-29 |
+
+### Poincaré (ACA-018)
+
+| where | outcome | evidence | date |
+|---|---|---|---|
+| `poincare_conjecture`: "the Ricci flow IS the Σ_RB coupling flow, G_p(σ) → 0; the framework predicted the structure before Perelman's proof; VALIDATED" | FAILS (T1, T5, T9): the function tabulates p^−σ for four primes; no manifold, metric, group or flow; "predicted before the proof, in hindsight" is a contradiction | `test_the_retired_poincare_derivation_is_arithmetic_and_labelled_…` | 2026-11-29 |
+| the theorem: every closed simply-connected 3-manifold is S³ (Perelman) | HOLDS (cited, not re-read, not recomputed): status now ESTABLISHED (theorem, cited) | `PC_KNOWN`, `PC_STEPS` | 2026-11-29 |
+| group orders from presentations (Todd–Coxeter) | HOLDS: 1, 5, 12, 8, 24, 48, 120 for S³, L(5,1), L(12,1), Q8, 2T, 2O, 2I; A₅ = 60, A₄ = 12 and the dihedral group of order 12 as controls; the Euclidean (3,3,3) triangle group and the free group do not close; the coset table is a closed permutation table on which every relator acts trivially (Python and browser) | `test_todd_coxeter_…`, `test_the_coset_table_…` | 2026-11-29 |
+| homology does not decide: the Poincaré homology sphere | HOLDS: H₁ = 0 (Smith normal form) and order 120 | `test_the_poincare_homology_sphere_…` | 2026-11-29 |
+| Ricci flow: round S³ closed form; the solver | HOLDS: r² = r₀² − 4t, Hamilton's dV/dt = −∫R dV to 1e-8; the finite-difference solver reproduces the shrinking cylinder to 2e-14 and satisfies the volume identity to 1e-13 (cylinder), 8e-5 (neck) | `test_the_round_sphere_flow_…`, `test_the_ricci_flow_solver_…` | 2026-11-29 |
+| the neckpinch | HOLDS-WITH-CHANGE: dφ²/dt = −1.83 (64 points) and −1.88 (128 points, φ = 0.029) against the cylinder's −2; the curvature rises from 41 to 2064; computed on S² × S¹, not S³: a first solver with ghost cells at the poles of S³ was unstable (ψ grew to 1.7 in ten steps) and is dropped | `test_the_neck_pinches_…` | 2026-11-29 |
+| Ricci flow with surgery, Perelman's entropy, geometrisation, the S³ poles | NO-MACHINERY (`PC_NOT_BUILT`) | `PC_NOT_BUILT` | 2026-11-29 |
+| my own errors | an A₄ presentation written with (ab)³ is the infinite (3,3,3) triangle group; the enumeration refused to close and the test was corrected | `test_todd_coxeter_reproduces_known_group_orders_…` | 2026-11-29 |
+| Poincaré gallery box: five pages (loops, neck, landscape, Cayley graph, homology) | HOLDS: JavaScript self-check 69 of 69 against the Python engine (Smith normal form, coset tables, the Ricci flow step for step, the closed forms) | `gallery/clay_millennium/canvas2d_poincare_*.html` | 2026-11-29 |
+
+### clay_millennium: engine close (v0.2, 2026-11-30)
+
+All seven problems rebuilt; the Σ_RB "derivations" of ACA-012 to ACA-018 are retracted and kept as `*_before_2026_11_29`; 49 registry equations; version 0.2, confidence floor OPEN; seven papers and seven code flow charts under `paper/clay/`; 35 gallery pages in `gallery/clay_millennium/` (its own gallery, apart from any repository); wiki, toolbox, notebook, README, Ainulindale overview table and `CTX_CLAY_MILLENNIUM` brought up to date.

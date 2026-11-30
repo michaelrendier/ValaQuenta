@@ -1,10 +1,10 @@
 # Engine: Clay Millennium Problems — Σ_RB derivations
 
 **Module:** `modules/clay_millennium/`  
-**Version:** 0.2 (in progress: Riemann done, six problems to go)  
-**Confidence floor:** THEORETICAL  
+**Version:** 0.2 (Clean House 2026-11-29/30: all seven problems rebuilt)  
+**Confidence floor:** OPEN  
 **Notebooks:** [core/12_clay_millennium.ipynb](../notebooks/core/12_clay_millennium.ipynb)  
-**Claim:** All seven Clay problems restated as facets of one operator Σ_RB at different values of σ. One is solved (Poincaré, by Perelman); six are open.
+**Claim:** The seven Clay problems, each with its statement, a label on every step and computations. One is a theorem (Poincaré, Perelman, cited); six are open. The earlier Σ_RB derivations are retracted and kept (ACA-012 to ACA-018).
 
 
 **Reference:** every equation with its parameters — [toolbox](toolbox/12_clay_millennium.md) · API — [clay_millennium](https://michaelrendier.github.io/ValaQuenta/api/modules/clay_millennium.html). This page is the record; it holds no API.
@@ -100,6 +100,19 @@ The earlier derivation (one algebraic cycle per prime, rational coupling G_p(1) 
 | `ec_np_growth` | the 1965 growth of ∏ N_p/p and its slope in log log x | 0.10, 1.07, 2.11, 3.41 at 30,000 primes (rank 3: 2.88 at 8,000) |
 
 The earlier derivation (L(E, s) as a Blue Euler product; rank as a Blue eigenspace) is **RETRACTED (ACA-017)**: `birch_swinnerton_dyer_before_2026_11_29`, kept with a `retracted` key, the old confidence and a banner. Not built (`BSD_NOT_BUILT`): descent, additive reduction, composite conductors, Heegner points, the p-adic L-function. Paper: [`paper/clay/bsd/PAPER.md`](../paper/clay/bsd/PAPER.md). Gallery: five pages in the BSD box (chord and rational points, L-function near s = 1, growth, both sides, Hasse landscape).
+
+## Poincaré (rebuilt 2026-11-29; a theorem, cited)
+
+`poincare_conjecture()` now returns the statement (Milnor, Clay), the label of each step (`PC_STEPS`; the theorem, step 6, is **cited, not recomputed**: Perelman 2002–2003, Clay prize declined 2010; `PC_KNOWN`) and computations around it:
+
+| function | computes | result |
+|---|---|---|
+| `pc_todd_coxeter` | the order of a group from a presentation by coset enumeration, with the coset table | orders 1, 5, 12, 8, 24, 48, 120 for S³, L(5,1), L(12,1), Q8, 2T, 2O, 2I |
+| `pc_smith_invariants`, `pc_abelianization` | H₁ by Smith normal form of the relator exponent matrix | 2I (the Poincaré homology sphere): H₁ = 0, order 120 |
+| `pc_round_sphere` | the round 3-sphere under Ricci flow in closed form, Hamilton's volume identity | r² = r₀² − 4t, T = r₀²/4 |
+| `pc_ricci_flow` | a rotationally symmetric metric on S² × S¹ (periodic grid, Runge–Kutta): the shrinking cylinder, a neckpinch | cylinder exact to 2e-14; neck dφ²/dt = −1.88 against −2; R from 41 to 2064 |
+
+The earlier derivation (the Ricci flow as the Σ_RB coupling flow, "validates the framework") is **RETRACTED (ACA-018)**: `poincare_conjecture_before_2026_11_29`, kept with a `retracted` key, the old confidence and a banner. Not built (`PC_NOT_BUILT`): Ricci flow with surgery, Perelman's entropy, geometrisation, the S³ poles (a first solver was unstable there). Paper: [`paper/clay/poincare/PAPER.md`](../paper/clay/poincare/PAPER.md). Gallery: five pages in the Poincaré box (loops, neck, landscape, Cayley graph, homology).
 
 ## What it computes
 

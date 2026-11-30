@@ -8,7 +8,7 @@ import importlib
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ORDER = ["riemann", "yangmills", "navierstokes", "pnp", "hodge", "bsd"]                                               # extended as each problem is done
+ORDER = ["riemann", "yangmills", "navierstokes", "pnp", "hodge", "bsd", "poincare"]                                               # extended as each problem is done
 _EMAIL = os.environ.get("PD_CONTACT_EMAIL", "").strip()
 CT = ('<div class="ct"><b>Michael Rendier</b> ' + (f'<a href="mailto:{html.escape(_EMAIL)}">✉ {html.escape(_EMAIL)}</a> · ' if _EMAIL else '') +
       '<a href="https://facebook.com/rendier" target="_blank" rel="noopener">Facebook</a> · <a href="https://orcid.org/0009-0007-7239-6760" target="_blank" rel="noopener">ORCID 0009-0007-7239-6760</a></div>')

@@ -468,3 +468,82 @@ def test_the_l_value_at_s_1_of_11a_equals_the_leading_coefficient_and_the_5077_c
     r = M.ec_bsd('5077a1')
     assert r['analytic_rank'] == 3 == r['points_found'] and r['rank_agrees'] and r['torsion_order'] == 1
     assert r['regulator'] == pytest.approx(0.4171434, abs=1e-5) and r['real_period'] == pytest.approx(4.151688, abs=1e-6) and r['quotient'] == pytest.approx(1.0, abs=1e-5)
+
+
+# ---- Poincare (ACA-018): fundamental groups, homology and the Ricci flow computed --------------------------
+
+def test_todd_coxeter_gives_the_orders_of_the_finite_subgroups_of_su2_and_the_cyclic_groups():
+    want = {'S3 (the 3-sphere)': 1, 'L(5,1) (lens space)': 5, 'L(12,1) (lens space)': 12, 'quaternion group Q8 (S3/Q8)': 8, 'binary tetrahedral 2T (S3/2T)': 24, 'binary octahedral 2O (S3/2O)': 48,
+            'binary icosahedral 2I (Poincare homology sphere)': 120}
+    for k, (ng, rels) in M.PC_GROUPS.items():
+        assert M.pc_todd_coxeter(ng, rels)['index'] == want[k], k
+
+
+def test_todd_coxeter_reproduces_known_group_orders_outside_the_table():
+    assert M.pc_todd_coxeter(2, [[1, 1], [2, 2, 2], [1, 2, 1, 2, 1, 2, 1, 2, 1, 2]])['index'] == 60                      # A5 = <a, b | a^2, b^3, (ab)^5>
+    assert M.pc_todd_coxeter(2, [[1, 1, 1], [2, 2, 2], [1, 2, 1, 2]])['index'] == 12                                    # A4 = <a, b | a^3, b^3, (ab)^2>
+    assert M.pc_todd_coxeter(2, [[1, 1, 1], [2, 2, 2], [1, 2, 1, 2, 1, 2]], max_cosets=2000)['index'] is None            # the (3, 3, 3) triangle group is infinite (Euclidean): the enumeration does not close
+    assert M.pc_todd_coxeter(2, [[1, 1], [2, 2], [1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2]])['index'] == 12                  # dihedral of order 12
+    assert M.pc_todd_coxeter(1, [[1, 1, 1, 1, 1, 1, 1]], subgroup=[[1, 1]])['index'] == 1                                # Z/7 modulo <a^2> is trivial
+    assert M.pc_todd_coxeter(2, [], max_cosets=300)['index'] is None                                                     # the free group never closes
+
+
+def test_the_coset_table_is_a_permutation_representation_and_the_relators_act_trivially():
+    ng, rels = M.PC_GROUPS['binary icosahedral 2I (Poincare homology sphere)']
+    tab = M.pc_todd_coxeter(ng, rels)['table']
+    col = lambda g: 2 * (abs(g) - 1) + (0 if g > 0 else 1)
+    for c in range(len(tab)):
+        for g in range(4):
+            assert tab[tab[c][g]][g ^ 1] == c
+        for r in rels:
+            x = c
+            for g in r:
+                x = tab[x][col(g)]
+            assert x == c
+
+
+def test_smith_normal_form_and_the_abelianisations():
+    assert M.pc_smith_invariants([[2, 4], [6, 8]]) == [2, 4] and M.pc_smith_invariants([[0, 0]]) == [0]
+    assert M.pc_abelianization(*M.PC_GROUPS['L(12,1) (lens space)'])['factors'] == [12]
+    assert M.pc_abelianization(*M.PC_GROUPS['quaternion group Q8 (S3/Q8)'])['factors'] == [2, 2]
+    assert M.pc_abelianization(*M.PC_GROUPS['binary tetrahedral 2T (S3/2T)'])['factors'] == [3]
+    assert M.pc_abelianization(*M.PC_GROUPS['binary octahedral 2O (S3/2O)'])['factors'] == [2]
+    assert M.pc_abelianization(2, [])['factors'] == [0, 0]                                                                # the free group has H_1 = Z^2
+
+
+def test_the_poincare_homology_sphere_has_trivial_homology_and_a_group_of_order_120_so_homology_does_not_decide():
+    ng, rels = M.PC_GROUPS['binary icosahedral 2I (Poincare homology sphere)']
+    assert M.pc_abelianization(ng, rels)['trivial'] and M.pc_todd_coxeter(ng, rels)['index'] == 120 > 1
+
+
+def test_the_round_sphere_flow_is_the_closed_form_and_hamiltons_volume_identity_holds():
+    r = M.pc_round_sphere(1.0, 0.1)
+    assert r['radius'] == pytest.approx(math.sqrt(0.6), rel=1e-12) and r['singular_time'] == 0.25 and r['scalar_curvature'] == pytest.approx(6 / 0.6, rel=1e-12)
+    assert r['dV_dt'] == pytest.approx(r['minus_R_V'], rel=1e-8) and r['volume'] == pytest.approx(2 * math.pi ** 2 * 0.6 ** 1.5, rel=1e-12)
+
+
+def test_the_ricci_flow_solver_reproduces_the_shrinking_cylinder_exactly_and_satisfies_hamiltons_identity():
+    r = M.pc_ricci_flow('cylinder', 48, 0.2, 5)
+    assert max(abs(r['phi_min'][k] ** 2 - (1 - 2 * r['times'][k])) for k in range(len(r['times']))) < 1e-10 and r['volume_identity_max_relative_error'] < 1e-9
+
+
+def test_the_neck_pinches_with_phi_squared_falling_at_about_the_cylinder_rate_and_the_curvature_blows_up():
+    r = M.pc_ricci_flow('neck', 64, 0.5, 60, stop_phi_min=0.04)
+    pm, tm = r['phi_min'], r['times']
+    k = len(tm) - 2
+    slope = (pm[k + 1] ** 2 - pm[k] ** 2) / (tm[k + 1] - tm[k])
+    assert -2.1 < slope < -1.6 and r['R_max'][-1] > 3 * r['R_max'][0] and r['volume_identity_max_relative_error'] < 5e-3
+    assert all(a > b for a, b in zip(pm, pm[1:]))                                                                         # the neck only thins
+
+
+def test_the_neck_pinch_time_is_computed_and_lies_below_the_cylinder_estimate_of_0_02():
+    a = M.pc_ricci_flow('neck', 48, 0.5, 5, stop_phi_min=0.05)['t_final']
+    assert 0.005 < a < 0.03                                                                                                 # the cylinder of radius 0.2 would pinch at 0.02 (phi^2 = 0.04 - 2t)
+
+
+def test_the_retired_poincare_derivation_is_arithmetic_and_labelled_and_the_new_record_is_a_cited_theorem():
+    old = M.poincare_conjecture_before_2026_11_29()
+    assert old['retracted']['aca'] == 'ACA-018' and 'ricci_flow_couplings' in old and old['status'].startswith('SOLVED')
+    n = M.poincare_conjecture()
+    st = dict((k, v) for k, _, v in n['steps'])
+    assert st['6'].startswith('ESTABLISHED (theorem; cited') and len(n['known_results']) == 5 and len(n['not_built']) == 4 and len(n['groups']) == 7

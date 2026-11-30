@@ -146,6 +146,29 @@
   K.Icut = (G, s) => { const {ys, th, h, M} = G; let sum = 0; for (let i = 0; i <= M; i++) { const w = (i === 0 || i === M) ? 1 : (i % 2 ? 4 : 2); sum += w * th[i] * Math.pow(ys[i], s - 1); } return sum * h / 3; };
   K.Lfun = (G1, N, w, s) => { const lam = K.Icut(G1, s) + w * K.Icut(G1, 2 - s); return lam * Math.pow(2 * PI, s) / (Math.pow(N, s / 2) * K.gamma(s)); };
   K.rootNumber = (an, N) => { const mis = {}; const G1 = K.thetaGrid(an, N, 1), GA = K.thetaGrid(an, N, 1.25), GB = K.thetaGrid(an, N, 0.8); for (const w of [1, -1]) { const v1 = K.Icut(G1, 1.3) + w * K.Icut(G1, 0.7), v2 = K.Icut(GA, 1.3) + w * K.Icut(GB, 0.7); mis[w] = Math.abs(v1 - v2); } return {w: mis[1] < mis[-1] ? 1 : -1, mis}; };
+  // ---------------- Poincare: Smith normal form, coset-table check, the Ricci flow of a rotationally symmetric metric (ports of the Python engine) ----------------
+  K.smith = M0 => { const A = M0.map(r => r.slice()), m = A.length, n = m ? A[0].length : 0, diag = []; let t = 0;
+    while (t < Math.min(m, n)) { let piv = null; for (let i = t; i < m; i++) for (let j = t; j < n; j++) if (A[i][j] && (piv === null || Math.abs(A[i][j]) < Math.abs(A[piv[0]][piv[1]]))) piv = [i, j]; if (piv === null) break;
+      [A[t], A[piv[0]]] = [A[piv[0]], A[t]]; A.forEach(r => { [r[t], r[piv[1]]] = [r[piv[1]], r[t]]; }); let done = false;
+      while (!done) { done = true;
+        for (let i = t + 1; i < m; i++) { const q = Math.floor(A[i][t] / A[t][t]); if (q) A[i] = A[i].map((x, k) => x - q * A[t][k]); if (A[i][t]) { [A[t], A[i]] = [A[i], A[t]]; done = false; } }
+        for (let j = t + 1; j < n; j++) { const q = Math.floor(A[t][j] / A[t][t]); if (q) A.forEach(r => { r[j] -= q * r[t]; }); if (A[t][j]) { A.forEach(r => { [r[t], r[j]] = [r[j], r[t]]; }); done = false; } }
+        if (done) { outer: for (let i = t + 1; i < m; i++) for (let j = t + 1; j < n; j++) if (A[i][j] % A[t][t]) { A[t] = A[t].map((x, k) => x + A[i][k]); done = false; break outer; } } }
+      diag.push(Math.abs(A[t][t])); t++; }
+    while (diag.length < Math.min(m, n)) diag.push(0); return diag; };
+  K.h1 = (ng, rels) => { const rows = rels.map(r => { const v = Array(ng).fill(0); r.forEach(g => { v[Math.abs(g) - 1] += g > 0 ? 1 : -1; }); return v; }); if (!rows.length) rows.push(Array(ng).fill(0)); let d = K.smith(rows); while (d.length < ng) d.push(0); return d.slice(0, ng).filter(x => x !== 1); };
+  K.cosetCheck = (ng, rels, tab) => { const col = g => 2 * (Math.abs(g) - 1) + (g > 0 ? 0 : 1); for (let c = 0; c < tab.length; c++) { for (let g = 0; g < 2 * ng; g++) if (tab[tab[c][g]][g ^ 1] !== c) return false; for (const r of rels) { let x = c; for (const g of r) x = tab[x][col(g)]; if (x !== c) return false; } } const seen = new Set([0]), q = [0]; while (q.length) { const c = q.pop(); tab[c].forEach(y => { if (!seen.has(y)) { seen.add(y); q.push(y); } }); } return seen.size === tab.length; };
+  const rfRhs = (phi, psi, h, n) => { const N = phi.length, flux = new Array(N), pt = new Array(N), qt = new Array(N); for (let i = 0; i < N; i++) { const i1 = (i + 1) % N; flux[i] = (phi[i1] - phi[i]) / h / (0.5 * (psi[i] + psi[i1])); }
+    const ps = new Array(N), pss = new Array(N); for (let i = 0; i < N; i++) { const s_ = (phi[(i + 1) % N] - phi[(i + N - 1) % N]) / (2 * h * psi[i]), ss = (flux[i] - flux[(i + N - 1) % N]) / h / psi[i]; ps[i] = s_; pss[i] = ss; pt[i] = ss + (n - 1) * (s_ * s_ - 1) / phi[i]; qt[i] = n * psi[i] * ss / phi[i]; } return {pt, qt, ps, pss}; };
+  K.rfCurv = (phi, psi, h, n) => { const r = rfRhs(phi, psi, h, n); return phi.map((p, i) => -2 * n * r.pss[i] / p + n * (n - 1) * (1 - r.ps[i] * r.ps[i]) / (p * p)); };
+  K.ricciFlow = (profile, N, T, frames, stopPhi, n) => { n = n || 2; const h = 2 * PI / N; let phi = [], psi = new Array(N).fill(1); for (let i = 0; i < N; i++) phi.push(profile === 'cylinder' ? 1 : 0.65 + 0.45 * Math.cos(i * h));
+    let t = 0, step = 0; const every = Math.max(1, Math.floor(T / (0.1 * h * h) / Math.max(frames, 1))), times = [], pmin = [], rmax = [], vol = [], snaps = [];
+    for (;;) { const R = K.rfCurv(phi, psi, h, n); if (step % every === 0) { times.push(t); pmin.push(Math.min(...phi)); rmax.push(Math.max(...R)); let V = 0; for (let i = 0; i < N; i++) V += 4 * PI * phi[i] * phi[i] * psi[i] * h; vol.push(V); snaps.push([phi.slice(), psi.slice()]); }
+      if (t >= T - 1e-12 || (stopPhi && Math.min(...phi) < stopPhi)) break;
+      const mq = Math.min(...psi.map(q => q * q)), dt = Math.min(0.1 * h * h * mq, T - t), add = (a, k, f) => a.map((x, i) => x + f * k[i]);
+      const k1 = rfRhs(phi, psi, h, n), k2 = rfRhs(add(phi, k1.pt, 0.5 * dt), add(psi, k1.qt, 0.5 * dt), h, n), k3 = rfRhs(add(phi, k2.pt, 0.5 * dt), add(psi, k2.qt, 0.5 * dt), h, n), k4 = rfRhs(add(phi, k3.pt, dt), add(psi, k3.qt, dt), h, n);
+      phi = phi.map((x, i) => x + dt / 6 * (k1.pt[i] + 2 * k2.pt[i] + 2 * k3.pt[i] + k4.pt[i])); psi = psi.map((x, i) => x + dt / 6 * (k1.qt[i] + 2 * k2.qt[i] + 2 * k3.qt[i] + k4.qt[i])); t += dt; step++; }
+    return {times, pmin, rmax, vol, snaps, tFinal: t, steps: step}; };
   // ---------------- the self-check ----------------
   K.selfCheck = () => {
     const bad = []; let ok = 0, n = 0;
@@ -222,6 +245,15 @@
       const G11 = K.thetaGrid(B['11a3'].an, 11, 1), G37 = K.thetaGrid(B['37a1'].an, 37, 1), G389 = K.thetaGrid(B['389a1'].an, 389, 1), h = 0.01;
       t('BSD: the order of vanishing at s = 1 and the leading coefficient reproduced from the browser L-function: L(1) of 11a3, L\'(1) of 37a1, L\'\'(1)/2 of 389a1', Math.abs(K.Lfun(G11, 11, 1, 1) - B['11a3'].leading) < 1e-6 && Math.abs((K.Lfun(G37, 37, -1, 1 + h) - K.Lfun(G37, 37, -1, 1 - h)) / (2 * h) - B['37a1'].leading) < 1e-4 && Math.abs((K.Lfun(G389, 389, 1, 1 + h) + K.Lfun(G389, 389, 1, 1 - h) - 2 * K.Lfun(G389, 389, 1, 1)) / (h * h) / 2 - B['389a1'].leading) < 1e-3);
       t('BSD: the growth series prod N_p/p equals the Python engine at every baked prime up to 600 (four curves)', labs.every(l => { const disc = K.ecDisc(B[l].ainv); let tot = 0, ok = true; const want = {}; B[l].growth.series.forEach(([p, v]) => { want[p] = v; }); primesUpto(600).forEach(p => { if (disc % p === 0) return; tot += Math.log(K.ecCount(B[l].ainv, p) / p); if (want[p] !== undefined && Math.abs(tot - want[p]) > 1e-9) ok = false; }); return ok; }));
+    }
+    if (D.poincare) {
+      const P = D.poincare, all = P.groups.concat(P.surfaces);
+      t('Poincare: the abelianisation H_1 by Smith normal form, recomputed in the browser, equals the Python engine for 7 three-manifold groups and 5 surface groups', all.every(g => JSON.stringify(K.h1(g.ngens, g.relators)) === JSON.stringify(g.h1)));
+      t('Poincare: every baked coset table (the groups of order 1 to 120 and the finite surface groups) is a closed permutation table on which every relator acts trivially at every coset, and has as many points as the order', all.filter(g => g.table).every(g => K.cosetCheck(g.ngens, g.relators, g.table) && g.table.length === g.order));
+      t('Poincare: the infinite groups (torus, Klein bottle, genus 2) are the ones for which the enumeration does not close; the 3-sphere group is trivial and the homology sphere has trivial H_1 and order 120', all.filter(g => !g.table).length === 3 && P.groups[0].order === 1 && P.groups[6].order === 120 && P.groups[6].h1.length === 0);
+      const F = K.ricciFlow('neck', 64, 0.03, 20, 0.1), C = P.check;
+      t('Poincare: the Ricci flow of the neck (64 points, Runge-Kutta, dt = 0.1 h^2 min psi^2) run in the browser equals the Python engine: the same number of steps, final time, minimal radius and curvature series (1e-9)', F.steps === C.steps && Math.abs(F.tFinal - C.t_final) < 1e-12 && F.pmin.every((v, i) => Math.abs(v - C.phi_min[i]) < 1e-9) && F.rmax.every((v, i) => Math.abs(v - C.R_max[i]) < 1e-6 * Math.max(1, Math.abs(v))) && F.vol.every((v, i) => Math.abs(v - C.volume[i]) < 1e-9 * v));
+      const Fc = K.ricciFlow('cylinder', 48, 0.2, 5, 0, 2); t('Poincare: the shrinking cylinder phi^2 = 1 - 2t is reproduced by the flow (error < 1e-10) and the round 3-sphere closed form satisfies dV/dt = -R V at three times', Fc.pmin.every((v, i) => Math.abs(v * v - (1 - 2 * Fc.times[i])) < 1e-10) && P.round.every(r => Math.abs(r.dV_dt - r.minus_R_V) < 1e-6 * Math.abs(r.minus_R_V)));
     }
     const el = document.getElementById('selfcheck');
     if (el) el.innerHTML = ok === n ? '<span class="ok">self-check: ' + ok + ' of ' + n + ' JavaScript values equal the Python engine\'s (clay_millennium)</span>' : '<span class="bad">self-check: ' + (n - ok) + ' of ' + n + ' differ: ' + bad.slice(0, 6).join('; ') + '</span>';

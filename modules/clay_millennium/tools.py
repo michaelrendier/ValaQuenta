@@ -33,6 +33,8 @@ from .maths import (
     birch_swinnerton_dyer_before_2026_11_29,
     ec_ap, ec_analytic_rank, ec_bsd, ec_np_growth,
     poincare_conjecture,
+    poincare_conjecture_before_2026_11_29,
+    pc_todd_coxeter, pc_abelianization, pc_round_sphere, pc_ricci_flow, PC_GROUPS,
     all_clay_problems,
     clay_summary,
 )
@@ -57,7 +59,7 @@ class ClayMillenniumModule(EquationModule):
     def display_name(self): return 'Clay Millennium Problems — Σ_RB derivations'
 
     @property
-    def version(self): return '0.130'
+    def version(self): return '0.2'
 
     @property
     def description(self):
@@ -70,7 +72,7 @@ class ClayMillenniumModule(EquationModule):
         )
 
     @property
-    def confidence_floor(self): return 'THEORETICAL'
+    def confidence_floor(self): return 'OPEN'
 
     def formulary(self) -> List[Equation]:
         return [
@@ -592,15 +594,75 @@ class ClayMillenniumModule(EquationModule):
             ),
             Equation(
                 name='poincare_conjecture',
-                display='Poincaré — trivial Σ_RB → S³  [SOLVED — validation]',
-                latex=r'\partial g_{\mu\nu}/\partial t=-2R_{\mu\nu}\;\to\;M\cong S^3',
-                radian_form='Ricci flow = Σ_RB coupling flow to trivial facet. Validates framework.',
+                display='Poincaré conjecture — the statement (a theorem), the label of each step, computed groups, homology and Ricci flow  [SOLVED, cited]',
+                latex=r'\pi_1(M)=1\;\Longrightarrow\;M\cong S^3,\qquad \partial g/\partial t=-2\,\mathrm{Ric}(g)',
+                radian_form='Perelman 2002-2003 (cited, not recomputed). The earlier derivation from the Sigma_RB coupling flow is retracted (ACA-018).',
                 confidence='ESTABLISHED',
                 code_verified=True,
                 params=[],
                 compute=poincare_conjecture,
                 display_options=[],
                 process='Poincaré Conjecture Clay Problem #7.',
+            ),
+            Equation(
+                name='pc_todd_coxeter',
+                display='Order of a group from generators and relators by Todd-Coxeter coset enumeration',
+                latex=r'|G|=[G:1]',
+                radian_form='Binary icosahedral group (Poincare homology sphere): order 120.',
+                confidence='ESTABLISHED:CALCULATED',
+                code_verified=True,
+                params=[],
+                compute=lambda: pc_todd_coxeter(*PC_GROUPS['binary icosahedral 2I (Poincare homology sphere)'])['index'],
+                display_options=[],
+                process='Order of a group from generators and relators by Todd-Coxeter coset enumeration',
+            ),
+            Equation(
+                name='pc_abelianization',
+                display='H_1 of a presentation by Smith normal form',
+                latex=r'H_1=G/[G,G]',
+                radian_form='Binary icosahedral group: trivial H_1 (a homology sphere).',
+                confidence='ESTABLISHED:CALCULATED',
+                code_verified=True,
+                params=[],
+                compute=lambda: pc_abelianization(*PC_GROUPS['binary icosahedral 2I (Poincare homology sphere)']),
+                display_options=[],
+                process='H_1 of a presentation by Smith normal form',
+            ),
+            Equation(
+                name='pc_round_sphere',
+                display='Ricci flow of the round 3-sphere in closed form with Hamilton volume identity',
+                latex=r'r^2=r_0^2-4t',
+                radian_form='Singular time r_0^2/4; dV/dt = -R V.',
+                confidence='ESTABLISHED:CALCULATED',
+                code_verified=True,
+                params=[],
+                compute=lambda: pc_round_sphere(1.0, 0.1),
+                display_options=[],
+                process='Ricci flow of the round 3-sphere in closed form with Hamilton volume identity',
+            ),
+            Equation(
+                name='pc_ricci_flow',
+                display='Ricci flow of a rotationally symmetric metric on S^2 x S^1: a neckpinch',
+                latex=r'\\phi_t=\\phi_{ss}+(n-1)(\\phi_s^2-1)/\\phi',
+                radian_form='phi^2 of the neck falls at about 1.8 to 2 per unit time.',
+                confidence='ESTABLISHED:CALCULATED',
+                code_verified=True,
+                params=[],
+                compute=lambda: pc_ricci_flow('neck', 48, 0.5, 10, 0.1),
+                display_options=[],
+                process='Ricci flow of a rotationally symmetric metric on S^2 x S^1: a neckpinch',
+            ),
+            Equation(
+                name='poincare_conjecture_before_2026_11_29',
+                display='[RETRACTED, ACA-018] the earlier derivation from the Sigma_RB coupling flow',
+                latex=r'\\partial g/\\partial t=-2R\\to S^3',
+                radian_form='Kept as written, labelled; replaced by poincare_conjecture.',
+                confidence='ESTABLISHED',
+                code_verified=False,
+                params=[],
+                compute=poincare_conjecture_before_2026_11_29,
+                display_options=[],
+                process='[RETRACTED, ACA-018] the earlier derivation from the Sigma_RB coupling flow',
             ),
         ]
 

@@ -6,7 +6,7 @@
 
 ---
 
-`clay_millennium` · v0.130 · confidence floor **THEORETICAL**
+`clay_millennium` · v0.2 · confidence floor **OPEN**
 
 All 7 Clay Millennium Problems derived from Σ_RB. RH engine: two independent proofs (Stone / Wiles conjugate), Noether balance scan, spectral decomposition + onset residual. Poincaré (SOLVED) and FLT (Wiles 1995) validate the framework. 6 open problems: RH, Yang-Mills, NS, P/NP, Hodge, BSD.
 
@@ -314,10 +314,45 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 {'problem': 'Birch and Swinnerton-Dyer', 'clay_number': 6, 'prize': '$1,000,000', 'status': 'OPEN (proved for rank 0, 1)', 'statement': 'rank(E) = ord_{s=1} L(E,s) for al ...
 ```
 
-**`poincare_conjecture`** — Poincaré — trivial Σ_RB → S³  [SOLVED — validation]
+**`poincare_conjecture`** — Poincaré conjecture — the statement (a theorem), the label of each step, computed groups, homology and Ricci flow  [SOLVED, cited]
   params: —  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('poincare_conjecture', {})['result']
+{'problem': 'Poincare Conjecture', 'clay_number': 7, 'prize': '$1,000,000 (awarded 2010 to G. Perelman, who declined it)', 'status': 'SOLVED (Perelman 2002-2003; cited)', ...
+```
+
+**`pc_todd_coxeter`** — Order of a group from generators and relators by Todd-Coxeter coset enumeration
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `()`
+```python
+>>> module.run('pc_todd_coxeter', {})['result']
+120
+```
+
+**`pc_abelianization`** — H_1 of a presentation by Smith normal form
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `()`
+```python
+>>> module.run('pc_abelianization', {})['result']
+{'factors': [], 'trivial': True}
+```
+
+**`pc_round_sphere`** — Ricci flow of the round 3-sphere in closed form with Hamilton volume identity
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `()`
+```python
+>>> module.run('pc_round_sphere', {})['result']
+{'radius': 0.7745966692414834, 'volume': 9.173955234977882, 'scalar_curvature': 9.999999999999998, 'singular_time': 0.25, 'dV_dt': -91.73955235297626, 'minus_R_V': -91.73 ...
+```
+
+**`pc_ricci_flow`** — Ricci flow of a rotationally symmetric metric on S^2 x S^1: a neckpinch
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `()`
+```python
+>>> module.run('pc_ricci_flow', {})['result']
+{'profile': 'neck', 'N': 48, 'x': [0.0, 0.1308996938995747, 0.2617993877991494, 0.39269908169872414, 0.5235987755982988, 0.6544984694978735, 0.7853981633974483, 0.9162978 ...
+```
+
+**`poincare_conjecture_before_2026_11_29`** — [RETRACTED, ACA-018] the earlier derivation from the Sigma_RB coupling flow
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+```python
+>>> module.run('poincare_conjecture_before_2026_11_29', {})['result']
 {'problem': 'Poincaré Conjecture', 'clay_number': 7, 'prize': '$1,000,000 (declined)', 'status': 'SOLVED — Perelman 2003–2006', 'statement': 'Every simply-connected compa ...
 ```
 

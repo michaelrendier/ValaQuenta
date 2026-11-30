@@ -1085,7 +1085,8 @@ def birch_swinnerton_dyer_before_2026_11_29() -> Dict[str, Any]:
 
 # ── Problem 7: Poincaré Conjecture (SOLVED — validation) ──────────────────────
 
-def poincare_conjecture() -> Dict[str, Any]:
+@_retracted('ACA-018', 'the "validation" says the framework "predicted the structure before Perelman\'s proof" and that the Ricci flow "IS the Sigma_RB coupling flow" driving sigma to infinity so that G_p(sigma) = p^-sigma tends to 0: no manifold, metric, curvature, group or flow is computed (the function tabulates p^-sigma for four primes); a simply-connected manifold having "no nontrivial distinction" is not a definition; the Ricci flow has no relation to the prime couplings; the status was set to SOLVED and the validation to "VALIDATED by Perelman\'s proof", which turns a theorem about 3-manifolds into a confirmation of the framework', 'ESTABLISHED')
+def poincare_conjecture_before_2026_11_29() -> Dict[str, Any]:
     """
     Poincaré Conjecture
     Clay Problem #7.  Status: SOLVED (Perelman 2003–2006).
@@ -3193,4 +3194,362 @@ def birch_swinnerton_dyer() -> Dict[str, Any]:
         'confidence': 'OPEN',
         'retracted': {'aca': 'ACA-017', 'note': 'the "Blue Euler product is L(E, s)" derivation is retracted; see birch_swinnerton_dyer_before_2026_11_29'},
         'latex': r'\operatorname{rank}E(\mathbb{Q})\overset{?}{=}\operatorname{ord}_{s=1}L(E,s),\quad \frac{L^{(r)}(1)}{r!}=\frac{\Omega\,\mathrm{Reg}\prod c_p\,|Ш|}{|E_{\mathrm{tors}}|^2}',
+    }
+
+
+# ══ Poincare (Clean House 2026-11-29, ACA-018): fundamental groups, homology and the Ricci flow computed ════════════════════════════════════
+#
+# Computed here: the order of a group given by generators and relators (Todd-Coxeter coset enumeration), the abelianisation by Smith normal form, so that the Poincare homology sphere
+# (trivial H_1, fundamental group of order 120) can be told from the 3-sphere; the Ricci flow of a rotationally symmetric 3-sphere (the Angenent-Knopf equations) as a finite-difference
+# computation, with the round sphere against the closed form, Hamilton's volume identity dV/dt = -integral R dV, and a neckpinch. The Poincare conjecture is a theorem (Perelman) and is not recomputed.
+
+def pc_todd_coxeter(ngens: int, relators: List[List[int]], subgroup: List[List[int]] = None, max_cosets: int = 20000) -> Dict[str, Any]:
+    """The index of a subgroup (the order of the group if the subgroup is trivial) by Todd-Coxeter coset enumeration (HLT strategy with coincidence processing).
+
+    A generator g (1 .. ngens) is the integer g and its inverse is -g; a word is a list of such integers.
+
+    :param ngens: the number of generators
+    :param relators: words equal to the identity
+    :param subgroup: words generating the subgroup (default trivial)
+    :param max_cosets: give up (the group is probably infinite) when this many cosets have been defined
+    :returns: the index (None if the limit was reached), and the coset table of the first generator and its inverse
+    """
+    cols = 2 * ngens
+    col = lambda g: 2 * (abs(g) - 1) + (0 if g > 0 else 1)
+    inv = lambda c: c ^ 1
+    table: List[List[int]] = [[-1] * cols]
+    parent = [0]
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    def new():
+        table.append([-1] * cols)
+        parent.append(len(table) - 1)
+        return len(table) - 1
+
+    def coincidence(a, b):
+        queue = [(a, b)]
+        while queue:
+            a, b = queue.pop()
+            a, b = find(a), find(b)
+            if a == b:
+                continue
+            if a > b:
+                a, b = b, a
+            parent[b] = a
+            for c in range(cols):
+                t = table[b][c]
+                if t == -1:
+                    continue
+                table[b][c] = -1
+                if table[t][inv(c)] == b:
+                    table[t][inv(c)] = -1
+                x, y = find(a), find(t)
+                if table[x][c] != -1:
+                    queue.append((y, table[x][c]))
+                elif table[y][inv(c)] != -1:
+                    queue.append((x, table[y][inv(c)]))
+                else:
+                    table[x][c] = y
+                    table[y][inv(c)] = x
+
+    def scan_and_fill(coset, word):
+        f, i = find(coset), 0
+        b, j = find(coset), len(word) - 1
+        while True:
+            while i <= j and table[f][col(word[i])] != -1:
+                f = table[f][col(word[i])]
+                i += 1
+            if i > j:
+                if f != b:
+                    coincidence(f, b)
+                return
+            while j >= i and table[b][inv(col(word[j]))] != -1:
+                b = table[b][inv(col(word[j]))]
+                j -= 1
+            if j < i:
+                coincidence(f, b)
+                return
+            if i == j:
+                table[f][col(word[i])] = b
+                table[b][inv(col(word[i]))] = f
+                return
+            n = new()
+            table[f][col(word[i])] = n
+            table[n][inv(col(word[i]))] = f
+
+    for w in (subgroup or []):
+        scan_and_fill(0, w)
+    c = 0
+    while c < len(table):
+        if find(c) == c:
+            for r in relators:
+                if find(c) != c:
+                    break
+                scan_and_fill(c, r)
+            if find(c) == c:
+                for g in range(cols):
+                    if table[c][g] == -1:
+                        n = new()
+                        table[c][g] = n
+                        table[n][inv(g)] = c
+        if len(table) > max_cosets:
+            return {'index': None, 'cosets_defined': len(table)}
+        c += 1
+    live = [i for i in range(len(table)) if find(i) == i]
+    ren = {c0: k for k, c0 in enumerate(live)}
+    t2 = [[ren[find(table[c0][g])] for g in range(cols)] for c0 in live]
+    return {'index': len(live), 'table': t2, 'cosets_defined': len(table)}
+
+
+def pc_smith_invariants(matrix: List[List[int]]) -> List[int]:
+    """The invariant factors of an integer matrix by Smith normal form (the diagonal entries, zeros included): the abelian group Z^n / (row space) is the sum of Z/d over the factors d != 1 and Z for each zero.
+
+    :param matrix: integer rows
+    :returns: the diagonal of the Smith normal form, in order
+    """
+    A = [list(r) for r in matrix]
+    m, n = len(A), (len(A[0]) if A else 0)
+    diag = []
+    t = 0
+    while t < min(m, n):
+        piv = None
+        for i in range(t, m):
+            for j in range(t, n):
+                if A[i][j] and (piv is None or abs(A[i][j]) < abs(A[piv[0]][piv[1]])):
+                    piv = (i, j)
+        if piv is None:
+            break
+        A[t], A[piv[0]] = A[piv[0]], A[t]
+        for r in A:
+            r[t], r[piv[1]] = r[piv[1]], r[t]
+        done = False
+        while not done:
+            done = True
+            for i in range(t + 1, m):
+                q = A[i][t] // A[t][t]
+                if q:
+                    A[i] = [x - q * y for x, y in zip(A[i], A[t])]
+                if A[i][t]:
+                    A[t], A[i] = A[i], A[t]
+                    done = False
+            for j in range(t + 1, n):
+                q = A[t][j] // A[t][t]
+                if q:
+                    for r in A:
+                        r[j] -= q * r[t]
+                if A[t][j]:
+                    for r in A:
+                        r[t], r[j] = r[j], r[t]
+                    done = False
+            if done:
+                for i in range(t + 1, m):
+                    for j in range(t + 1, n):
+                        if A[i][j] % A[t][t]:
+                            A[t] = [x + y for x, y in zip(A[t], A[i])]
+                            done = False
+                            break
+                    if not done:
+                        break
+        diag.append(abs(A[t][t]))
+        t += 1
+    return diag + [0] * (min(m, n) - len(diag))
+
+
+def pc_abelianization(ngens: int, relators: List[List[int]]) -> Dict[str, Any]:
+    """The abelianisation H_1 = G / [G, G] of the group with the given presentation: the relator exponent sums form a matrix whose Smith normal form lists the cyclic factors.
+
+    :param ngens: the number of generators
+    :param relators: words (integers g and -g as in :func:`pc_todd_coxeter`)
+    :returns: the invariant factors with 1s removed (0 meaning a copy of Z) and whether the group is perfect (trivial H_1)
+    """
+    rows = []
+    for r in relators:
+        v = [0] * ngens
+        for g in r:
+            v[abs(g) - 1] += 1 if g > 0 else -1
+        rows.append(v)
+    if not rows:
+        rows = [[0] * ngens]
+    d = pc_smith_invariants(rows)
+    d += [0] * (ngens - len(d))
+    fac = [x for x in d[:ngens] if x != 1]
+    return {'factors': fac, 'trivial': not fac}
+
+
+def _pw(g: int, k: int) -> List[int]:
+    return [g] * k if k >= 0 else [-g] * (-k)
+
+
+PC_GROUPS = {
+    'S3 (the 3-sphere)': (1, [[1]]),
+    'L(5,1) (lens space)': (1, [_pw(1, 5)]),
+    'L(12,1) (lens space)': (1, [_pw(1, 12)]),
+    'quaternion group Q8 (S3/Q8)': (2, [_pw(1, 4), [1, 1, -2, -2], [1, 2, 1, -2]]),
+    'binary tetrahedral 2T (S3/2T)': (2, [_pw(1, 3) + [-2, -1, -2, -1], _pw(2, 3) + [-2, -1, -2, -1]]),
+    'binary octahedral 2O (S3/2O)': (2, [_pw(1, 3) + [-2, -1, -2, -1], _pw(2, 4) + [-2, -1, -2, -1]]),
+    'binary icosahedral 2I (Poincare homology sphere)': (2, [_pw(1, 3) + [-2, -1, -2, -1], _pw(2, 5) + [-2, -1, -2, -1]]),
+}
+
+
+
+def pc_round_sphere(r0: float = 1.0, t: float = 0.0) -> Dict[str, Any]:
+    """The Ricci flow of the round 3-sphere in closed form: Ric = (2 / r^2) g gives d(r^2)/dt = -4, so r(t)^2 = r0^2 - 4t, the volume V = 2 pi^2 r^3 and the scalar curvature R = 6 / r^2, and the
+    sphere shrinks to a point at T = r0^2 / 4. Hamilton's identity dV/dt = - integral R dV is checked by differentiating V(t) numerically against R V.
+
+    :param r0: the initial radius
+    :param t: the time (before the singular time)
+    :returns: the radius, volume, scalar curvature, the singular time, and the two sides of the volume identity
+    """
+    import math
+    T = r0 * r0 / 4
+    r = math.sqrt(r0 * r0 - 4 * t)
+    V = lambda tt: 2 * math.pi ** 2 * (r0 * r0 - 4 * tt) ** 1.5
+    d = 1e-6 * T
+    dV = (V(t + d) - V(t - d)) / (2 * d)
+    return {'radius': r, 'volume': V(t), 'scalar_curvature': 6 / (r * r), 'singular_time': T, 'dV_dt': dV, 'minus_R_V': -6 / (r * r) * V(t)}
+
+
+def _rf_rhs(phi: List[float], psi: List[float], h: float, n: int = 2):
+    """The right-hand sides of the Ricci flow of g = psi^2 dx^2 + phi^2 g_(S^n) on a circle x in [0, 2 pi) (the manifold S^n x S^1, periodic grid, no poles):
+
+    phi_t = phi_ss + (n - 1)(phi_s^2 - 1)/phi,   psi_t = n psi phi_ss / phi,   ds = psi dx.
+
+    :param phi: the radius of the S^n factor at the grid points
+    :param psi: the length factor at the grid points
+    :param h: the grid spacing
+    :param n: the dimension of the sphere factor (2: the metric is on S^2 x S^1)
+    :returns: phi_t, psi_t, phi_s, phi_ss
+    """
+    N = len(phi)
+    flux = []
+    for i in range(N):
+        i1 = (i + 1) % N
+        flux.append((phi[i1] - phi[i]) / h / (0.5 * (psi[i] + psi[i1])))
+    ps, pss, pt, qt = [], [], [], []
+    for i in range(N):
+        s_ = (phi[(i + 1) % N] - phi[i - 1]) / (2 * h * psi[i])
+        ss = (flux[i] - flux[i - 1]) / h / psi[i]
+        ps.append(s_)
+        pss.append(ss)
+        pt.append(ss + (n - 1) * (s_ * s_ - 1) / phi[i])
+        qt.append(n * psi[i] * ss / phi[i])
+    return pt, qt, ps, pss
+
+
+def pc_ricci_flow(profile: str = 'neck', N: int = 128, T: float = 0.5, frames: int = 40, stop_phi_min: float = 0.0, n: int = 2) -> Dict[str, Any]:
+    """The Ricci flow of a rotationally symmetric metric g = psi^2 dx^2 + phi^2 g_(S^2) on S^2 x S^1 (the Angenent-Knopf equations on a periodic grid), by finite differences (classical
+    Runge-Kutta in time, dt = 0.1 h^2 min psi^2), with the diagnostics: the minimal radius, the maximal scalar curvature, the volume V = integral 4 pi phi^2 ds, and Hamilton's identity
+    dV/dt = - integral R dV, the volume change and the curvature integral being computed independently.
+
+    The scalar curvature of the warped metric is R = -2 n phi_ss / phi + n (n - 1)(1 - phi_s^2) / phi^2. The poles of S^3 need a different discretisation (the first version of this solver,
+    with ghost cells at the poles, was unstable there); the neck is the same equation, so the neckpinch is computed on the periodic grid.
+
+    :param profile: 'cylinder' (phi = 1, psi = 1) or 'neck' (phi = 0.65 + 0.45 cos x, psi = 1: a bulb of radius 1.1 and a neck of radius 0.2)
+    :param N: the number of grid points on [0, 2 pi)
+    :param T: the final time
+    :param frames: the number of snapshots kept
+    :param stop_phi_min: stop when the minimal radius falls below this (0: run to T)
+    :param n: the dimension of the sphere factor
+    :returns: the times, snapshots (phi, psi), the minimal radius, the maximal curvature, the volume, the identity check and the final time reached
+    """
+    import math
+    h = 2 * math.pi / N
+    x = [i * h for i in range(N)]
+    phi = [1.0] * N if profile == 'cylinder' else [0.65 + 0.45 * math.cos(v) for v in x]
+    psi = [1.0] * N
+    t = 0.0
+    snaps, times, pmin, rmax, vol, curvint = [], [], [], [], [], []
+    every = max(1, int(T / (0.1 * h * h) / max(frames, 1)))
+    step = 0
+
+    def diag():
+        pt, qt, ps, pss = _rf_rhs(phi, psi, h, n)
+        R = [-2 * n * pss[i] / phi[i] + n * (n - 1) * (1 - ps[i] ** 2) / phi[i] ** 2 for i in range(N)]
+        V = sum(4 * math.pi * phi[i] ** 2 * psi[i] * h for i in range(N))
+        RdV = sum(R[i] * 4 * math.pi * phi[i] ** 2 * psi[i] * h for i in range(N))
+        return R, V, RdV
+
+    while True:
+        R, V, RdV = diag()
+        if step % every == 0:
+            snaps.append((list(phi), list(psi)))
+            times.append(t)
+            pmin.append(min(phi))
+            rmax.append(max(R))
+            vol.append(V)
+            curvint.append(RdV)
+        if t >= T - 1e-12 or (stop_phi_min and min(phi) < stop_phi_min):
+            break
+        dt = min(0.1 * h * h * min(q * q for q in psi), T - t)
+        k1p, k1q = _rf_rhs(phi, psi, h, n)[:2]
+        k2p, k2q = _rf_rhs([phi[i] + 0.5 * dt * k1p[i] for i in range(N)], [psi[i] + 0.5 * dt * k1q[i] for i in range(N)], h, n)[:2]
+        k3p, k3q = _rf_rhs([phi[i] + 0.5 * dt * k2p[i] for i in range(N)], [psi[i] + 0.5 * dt * k2q[i] for i in range(N)], h, n)[:2]
+        k4p, k4q = _rf_rhs([phi[i] + dt * k3p[i] for i in range(N)], [psi[i] + dt * k3q[i] for i in range(N)], h, n)[:2]
+        phi = [phi[i] + dt / 6 * (k1p[i] + 2 * k2p[i] + 2 * k3p[i] + k4p[i]) for i in range(N)]
+        psi = [psi[i] + dt / 6 * (k1q[i] + 2 * k2q[i] + 2 * k3q[i] + k4q[i]) for i in range(N)]
+        t += dt
+        step += 1
+    dvs = [(vol[k + 1] - vol[k]) / (times[k + 1] - times[k]) for k in range(len(times) - 1)]
+    mids = [-(curvint[k] + curvint[k + 1]) / 2 for k in range(len(times) - 1)]
+    err = max((abs(a - b) / max(abs(b), 1e-12) for a, b in zip(dvs, mids)), default=0.0)
+    return {'profile': profile, 'N': N, 'x': x, 'times': times, 'snapshots': snaps, 'phi_min': pmin, 'R_max': rmax, 'volume': vol, 'curvature_integral': curvint,
+            'volume_identity_max_relative_error': err, 't_final': t, 'steps': step}
+
+
+
+PC_KNOWN = [
+    ('Poincare 1904', 'the question: is a closed simply-connected 3-manifold the 3-sphere? (Poincare asked after finding that homology does not decide it, with the homology sphere)', 'ESTABLISHED (cited, not re-read)'),
+    ('Smale 1961; Freedman 1982', 'the analogues in dimension >= 5 (Smale) and 4 (Freedman, topological)', 'ESTABLISHED (cited, not re-read)'),
+    ('Hamilton 1982', 'the Ricci flow dg/dt = -2 Ric; a closed 3-manifold with positive Ricci curvature flows to a round point', 'ESTABLISHED (cited, not re-read); the round-sphere case is computed here'),
+    ('Perelman 2002-2003', 'Ricci flow with surgery on a closed simply-connected 3-manifold goes extinct in finite time and the manifold is the 3-sphere: the Poincare conjecture (and the geometrisation conjecture)', 'ESTABLISHED (cited, not re-read)'),
+    ('Clay Mathematics Institute 2010', 'the Millennium Prize for the Poincare conjecture was awarded to Perelman, who declined it', 'ESTABLISHED (cited, not re-read)'),
+]
+PC_STEPS = [
+    ('1', 'a closed 3-manifold is simply connected when its fundamental group is trivial; the 3-sphere is', 'ESTABLISHED (definition); the group of a presentation is computed :CALCULATED (pc_todd_coxeter)'),
+    ('2', 'homology does not decide: the Poincare homology sphere has H_1 = 0 and a fundamental group of order 120', 'ESTABLISHED; computed :CALCULATED (pc_abelianization, pc_todd_coxeter)'),
+    ('3', 'the spherical space forms S^3/G have fundamental group G, a finite subgroup of SO(4) (orders 5, 8, 24, 48, 120 here)', 'ESTABLISHED; orders computed :CALCULATED'),
+    ('4', 'the Ricci flow of the round 3-sphere shrinks to a point at T = r^2/4, with dV/dt = -integral R dV', 'ESTABLISHED (Hamilton); computed :CALCULATED (pc_round_sphere)'),
+    ('5', 'in a neck (a long thin S^2 x interval) the flow shrinks the radius with phi^2 falling at the rate 2(n - 1) = 2: a neckpinch, the singularity that surgery removes', 'ESTABLISHED (Angenent-Knopf); computed :CALCULATED (pc_ricci_flow)'),
+    ('6', 'every closed simply-connected 3-manifold is the 3-sphere (Perelman, Ricci flow with surgery)', 'ESTABLISHED (theorem; cited, not recomputed)'),
+]
+PC_NOT_BUILT = ['Ricci flow with surgery on a general 3-manifold (the Perelman proof: the entropy functionals, non-collapsing, canonical neighbourhoods, finite extinction)', 'the 3-sphere discretisation at the poles of a rotationally symmetric metric (a first attempt was unstable; the neck is computed on S^2 x S^1)',
+                'the geometrisation of 3-manifolds', 'fundamental groups of arbitrary triangulated 3-manifolds']
+
+
+def poincare_conjecture() -> Dict[str, Any]:
+    """The Poincare conjecture: the statement, the label of each step, and the computed fundamental groups, homology and Ricci flow (rebuilt 2026-11-29).
+
+    The conjecture is a theorem (Perelman); the engine does not recompute its proof. The old record, which derived it from the Sigma_RB coupling flow, is kept as
+    :func:`poincare_conjecture_before_2026_11_29` with its retraction.
+
+    :returns: the problem record
+    """
+    groups = []
+    for name, (ng, rels) in PC_GROUPS.items():
+        tc = pc_todd_coxeter(ng, rels)
+        ab = pc_abelianization(ng, rels)
+        groups.append({'name': name, 'order': tc['index'], 'h1_factors': ab['factors'], 'h1_trivial': ab['trivial']})
+    return {
+        'problem': 'Poincare Conjecture',
+        'clay_number': 7,
+        'prize': '$1,000,000 (awarded 2010 to G. Perelman, who declined it)',
+        'status': 'SOLVED (Perelman 2002-2003; cited)',
+        'statement': 'Every closed (compact, without boundary), simply-connected 3-manifold is homeomorphic to the 3-sphere. (J. Milnor, Clay Mathematics Institute.)',
+        'what_it_is': 'The statement that no fundamental group, however large, hides in a 3-manifold whose loops all contract, except the sphere itself.',
+        'what_it_cant_be': 'A closed simply-connected 3-manifold that is not a sphere.',
+        'what_it_means': 'Whether the loops decide the shape of a closed 3-manifold (they do: Perelman).',
+        'steps': PC_STEPS,
+        'known_results': PC_KNOWN,
+        'groups': groups,
+        'round_sphere': pc_round_sphere(1.0, 0.1),
+        'not_built': PC_NOT_BUILT,
+        'open_part': 'None: the conjecture is proved. The engine computes the objects around the theorem.',
+        'confidence': 'ESTABLISHED (theorem, cited)',
+        'retracted': {'aca': 'ACA-018', 'note': 'the "Ricci flow is the Sigma_RB coupling flow, which validates the framework" derivation is retracted; see poincare_conjecture_before_2026_11_29'},
+        'latex': r'\pi_1(M)=1\;\Longrightarrow\;M\cong S^3,\qquad \frac{\partial g}{\partial t}=-2\,\mathrm{Ric}(g)',
     }

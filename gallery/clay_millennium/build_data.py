@@ -15,7 +15,7 @@ from ValaQuenta.modules.clay_millennium import maths as M
 from ValaQuenta.modules.inductive_onset_residual import maths as IO
 
 mp.mp.dps = 20
-WHICH = sys.argv[1:] or ["riemann", "yangmills", "navierstokes", "pnp", "hodge", "bsd"]                # python3 build_data.py [problem ...]: only those are recomputed, the others are kept
+WHICH = sys.argv[1:] or ["riemann", "yangmills", "navierstokes", "pnp", "hodge", "bsd", "poincare"]                # python3 build_data.py [problem ...]: only those are recomputed, the others are kept
 OUT = os.path.join(HERE, "clay_data.js")
 data = {}
 if os.path.exists(OUT):
@@ -161,6 +161,28 @@ if "bsd" in WHICH:
     a37 = M.EC_CURVES["37a1"]
     bs["37a1"]["heights"] = [{"pt": [str(P[0]), str(P[1])], "h": M.ec_canonical_height(P, a37, 9)} for P in [(_F(0), _F(0)), (_F(1), _F(0)), (_F(-1), _F(0)), (_F(2), _F(2)), (_F(6), _F(14)), (_F(1, 4), _F(-3, 8))]]
     data["bsd"] = bs
+# ---- Poincare ------------------------------------------------------------------------------------------------
+if "poincare" in WHICH:
+    def _surf(name, ng, rels):
+        tc = M.pc_todd_coxeter(ng, rels, max_cosets=3000)
+        ab = M.pc_abelianization(ng, rels)
+        rows = []
+        for r in rels:
+            v = [0] * ng
+            for g in r:
+                v[abs(g) - 1] += 1 if g > 0 else -1
+            rows.append(v)
+        return {"name": name, "ngens": ng, "relators": rels, "order": tc["index"], "table": tc.get("table"), "h1": ab["factors"], "matrix": rows}
+    groups = [_surf(k, ng, rels) for k, (ng, rels) in M.PC_GROUPS.items()]
+    surfaces = [_surf("sphere S2", 1, [[1]]), _surf("projective plane RP2", 1, [[1, 1]]), _surf("torus T2", 2, [[1, 2, -1, -2]]), _surf("Klein bottle", 2, [[1, 2, 1, -2]]),
+                _surf("genus-2 surface", 4, [[1, 2, -1, -2, 3, 4, -3, -4]])]
+    neck = M.pc_ricci_flow("neck", 128, 0.03, 60, stop_phi_min=0.03)
+    chk = M.pc_ricci_flow("neck", 64, 0.03, 20, stop_phi_min=0.1)
+    data["poincare"] = {"groups": groups, "surfaces": surfaces,
+                        "neck": {"N": 128, "x": neck["x"], "times": neck["times"], "snapshots": neck["snapshots"], "phi_min": neck["phi_min"], "R_max": neck["R_max"], "volume": neck["volume"], "t_final": neck["t_final"],
+                                 "identity_error": neck["volume_identity_max_relative_error"]},
+                        "check": {"N": 64, "times": chk["times"], "phi_min": chk["phi_min"], "R_max": chk["R_max"], "volume": chk["volume"], "t_final": chk["t_final"], "steps": chk["steps"]},
+                        "round": [M.pc_round_sphere(1.0, t) for t in (0.0, 0.1, 0.2)]}
 open(OUT, "w", encoding="utf-8").write(
     "// Baked by build_data.py from ValaQuenta/modules/clay_millennium (Clean House 2026-11-29) and mpmath. Do not edit.\nwindow.CLAYDATA = " + json.dumps(data, separators=(",", ":")) + ";\n")
 print("wrote clay_data.js:", {k: len(json.dumps(v)) for k, v in data.items()}, "bytes")

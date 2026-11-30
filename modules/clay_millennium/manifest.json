@@ -5,9 +5,9 @@
   "type": "engine",
   "name": "clay_millennium",
   "display": "Clay Millennium Problems — Σ_RB derivations",
-  "version": "0.130",
-  "summary": "All 7 Clay Millennium Problems derived from Σ_RB.",
-  "confidence_floor": "THEORETICAL",
+  "version": "0.2",
+  "summary": "The seven Clay Millennium Problems: the statement, a label on every step, and computations (Hodge numbers, L-functions and BSD quotients, Todd-Coxeter group orders, Ricci flow, SAT, lattice Yang-Mills, Navier-Stokes). One is a theorem (Poincare, cited); six are open.",
+  "confidence_floor": "OPEN",
   "license": "GPL-3.0-only",
   "entry": {
     "module": "ValaQuenta.modules.clay_millennium",
@@ -16,12 +16,12 @@
   "permissions": [],
   "dependencies": {},
   "provenance": {
-    "origin": "First committed to this repository on 2026-06-28. Claim as recorded in the wiki: All seven Clay problems restated as facets of one operator Σ_RB at different values of σ. One is solved (Poincaré, by Perelman); six are open.",
+    "origin": "First committed to this repository on 2026-06-28. Rebuilt problem by problem in the Clean House pass of 2026-11-29/30 (ACA-012 to ACA-018): the Sigma_RB derivations are retracted and kept, the engine now computes.",
     "authors": [
       "Cody Michael Allison"
     ],
     "created": "2026-06-28",
-    "status_label": "THEORETICAL",
+    "status_label": "OPEN",
     "predecessors": [],
     "citations": [],
     "wiki": {
