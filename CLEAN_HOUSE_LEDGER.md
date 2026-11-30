@@ -240,3 +240,19 @@ Pass ordered by problem: Riemann (this section), then Yang–Mills, Navier–Sto
 | 3D global regularity or blow-up | OPEN (step 5) | `NS_STEPS` | 2026-11-29 |
 | a 3D singularity search, high-resolution BKM, an inertial-range spectrum, Tao's averaged equation | NO-MACHINERY (`NS_NOT_BUILT`) | `NS_NOT_BUILT` | 2026-11-29 |
 | my own error | the registry rejected two confidence labels of mine (`DEFINITIONAL` and `OURS:CALCULATED` are not tiers); and I first wrote the Navier–Stokes gallery About text with claims about the vorticity peak and the spectrum before the data existed; they are checked against the baked data before the page is published | `tests/test_registry.py` | 2026-11-29 |
+
+### P versus NP (ACA-015)
+
+| where | outcome | evidence | date |
+|---|---|---|---|
+| `p_vs_np`: "P = problems the Red (xp) channel solves; NP = problems needing the Blue (elliptic) channel" | FAILS (T5, T9): neither is a definition of P or NP (classes of decision problems by Turing-machine running time); no problem, algorithm or complexity bound is involved | `test_the_retired_pnp_derivation_is_arithmetic_and_labelled_…` | 2026-11-29 |
+| "computing x₀eᵗ is O(1) per step, so polynomial time" | FAILS: one arithmetic operation is not bit complexity | same | 2026-11-29 |
+| "the elliptic orbit has no closed form, so finding is slow"; "1 = 1 is adjoint to 1! = 1; the factorial is exponential" | FAILS (T5): not a lower bound and not an argument; the output `adj_check` only shows n! = n at n = 1 | same | 2026-11-29 |
+| derivation ends "Adjointness preserves truth, not cost. P ≠ NP." while the status says OPEN | FAILS (T5): the record contradicts itself | same | 2026-11-29 |
+| "Aaronson: algebrization barrier" | HOLDS-WITH-CHANGE: attribution is Aaronson and Wigderson (2009) | `PNP_KNOWN` | 2026-11-29 |
+| Cook–Levin, Karp, relativization, natural proofs, algebrization | cited, not recomputed (labelled in `PNP_KNOWN`) | `PNP_KNOWN` | 2026-11-29 |
+| verifying a SAT certificate costs at most 3m literal evaluations | HOLDS (counted) | `sat_verify`; `test_verifying_a_certificate_…` | 2026-11-29 |
+| DPLL against exhaustive enumeration on 39 random 8-variable instances (satisfiability and model count) | HOLDS: counts agree on all | `sat_count_models`; `test_dpll_agrees_with_exhaustive_enumeration_…` | 2026-11-29 |
+| random 3-SAT: satisfiable fraction falls with density, effort peaks near the threshold | HOLDS (measured at n = 20, 30, 40: see the paper and gallery); the threshold value ≈ 4.27 is a literature value known to me only through search summaries (Mitchell, Selman, Levesque 1992 confirmed; the cavity-method value seen only inside another paper's abstract) | `sat_phase_transition` | 2026-11-29 |
+| P = NP or not | OPEN (step 5) | `PNP_STEPS` | 2026-11-29 |
+| a lower bound, a polynomial algorithm, CDCL, survey propagation | NO-MACHINERY (`PNP_NOT_BUILT`) | `PNP_NOT_BUILT` | 2026-11-29 |

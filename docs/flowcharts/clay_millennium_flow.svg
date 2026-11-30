@@ -1,27 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2180" height="1682" viewBox="0 0 2180 1682" font-family="DejaVu Sans, Verdana, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="2180" height="1934" viewBox="0 0 2180 1934" font-family="DejaVu Sans, Verdana, sans-serif">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3a4656"/></marker></defs>
-<rect width="2180" height="1682" fill="#fbfaf6"/>
+<rect width="2180" height="1934" fill="#fbfaf6"/>
 <text x="40" y="46" font-size="26" font-weight="700" fill="#16202c">clay_millennium: code flow</text>
-<text x="40" y="74" font-size="14" fill="#16202c">derived from the source by ast · 37 public names · arrows = calls (or references) found in the code · tools/flowchart.py</text>
-<rect x="46" y="98" width="288" height="1544" rx="10" fill="#f3f1ea" stroke="#d6d1c3"/>
+<text x="40" y="74" font-size="14" fill="#16202c">derived from the source by ast · 45 public names · arrows = calls (or references) found in the code · tools/flowchart.py</text>
+<rect x="46" y="98" width="288" height="1796" rx="10" fill="#f3f1ea" stroke="#d6d1c3"/>
 <text x="190.0" y="118" font-size="14.5" font-weight="700" fill="#16202c" text-anchor="middle">entry: registry class</text>
 <text x="190.0" y="134" font-size="11" fill="#16202c" text-anchor="middle">start of every call path</text>
-<rect x="346" y="98" width="288" height="1544" rx="10" fill="#f8f6f0" stroke="#d6d1c3"/>
+<rect x="346" y="98" width="288" height="1796" rx="10" fill="#f8f6f0" stroke="#d6d1c3"/>
 <text x="490.0" y="118" font-size="14.5" font-weight="700" fill="#16202c" text-anchor="middle">level 1</text>
 <text x="490.0" y="134" font-size="11" fill="#16202c" text-anchor="middle">called by the level to its left</text>
-<rect x="646" y="98" width="288" height="1544" rx="10" fill="#f3f1ea" stroke="#d6d1c3"/>
+<rect x="646" y="98" width="288" height="1796" rx="10" fill="#f3f1ea" stroke="#d6d1c3"/>
 <text x="790.0" y="118" font-size="14.5" font-weight="700" fill="#16202c" text-anchor="middle">level 2</text>
 <text x="790.0" y="134" font-size="11" fill="#16202c" text-anchor="middle">called by the level to its left</text>
-<rect x="946" y="98" width="288" height="1544" rx="10" fill="#f8f6f0" stroke="#d6d1c3"/>
+<rect x="946" y="98" width="288" height="1796" rx="10" fill="#f8f6f0" stroke="#d6d1c3"/>
 <text x="1090.0" y="118" font-size="14.5" font-weight="700" fill="#16202c" text-anchor="middle">level 3</text>
 <text x="1090.0" y="134" font-size="11" fill="#16202c" text-anchor="middle">called by the level to its left</text>
-<rect x="1246" y="98" width="288" height="1544" rx="10" fill="#f3f1ea" stroke="#d6d1c3"/>
+<rect x="1246" y="98" width="288" height="1796" rx="10" fill="#f3f1ea" stroke="#d6d1c3"/>
 <text x="1390.0" y="118" font-size="14.5" font-weight="700" fill="#16202c" text-anchor="middle">level 4</text>
 <text x="1390.0" y="134" font-size="11" fill="#16202c" text-anchor="middle">called by the level to its left</text>
-<rect x="1546" y="98" width="288" height="1544" rx="10" fill="#f8f6f0" stroke="#d6d1c3"/>
+<rect x="1546" y="98" width="288" height="1796" rx="10" fill="#f8f6f0" stroke="#d6d1c3"/>
 <text x="1690.0" y="118" font-size="14.5" font-weight="700" fill="#16202c" text-anchor="middle">level 5</text>
 <text x="1690.0" y="134" font-size="11" fill="#16202c" text-anchor="middle">called by the level to its left</text>
-<rect x="1846" y="98" width="288" height="1544" rx="10" fill="#f3f1ea" stroke="#d6d1c3"/>
+<rect x="1846" y="98" width="288" height="1796" rx="10" fill="#f3f1ea" stroke="#d6d1c3"/>
 <text x="1990.0" y="118" font-size="14.5" font-weight="700" fill="#16202c" text-anchor="middle">other engines</text>
 <text x="1990.0" y="134" font-size="11" fill="#16202c" text-anchor="middle">called from this engine</text>
 <path d="M916.0,224.0 L934.0,224.0 L934.0,224.0 L964.0,224.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
@@ -41,6 +41,11 @@
 <path d="M1216.0,392.0 L1234.0,392.0 L1234.0,476.0 L1264.0,476.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M1516.0,224.0 L1538.0,224.0 L1538.0,224.0 L1564.0,224.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M616.0,476.0 L1550.0,476.0 L1550.0,224.0 L1564.0,224.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1216.0,476.0 L1238.0,476.0 L1238.0,1148.0 L1264.0,1148.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1216.0,476.0 L1534.0,476.0 L1534.0,308.0 L1564.0,308.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1216.0,476.0 L1234.0,476.0 L1234.0,1232.0 L1264.0,1232.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1216.0,476.0 L1546.0,476.0 L1546.0,392.0 L1564.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1216.0,476.0 L1242.0,476.0 L1242.0,1316.0 L1264.0,1316.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M1216.0,560.0 L1850.0,560.0 L1850.0,392.0 L1864.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M916.0,308.0 L1834.0,308.0 L1834.0,308.0 L1864.0,308.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M916.0,308.0 L1838.0,308.0 L1838.0,392.0 L1864.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
@@ -56,16 +61,18 @@
 <path d="M1216.0,644.0 L1246.0,644.0 L1246.0,896.0 L1264.0,896.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M1216.0,644.0 L1246.0,644.0 L1246.0,980.0 L1264.0,980.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M1216.0,644.0 L1246.0,644.0 L1246.0,1064.0 L1264.0,1064.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M616.0,644.0 L646.0,644.0 L646.0,308.0 L664.0,308.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M616.0,644.0 L646.0,644.0 L646.0,392.0 L664.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M616.0,644.0 L646.0,644.0 L646.0,476.0 L664.0,476.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M616.0,644.0 L650.0,644.0 L650.0,560.0 L664.0,560.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M1216.0,728.0 L1250.0,728.0 L1250.0,1148.0 L1264.0,1148.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M1216.0,728.0 L1234.0,728.0 L1234.0,1232.0 L1264.0,1232.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M1216.0,728.0 L1234.0,728.0 L1234.0,1316.0 L1264.0,1316.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M1216.0,728.0 L1234.0,728.0 L1234.0,1400.0 L1264.0,1400.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M1216.0,728.0 L1246.0,728.0 L1246.0,1484.0 L1264.0,1484.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M616.0,728.0 L1850.0,728.0 L1850.0,392.0 L1864.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M616.0,728.0 L646.0,728.0 L646.0,308.0 L664.0,308.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M616.0,728.0 L646.0,728.0 L646.0,392.0 L664.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M616.0,728.0 L646.0,728.0 L646.0,476.0 L664.0,476.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M616.0,728.0 L650.0,728.0 L650.0,560.0 L664.0,560.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1516.0,1232.0 L1538.0,1232.0 L1538.0,308.0 L1564.0,308.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1516.0,1232.0 L1550.0,1232.0 L1550.0,392.0 L1564.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1216.0,728.0 L1250.0,728.0 L1250.0,1400.0 L1264.0,1400.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1216.0,728.0 L1234.0,728.0 L1234.0,1484.0 L1264.0,1484.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1216.0,728.0 L1234.0,728.0 L1234.0,1568.0 L1264.0,1568.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1216.0,728.0 L1234.0,728.0 L1234.0,1652.0 L1264.0,1652.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1216.0,728.0 L1246.0,728.0 L1246.0,1736.0 L1264.0,1736.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M616.0,980.0 L1850.0,980.0 L1850.0,392.0 L1864.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M316.0,224.0 L950.0,224.0 L950.0,224.0 L964.0,224.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M316.0,224.0 L350.0,224.0 L350.0,224.0 L364.0,224.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M316.0,224.0 L946.0,224.0 L946.0,308.0 L964.0,308.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
@@ -77,6 +84,7 @@
 <path d="M316.0,224.0 L1238.0,224.0 L1238.0,476.0 L1264.0,476.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M316.0,224.0 L338.0,224.0 L338.0,560.0 L364.0,560.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M316.0,224.0 L950.0,224.0 L950.0,476.0 L964.0,476.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M316.0,224.0 L334.0,224.0 L334.0,644.0 L364.0,644.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M316.0,224.0 L946.0,224.0 L946.0,560.0 L964.0,560.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M316.0,224.0 L1242.0,224.0 L1242.0,560.0 L1264.0,560.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M316.0,224.0 L1234.0,224.0 L1234.0,644.0 L1264.0,644.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
@@ -90,14 +98,18 @@
 <path d="M316.0,224.0 L638.0,224.0 L638.0,560.0 L664.0,560.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M316.0,224.0 L1238.0,224.0 L1238.0,1064.0 L1264.0,1064.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M316.0,224.0 L938.0,224.0 L938.0,644.0 L964.0,644.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M316.0,224.0 L342.0,224.0 L342.0,644.0 L364.0,644.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M316.0,224.0 L942.0,224.0 L942.0,728.0 L964.0,728.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M316.0,224.0 L346.0,224.0 L346.0,728.0 L364.0,728.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M316.0,224.0 L342.0,224.0 L342.0,728.0 L364.0,728.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M316.0,224.0 L1238.0,224.0 L1238.0,1148.0 L1264.0,1148.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M316.0,224.0 L1242.0,224.0 L1242.0,1232.0 L1264.0,1232.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M316.0,224.0 L1242.0,224.0 L1242.0,1316.0 L1264.0,1316.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M316.0,224.0 L1242.0,224.0 L1242.0,1400.0 L1264.0,1400.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M316.0,224.0 L1234.0,224.0 L1234.0,1484.0 L1264.0,1484.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M316.0,224.0 L350.0,224.0 L350.0,812.0 L364.0,812.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M316.0,224.0 L1234.0,224.0 L1234.0,1232.0 L1264.0,1232.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M316.0,224.0 L1546.0,224.0 L1546.0,392.0 L1564.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M316.0,224.0 L942.0,224.0 L942.0,728.0 L964.0,728.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M316.0,224.0 L346.0,224.0 L346.0,980.0 L364.0,980.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M316.0,224.0 L1238.0,224.0 L1238.0,1400.0 L1264.0,1400.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M316.0,224.0 L1242.0,224.0 L1242.0,1484.0 L1264.0,1484.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M316.0,224.0 L1242.0,224.0 L1242.0,1568.0 L1264.0,1568.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M316.0,224.0 L1242.0,224.0 L1242.0,1652.0 L1264.0,1652.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M316.0,224.0 L1234.0,224.0 L1234.0,1736.0 L1264.0,1736.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <rect x="64.0" y="191.0" width="252" height="66" rx="33.0" fill="#cdebd6" stroke="#3a4656" stroke-width="1.6"/>
 <text x="190.0" y="213.7" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">ClayMillenniumModule</text>
 <text x="190.0" y="229.2" font-size="10.8" fill="#16202c" text-anchor="middle">tools · Clay Millennium Problems —</text>
@@ -124,13 +136,24 @@
 <text x="490.0" y="565.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · 2D decaying turbulence by a</text>
 <text x="490.0" y="578.1" font-size="10.8" fill="#16202c" text-anchor="middle">pseudo-spectral vorticity equation…</text>
 <rect x="364.0" y="611.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
-<text x="490.0" y="632.9" font-size="10.6" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">riemann_hypothesis_before_2026_11_29</text>
-<text x="490.0" y="646.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Riemann Hypothesis — master</text>
-<text x="490.0" y="659.1" font-size="10.8" fill="#16202c" text-anchor="middle">function.</text>
+<text x="490.0" y="640.1" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">p_vs_np_before_2026_11_29</text>
+<text x="490.0" y="655.6" font-size="10.8" fill="#16202c" text-anchor="middle">maths · P vs NP</text>
 <rect x="364.0" y="695.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
-<text x="490.0" y="716.7" font-size="11.5" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">yang_mills_mass_gap_before_2026_1</text>
-<text x="490.0" y="730.7" font-size="11.5" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">1_29</text>
-<text x="490.0" y="744.7" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Yang-Mills Existence and Mass Gap</text>
+<text x="490.0" y="716.9" font-size="10.6" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">riemann_hypothesis_before_2026_11_29</text>
+<text x="490.0" y="730.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Riemann Hypothesis — master</text>
+<text x="490.0" y="743.1" font-size="10.8" fill="#16202c" text-anchor="middle">function.</text>
+<rect x="364.0" y="779.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
+<text x="490.0" y="801.6" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">sat_landscape</text>
+<text x="490.0" y="817.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · The number of unsatisfied clauses</text>
+<text x="490.0" y="830.1" font-size="10.8" fill="#16202c" text-anchor="middle">at every assignment of the 2…</text>
+<rect x="364.0" y="863.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
+<text x="490.0" y="885.6" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">sat_walksat</text>
+<text x="490.0" y="901.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · WalkSAT local search from a</text>
+<text x="490.0" y="914.1" font-size="10.8" fill="#16202c" text-anchor="middle">seeded random assignment: the numb…</text>
+<rect x="364.0" y="947.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
+<text x="490.0" y="968.7" font-size="11.5" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">yang_mills_mass_gap_before_2026_1</text>
+<text x="490.0" y="982.7" font-size="11.5" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">1_29</text>
+<text x="490.0" y="996.7" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Yang-Mills Existence and Mass Gap</text>
 <rect x="664.0" y="191.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
 <text x="790.0" y="213.7" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">all_clay_problems</text>
 <text x="790.0" y="229.2" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Run all 7 Clay problems and</text>
@@ -163,8 +186,9 @@
 <text x="1090.0" y="397.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Navier-Stokes existence and</text>
 <text x="1090.0" y="410.1" font-size="10.8" fill="#16202c" text-anchor="middle">smoothness: the statement, the lab…</text>
 <rect x="964.0" y="443.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
-<text x="1090.0" y="472.1" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">p_vs_np</text>
-<text x="1090.0" y="487.6" font-size="10.8" fill="#16202c" text-anchor="middle">maths · P vs NP</text>
+<text x="1090.0" y="465.6" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">p_vs_np</text>
+<text x="1090.0" y="481.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · P versus NP: the statement, the</text>
+<text x="1090.0" y="494.1" font-size="10.8" fill="#16202c" text-anchor="middle">label of each step and the com…</text>
 <rect x="964.0" y="527.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
 <text x="1090.0" y="556.1" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">poincare_conjecture</text>
 <text x="1090.0" y="571.6" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Poincaré Conjecture</text>
@@ -221,29 +245,49 @@
 <text x="1390.0" y="1069.2" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Hardy's phase at the zeros:</text>
 <text x="1390.0" y="1082.2" font-size="10.8" fill="#16202c" text-anchor="middle">theta(gamma_n)/pi - (n - 1), and t…</text>
 <rect x="1264.0" y="1115.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
-<text x="1390.0" y="1137.7" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">ym_instanton</text>
-<text x="1390.0" y="1153.2" font-size="10.8" fill="#16202c" text-anchor="middle">maths · The BPST instanton (SU(2),</text>
-<text x="1390.0" y="1166.2" font-size="10.8" fill="#16202c" text-anchor="middle">regular gauge, g = 1) checked three…</text>
+<text x="1390.0" y="1137.7" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">sat_count_models</text>
+<text x="1390.0" y="1153.2" font-size="10.8" fill="#16202c" text-anchor="middle">maths · The number of satisfying</text>
+<text x="1390.0" y="1166.2" font-size="10.8" fill="#16202c" text-anchor="middle">assignments, by exhaustive enumeratio…</text>
 <rect x="1264.0" y="1199.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
-<text x="1390.0" y="1221.7" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">ym_running_coupling</text>
-<text x="1390.0" y="1237.2" font-size="10.8" fill="#16202c" text-anchor="middle">maths · The one-loop running of the Yang-</text>
-<text x="1390.0" y="1250.2" font-size="10.8" fill="#16202c" text-anchor="middle">Mills coupling: b0 = 11 N / (…</text>
+<text x="1390.0" y="1221.7" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">sat_phase_transition</text>
+<text x="1390.0" y="1237.2" font-size="10.8" fill="#16202c" text-anchor="middle">maths · The fraction of satisfiable</text>
+<text x="1390.0" y="1250.2" font-size="10.8" fill="#16202c" text-anchor="middle">random 3-SAT instances and the med…</text>
 <rect x="1264.0" y="1283.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
-<text x="1390.0" y="1305.7" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">ym_strong_coupling</text>
-<text x="1390.0" y="1321.2" font-size="10.8" fill="#16202c" text-anchor="middle">maths · The leading strong-coupling</text>
-<text x="1390.0" y="1334.2" font-size="10.8" fill="#16202c" text-anchor="middle">results for SU(2): &lt;1/2 Tr U_P&gt; = …</text>
+<text x="1390.0" y="1305.7" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">sat_verify</text>
+<text x="1390.0" y="1321.2" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Verify an assignment: every</text>
+<text x="1390.0" y="1334.2" font-size="10.8" fill="#16202c" text-anchor="middle">clause must have a true literal. T…</text>
 <rect x="1264.0" y="1367.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
-<text x="1390.0" y="1389.7" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">ym_su2_lattice</text>
-<text x="1390.0" y="1405.2" font-size="10.8" fill="#16202c" text-anchor="middle">maths · SU(2) lattice gauge theory in d</text>
-<text x="1390.0" y="1418.2" font-size="10.8" fill="#16202c" text-anchor="middle">dimensions (Wilson action S = …</text>
+<text x="1390.0" y="1389.7" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">ym_instanton</text>
+<text x="1390.0" y="1405.2" font-size="10.8" fill="#16202c" text-anchor="middle">maths · The BPST instanton (SU(2),</text>
+<text x="1390.0" y="1418.2" font-size="10.8" fill="#16202c" text-anchor="middle">regular gauge, g = 1) checked three…</text>
 <rect x="1264.0" y="1451.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
-<text x="1390.0" y="1473.7" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">ym_u1_2d</text>
-<text x="1390.0" y="1489.2" font-size="10.8" fill="#16202c" text-anchor="middle">maths · 2D U(1) lattice gauge theory:</text>
-<text x="1390.0" y="1502.2" font-size="10.8" fill="#16202c" text-anchor="middle">Wilson loops exactly, and by Met…</text>
+<text x="1390.0" y="1473.7" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">ym_running_coupling</text>
+<text x="1390.0" y="1489.2" font-size="10.8" fill="#16202c" text-anchor="middle">maths · The one-loop running of the Yang-</text>
+<text x="1390.0" y="1502.2" font-size="10.8" fill="#16202c" text-anchor="middle">Mills coupling: b0 = 11 N / (…</text>
+<rect x="1264.0" y="1535.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
+<text x="1390.0" y="1557.7" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">ym_strong_coupling</text>
+<text x="1390.0" y="1573.2" font-size="10.8" fill="#16202c" text-anchor="middle">maths · The leading strong-coupling</text>
+<text x="1390.0" y="1586.2" font-size="10.8" fill="#16202c" text-anchor="middle">results for SU(2): &lt;1/2 Tr U_P&gt; = …</text>
+<rect x="1264.0" y="1619.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
+<text x="1390.0" y="1641.7" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">ym_su2_lattice</text>
+<text x="1390.0" y="1657.2" font-size="10.8" fill="#16202c" text-anchor="middle">maths · SU(2) lattice gauge theory in d</text>
+<text x="1390.0" y="1670.2" font-size="10.8" fill="#16202c" text-anchor="middle">dimensions (Wilson action S = …</text>
+<rect x="1264.0" y="1703.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
+<text x="1390.0" y="1725.7" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">ym_u1_2d</text>
+<text x="1390.0" y="1741.2" font-size="10.8" fill="#16202c" text-anchor="middle">maths · 2D U(1) lattice gauge theory:</text>
+<text x="1390.0" y="1754.2" font-size="10.8" fill="#16202c" text-anchor="middle">Wilson loops exactly, and by Met…</text>
 <rect x="1564.0" y="191.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
 <text x="1690.0" y="213.7" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">ns_burgers_exact</text>
 <text x="1690.0" y="229.2" font-size="10.8" fill="#16202c" text-anchor="middle">maths · The exact viscous Burgers</text>
 <text x="1690.0" y="242.2" font-size="10.8" fill="#16202c" text-anchor="middle">solution from u(x, 0) = -sin x by th…</text>
+<rect x="1564.0" y="275.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
+<text x="1690.0" y="297.6" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">sat_dpll</text>
+<text x="1690.0" y="313.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · A deterministic DPLL solver: unit</text>
+<text x="1690.0" y="326.1" font-size="10.8" fill="#16202c" text-anchor="middle">propagation, then branch on …</text>
+<rect x="1564.0" y="359.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
+<text x="1690.0" y="381.6" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">sat_random_3sat</text>
+<text x="1690.0" y="397.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · A uniform random 3-SAT instance</text>
+<text x="1690.0" y="410.1" font-size="10.8" fill="#16202c" text-anchor="middle">with n variables and m clauses…</text>
 <rect x="1864.0" y="191.0" width="252" height="66" rx="4" fill="#f6d5d5" stroke="#3a4656" stroke-width="1.6"/><line x1="1875.0" y1="191.0" x2="1875.0" y2="257.0" stroke="#3a4656" stroke-width="1.6"/><line x1="2105.0" y1="191.0" x2="2105.0" y2="257.0" stroke="#3a4656" stroke-width="1.6"/>
 <text x="1990.0" y="220.2" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">blue_energy</text>
 <text x="1990.0" y="235.7" font-size="10.8" fill="#16202c" text-anchor="middle">ValaQuenta.modules.h_rb_hat.maths</text>
@@ -256,5 +300,5 @@
 <rect x="1864.0" y="443.0" width="252" height="66" rx="4" fill="#f6d5d5" stroke="#3a4656" stroke-width="1.6"/><line x1="1875.0" y1="443.0" x2="1875.0" y2="509.0" stroke="#3a4656" stroke-width="1.6"/><line x1="2105.0" y1="443.0" x2="2105.0" y2="509.0" stroke="#3a4656" stroke-width="1.6"/>
 <text x="1990.0" y="472.1" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">red_energy</text>
 <text x="1990.0" y="487.6" font-size="10.8" fill="#16202c" text-anchor="middle">ValaQuenta.modules.h_rb_hat.maths</text>
-<text x="40" y="1656" font-size="11.5" fill="#16202c">symbols (ISO 5807): oval = start/end · rectangle = step · diamond = decision · parallelogram = input/output · double-barred rectangle = sub-process (another lane, or the other chart) · cylinder = stored data · every title is a name in the code</text>
+<text x="40" y="1908" font-size="11.5" fill="#16202c">symbols (ISO 5807): oval = start/end · rectangle = step · diamond = decision · parallelogram = input/output · double-barred rectangle = sub-process (another lane, or the other chart) · cylinder = stored data · every title is a name in the code</text>
 </svg>

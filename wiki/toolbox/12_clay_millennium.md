@@ -209,10 +209,38 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 {'problem': 'Navier-Stokes Existence and Smoothness', 'clay_number': 3, 'prize': '$1,000,000', 'status': 'OPEN', 'statement': 'Do smooth NS solutions exist globally in ℝ³ ...
 ```
 
-**`p_vs_np`** — P vs NP — Red (analytic) vs Blue (elliptic) complexity  [OPEN]
-  params: —  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
+**`p_vs_np`** — P vs NP — the statement, the label of each step, the complexity computations  [OPEN]
+  params: —  ·  confidence: `OPEN`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('p_vs_np', {})['result']
+{'problem': 'P vs NP', 'clay_number': 4, 'prize': '$1,000,000', 'status': 'OPEN', 'statement': 'Is every decision problem whose solutions can be checked in polynomial tim ...
+```
+
+**`sat_phase_transition`** — Random 3-SAT: satisfiable fraction and DPLL effort against the clause density
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `()`
+```python
+>>> module.run('sat_phase_transition', {})['result']
+{'n': 12, 'trials': 10, 'rows': [{'alpha': 2.0, 'm': 24, 'p_sat': 1.0, 'median_nodes': 7, 'mean_nodes': 7.8}, {'alpha': 4.26, 'm': 51, 'p_sat': 0.7, 'median_nodes': 12, ' ...
+```
+
+**`sat_count_models`** — Model count by enumeration and by counting DPLL (two routes)
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `()`
+```python
+>>> module.run('sat_count_models', {})['result']
+{'enumerated': 21, 'counted': 21, 'agree': True}
+```
+
+**`sat_landscape`** — Unsatisfied clauses at every assignment of the hypercube (energy landscape)
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `()`
+```python
+>>> module.run('sat_landscape', {})['result']
+{'minimum': 0, 'global_minima': 21, 'local_minima': 29}
+```
+
+**`p_vs_np_before_2026_11_29`** — [RETRACTED, ACA-015] the earlier Red/Blue definition of P and NP
+  params: —  ·  confidence: `OPEN`  ·  signature: `() -> Dict[str, Any]`
+```python
+>>> module.run('p_vs_np_before_2026_11_29', {})['result']
 {'problem': 'P vs NP', 'clay_number': 4, 'prize': '$1,000,000', 'status': 'OPEN', 'statement': 'Does P = NP?', 'what_it_is': 'Red channel (xp): analytic, O(1) per step —  ...
 ```
 

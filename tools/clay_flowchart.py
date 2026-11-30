@@ -21,6 +21,7 @@ PROBLEMS = {
     "riemann": ["riemann_hypothesis", "riemann_hypothesis_before_2026_11_29", "rh_pi_factor_symmetry", "rh_zero_phase", "rh_gram_points", "rh_flow_sign", "rh_hadamard_heartbeat",
                 "rh_cayley_equator", "rh_ledger", "rh_proof_stone", "rh_proof_wiles_conjugate", "rh_noether_balance_scan", "rh_spectral_decomposition"],
     "navierstokes": ["navier_stokes_existence", "navier_stokes_existence_before_2026_11_29", "ns_taylor_green_2d", "ns_burgers", "ns_burgers_exact", "ns_burgers_slope", "ns_tg3d", "ns_vorticity_2d", "ns_scaling"],
+    "pnp": ["p_vs_np", "p_vs_np_before_2026_11_29", "sat_random_3sat", "sat_verify", "sat_dpll", "sat_count_models", "sat_phase_transition", "sat_walksat", "sat_landscape"],
     "yangmills": ["yang_mills_mass_gap", "yang_mills_mass_gap_before_2026_11_29", "ym_instanton", "ym_running_coupling", "ym_u1_2d", "ym_su2_lattice", "ym_strong_coupling"],
 }
 

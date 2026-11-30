@@ -225,3 +225,76 @@ def test_specimen_the_retired_eddy_period_uses_the_speed_of_sound_which_incompre
     n = M.navier_stokes_existence()
     st = dict((k, v) for k, _, v in n['steps'])
     assert n['status'] == 'OPEN' and st['5'] == 'OPEN' and st['2'].startswith('ESTABLISHED') and len(n['not_built']) == 4
+
+
+# ---- P versus NP (ACA-015): complexity computed -----------------------------------------------------------
+
+def test_the_seeded_generator_is_deterministic_and_its_first_outputs_are_pinned():
+    r = M._mulberry32(7)
+    assert [round(r(), 8) for _ in range(3)] == [0.01170475, 0.06195826, 0.97690763]
+    assert M.sat_random_3sat(12, 50, 1) == M.sat_random_3sat(12, 50, 1) and M.sat_random_3sat(12, 50, 1)[:2] != M.sat_random_3sat(12, 50, 2)[:2]
+    assert all(len(set(abs(l) for l in c)) == 3 for c in M.sat_random_3sat(20, 60, 3))
+
+
+def test_dpll_agrees_with_exhaustive_enumeration_on_satisfiability_over_many_small_instances():
+    for seed in range(1, 40):
+        cl = M.sat_random_3sat(8, 34, seed)
+        r = M.sat_dpll(cl, 8)
+        n = M.sat_count_models(cl, 8)
+        assert n['agree'] and (r['satisfiable'] == (n['enumerated'] > 0))
+        if r['satisfiable']:
+            assert M.sat_verify(cl, r['assignment'])['satisfies']
+
+
+def test_verifying_a_certificate_costs_at_most_3m_literal_evaluations():
+    cl = M.sat_random_3sat(30, 100, 4)
+    r = M.sat_dpll(cl, 30)
+    v = M.sat_verify(cl, r['assignment']) if r['satisfiable'] else M.sat_verify(cl, [True] * 30)
+    assert v['literal_evaluations'] <= v['bound_3m'] == 300
+
+
+def test_the_dpll_search_tree_is_recorded_with_one_root_and_consistent_parents():
+    cl = M.sat_random_3sat(12, 50, 1)
+    d = M.sat_dpll(cl, 12, record=True)
+    ids = {n['id'] for n in d['tree']}
+    assert d['nodes'] == len(d['tree']) and sum(1 for n in d['tree'] if n['parent'] == 0) == 1 and all(n['parent'] in ids or n['parent'] == 0 for n in d['tree'])
+    assert d['satisfiable'] and sum(1 for n in d['tree'] if n['kind'] == 'sat') == 1
+
+
+def test_the_satisfiable_fraction_falls_with_density_and_the_effort_peaks_in_the_middle():
+    r = M.sat_phase_transition(20, (2.0, 4.26, 6.0), trials=40)
+    p = [x['p_sat'] for x in r['rows']]
+    med = [x['median_nodes'] for x in r['rows']]
+    assert p[0] > p[1] > p[2] and p[0] >= 0.95 and p[2] <= 0.3 and med[1] > med[0]
+
+
+def test_walksat_walks_to_a_satisfying_assignment_or_reports_the_minimum_it_reached():
+    cl = M.sat_random_3sat(20, 60, 2)
+    w = M.sat_walksat(cl, 20, max_flips=2000)
+    assert w['unsatisfied'][0] >= w['unsatisfied'][-1] and (w['solved'] == (w['unsatisfied'][-1] == 0))
+    v = M.sat_verify(cl, [bool((w['end'] >> i) & 1) for i in range(20)])
+    assert v['unsatisfied'] == w['unsatisfied'][-1]
+
+
+def test_the_landscape_minimum_and_the_number_of_models_agree_with_dpll():
+    cl = M.sat_random_3sat(10, 30, 2)
+    L = M.sat_landscape(cl, 10)
+    n = M.sat_count_models(cl, 10)
+    assert len(L['heights']) == 1024 and (L['minimum'] == 0) == (n['enumerated'] > 0) and (L['global_minima'] == n['enumerated'] if L['minimum'] == 0 else True)
+    assert L['local_minima'] >= L['global_minima']
+
+
+def test_the_retired_pnp_derivation_is_arithmetic_and_labelled_and_the_new_record_leaves_step_5_open():
+    old = M.p_vs_np_before_2026_11_29()
+    assert old['retracted']['aca'] == 'ACA-015' and old['confidence'] == 'OPEN' and old['adj_check'][0][3] is True
+    n = M.p_vs_np()
+    st = dict((k, v) for k, _, v in n['steps'])
+    assert n['status'] == 'OPEN' and st['5'] == 'OPEN' and st['2'].startswith('ESTABLISHED') and len(n['known_results']) == 5 and len(n['not_built']) == 4
+
+
+def test_finding_costs_more_literal_evaluations_than_checking_on_every_instance_tried():
+    for n, seed in ((12, 1), (20, 3), (30, 5), (40, 7)):
+        cl = M.sat_random_3sat(n, int(round(4.26 * n)), seed)
+        d = M.sat_dpll(cl, n)
+        check = 3 * len(cl)
+        assert d['literal_evaluations'] > check and d['literal_evaluations'] >= d['nodes']

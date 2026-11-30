@@ -177,7 +177,47 @@ def navierstokes():
     return "\n".join(P)
 
 
-PAPERS = {"riemann": riemann, "yangmills": yangmills, "navierstokes": navierstokes}
+def pnp():
+    """The P versus NP paper."""
+    _listing[0] = 0
+    P = []
+    a = P.append
+    a("# P versus NP in ValaQuenta: finding and checking, computed on random 3-SAT\n")
+    a("**Draft 1 (2026-11-29).** Fourth of seven papers on the engine `clay_millennium`, one per Clay problem. Code: [`modules/clay_millennium/maths.py`](" + GH + "modules/clay_millennium/maths.py) (`p_vs_np` and the `sat_*` functions); tests: [`tests/test_clay_millennium.py`](" + GH + "tests/test_clay_millennium.py); code flow chart: `pnp_flow.svg` beside this file.\n")
+    a("> **Assistant note.** This paper was written by a transformer model, Claude Sonnet 5.5 (`claude-sonnet-5-5`, Anthropic), working in Claude Code with the `cs-paper-code-conventions` skill, from the code and the measurements in this repository. The author does not tell the assistant the result he hopes for. Labels: `ESTABLISHED` (literature), `OURS`, `THEORETICAL`, `OPEN`, and the suffix `:CALCULATED` for a result this code reproduces. Every number below is a fresh run (the generator is seeded); `make_clay_papers.py --check` fails if it drifts.\n")
+    a("## Abstract\n")
+    a("The engine's P versus NP record gives the Clay statement, a label on each of six steps, and complexity computations on random 3-SAT: a seeded generator that the gallery reproduces in JavaScript, a deterministic DPLL solver whose search tree is recorded, the cost of verifying a certificate (at most 3m literal evaluations, counted), model counts by two independent routes, the fraction of satisfiable formulas and the solver's effort across clause densities, and WalkSAT on the energy landscape of an instance. Whether P equals NP is `OPEN` and nothing here decides it. The earlier definition of P and NP by a Red and a Blue channel, with the conclusion P ≠ NP, is retracted and kept (ACA-015).\n")
+    a("## 1. The problem\n")
+    a("A decision problem is in P if an algorithm solves it in time polynomial in the input size, and in NP if a proposed solution can be checked in polynomial time. Is P = NP? (Cook, Clay Mathematics Institute, Millennium Prize Problem.) SAT, deciding whether a Boolean formula in conjunctive normal form has a satisfying assignment, is NP-complete (Cook 1971, Levin 1973), so P = NP if and only if SAT can be solved in polynomial time.\n")
+    a("## 2. The record\n")
+    a(transcript("the steps and their labels", "from ValaQuenta.modules.clay_millennium import maths as CM\nfor k, claim, label in CM.PNP_STEPS:\n    print(k, '|', label)"))
+    a("Cook–Levin, Karp's reductions and the three barriers (relativization, natural proofs, algebrization) are theorems of the literature that the engine cites in `PNP_KNOWN` and does not recompute. Step 5 is `OPEN`.\n")
+    a("## 3. What the code computes\n")
+    a("### 3.1 The instances `ESTABLISHED:CALCULATED`\n")
+    a(listing("the seeded generator and a random 3-SAT instance", "modules/clay_millennium/maths.py: _mulberry32, sat_random_3sat", [CM._mulberry32, CM.sat_random_3sat], "from typing import List", "cl = sat_random_3sat(6, 4, 1)\nprint(cl)\nprint(sat_random_3sat(6, 4, 1) == cl)"))
+    a("The generator is mulberry32; the gallery ports it to JavaScript, and the JavaScript reproduces the first outputs, the instances, the solver's node counts and the walks of the Python engine on load.\n")
+    a("### 3.2 Finding and checking `ESTABLISHED:CALCULATED`\n")
+    a(transcript("a 20-variable instance: the search tree and the check", "from ValaQuenta.modules.clay_millennium import maths as CM\ncl = CM.sat_random_3sat(20, 80, 3)\nd = CM.sat_dpll(cl, 20)\nprint(d['satisfiable'], d['nodes'], d['literal_evaluations'])\nv = CM.sat_verify(cl, d['assignment']) if d['satisfiable'] else None\nprint(v)"))
+    a("The solver is deterministic DPLL: unit propagation, then a branch on the smallest unassigned variable of the first unsatisfied clause, False before True; a node is one call of the recursion. The solver's work is counted in the same unit as checking: every literal examined during unit propagation and while looking for the next unsatisfied clause is one literal evaluation, so the two costs can be compared. Checking an assignment is one pass over the clauses and costs at most 3m literal evaluations. Two independent routes to the number of satisfying assignments, enumeration of all 2ⁿ and a counting DPLL, agree:\n")
+    a(transcript("model counts by two routes, eight seeds", "from ValaQuenta.modules.clay_millennium import maths as CM\nfor seed in range(1, 9):\n    c = CM.sat_random_3sat(8, 34, seed)\n    r = CM.sat_count_models(c, 8)\n    print(seed, r['enumerated'], r['counted'], r['agree'], CM.sat_dpll(c, 8)['satisfiable'])"))
+    a("### 3.3 The threshold and the effort `ESTABLISHED:CALCULATED`\n")
+    a(transcript("n = 20, 30 instances per density", "from ValaQuenta.modules.clay_millennium import maths as CM\nr = CM.sat_phase_transition(20, (2.0, 3.0, 4.26, 5.0, 6.0), trials=30)\nfor row in r['rows']:\n    print(row['alpha'], round(row['p_sat'], 2), row['median_nodes'])"))
+    a("Random 3-SAT formulas with few clauses per variable are almost always satisfiable, with many almost never, and a simple search is easy at both ends and hardest in between (Mitchell, Selman, Levesque 1992). The fraction of satisfiable instances falls through one half at a density of about 4.6 at n = 20 in the run above; in the gallery bake (100 instances per density) the crossing is 4.64, 4.54 and 4.40 for n = 20, 30 and 40, shrinking with n toward the limiting value. The literature value of the limiting threshold (about 4.27) is known to this paper only through search summaries and is not used by any computation. In the gallery runs (n = 20, 30, 40, 100 instances per density) the satisfiable fraction at density 2 is at least 0.95 and at density 7 at most 0.25, the median effort peaks between 3.5 and 5.5, and on the scaling sweep (n = 10 to 100, density 4.26, 40 instances each) the median work of the search, counted in literal evaluations, exceeds the work of checking at every size and grows faster with n (the gallery's scaling page tabulates it); that trend over a small range does not establish an exponential law and it is one solver without clause learning on one random ensemble.\n")
+    a("### 3.4 The landscape `ESTABLISHED:CALCULATED`\n")
+    a(transcript("the energy landscape of a 10-variable formula, and a local search", "from ValaQuenta.modules.clay_millennium import maths as CM\ncl = CM.sat_random_3sat(10, 42, 5)\nL = CM.sat_landscape(cl, 10)\nprint(len(L['heights']), L['minimum'], L['global_minima'], L['local_minima'])\nw = CM.sat_walksat(cl, 10, seed=3, max_flips=400)\nprint(w['solved'], w['flips'], w['unsatisfied'][0], w['unsatisfied'][-1])"))
+    a("The number of unsatisfied clauses at each of the 2ⁿ assignments is an energy on the hypercube whose global minima are the certificates; the landscape has many local minima from which no single flip lowers the count. WalkSAT, a local search that flips a variable of a random unsatisfied clause, walks over it.\n")
+    a("## 4. What was retracted (ACA-015)\n")
+    a("The earlier engine defined P as the problems the analytic trajectory x(t) = x₀eᵗ solves \"in O(1) per step\" and NP as those that need the numerically integrated elliptic orbit (\"no closed form\"), argued that \"1 = 1 is adjoint to 1! = 1\" and that the factorial is exponential, and ended its derivation \"Adjointness preserves truth, not cost. P ≠ NP.\" while the status said OPEN; it also credited the algebrization barrier to Aaronson alone (it is Aaronson and Wigderson, 2009). Neither definition defines P or NP, which are classes of decision problems by running time; one arithmetic operation is not bit complexity; the absence of a closed form is not a lower bound; and the record contradicted itself. The function is kept as `p_vs_np_before_2026_11_29` with a `retracted` key, its old confidence and a banner; the original wording is in `ContextPlease/INFRACTIONS.md`.\n")
+    a("## 5. Code flow\n")
+    a("![code flow chart of the P versus NP functions](pnp_flow.svg)\n\nDerived from the source by `ast` (`tools/clay_flowchart.py`): rectangles are the public functions of the P versus NP part and arrows are calls found in the code.\n")
+    a("## 6. What is open\n")
+    a("Whether P = NP (step 5). Not built: a lower bound for an NP-complete problem, a polynomial-time algorithm for one, a clause-learning (CDCL) solver, and the algorithms of the satisfiability-threshold proofs (survey propagation).\n")
+    a("## Appendix A — ContextPlease\n")
+    a("This paper used: `~/.clauderc_canonical_maths`; `ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md` (ACA-015).\n")
+    return "\n".join(P)
+
+
+PAPERS = {"riemann": riemann, "yangmills": yangmills, "navierstokes": navierstokes, "pnp": pnp}
 
 
 def main(argv):

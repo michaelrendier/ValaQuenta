@@ -772,7 +772,8 @@ def navier_stokes_existence_before_2026_11_29() -> Dict[str, Any]:
 
 # ── Problem 4: P vs NP ─────────────────────────────────────────────────────────
 
-def p_vs_np() -> Dict[str, Any]:
+@_retracted('ACA-015', 'P and NP are defined in the statement as classes of decision problems by the running time of a Turing machine; the engine defines P as "what the Red (xp) channel solves" and NP as "what the Blue (elliptic) channel needs", which is not a definition of either class; "computing x0 e^t is O(1)" counts one arithmetic operation, not bit complexity; "the elliptic orbit has no closed form, so finding is slow" is not a lower bound; "1 = 1 is adjoint to 1! = 1" and "the factorial is exponential" are not arguments; the derivation ends "P != NP" while the status says OPEN', 'OPEN')
+def p_vs_np_before_2026_11_29() -> Dict[str, Any]:
     """
     P vs NP
     Clay Problem #4.  Prize: $1,000,000.  Status: OPEN.
@@ -2137,4 +2138,323 @@ def navier_stokes_existence() -> Dict[str, Any]:
         'confidence': 'OPEN',
         'retracted': {'aca': 'ACA-014', 'note': 'the "NS = Yang-Mills minus i" derivation of blow-up is retracted; see navier_stokes_existence_before_2026_11_29'},
         'latex': r'u_t+(u\cdot\nabla)u+\nabla p=\nu\Delta u,\ \nabla\cdot u=0\ (\text{global regularity OPEN})',
+    }
+
+
+# ══ P versus NP (Clean House 2026-11-29, ACA-015): complexity computed ═══════════════════════════════════════
+#
+# Computed here: random 3-SAT with a seeded generator the gallery reproduces in JavaScript, a deterministic DPLL solver (nodes counted), the cost of verifying a solution,
+# exhaustive and DPLL model counts, the satisfiability threshold and the solver's effort across it, WalkSAT on the energy landscape of an instance.
+# The Clay statement (P = NP or not) is OPEN; nothing below decides it.
+
+def _mulberry32(seed: int):
+    """The mulberry32 generator (32-bit state); the gallery ports it to JavaScript so the same instance appears in both.
+
+    :param seed: the seed
+    :returns: a function returning floats in [0, 1)
+    """
+    state = [seed & 0xFFFFFFFF]
+    M32 = 0xFFFFFFFF
+
+    def rng() -> float:
+        state[0] = (state[0] + 0x6D2B79F5) & M32
+        t = state[0]
+        t = (((t ^ (t >> 15)) & M32) * (t | 1)) & M32
+        t = (t ^ ((t + (((t ^ (t >> 7)) & M32) * (t | 61) & M32)) & M32)) & M32
+        return ((t ^ (t >> 14)) & M32) / 4294967296.0
+    return rng
+
+
+def sat_random_3sat(n: int, m: int, seed: int) -> List[tuple]:
+    """A uniform random 3-SAT instance with ``n`` variables and ``m`` clauses from the seeded generator.
+
+    Each clause draws three distinct variables (rejection sampling on floor(rng() * n) + 1) and then a sign for each (negative if rng() < 1/2); literals are +v or -v.
+
+    :param n: the number of variables
+    :param m: the number of clauses
+    :param seed: the seed
+    :returns: the clauses as tuples of three nonzero integers
+    """
+    rng = _mulberry32(seed)
+    out = []
+    for _ in range(m):
+        vs: List[int] = []
+        while len(vs) < 3:
+            v = int(rng() * n) + 1
+            if v not in vs:
+                vs.append(v)
+        out.append(tuple(-v if rng() < 0.5 else v for v in vs))
+    return out
+
+
+def sat_verify(clauses: List[tuple], assignment: List[bool]) -> Dict[str, Any]:
+    """Verify an assignment: every clause must have a true literal. The work is counted: at most 3 literal evaluations per clause.
+
+    :param clauses: the clauses
+    :param assignment: values for variables 1..n (index 0 unused or variable 1 at index 0: here index v - 1)
+    :returns: whether it satisfies, the number of unsatisfied clauses and the number of literal evaluations
+    """
+    ops = unsat = 0
+    for c in clauses:
+        ok = False
+        for lit in c:
+            ops += 1
+            if assignment[abs(lit) - 1] == (lit > 0):
+                ok = True
+                break
+        unsat += 0 if ok else 1
+    return {'satisfies': unsat == 0, 'unsatisfied': unsat, 'literal_evaluations': ops, 'bound_3m': 3 * len(clauses)}
+
+
+def sat_dpll(clauses: List[tuple], n: int, record: bool = False, node_limit: int = 2_000_000) -> Dict[str, Any]:
+    """A deterministic DPLL solver: unit propagation, then branch on the smallest unassigned variable of the first unsatisfied clause, False before True.
+
+    A node is one call after the copy of the assignment (so the count is the size of the search tree). The work is also counted in the unit of :func:`sat_verify`:
+    every literal examined during unit propagation and during the search for the next unsatisfied clause is one literal evaluation, so the cost of finding and the
+    cost of checking can be compared. The gallery runs the same algorithm in JavaScript.
+
+    :param clauses: the clauses
+    :param n: the number of variables
+    :param record: keep the search tree (list of dicts id, parent, var, value, kind) for small instances
+    :param node_limit: give up after this many nodes
+    :returns: satisfiable or not (None if the limit was reached), the assignment, the node count, the literal evaluations and the tree
+    """
+    nodes = [0]
+    ops = [0]
+    tree: List[Dict[str, Any]] = []
+
+    def propagate(a: List[Any]) -> Any:
+        changed = True
+        while changed:
+            changed = False
+            for c in clauses:
+                sat = False
+                free = []
+                for lit in c:
+                    ops[0] += 1
+                    val = a[abs(lit)]
+                    if val is None:
+                        free.append(lit)
+                    elif val == (lit > 0):
+                        sat = True
+                        break
+                if sat:
+                    continue
+                if not free:
+                    return False
+                if len(free) == 1:
+                    a[abs(free[0])] = free[0] > 0
+                    changed = True
+        return True
+
+    def solve(a: List[Any], parent: int, var: int, val: Any) -> Any:
+        if nodes[0] >= node_limit:
+            return None
+        nodes[0] += 1
+        me = nodes[0]
+        ok = propagate(a)
+        if ok is False:
+            if record:
+                tree.append({'id': me, 'parent': parent, 'var': var, 'value': val, 'kind': 'conflict'})
+            return False
+        target = None
+        for c in clauses:
+            satisfied = False
+            for l in c:
+                ops[0] += 1
+                if a[abs(l)] is not None and a[abs(l)] == (l > 0):
+                    satisfied = True
+                    break
+            if not satisfied:
+                target = c
+                break
+        if target is None:
+            if record:
+                tree.append({'id': me, 'parent': parent, 'var': var, 'value': val, 'kind': 'sat'})
+            return a
+        v = min(abs(l) for l in target if a[abs(l)] is None)
+        if record:
+            tree.append({'id': me, 'parent': parent, 'var': var, 'value': val, 'kind': 'branch'})
+        for value in (False, True):
+            b = list(a)
+            b[v] = value
+            r = solve(b, me, v, value)
+            if r is None:
+                return None
+            if r is not False:
+                return r
+        return False
+
+    start: List[Any] = [None] * (n + 1)
+    r = solve(start, 0, 0, None)
+    if r is None:
+        return {'satisfiable': None, 'assignment': None, 'nodes': nodes[0], 'literal_evaluations': ops[0], 'tree': tree}
+    if r is False:
+        return {'satisfiable': False, 'assignment': None, 'nodes': nodes[0], 'literal_evaluations': ops[0], 'tree': tree}
+    return {'satisfiable': True, 'assignment': [bool(r[i]) if r[i] is not None else False for i in range(1, n + 1)], 'nodes': nodes[0], 'literal_evaluations': ops[0], 'tree': tree}
+
+
+def sat_count_models(clauses: List[tuple], n: int) -> Dict[str, Any]:
+    """The number of satisfying assignments, by exhaustive enumeration of all 2^n and by a counting DPLL (two independent routes).
+
+    :param clauses: the clauses
+    :param n: the number of variables (small: the enumeration is 2^n)
+    :returns: the two counts and whether they agree
+    """
+    masks = [(sum(1 << (abs(l) - 1) for l in c if l > 0), sum(1 << (abs(l) - 1) for l in c if l < 0)) for c in clauses]
+    enum = 0
+    for x in range(1 << n):
+        if all((x & pm) or ((~x) & nm) for pm, nm in masks):
+            enum += 1
+
+    def count(a: List[Any]) -> int:
+        for c in clauses:
+            if all(a[abs(l)] is not None and a[abs(l)] != (l > 0) for l in c):
+                return 0
+        free = [v for v in range(1, n + 1) if a[v] is None]
+        for c in clauses:
+            if not any(a[abs(l)] is not None and a[abs(l)] == (l > 0) for l in c):
+                v = min(abs(l) for l in c if a[abs(l)] is None)
+                b0, b1 = list(a), list(a)
+                b0[v], b1[v] = False, True
+                return count(b0) + count(b1)
+        return 2 ** len(free)
+    dp = count([None] * (n + 1))
+    return {'enumerated': enum, 'counted': dp, 'agree': enum == dp}
+
+
+def sat_phase_transition(n: int = 20, alphas: tuple = (2.0, 3.0, 4.0, 4.5, 5.0, 6.0), trials: int = 30, seed: int = 1) -> Dict[str, Any]:
+    """The fraction of satisfiable random 3-SAT instances and the median DPLL effort as the clause density alpha = m/n varies.
+
+    :param n: the number of variables
+    :param alphas: the densities
+    :param trials: instances per density
+    :param seed: the base seed (instance k at density index i uses seed + 1000 i + k)
+    :returns: per density the satisfiable fraction, the median and mean node counts, and the density at which the fraction first falls to 1/2 or below (by linear interpolation)
+    """
+    rows = []
+    for i, al in enumerate(alphas):
+        m = int(round(al * n))
+        sats, nodes = 0, []
+        for k in range(trials):
+            r = sat_dpll(sat_random_3sat(n, m, seed + 1000 * i + k), n)
+            sats += 1 if r['satisfiable'] else 0
+            nodes.append(r['nodes'])
+        nodes.sort()
+        rows.append({'alpha': al, 'm': m, 'p_sat': sats / trials, 'median_nodes': nodes[len(nodes) // 2], 'mean_nodes': sum(nodes) / len(nodes)})
+    cross = None
+    for a, b in zip(rows, rows[1:]):
+        if a['p_sat'] > 0.5 >= b['p_sat']:
+            cross = a['alpha'] + (a['p_sat'] - 0.5) / (a['p_sat'] - b['p_sat']) * (b['alpha'] - a['alpha'])
+            break
+    return {'n': n, 'trials': trials, 'rows': rows, 'half_density': cross,
+            'label': 'ESTABLISHED (Mitchell, Selman, Levesque 1992: the hard region); the run :CALCULATED'}
+
+
+def sat_walksat(clauses: List[tuple], n: int, seed: int = 3, max_flips: int = 400, noise: float = 0.5) -> Dict[str, Any]:
+    """WalkSAT local search from a seeded random assignment: the number of unsatisfied clauses along the walk.
+
+    A random unsatisfied clause is chosen; with probability ``noise`` a random variable of it is flipped, otherwise the variable whose flip leaves the fewest unsatisfied
+    clauses (ties: the first in the clause).
+
+    :param clauses: the clauses
+    :param n: the number of variables
+    :param seed: the seed
+    :param max_flips: the flip limit
+    :param noise: the random-walk probability
+    :returns: the start and end assignments as integers (bit v - 1 = variable v), the unsatisfied counts along the walk, and whether it solved the instance
+    """
+    rng = _mulberry32(seed)
+    a = [rng() < 0.5 for _ in range(n)]
+
+    def unsat_list(a):
+        return [c for c in clauses if not any(a[abs(l) - 1] == (l > 0) for l in c)]
+
+    def to_int(a):
+        return sum(1 << i for i, v in enumerate(a) if v)
+    path, hist = [to_int(a)], []
+    u = unsat_list(a)
+    hist.append(len(u))
+    for _ in range(max_flips):
+        if not u:
+            break
+        c = u[int(rng() * len(u))]
+        if rng() < noise:
+            v = abs(c[int(rng() * 3)])
+        else:
+            best, v = None, abs(c[0])
+            for l in c:
+                b = list(a)
+                b[abs(l) - 1] = not b[abs(l) - 1]
+                k = len(unsat_list(b))
+                if best is None or k < best:
+                    best, v = k, abs(l)
+        a[v - 1] = not a[v - 1]
+        u = unsat_list(a)
+        hist.append(len(u))
+        path.append(to_int(a))
+    return {'start': path[0], 'end': path[-1], 'path': path, 'unsatisfied': hist, 'solved': not u, 'flips': len(hist) - 1}
+
+
+def sat_landscape(clauses: List[tuple], n: int) -> Dict[str, Any]:
+    """The number of unsatisfied clauses at every assignment of the 2^n (bit v - 1 = variable v): the energy landscape on the hypercube.
+
+    :param clauses: the clauses
+    :param n: the number of variables (small)
+    :returns: the heights, the minimum, the number of global minima (satisfying assignments if the minimum is 0), and the number of local minima (no single-flip neighbour lower)
+    """
+    masks = [(sum(1 << (abs(l) - 1) for l in c if l > 0), sum(1 << (abs(l) - 1) for l in c if l < 0)) for c in clauses]
+    h = [sum(1 for pm, nm in masks if not ((x & pm) or ((~x) & nm))) for x in range(1 << n)]
+    lo = min(h)
+    local = sum(1 for x in range(1 << n) if all(h[x ^ (1 << b)] >= h[x] for b in range(n)))
+    return {'heights': h, 'minimum': lo, 'global_minima': h.count(lo), 'local_minima': local}
+
+
+PNP_KNOWN = [
+    ('Cook 1971 / Levin 1973', 'SAT is NP-complete', 'ESTABLISHED (cited, not recomputed)'),
+    ('Karp 1972', 'twenty-one problems are NP-complete', 'ESTABLISHED (cited, not recomputed)'),
+    ('Baker, Gill, Solovay 1975', 'relativization: proofs that relativize cannot settle P versus NP', 'ESTABLISHED (cited, not recomputed)'),
+    ('Razborov, Rudich 1994', 'natural proofs barrier', 'ESTABLISHED (cited, not recomputed)'),
+    ('Aaronson, Wigderson 2009', 'algebrization barrier', 'ESTABLISHED (cited, not recomputed)'),
+]
+PNP_STEPS = [
+    ('1', 'P and NP are classes of decision problems: solvable in polynomial time, and checkable in polynomial time given a certificate', 'ESTABLISHED (definitions)'),
+    ('2', 'SAT is NP-complete (Cook-Levin), so P = NP if and only if SAT is in P', 'ESTABLISHED (cited, not recomputed)'),
+    ('3', 'verifying a SAT certificate costs at most 3m literal evaluations', 'ESTABLISHED; counted :CALCULATED (sat_verify)'),
+    ('4', 'finding a certificate: a DPLL search on random 3-SAT is easy at low and high clause density and hardest near the threshold alpha ~ 4.27', 'ESTABLISHED (Mitchell, Selman, Levesque 1992); measured :CALCULATED (sat_phase_transition)'),
+    ('5', 'P = NP or P != NP', 'OPEN'),
+    ('6', 'the known barriers: relativization, natural proofs, algebrization', 'ESTABLISHED (cited, not recomputed)'),
+]
+PNP_NOT_BUILT = ['a lower bound for any NP-complete problem', 'a polynomial-time algorithm for one', 'a clause-learning (CDCL) solver', 'the algorithms of the satisfiability-threshold proofs (survey propagation)']
+
+
+def p_vs_np() -> Dict[str, Any]:
+    """P versus NP: the statement, the label of each step and the complexity computations (rebuilt 2026-11-29).
+
+    The old record, which defined P and NP by the Red and Blue channels, is kept as :func:`p_vs_np_before_2026_11_29` with its retraction.
+
+    :returns: the problem record
+    """
+    cl = sat_random_3sat(12, 50, 1)
+    r = sat_dpll(cl, 12)
+    vr = sat_verify(cl, r['assignment']) if r['satisfiable'] else None
+    return {
+        'problem': 'P vs NP',
+        'clay_number': 4,
+        'prize': '$1,000,000',
+        'status': 'OPEN',
+        'statement': 'Is every decision problem whose solutions can be checked in polynomial time also solvable in polynomial time? (Cook, Clay Mathematics Institute.)',
+        'what_it_is': 'The question whether finding a solution can always be made as cheap as checking one.',
+        'what_it_cant_be': 'Settled by a technique that relativizes, is natural in the Razborov-Rudich sense, or algebrizes.',
+        'what_it_means': 'Whether search can be replaced by checking, for every problem with short certificates.',
+        'steps': PNP_STEPS,
+        'known_results': PNP_KNOWN,
+        'example_instance': {'n': 12, 'm': 50, 'seed': 1, 'satisfiable': r['satisfiable'], 'dpll_nodes': r['nodes'], 'verify': vr},
+        'models_n8': sat_count_models(sat_random_3sat(8, 20, 5), 8),
+        'phase_transition_n12': sat_phase_transition(12, (2.0, 4.26, 6.0), trials=10),
+        'not_built': PNP_NOT_BUILT,
+        'open_part': 'Step 5.',
+        'confidence': 'OPEN',
+        'retracted': {'aca': 'ACA-015', 'note': 'the Red/Blue definition of P and NP and the argument "adjoint is not equal cost, so P != NP" are retracted; see p_vs_np_before_2026_11_29'},
+        'latex': r'\mathrm{P}\overset{?}{=}\mathrm{NP}\ (\text{OPEN})',
     }

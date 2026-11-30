@@ -15,7 +15,7 @@ from ValaQuenta.modules.clay_millennium import maths as M
 from ValaQuenta.modules.inductive_onset_residual import maths as IO
 
 mp.mp.dps = 20
-WHICH = sys.argv[1:] or ["riemann", "yangmills", "navierstokes"]                # python3 build_data.py [problem ...]: only those are recomputed, the others are kept
+WHICH = sys.argv[1:] or ["riemann", "yangmills", "navierstokes", "pnp"]                # python3 build_data.py [problem ...]: only those are recomputed, the others are kept
 OUT = os.path.join(HERE, "clay_data.js")
 data = {}
 if os.path.exists(OUT):
@@ -77,6 +77,44 @@ if "navierstokes" in WHICH:
         "tg3d": TG, "vort2d": {"nu": v2["nu"], "N": v2["N"], "snapshots": {str(k): v for k, v in v2["snapshots"].items()}, "t": v2["t"], "E": v2["E"], "Z": v2["Z"]},
         "burgers_slopes": {k: {"times": v["times"], "slopes": v["slopes"], "max": v["max_slope"], "tmax": v["time_of_max_slope"]} for k, v in slopes.items()},
         "burgers_exact": bur, "scaling": M.ns_scaling(), "tg2d": M.ns_taylor_green_2d(0.1, 0.7),
+    }
+# ---- P versus NP ---------------------------------------------------------------------------------------------
+if "pnp" in WHICH:
+    rng = M._mulberry32(7)
+    tree_cl = M.sat_random_3sat(12, 50, 1)
+    td = M.sat_dpll(tree_cl, 12, record=True)
+    alphas = (2.0, 2.5, 3.0, 3.5, 3.75, 4.0, 4.25, 4.5, 4.75, 5.0, 5.5, 6.0, 7.0)
+    phase = {str(n): M.sat_phase_transition(n, alphas, trials=100, seed=1) for n in (20, 30, 40)}
+    scaling = []
+    for n in range(10, 101, 10):
+        m = int(round(4.26 * n))
+        nodes, opsl, sats = [], [], 0
+        for k in range(40):
+            r = M.sat_dpll(M.sat_random_3sat(n, m, 5000 + 100 * n + k), n, node_limit=500_000)
+            nodes.append(r["nodes"]); opsl.append(r["literal_evaluations"]); sats += 1 if r["satisfiable"] else 0
+        nodes.sort(); opsl.sort()
+        scaling.append({"n": n, "m": m, "median": nodes[len(nodes) // 2], "mean": sum(nodes) / len(nodes), "max": nodes[-1], "median_ops": opsl[len(opsl) // 2], "mean_ops": sum(opsl) / len(opsl), "max_ops": opsl[-1], "p_sat": sats / 40})
+    hy_cl = M.sat_random_3sat(4, 20, 11)
+    hy_counts = [M.sat_count_models(hy_cl[:k], 4)["enumerated"] for k in range(0, 21)]
+    seed_l = None
+    for sd in range(1, 400):
+        c = M.sat_random_3sat(10, 42, sd)
+        L = M.sat_landscape(c, 10)
+        if L["minimum"] == 0 and 2 <= L["global_minima"] <= 6 and L["local_minima"] >= 8:
+            seed_l = sd
+            break
+    lc = M.sat_random_3sat(10, 42, seed_l)
+    LL = M.sat_landscape(lc, 10)
+    ws = M.sat_walksat(lc, 10, seed=3, max_flips=400)
+    data["pnp"] = {
+        "rng7": [rng() for _ in range(5)],
+        "tree": {"n": 12, "m": 50, "seed": 1, "satisfiable": td["satisfiable"], "nodes": td["nodes"], "depth_check": len(td["tree"]), "assignment": td["assignment"],
+                 "kinds": {k: sum(1 for x in td["tree"] if x["kind"] == k) for k in ("branch", "conflict", "sat")}},
+        "dpll_check": [[20, 80, k, (lambda r: r["nodes"])(M.sat_dpll(M.sat_random_3sat(20, 80, k), 20)), M.sat_dpll(M.sat_random_3sat(20, 80, k), 20)["satisfiable"], M.sat_dpll(M.sat_random_3sat(20, 80, k), 20)["literal_evaluations"]] for k in range(1, 7)],
+        "phase": {n: {"rows": v["rows"], "half": v["half_density"]} for n, v in phase.items()}, "scaling": scaling,
+        "hypercube": {"n": 4, "seed": 11, "clauses": [list(c) for c in hy_cl], "counts": hy_counts},
+        "landscape": {"n": 10, "m": 42, "seed": seed_l, "minimum": LL["minimum"], "global_minima": LL["global_minima"], "local_minima": LL["local_minima"],
+                      "heights_first": LL["heights"][:32], "walk": {"seed": 3, "path": ws["path"], "unsat": ws["unsatisfied"], "solved": ws["solved"], "flips": ws["flips"]}},
     }
 open(OUT, "w", encoding="utf-8").write(
     "// Baked by build_data.py from ValaQuenta/modules/clay_millennium (Clean House 2026-11-29) and mpmath. Do not edit.\nwindow.CLAYDATA = " + json.dumps(data, separators=(",", ":")) + ";\n")

@@ -72,6 +72,40 @@
   };
   // the L^p norm of u_lambda(x) = lambda exp(-lambda^2 |x|^2) on R^3 by Simpson integration in r (independent of the closed form)
   K.lpNorm = (p, lam) => { const n = 4000, R = 12 / lam, h = R / n; let s = 0; for (let i = 0; i <= n; i++) { const r = i * h, w = (i === 0 || i === n) ? 1 : (i % 2 ? 4 : 2); s += w * Math.pow(lam * Math.exp(-lam * lam * r * r), p) * 4 * PI * r * r; } return Math.pow(s * h / 3, 1 / p); };
+  // ---------------- P versus NP: the seeded generator, DPLL, WalkSAT, the landscape (ports of the Python engine) ----------------
+  K.mulberry32 = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  K.random3sat = (n, m, seed) => { const rng = K.mulberry32(seed), out = []; for (let i = 0; i < m; i++) { const vs = []; while (vs.length < 3) { const v = Math.floor(rng() * n) + 1; if (!vs.includes(v)) vs.push(v); } out.push(vs.map(v => rng() < 0.5 ? -v : v)); } return out; };
+  K.verify = (clauses, a) => { let ops = 0, unsat = 0; for (const c of clauses) { let ok = false; for (const l of c) { ops++; if (a[Math.abs(l) - 1] === (l > 0)) { ok = true; break; } } if (!ok) unsat++; } return {satisfies: unsat === 0, unsatisfied: unsat, ops, bound: 3 * clauses.length}; };
+  K.dpll = (clauses, n, record, limit) => {
+    let nodes = 0, ops = 0; const tree = []; limit = limit || 2000000;
+    const val = (a, l) => a[Math.abs(l)];
+    const propagate = a => { let changed = true; while (changed) { changed = false; for (const c of clauses) { let sat = false, free = [], nf = 0; for (const l of c) { ops++; const v = val(a, l); if (v === 0) { free.push(l); nf++; } else if ((v === 1) === (l > 0)) { sat = true; break; } } if (sat) continue; if (nf === 0) return false; if (nf === 1) { a[Math.abs(free[0])] = free[0] > 0 ? 1 : -1; changed = true; } } } return true; };
+    const solve = (a, parent, v0, value) => {
+      if (nodes >= limit) return null; nodes++; const me = nodes;
+      if (!propagate(a)) { if (record) tree.push({id: me, parent, var: v0, value, kind: 'conflict'}); return false; }
+      let target = null; for (const c of clauses) { let satisfied = false; for (const l of c) { ops++; if (val(a, l) !== 0 && (val(a, l) === 1) === (l > 0)) { satisfied = true; break; } } if (!satisfied) { target = c; break; } }
+      if (target === null) { if (record) tree.push({id: me, parent, var: v0, value, kind: 'sat'}); return a; }
+      let v = Infinity; for (const l of target) if (val(a, l) === 0) v = Math.min(v, Math.abs(l));
+      if (record) tree.push({id: me, parent, var: v0, value, kind: 'branch'});
+      for (const x of [false, true]) { const b = Int8Array.from(a); b[v] = x ? 1 : -1; const r = solve(b, me, v, x); if (r === null) return null; if (r !== false) return r; }
+      return false;
+    };
+    const r = solve(new Int8Array(n + 1), 0, 0, null);
+    if (r === null) return {satisfiable: null, nodes, ops, tree};
+    if (r === false) return {satisfiable: false, assignment: null, nodes, ops, tree};
+    return {satisfiable: true, assignment: Array.from({length: n}, (_, i) => r[i + 1] === 1), nodes, ops, tree};
+  };
+  K.models = (clauses, n) => { const m = clauses.map(c => [c.filter(l => l > 0).reduce((s, l) => s | (1 << (l - 1)), 0), c.filter(l => l < 0).reduce((s, l) => s | (1 << (-l - 1)), 0)]); let k = 0; for (let x = 0; x < (1 << n); x++) if (m.every(([pm, nm]) => (x & pm) || (~x & nm))) k++; return k; };
+  K.landscape = (clauses, n) => { const m = clauses.map(c => [c.filter(l => l > 0).reduce((s, l) => s | (1 << (l - 1)), 0), c.filter(l => l < 0).reduce((s, l) => s | (1 << (-l - 1)), 0)]), N = 1 << n, h = new Int16Array(N); for (let x = 0; x < N; x++) { let u = 0; for (const [pm, nm] of m) if (!((x & pm) || (~x & nm))) u++; h[x] = u; } let lo = 1e9; for (const v of h) lo = Math.min(lo, v); let g = 0, loc = 0; for (let x = 0; x < N; x++) { if (h[x] === lo) g++; let isl = true; for (let b = 0; b < n; b++) if (h[x ^ (1 << b)] < h[x]) { isl = false; break; } if (isl) loc++; } return {h, min: lo, global: g, local: loc}; };
+  K.walksat = (clauses, n, seed, maxFlips, noise) => {
+    const rng = K.mulberry32(seed); noise = noise === undefined ? 0.5 : noise; const a = Array.from({length: n}, () => rng() < 0.5);
+    const unsatList = a => clauses.filter(c => !c.some(l => a[Math.abs(l) - 1] === (l > 0))), toInt = a => a.reduce((s, v, i) => s + (v ? Math.pow(2, i) : 0), 0);
+    const path = [toInt(a)], hist = []; let u = unsatList(a); hist.push(u.length);
+    for (let f = 0; f < maxFlips; f++) { if (!u.length) break; const c = u[Math.floor(rng() * u.length)]; let v;
+      if (rng() < noise) v = Math.abs(c[Math.floor(rng() * 3)]); else { let best = null; v = Math.abs(c[0]); for (const l of c) { const b = a.slice(); b[Math.abs(l) - 1] = !b[Math.abs(l) - 1]; const k = unsatList(b).length; if (best === null || k < best) { best = k; v = Math.abs(l); } } }
+      a[v - 1] = !a[v - 1]; u = unsatList(a); hist.push(u.length); path.push(toInt(a)); }
+    return {path, unsat: hist, solved: u.length === 0, flips: hist.length - 1};
+  };
   // ---------------- the self-check ----------------
   K.selfCheck = () => {
     const bad = []; let ok = 0, n = 0;
@@ -114,6 +148,19 @@
         t('3D Taylor-Green nu = ' + nu + ': dE/dt = -2 nu Z over the run (relative 2e-2), E(0) = 1/8', worst / scale < 2e-2 && Math.abs(E[0] - .125) < 1e-12); });
       t('2D vorticity: the baked enstrophy never increases and the snapshots have mean vorticity near 0', Nn.vort2d.Z.every((z, i) => i === 0 || z <= Nn.vort2d.Z[i - 1] * (1 + 1e-9)) && Object.values(Nn.vort2d.snapshots).every(f => Math.abs(f.flat().reduce((a, b) => a + b, 0) / f.length / f.length) < 1e-3));
       t('2D Taylor-Green (Python): residual < 1e-7 and decay rate 4 nu', Nn.tg2d.residual < 1e-7 && Math.abs(Nn.tg2d.energy_decay_rate_measured - .4) < 1e-9);
+    }
+    if (D.pnp) {
+      const P = D.pnp, rg = K.mulberry32(7);
+      t('generator: the first five mulberry32(7) outputs equal the Python generator to 1e-12', P.rng7.every(v => Math.abs(rg() - v) < 1e-12));
+      const cl = K.random3sat(P.tree.n, P.tree.m, P.tree.seed), d = K.dpll(cl, P.tree.n, true);
+      t('DPLL: the instance (12, 50, seed 1) is satisfiable with the Python node count, assignment and tree composition', d.satisfiable === P.tree.satisfiable && d.nodes === P.tree.nodes && JSON.stringify(d.assignment) === JSON.stringify(P.tree.assignment) && ['branch', 'conflict', 'sat'].every(k => d.tree.filter(x => x.kind === k).length === P.tree.kinds[k]));
+      t('DPLL: six instances (20 variables, 80 clauses) give the Python node counts, literal evaluations and verdicts', P.dpll_check.every(([n, m, sd, nodes, sat, ops]) => { const r = K.dpll(K.random3sat(n, m, sd), n); return r.nodes === nodes && r.satisfiable === sat && r.ops === ops; }));
+      t('verification: the certificate checks with at most 3m literal evaluations', (() => { const v = K.verify(cl, d.assignment); return v.satisfies && v.ops <= v.bound && v.bound === 150; })());
+      const hc = P.hypercube.clauses; t('hypercube: the model count for 0..20 clauses equals the Python enumeration (21 values)', P.hypercube.counts.every((c, k) => K.models(hc.slice(0, k), 4) === c));
+      const lc = K.random3sat(P.landscape.n, P.landscape.m, P.landscape.seed), L = K.landscape(lc, P.landscape.n);
+      t('landscape: the minimum, the global minima, the local minima and the first 32 heights equal Python', L.min === P.landscape.minimum && L.global === P.landscape.global_minima && L.local === P.landscape.local_minima && P.landscape.heights_first.every((v, i) => L.h[i] === v));
+      const w = K.walksat(lc, P.landscape.n, P.landscape.walk.seed, 400); t('WalkSAT: the walk, its unsatisfied counts and its verdict equal Python', JSON.stringify(w.path) === JSON.stringify(P.landscape.walk.path) && JSON.stringify(w.unsat) === JSON.stringify(P.landscape.walk.unsat) && w.solved === P.landscape.walk.solved);
+      ['20', '30', '40'].forEach(n => { const r = P.phase[n].rows; t('threshold n = ' + n + ': satisfiable fraction ≥ 0.95 at density 2 and ≤ 0.25 at density 7; the median effort peaks between densities 3.5 and 5.5', r[0].p_sat >= .95 && r[r.length - 1].p_sat <= .25 && (() => { const mx = Math.max(...r.map(x => x.median_nodes)); return r.filter(x => x.median_nodes === mx).some(x => x.alpha >= 3.5 && x.alpha <= 5.5); })()); });
     }
     const el = document.getElementById('selfcheck');
     if (el) el.innerHTML = ok === n ? '<span class="ok">self-check: ' + ok + ' of ' + n + ' JavaScript values equal the Python engine\'s (clay_millennium)</span>' : '<span class="bad">self-check: ' + (n - ok) + ' of ' + n + ' differ: ' + bad.slice(0, 6).join('; ') + '</span>';

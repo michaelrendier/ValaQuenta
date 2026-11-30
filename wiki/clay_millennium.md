@@ -11,7 +11,7 @@
 
 ---
 
-> **Clean House 2026-11-29 (ACA-012 and following).** The engine is being updated one problem at a time, each with its own paper (`paper/clay/<problem>/PAPER.md`), its own code flow chart beside it, and a box in the gallery (`gallery/clay_millennium/`: the statement of the problem, then its visualizations). **Riemann, Yang–Mills and Navier–Stokes are done**; P versus NP, P versus NP, Hodge, Birch and Swinnerton-Dyer and Poincaré follow. Tests: `tests/test_clay_millennium.py`.
+> **Clean House 2026-11-29 (ACA-012 and following).** The engine is being updated one problem at a time, each with its own paper (`paper/clay/<problem>/PAPER.md`), its own code flow chart beside it, and a box in the gallery (`gallery/clay_millennium/`: the statement of the problem, then its visualizations). **Riemann, Yang–Mills, Navier–Stokes and P versus NP are done**;  P versus NP, Hodge, Birch and Swinnerton-Dyer and Poincaré follow. Tests: `tests/test_clay_millennium.py`.
 
 ## Riemann (rebuilt 2026-11-29 from `RiemannHypothesisProof`)
 
@@ -56,6 +56,21 @@ The earlier derivation of a gap from G_p(1) = p⁻¹ > 0 (`yang_mills_mass_gap_b
 | `ns_scaling` | the exponent 1 − 3/p of the L^p norm under u → λu(λx, λ²t) | L³ critical; energy exponent −1/2 |
 
 The earlier derivation (NS as "Yang–Mills minus i", the eddy period from the speed of sound) is **RETRACTED (ACA-014)**: `navier_stokes_existence_before_2026_11_29`, kept with a `retracted` key, the old confidence and a banner. Not built (`NS_NOT_BUILT`): a 3D singularity search, a high-resolution Beale–Kato–Majda study, an inertial-range spectrum, Tao's averaged equation. Paper: [`paper/clay/navierstokes/PAPER.md`](../paper/clay/navierstokes/PAPER.md).
+
+## P versus NP (rebuilt 2026-11-29)
+
+`p_vs_np()` now returns the statement (Cook), the label of each step (`PNP_STEPS`: 1 the definitions of P and NP, 2 Cook–Levin and 6 the three barriers are **cited, not recomputed** (`PNP_KNOWN`); 3 the cost of verification and 4 the random-3-SAT threshold are computed; **5, P = NP or not, is OPEN**) and these computations:
+
+| function | computes | result |
+|---|---|---|
+| `sat_random_3sat`, `_mulberry32` | a seeded random 3-SAT instance (the gallery reproduces it in JavaScript) | first outputs pinned |
+| `sat_verify` | checking a certificate | at most 3m literal evaluations |
+| `sat_dpll` | a deterministic DPLL solver with the search tree | agrees with enumeration on 39 instances |
+| `sat_count_models` | models by enumeration and by counting DPLL | agree |
+| `sat_phase_transition` | satisfiable fraction and median effort against m/n | the fraction falls through 1/2 at 4.64, 4.54, 4.40 for n = 20, 30, 40 (gallery bake); the effort peaks there |
+| `sat_walksat`, `sat_landscape` | local search and the energy landscape on the hypercube | minima counted |
+
+The earlier definition (P = what the Red channel solves, NP = what the Blue channel needs, "adjointness preserves truth, not cost, so P ≠ NP") is **RETRACTED (ACA-015)**: `p_vs_np_before_2026_11_29`, kept with a `retracted` key, the old confidence and a banner. Not built (`PNP_NOT_BUILT`): a lower bound, a polynomial algorithm, CDCL, survey propagation. Paper: [`paper/clay/pnp/PAPER.md`](../paper/clay/pnp/PAPER.md).
 
 ## What it computes
 
