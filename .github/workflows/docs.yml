@@ -56,6 +56,7 @@ jobs:
           cp -r gallery/derivation_chain docs/_build/html/gallery/
           cp -r gallery/oblique_gear docs/_build/html/gallery/
           cp -r gallery/clay_millennium docs/_build/html/gallery/
+          cp -r gallery/nightmare_group gallery/two_trees gallery/vq_lib docs/_build/html/gallery/
           cp -r gallery/hrb docs/_build/html/gallery/
           cp gallery/index.html gallery/favicon.png docs/_build/html/gallery/
           cp -r gallery/thumbs docs/_build/html/gallery/

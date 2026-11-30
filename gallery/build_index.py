@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ENGINES = [("hrb", 1, "h_rb_hat"), ("t32_nilpotency", 3, "t32_nilpotency"), ("hypergon_constructibility", 4, "hypergon_constructibility"), ("box_kite", 5, "box_kite"),
            ("add_scale_sign", 6, "add_scale_sign"), ("bracketing_firing_order", 7, "bracketing_firing_order"), ("relativity", 8, "relativity"), ("tier8_sedenion", 9, "tier8_sedenion"),
            ("pi_derivations", 10, "pi_derivations"), ("circle_atlas", 11, "circle_atlas"), ("inversion", 12, "inversion"), ("derivation_chain", 14, "derivation_chain"),
-           ("oblique_gear", 15, "oblique_gear")]
+           ("oblique_gear", 15, "oblique_gear"), ("nightmare_group", 19, "nightmare_group"), ("two_trees", 20, "two_trees")]
 PURPOSE = {
     "hrb": "Ĥ_RB, the Noether Current Operator: a 16-component vector ψ goes in, the sigma_rb tilt and axis come out, with the currents J_red and J_blue (Ĥ_RB − Ĥ_BR = J_red + J_blue).",
     "t32_nilpotency": "The Hyperwebster address and the T32/GF(2) algebra: every word is nilpotent or an involutory unit (the square law), with a detector and a prime control.",
@@ -24,6 +24,8 @@ PURPOSE = {
     "pi_derivations": "Every route to π run from its own inputs and classed emergent or constructed, with the value compared with math.pi only at the end.",
     "circle_atlas": "Every viewport through which the project's mathematics meets a circle, with the way in and the way out measured and the gaps listed.",
     "inversion": "The (I|O) inversion map J_N: (r, θ) → (1/r, θ + π/2), of order 4 with no fixed point: what it computes and what was claimed of it.",
+    "nightmare_group": "The Monster and its 70 siblings: the 71 holomorphic c = 24 VOAs, the lattices and modular forms behind them, the Monster from its degrees, and the Fermat side.",
+    "two_trees": "Telperion (the primes) and Laurelin (the factors): the crossings, the split of zeta, the sedenion zero divisors, the zeros, and the nine views of the AbrikosovTree header.",
     "derivation_chain": "The author's derivation chain as a chain of claims with computed checks: what was computed, what was labelled, and what failed.",
     "oblique_gear": "One angle against another: the black-hole crank angle against the galaxy rotation-curve tangent angle (a data point), with a Wankel gear and a helix gauge as real-world checks.",
 }
@@ -56,7 +58,7 @@ def read(d):
         sub = strip(m.group(1)) if m else ""
     pages, seen = [], set()
     for href, txt in re.findall(r"""<a href=['"]([^'"#?]+\.html)['"][^>]*>(.*?)</a>""", s, re.S):
-        if href not in seen and href != "index.html" and not href.startswith("http"):
+        if href not in seen and href != "index.html" and not href.startswith(("http", "..")):
             seen.add(href)
             pages.append((href, strip(txt)))
     return title, sub, pages
