@@ -33,8 +33,12 @@ _REG = []
 def _reg():
     """The registry, registered once per process."""
     if not _REG:
-        from ValaQuenta.__main__ import _register_all
-        _REG.append(_register_all())
+        from ValaQuenta.engine.registry import get_registry
+        reg = get_registry()
+        if not reg.list_modules():                      # in a test session another test may already have registered the engines
+            from ValaQuenta.__main__ import _register_all
+            reg = _register_all()
+        _REG.append(reg)
     return _REG[0]
 
 
