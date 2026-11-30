@@ -30,6 +30,7 @@ ValaQuenta/
       inductive_onset_residual/
       prime_gauge_field/
     04_riemann_and_primes/
+      two_trees/
       berry_keating/
       zeta_uns_path/
       spectral_primes/
@@ -99,6 +100,7 @@ ValaQuenta/
 | `modules/sigma_expansion/` | `engines/03_operators/sigma_expansion/` |
 | `modules/inductive_onset_residual/` | `engines/03_operators/inductive_onset_residual/` |
 | `modules/prime_gauge_field/` | `engines/03_operators/prime_gauge_field/` |
+| `modules/two_trees/` | `engines/04_riemann_and_primes/two_trees/` |
 | `modules/berry_keating/` | `engines/04_riemann_and_primes/berry_keating/` |
 | `modules/zeta_uns_path/` | `engines/04_riemann_and_primes/zeta_uns_path/` |
 | `modules/spectral_primes/` | `engines/04_riemann_and_primes/spectral_primes/` |

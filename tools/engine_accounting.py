@@ -22,14 +22,14 @@ def tree_loc(d): return sum(loc(f) for f in glob.glob(os.path.join(d, "**", "*.p
 led = read(os.path.join(ROOT, "CLEAN_HOUSE_LEDGER.md")); chg = read(os.path.join(ROOT, "RESTRUCTURE_CHANGELOG.md"))
 cleaned = set(re.findall(r"^## `?(\w+)`?", led, re.M)) | set(re.findall(r"^### [\d-]+ · (?:engine \d+ · )?`(\w+)", chg, re.M))
 # engines 0-6 of the changelog order (TODO.md: "engines 0 to 18 ... done") plus the engines of the ledger (2026-11-28..30)
-cleaned |= {"constants", "h_rb_hat", "t32_nilpotency", "hypergon_constructibility", "box_kite", "add_scale_sign", "bracketing_firing_order", "relativity", "tier8_sedenion", "pi_derivations", "nightmare_group"}
+cleaned |= {"constants", "h_rb_hat", "t32_nilpotency", "hypergon_constructibility", "box_kite", "add_scale_sign", "bracketing_firing_order", "relativity", "tier8_sedenion", "pi_derivations", "nightmare_group", "two_trees"}
 cleaned.discard("engine")
 try: M._register_all()
 except Exception: pass
 reg = get_registry()
 mods = sorted(d for d in os.listdir(os.path.join(ROOT, "modules")) if os.path.isdir(os.path.join(ROOT, "modules", d)) and not d.startswith("__"))
 nbs = os.listdir(os.path.join(ROOT, "notebooks", "engines")); tests = os.listdir(os.path.join(ROOT, "tests")); wikis = set(os.listdir(os.path.join(ROOT, "wiki")))
-TODAY = {"circle_atlas", "inversion", "berry_keating", "derivation_chain", "oblique_gear", "angular_rank", "inductive_onset_residual", "clay_millennium", "nightmare_group"}  # ledger sections dated 2026-11-28..30
+TODAY = {"circle_atlas", "inversion", "berry_keating", "derivation_chain", "oblique_gear", "angular_rank", "inductive_onset_residual", "clay_millennium", "nightmare_group", "two_trees"}  # ledger sections dated 2026-11-28..30
 rows = []
 for m in mods:
     mod = None

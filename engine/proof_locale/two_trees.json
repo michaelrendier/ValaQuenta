@@ -1,0 +1,192 @@
+{
+ "engine": "two_trees",
+ "display": "The Two Trees: Telperion (the primes) and Laurelin (the factors)",
+ "descriptive": "Counts the integers into primes (Telperion), composites (Laurelin) and {0, 1} (Mingling), finds the Mingling crossings by counting, splits zeta into T and L, and reads the trees against the sedenion zero divisors and the zeros. TO: counts, identities and residuals as plain data.",
+ "operators": [
+  {
+   "symbol": "Telperion",
+   "english": "the primes: what cannot be decomposed",
+   "role": "the primes: what cannot be decomposed",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "Laurelin",
+   "english": "the composites, the factors: what is decomposed",
+   "role": "the composites, the factors: what is decomposed",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "Mingling",
+   "english": "{0, 1}: neither prime nor composite",
+   "role": "{0, 1}: neither prime nor composite",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "T(s)",
+   "english": "sum Λ(n) n^-s = -ζ'/ζ, supported on the prime powers",
+   "role": "sum Λ(n) n^-s = -ζ'/ζ, supported on the prime powers",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "L(s)",
+   "english": "sum_{n≥2} (1 - Λ(n)) n^-s = ζ - 1 - T",
+   "role": "sum_{n≥2} (1 - Λ(n)) n^-s = ζ - 1 - T",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "Θ(k)",
+   "english": "k × 22.5°, the assigned twist at Cayley-Dickson level k",
+   "role": "k × 22.5°, the assigned twist at Cayley-Dickson level k",
+   "tier": "ASSIGNED"
+  }
+ ],
+ "ordering": [
+  {
+   "n": 1,
+   "op": "partition",
+   "english": "count the integers into primes, composites and {0, 1} two ways"
+  },
+  {
+   "n": 2,
+   "op": "crossings",
+   "english": "count the running primes against the running composites"
+  },
+  {
+   "n": 3,
+   "op": "split",
+   "english": "split zeta into T and L and check the two identities"
+  },
+  {
+   "n": 4,
+   "op": "zero divisors",
+   "english": "count the sedenion zero divisors and find the first failure of the norm"
+  },
+  {
+   "n": 5,
+   "op": "residues",
+   "english": "place the primes mod 16 against the Niemeier-gap residues"
+  }
+ ],
+ "equations": {
+  "two_trees": {
+   "descriptive": "The Two Trees: the record, nine labelled steps and every computed check. [OPEN]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "two_trees",
+     "english": "The Two Trees: the record, nine labelled steps and every computed check"
+    }
+   ]
+  },
+  "partition": {
+   "descriptive": "Primes, composites and {0,1} counted by the sieve and by trial division. [ESTABLISHED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "partition",
+     "english": "Primes, composites and {0,1} counted by the sieve and by trial division"
+    }
+   ]
+  },
+  "conservation_identity": {
+   "descriptive": "B(n)+R(n)+M(n)=1 in exact rationals (an identity of the definitions). [DEFINITIONAL]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "conservation_identity",
+     "english": "B(n)+R(n)+M(n)=1 in exact rationals (an identity of the definitions)"
+    }
+   ]
+  },
+  "mingling_crossings": {
+   "descriptive": "The n where running primes equal running composites, by counting. [ESTABLISHED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "mingling_crossings",
+     "english": "The n where running primes equal running composites, by counting"
+    }
+   ]
+  },
+  "cd_tower": {
+   "descriptive": "The Cayley-Dickson tower with the assigned twist of each tree. [ASSIGNED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "cd_tower",
+     "english": "The Cayley-Dickson tower with the assigned twist of each tree"
+    }
+   ]
+  },
+  "first_failure_of_norm": {
+   "descriptive": "The first Cayley-Dickson dimension where the norm stops being multiplicative. [ESTABLISHED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "first_failure_of_norm",
+     "english": "The first Cayley-Dickson dimension where the norm stops being multiplicative"
+    }
+   ]
+  },
+  "zero_divisor_locus": {
+   "descriptive": "Assessors, box-kites, diagonals and zero-product pairs of the sedenions. [ESTABLISHED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "zero_divisor_locus",
+     "english": "Assessors, box-kites, diagonals and zero-product pairs of the sedenions"
+    }
+   ]
+  },
+  "fano_lines_check": {
+   "descriptive": "The author's seven Fano lines against the Cayley-Dickson labelling. [ESTABLISHED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "fano_lines_check",
+     "english": "The author's seven Fano lines against the Cayley-Dickson labelling"
+    }
+   ]
+  },
+  "dirichlet_split": {
+   "descriptive": "T + L = zeta - 1 and -zeta' = zeta T, with the supports of T and L. [ESTABLISHED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "dirichlet_split",
+     "english": "T + L = zeta - 1 and -zeta' = zeta T, with the supports of T and L"
+    }
+   ]
+  },
+  "zero_unfold_residual": {
+   "descriptive": "The unfolding of the first zeros (computed) against the index. [ESTABLISHED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "zero_unfold_residual",
+     "english": "The unfolding of the first zeros (computed) against the index"
+    }
+   ]
+  },
+  "silver_leaves": {
+   "descriptive": "Primes by residue mod 16 and the share on the Niemeier-gap residues. [ESTABLISHED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "silver_leaves",
+     "english": "Primes by residue mod 16 and the share on the Niemeier-gap residues"
+    }
+   ]
+  },
+  "laurelin_factor_census": {
+   "descriptive": "Composites by number of prime factors; semiprimes. [ESTABLISHED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "laurelin_factor_census",
+     "english": "Composites by number of prime factors; semiprimes"
+    }
+   ]
+  }
+ }
+}

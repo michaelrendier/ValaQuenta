@@ -12,7 +12,7 @@ CAT = {
  "01_foundations": ("Foundations: the tier-0 datatypes, constants and units", ["constants", "add_scale_sign", "bracketing_firing_order", "scale", "units", "t32_nilpotency", "pi_derivations", "circle_atlas"]),
  "02_sedenion_algebra": ("Sedenion algebra and zero-divisor geometry", ["box_kite", "emerger", "hypergon_constructibility", "tier8_sedenion", "angular_rank"]),
  "03_operators": ("The Ĥ_RB operator family and its balance", ["h_rb_hat", "inversion", "oblique_gear", "singularity_null", "sigma_expansion", "inductive_onset_residual", "prime_gauge_field"]),
- "04_riemann_and_primes": ("Riemann zeros, primes and the Clay problems", ["berry_keating", "zeta_uns_path", "spectral_primes", "aizawa_attractor", "archimedes_screw", "derivation_chain", "clay_millennium"]),
+ "04_riemann_and_primes": ("Riemann zeros, primes and the Clay problems", ["two_trees", "berry_keating", "zeta_uns_path", "spectral_primes", "aizawa_attractor", "archimedes_screw", "derivation_chain", "clay_millennium"]),
  "05_physics": ("Relativity, Lagrangians, Noether, cosmology and lensing", ["relativity", "lagrangian", "lagrangian_sm", "noether", "noether_information", "witches_hat", "desitter_cavitation", "l_io_photon_path", "ptycho_weak_lensing", "jwst", "tier6_physics", "tier7_cosmos"]),
  "06_number_theory_and_crypto": ("Factors, the Monster, Fermat, diagonal arguments and key recovery", ["nightmare_group", "addition_matrix", "udeo_crypto", "turing_diagonal"]),
  "07_language_and_semantics": ("Words as addresses: Hyperwebster, Translator, Basile", ["hyperwebster", "translator_discocat", "translator_vsa", "basile"]),

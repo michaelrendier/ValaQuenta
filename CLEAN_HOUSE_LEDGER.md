@@ -335,3 +335,21 @@ All seven problems rebuilt; the Σ_RB "derivations" of ACA-012 to ACA-018 are re
 | `fermat_sedenion_test.py`: "SIGNAL DETECTED (ratio = ∞)" | FAILS (ACA-019): 1 hit of 97 against 0; tail 0.15, ×10 tests 1.0 | `test_the_old_fermat_sedenion_signal_…` | 2026-11-30 |
 | Fermat curves, exceptional primes, the Fermat cubic, near-misses, Frey, CD norm (RHP and VAPMIP files) | HOLDS: Jacobi = brute force and Weil ratio ≤ 1 (n = 3, 4, 5, 7); a_p of x³ + y³ = z³ three ways for 77 primes; residuals exact; discriminant identity; CD norm fails at 16 only | tests | 2026-11-30 |
 | `VAPMIP/skills/fermat_lattice.py` | NOT MATHS: an ethics gate over a war corpus that shares the name; no maths applicable | `NOTES.md` | 2026-11-30 |
+
+## two_trees (new engine; 2026-11-30; Full Engine Protocol)
+
+Built from the author's request for the Two Trees engine (with `riemann.txt` = the primes, `fermat.txt` = the factors). Sources found: `AbrikosovTree/engine/two_trees.py` (0.300), `telperion_engine.py`, `RiemannHypothesisProof/rhp/twotrees_zeta.py`, `VAPMIP/engines/e06_two_trees.py`; loose `ValaQuenta/telperion.py`, `zero_lattice.py` not yet ported.
+
+| claim | outcome | evidence |
+|---|---|---|
+| the integers are exactly primes, composites and {0, 1} | HOLDS (DEFINITIONAL; two counts agree to 10⁵: 9592 + 90407 + 2) | `test_partition_two_methods_agree_and_sum` |
+| B(n) + R(n) + M(n) = 1 ("conservation") | HOLDS-WITH-CHANGE: an identity of the definitions, recorded as DEFINITIONAL, not a law | `test_conservation_is_an_identity` |
+| three Mingling crossings at n = 9, 11, 13; Laurelin dominates after | HOLDS to 10⁶ by counting; "near e²" is reported as ratios 1.22, 1.49, 1.76, no claim (no look-elsewhere count) | `test_mingling_crossings_...`, specimen `test_crossings_follow_the_count_not_a_target` |
+| counter-rotation by Θ(k) = k × 22.5° | ASSIGNED input, not derived; labelled | `test_cd_tower_labels_the_twist_assigned` |
+| norm first fails at dimension 16; 42 assessors, 7 box-kites, 84 diagonals, 336 pairs | HOLDS (reproduced); G₂ identification CITED (Moreno), not re-read | `test_norm_first_fails_at_16`, `test_zero_divisor_counts` |
+| the author's Fano lines | HOLDS-WITH-CHANGE: a Fano plane, in a different labelling from the engine's; not the CD lines | `test_fano_lines_author_is_plane_but_labelled_differently` |
+| "ζ contains both trees: T + L = ζ − 1" | HOLDS (identities to 10⁻¹⁸); HOLDS-WITH-CHANGE: L is not the composites (weight 1 − ln p on primes) | `test_dirichlet_identities_and_support` |
+| unfolded zeros | HOLDS: mean n − w_n = 1.375 (computed zeros) | `test_zero_unfold_mean_matches_prediction` |
+| silver leaves (primes at the Niemeier-gap residues) | HOLDS as a property of mod 16: share 3/8 | `test_silver_leaves_gap_comes_from_niemeier_not_typed` |
+| "Fermat's Nightmare shakes every composite loose"; a prime has no zero-divisor pair; the shakeable-leaf conjecture | NO-MACHINERY / OPEN: no map from an integer to a zero-divisor pair is defined | `two_trees()['not_built']` |
+| old `RIEMANN_GAMMA` table typed from memory (20 zeros) | replaced: zeros are computed by mpmath | `zero_unfold_residual` (T7 caught) |

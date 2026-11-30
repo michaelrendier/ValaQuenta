@@ -61,6 +61,7 @@ from .modules.udeo_crypto import UDEOCryptoModule
 from .modules.bracketing_firing_order import BracketingFiringOrderModule
 from .modules.oblique_gear import ObliqueGearModule
 from .modules.nightmare_group import NightmareGroupModule
+from .modules.two_trees import TwoTreesModule
 from .modules.prime_gauge_field import PrimeGaugeFieldModule
 from .modules.spectral_primes import SpectralPrimesModule
 from .modules.basile import BasileModule
@@ -114,6 +115,7 @@ def _register_all():
     register(BracketingFiringOrderModule())
     register(ObliqueGearModule())
     register(NightmareGroupModule())
+    register(TwoTreesModule())
     register(PrimeGaugeFieldModule())
     register(SpectralPrimesModule())
     register(BasileModule())

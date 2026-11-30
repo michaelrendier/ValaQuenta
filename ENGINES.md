@@ -110,6 +110,11 @@ Equations (5): `verify`, `report`, `curvature`, `log_potential_curvature`, `pred
 
 ## riemann and primes: Riemann zeros, primes and the Clay problems
 
+### `two_trees` v0.1 (OPEN)
+**The Two Trees: Telperion (the primes) and Laurelin (the factors).** Telperion (the primes) and Laurelin (the factors) with the Mingling of {0, 1}: partition counted two ways, the three crossings, the Dirichlet split of zeta, the sedenion zero-divisor locus, the zeros, silver leaves mod 16.
+
+Equations (12): `two_trees`, `partition`, `conservation_identity`, `mingling_crossings`, `cd_tower`, `first_failure_of_norm`, `zero_divisor_locus`, `fano_lines_check`, `dirichlet_split`, `zero_unfold_residual`, `silver_leaves`, `laurelin_factor_census`
+
 ### `berry_keating` v0.2 (OPEN)
 **H_NN  Berry-Keating Operator.** xp operator workbench: computed dilation spectrum and cutoff count against the zeros; retracted items kept and labelled (ACA-007).
 
@@ -293,4 +298,4 @@ Equations (6): `full_chem`, `periodic_table`, `cosic_eiip`, `cancer_zero_divisor
 - `spherical`: helper of the physics engines
 - `translator_common`: shared by the two Translator engines
 
-50 registered engines described above, 14 loose files, 3 helpers.
+51 registered engines described above, 14 loose files, 3 helpers.
