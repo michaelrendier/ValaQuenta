@@ -2,7 +2,7 @@
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3a4656"/></marker></defs>
 <rect width="1880" height="926" fill="#fbfaf6"/>
 <text x="40" y="46" font-size="26" font-weight="700" fill="#16202c">clay_millennium: code flow</text>
-<text x="40" y="74" font-size="14" fill="#16202c">derived from the source by ast · 14 public names · arrows = calls (or references) found in the code · tools/flowchart.py</text>
+<text x="40" y="74" font-size="14" fill="#16202c">derived from the source by ast · 22 public names · arrows = calls (or references) found in the code · tools/flowchart.py</text>
 <rect x="46" y="98" width="288" height="788" rx="10" fill="#f3f1ea" stroke="#d6d1c3"/>
 <text x="190.0" y="118" font-size="14.5" font-weight="700" fill="#16202c" text-anchor="middle">entry: registry class</text>
 <text x="190.0" y="134" font-size="11" fill="#16202c" text-anchor="middle">start of every call path</text>
@@ -33,17 +33,24 @@
 <path d="M1216.0,224.0 L1534.0,224.0 L1534.0,392.0 L1564.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M616.0,224.0 L634.0,224.0 L634.0,224.0 L664.0,224.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M1216.0,560.0 L1550.0,560.0 L1550.0,392.0 L1564.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M1516.0,224.0 L1534.0,224.0 L1534.0,308.0 L1564.0,308.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M1516.0,224.0 L1538.0,224.0 L1538.0,392.0 L1564.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M1516.0,308.0 L1538.0,308.0 L1538.0,224.0 L1564.0,224.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M1516.0,308.0 L1534.0,308.0 L1534.0,308.0 L1564.0,308.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M1516.0,308.0 L1538.0,308.0 L1538.0,392.0 L1564.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M1516.0,308.0 L1534.0,308.0 L1534.0,476.0 L1564.0,476.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M1516.0,392.0 L1534.0,392.0 L1534.0,308.0 L1564.0,308.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M1216.0,644.0 L1242.0,644.0 L1242.0,224.0 L1264.0,224.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M916.0,308.0 L1534.0,308.0 L1534.0,308.0 L1564.0,308.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M916.0,308.0 L1538.0,308.0 L1538.0,392.0 L1564.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M916.0,392.0 L1538.0,392.0 L1538.0,224.0 L1564.0,224.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M916.0,392.0 L1534.0,392.0 L1534.0,308.0 L1564.0,308.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M916.0,392.0 L1538.0,392.0 L1538.0,392.0 L1564.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M916.0,392.0 L1534.0,392.0 L1534.0,476.0 L1564.0,476.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M916.0,476.0 L1534.0,476.0 L1534.0,308.0 L1564.0,308.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1216.0,644.0 L1250.0,644.0 L1250.0,224.0 L1264.0,224.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M1216.0,644.0 L1242.0,644.0 L1242.0,308.0 L1264.0,308.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M1216.0,644.0 L1242.0,644.0 L1242.0,392.0 L1264.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1216.0,644.0 L1246.0,644.0 L1246.0,392.0 L1264.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M1216.0,644.0 L1246.0,644.0 L1246.0,476.0 L1264.0,476.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1216.0,644.0 L1246.0,644.0 L1246.0,560.0 L1264.0,560.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1216.0,644.0 L1246.0,644.0 L1246.0,644.0 L1264.0,644.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1216.0,644.0 L1246.0,644.0 L1246.0,728.0 L1264.0,728.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M616.0,308.0 L646.0,308.0 L646.0,308.0 L664.0,308.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M616.0,308.0 L646.0,308.0 L646.0,392.0 L664.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M616.0,308.0 L646.0,308.0 L646.0,476.0 L664.0,476.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M616.0,308.0 L650.0,308.0 L650.0,560.0 L664.0,560.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M1216.0,728.0 L1546.0,728.0 L1546.0,392.0 L1564.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M316.0,224.0 L950.0,224.0 L950.0,224.0 L964.0,224.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M316.0,224.0 L350.0,224.0 L350.0,224.0 L364.0,224.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
@@ -51,11 +58,19 @@
 <path d="M316.0,224.0 L946.0,224.0 L946.0,392.0 L964.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M316.0,224.0 L950.0,224.0 L950.0,476.0 L964.0,476.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M316.0,224.0 L946.0,224.0 L946.0,560.0 L964.0,560.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M316.0,224.0 L1234.0,224.0 L1234.0,224.0 L1264.0,224.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M316.0,224.0 L1242.0,224.0 L1242.0,224.0 L1264.0,224.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M316.0,224.0 L1234.0,224.0 L1234.0,308.0 L1264.0,308.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
-<path d="M316.0,224.0 L1234.0,224.0 L1234.0,392.0 L1264.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M316.0,224.0 L1238.0,224.0 L1238.0,392.0 L1264.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M316.0,224.0 L1238.0,224.0 L1238.0,476.0 L1264.0,476.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M316.0,224.0 L1238.0,224.0 L1238.0,560.0 L1264.0,560.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M316.0,224.0 L634.0,224.0 L634.0,308.0 L664.0,308.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M316.0,224.0 L1238.0,224.0 L1238.0,644.0 L1264.0,644.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M316.0,224.0 L634.0,224.0 L634.0,392.0 L664.0,392.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M316.0,224.0 L634.0,224.0 L634.0,476.0 L664.0,476.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M316.0,224.0 L638.0,224.0 L638.0,560.0 L664.0,560.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M316.0,224.0 L1238.0,224.0 L1238.0,728.0 L1264.0,728.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M316.0,224.0 L938.0,224.0 L938.0,644.0 L964.0,644.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M316.0,224.0 L342.0,224.0 L342.0,308.0 L364.0,308.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M316.0,224.0 L942.0,224.0 L942.0,728.0 L964.0,728.0" fill="none" stroke="#3a4656" stroke-width="1.6" marker-end="url(#ah)"/>
 <rect x="64.0" y="191.0" width="252" height="66" rx="33.0" fill="#cdebd6" stroke="#3a4656" stroke-width="1.6"/>
 <text x="190.0" y="213.7" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">ClayMillenniumModule</text>
@@ -65,10 +80,30 @@
 <text x="490.0" y="213.7" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">clay_summary</text>
 <text x="490.0" y="229.2" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Summary of all Clay Millennium</text>
 <text x="490.0" y="242.2" font-size="10.8" fill="#16202c" text-anchor="middle">Problems and their Σ_RB connect…</text>
+<rect x="364.0" y="275.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
+<text x="490.0" y="296.9" font-size="10.6" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">riemann_hypothesis_before_2026_11_29</text>
+<text x="490.0" y="310.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Riemann Hypothesis — master</text>
+<text x="490.0" y="323.1" font-size="10.8" fill="#16202c" text-anchor="middle">function.</text>
 <rect x="664.0" y="191.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
 <text x="790.0" y="213.7" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">all_clay_problems</text>
 <text x="790.0" y="229.2" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Run all 7 Clay problems and</text>
 <text x="790.0" y="242.2" font-size="10.8" fill="#16202c" text-anchor="middle">return a summary list.</text>
+<rect x="664.0" y="275.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
+<text x="790.0" y="297.6" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">rh_noether_balance_scan</text>
+<text x="790.0" y="313.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · RH Numerical Verification — σ=½</text>
+<text x="790.0" y="326.1" font-size="10.8" fill="#16202c" text-anchor="middle">is the minimum of |ζ(σ+iγ₁)|.</text>
+<rect x="664.0" y="359.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
+<text x="790.0" y="381.6" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">rh_proof_stone</text>
+<text x="790.0" y="397.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · RH Proof I — Direct, via Stone's</text>
+<text x="790.0" y="410.1" font-size="10.8" fill="#16202c" text-anchor="middle">theorem on self-adjoint opera…</text>
+<rect x="664.0" y="443.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
+<text x="790.0" y="465.6" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">rh_proof_wiles_conjugate</text>
+<text x="790.0" y="481.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · RH Proof II — Conjugate, via</text>
+<text x="790.0" y="494.1" font-size="10.8" fill="#16202c" text-anchor="middle">Wiles and the Modularity Theorem.</text>
+<rect x="664.0" y="527.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
+<text x="790.0" y="549.6" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">rh_spectral_decomposition</text>
+<text x="790.0" y="565.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · RH Spectral Decomposition —</text>
+<text x="790.0" y="578.1" font-size="10.8" fill="#16202c" text-anchor="middle">explicit formula, onset residual.</text>
 <rect x="964.0" y="191.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
 <text x="1090.0" y="213.7" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">birch_swinnerton_dyer</text>
 <text x="1090.0" y="229.2" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Birch and Swinnerton-Dyer</text>
@@ -88,27 +123,39 @@
 <text x="1090.0" y="571.6" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Poincaré Conjecture</text>
 <rect x="964.0" y="611.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
 <text x="1090.0" y="633.6" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">riemann_hypothesis</text>
-<text x="1090.0" y="649.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Riemann Hypothesis — master</text>
-<text x="1090.0" y="662.1" font-size="10.8" fill="#16202c" text-anchor="middle">function.</text>
+<text x="1090.0" y="649.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Riemann Hypothesis: the</text>
+<text x="1090.0" y="662.1" font-size="10.8" fill="#16202c" text-anchor="middle">statement, the status of each step, an…</text>
 <rect x="964.0" y="695.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
 <text x="1090.0" y="724.1" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">yang_mills_mass_gap</text>
 <text x="1090.0" y="739.6" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Yang-Mills Existence and Mass Gap</text>
 <rect x="1264.0" y="191.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
-<text x="1390.0" y="213.7" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">rh_noether_balance_scan</text>
-<text x="1390.0" y="229.2" font-size="10.8" fill="#16202c" text-anchor="middle">maths · RH Numerical Verification — σ=½</text>
-<text x="1390.0" y="242.2" font-size="10.8" fill="#16202c" text-anchor="middle">is the minimum of |ζ(σ+iγ₁)|.</text>
+<text x="1390.0" y="213.7" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">rh_cayley_equator</text>
+<text x="1390.0" y="229.2" font-size="10.8" fill="#16202c" text-anchor="middle">maths · With w = (s - 1)/s the critical</text>
+<text x="1390.0" y="242.2" font-size="10.8" fill="#16202c" text-anchor="middle">line is the unit circle: |w| -…</text>
 <rect x="1264.0" y="275.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
-<text x="1390.0" y="297.6" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">rh_proof_stone</text>
-<text x="1390.0" y="313.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · RH Proof I — Direct, via Stone's</text>
-<text x="1390.0" y="326.1" font-size="10.8" fill="#16202c" text-anchor="middle">theorem on self-adjoint opera…</text>
+<text x="1390.0" y="297.6" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">rh_flow_sign</text>
+<text x="1390.0" y="313.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · The flow of xi'/xi: u =</text>
+<text x="1390.0" y="326.1" font-size="10.8" fill="#16202c" text-anchor="middle">Re(xi'/xi) is odd and v even under sig…</text>
 <rect x="1264.0" y="359.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
-<text x="1390.0" y="381.6" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">rh_proof_wiles_conjugate</text>
-<text x="1390.0" y="397.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · RH Proof II — Conjugate, via</text>
-<text x="1390.0" y="410.1" font-size="10.8" fill="#16202c" text-anchor="middle">Wiles and the Modularity Theorem.</text>
+<text x="1390.0" y="381.6" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">rh_gram_points</text>
+<text x="1390.0" y="397.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Gram points g_n (theta(g_n) = n</text>
+<text x="1390.0" y="410.1" font-size="10.8" fill="#16202c" text-anchor="middle">pi) up to t_max and the failur…</text>
 <rect x="1264.0" y="443.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
-<text x="1390.0" y="465.6" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">rh_spectral_decomposition</text>
-<text x="1390.0" y="481.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · RH Spectral Decomposition —</text>
-<text x="1390.0" y="494.1" font-size="10.8" fill="#16202c" text-anchor="middle">explicit formula, onset residual.</text>
+<text x="1390.0" y="465.6" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">rh_hadamard_heartbeat</text>
+<text x="1390.0" y="481.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · The zero circles of the</text>
+<text x="1390.0" y="494.1" font-size="10.8" fill="#16202c" text-anchor="middle">Heartbeat: sum over zeros of 1/rho aga…</text>
+<rect x="1264.0" y="527.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
+<text x="1390.0" y="549.6" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">rh_ledger</text>
+<text x="1390.0" y="565.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Run the executable ledger of</text>
+<text x="1390.0" y="578.1" font-size="10.8" fill="#16202c" text-anchor="middle">RiemannHypothesisProof (14 identi…</text>
+<rect x="1264.0" y="611.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
+<text x="1390.0" y="633.6" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">rh_pi_factor_symmetry</text>
+<text x="1390.0" y="649.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Pi is the factor that centres the</text>
+<text x="1390.0" y="662.1" font-size="10.8" fill="#16202c" text-anchor="middle">functional equation: |Xi(s) …</text>
+<rect x="1264.0" y="695.0" width="252" height="66" rx="4" fill="#dbe7f6" stroke="#3a4656" stroke-width="1.6"/>
+<text x="1390.0" y="717.6" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">rh_zero_phase</text>
+<text x="1390.0" y="733.1" font-size="10.8" fill="#16202c" text-anchor="middle">maths · Hardy's phase at the zeros:</text>
+<text x="1390.0" y="746.1" font-size="10.8" fill="#16202c" text-anchor="middle">theta(gamma_n)/pi - (n - 1), and t…</text>
 <rect x="1564.0" y="191.0" width="252" height="66" rx="4" fill="#f6d5d5" stroke="#3a4656" stroke-width="1.6"/><line x1="1575.0" y1="191.0" x2="1575.0" y2="257.0" stroke="#3a4656" stroke-width="1.6"/><line x1="1805.0" y1="191.0" x2="1805.0" y2="257.0" stroke="#3a4656" stroke-width="1.6"/>
 <text x="1690.0" y="220.2" font-size="13.0" font-weight="700" fill="#16202c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">blue_energy</text>
 <text x="1690.0" y="235.7" font-size="10.8" fill="#16202c" text-anchor="middle">ValaQuenta.modules.h_rb_hat.maths</text>

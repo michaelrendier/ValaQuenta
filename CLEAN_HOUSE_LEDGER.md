@@ -208,3 +208,19 @@ Pass ordered by problem: Riemann (this section), then Yang–Mills, Navier–Sto
 | RHP executable ledger | HOLDS: 14 of 14, run from the engine | `rh_ledger` | 2026-11-29 |
 | RHP pathways P1–P5, Zipper, limaçon, orthogonality | NO-MACHINERY (listed in `RH_NOT_BUILT`, labelled) | RHP paper §11.6 | 2026-11-29 |
 | my own slip | the first `rh_gram_points` used a root-finder seeded by a guessed formula and I had not checked the count independently; checked afterwards: the number of Gram points up to 300 is floor(θ(300)/π) + 1 (θ is increasing), now a test | `test_the_number_of_gram_points_equals_floor_of_theta_over_pi_plus_one` | 2026-11-29 |
+
+### Yang–Mills (ACA-013)
+
+| where | outcome | evidence | date |
+|---|---|---|---|
+| `yang_mills_mass_gap`: "σ = 1 facet of Σ_RB; G_p(1) = p⁻¹ > 0 for every prime, so the ground state is above zero, so a mass gap Δ > 0" | FAILS (T1, T5, T9): no operator, spectrum or computation; steps 3–6 assert; G_min is 1/29; "Δ = 0 requires G_p(1) = 0" is a non sequitur; the "elliptic potential bounded below" is not used | `test_the_retired_yang_mills_derivation_is_arithmetic_and_labelled` | 2026-11-29 |
+| "lattice QCD: mass gap confirmed numerically. ESTABLISHED numerical" | NO-MACHINERY: no number or source in the engine; the lattice string tension is now computed (SU(2), small lattice); no glueball mass is | `ym_su2_lattice` | 2026-11-29 |
+| the 0.000707 "gap candidate" | already retracted (ACA-001, ACA-011): the rounding of the typed d* | retraction key | 2026-11-29 |
+| BPST instanton: A → F, self-duality, S = 8π²/g², Q = 1 | HOLDS: F from the potential equals the closed form to 6e-11; self-dual to 0; S = 78.9568 = 8π² to 14 digits; Q = 1 | `ym_instanton`; `test_the_bpst_instanton_…` | 2026-11-29 |
+| asymptotic freedom, one loop; Λ the only scale | HOLDS: b₀ = 11N/(48π²); g² falls with μ; Λ invariant along the flow (2e-18); dg/d ln μ = −b₀g³ (1e-11) | `ym_running_coupling` | 2026-11-29 |
+| 2D U(1) Wilson loops = (I₁/I₀)^(RT) | HOLDS: eight loops within about 1σ of the Monte Carlo at β = 1.5 | `ym_u1_2d`; `test_2d_u1_wilson_loops_…` | 2026-11-29 |
+| SU(2) lattice code | HOLDS: 2D plaquette equals I₂(β)/I₁(β) (β = 1: −0.9σ; β = 2: +2.2σ); 4D plaquette 0.358 at β = 1.5, loops fall with area | `ym_su2_lattice`; `test_the_su2_lattice_code_…` | 2026-11-29 |
+| strong coupling: plaquette β/4, σa² = −ln(β/4) | ESTABLISHED (leading order); 4D SU(2) at β = 1 gives plaquette 0.248 against 0.25; at β = 1.5 the Monte Carlo is below the leading term (0.358 against 0.375, higher orders not included) | `ym_strong_coupling` | 2026-11-29 |
+| existence of the continuum quantum theory; the gap | OPEN (steps 4, 5) | `YM_STEPS` | 2026-11-29 |
+| glueball mass, continuum scaling, SU(3), the Hamiltonian spectrum | NO-MACHINERY (listed in `YM_NOT_BUILT`) | `YM_NOT_BUILT` | 2026-11-29 |
+| my own error | the first `ym_u1_2d` Monte Carlo applied the proposal to every link when evaluating the local action, so neighbours of the other parity changed in the same plaquette; it read 0.504 against the exact 0.596 and was caught only because an exact answer existed; fixed and pinned by a specimen test. I also first wrote the About numbers from memory (the Riemann gallery, ψ(10.5)); computed afterwards | `test_specimen_a_metropolis_that_changes_both_parities_…` | 2026-11-29 |

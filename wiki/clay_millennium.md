@@ -1,7 +1,7 @@
 # Engine: Clay Millennium Problems — Σ_RB derivations
 
 **Module:** `modules/clay_millennium/`  
-**Version:** 0.130  
+**Version:** 0.2 (in progress: Riemann done, six problems to go)  
 **Confidence floor:** THEORETICAL  
 **Notebooks:** [core/12_clay_millennium.ipynb](../notebooks/core/12_clay_millennium.ipynb)  
 **Claim:** All seven Clay problems restated as facets of one operator Σ_RB at different values of σ. One is solved (Poincaré, by Perelman); six are open.
@@ -10,6 +10,38 @@
 **Reference:** every equation with its parameters — [toolbox](toolbox/12_clay_millennium.md) · API — [clay_millennium](https://michaelrendier.github.io/ValaQuenta/api/modules/clay_millennium.html). This page is the record; it holds no API.
 
 ---
+
+> **Clean House 2026-11-29 (ACA-012 and following).** The engine is being updated one problem at a time, each with its own paper (`paper/clay/<problem>/PAPER.md`), its own code flow chart beside it, and a box in the gallery (`gallery/clay_millennium/`: the statement of the problem, then its visualizations). **Riemann and Yang–Mills are done** (Yang–Mills pictures next); Navier–Stokes, P versus NP, Hodge, Birch and Swinnerton-Dyer and Poincaré follow. Tests: `tests/test_clay_millennium.py`.
+
+## Riemann (rebuilt 2026-11-29 from `RiemannHypothesisProof`)
+
+`riemann_hypothesis()` now returns the statement, the label of each step of the argument (`RH_STEPS`; step 4, a self-adjoint operator whose spectrum is the zeros, is **OPEN**) and these computed blocks (mpmath; the RHP ledger when that repository is on the machine):
+
+| function | computes | result |
+|---|---|---|
+| `rh_pi_factor_symmetry` | \|Ξ(s) − Ξ(1−s)\| with and without π^(−s/2) | 1e-33 with π; 1e-5 to 1.5 without |
+| `rh_zero_phase` | θ(γₙ)/π − (n−1) over the first 30 zeros | mean −0.501, sd 0.18; spacing 0.981 of Riemann–von Mangoldt |
+| `rh_gram_points` | Gram points to t = 300 and the failures of Gram's law | 137 points; failures at n = 126 (t = 282.4547) and 134 |
+| `rh_flow_sign` | parity and sign of the flow of ξ′/ξ on a 600-point grid | parity 2e-14; 0 violations; minimum u/(σ−½) 0.0463 |
+| `rh_hadamard_heartbeat` | Σ 1/ρ against 1 + γ_E/2 − ½ ln 4π | agreement 2e-5; the first zero holds 21.6% |
+| `rh_cayley_equator` | \|w\| − 1 at the zeros for w = (s−1)/s | 2e-16 (a coordinate identity) |
+| `rh_ledger` | the 14 identities of `rhp/ledger.py` | 14 of 14 |
+
+The earlier master function and its four sub-functions (`rh_proof_stone`, `rh_proof_wiles_conjugate`, `rh_noether_balance_scan`, `rh_spectral_decomposition`, `riemann_hypothesis_before_2026_11_29`) are **RETRACTED (ACA-012)** and kept with a `retracted` key, the old confidence as `confidence_before_2026_11_29`, and a banner. Not built (listed in `RH_NOT_BUILT`): the RHP pathways P1–P5, the Zipper, the limaçon fit and the orthogonality test. Paper: [`paper/clay/riemann/PAPER.md`](../paper/clay/riemann/PAPER.md); code flow chart: `paper/clay/riemann/riemann_flow.svg`; gallery: five pages (epicycles, landscape, staircase, Hardy trace, GUE spacings).
+
+## Yang–Mills (rebuilt 2026-11-29)
+
+`yang_mills_mass_gap()` now returns the statement (Jaffe–Witten), the label of each step (`YM_STEPS`: 1 classical Yang–Mills and instantons, 2 asymptotic freedom, 3 lattice regularisation and the area law are computed; **4 the continuum quantum theory on R⁴ and 5 the mass gap are OPEN**) and these computations:
+
+| function | computes | result |
+|---|---|---|
+| `ym_instanton` | the BPST instanton: F from the potential against the closed form, self-duality, S = ¼∫F², Q | 6e-11; 0; S = 78.9568 = 8π²; Q = 1 |
+| `ym_running_coupling` | one-loop g²(μ), b₀ = 11N/(48π²), Λ | g² falls with μ; Λ invariant to 2e-18 |
+| `ym_u1_2d` | 2D U(1) Wilson loops, exact (I₁/I₀)^(RT) against Monte Carlo | eight loops within about 1σ; σa² = 0.5173 at β = 1.5 |
+| `ym_su2_lattice` | SU(2) lattice Metropolis, d = 2 (exact I₂/I₁) and d = 4 | 2D plaquette −0.9σ at β = 1; 4D plaquette 0.358 at β = 1.5, loops fall with area |
+| `ym_strong_coupling` | leading strong coupling: plaquette β/4, σa² = −ln(β/4) | 4D at β = 1: 0.248 against 0.25 |
+
+The earlier derivation of a gap from G_p(1) = p⁻¹ > 0 (`yang_mills_mass_gap_before_2026_11_29`) is **RETRACTED (ACA-013)**, kept with a `retracted` key, the old confidence and a banner. Not built (`YM_NOT_BUILT`): a glueball mass from lattice correlators, a continuum extrapolation, SU(3), a Hamiltonian spectrum. Paper: [`paper/clay/yangmills/PAPER.md`](../paper/clay/yangmills/PAPER.md); chart: `paper/clay/yangmills/yangmills_flow.svg`.
 
 ## What it computes
 

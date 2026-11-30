@@ -2,7 +2,7 @@
 
 **Module:** `ValaQuenta.modules.clay_millennium`
 **Import:** `from ValaQuenta.modules.clay_millennium.tools import ClayMillenniumModule`
-**Theory page:** [`../clay_millennium.md`](../clay_millennium.md)
+**Theory page:** [clay_millennium.md](../clay_millennium.md)
 
 ---
 
@@ -15,98 +15,187 @@ All 7 Clay Millennium Problems derived from Σ_RB. RH engine: two independent pr
 Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('<name>', {params}, 'text')` for a formatted string.
 
 **`clay_summary`** — All 7 Clay Millennium Problems — Σ_RB summary
-  params: `—`  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('clay_summary', {})['result']
-{'total': 7, 'open': 6, 'solved': 1, 'problems': [{'number': 1, 'name': 'Riemann Hypothesis', 'status': 'OPEN — two independent proofs, numerical verification', 'confidence': 'THEORETICAL — framework complete; domain proofs open.', 'sigma': 'varies', 'h_rb_key': 'Spectrum of self-adjoint Σ_RB at ...
+{'total': 7, 'open': 6, 'solved': 1, 'problems': [{'number': 1, 'name': 'Riemann Hypothesis', 'status': 'OPEN', 'confidence': 'OPEN', 'sigma': 'varies', 'h_rb_key': 'The  ...
 ```
 
-**`riemann_hypothesis`** — RH — two proofs + spectral decomp + onset residual  [OPEN]
-  params: `—`  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
+**`riemann_hypothesis`** — RH — the statement, the label of each step, what the code computes  [OPEN]
+  params: —  ·  confidence: `OPEN`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('riemann_hypothesis', {})['result']
-{'problem': 'Riemann Hypothesis', 'clay_number': 1, 'prize': '$1,000,000', 'status': 'OPEN — two independent proofs, numerical verification', 'statement': 'All non-trivial zeros of ζ(s) have Re(s) = ½.', 'what_it_is': 'Spectrum of self-adjoint Σ_RB at σ=½ = Riemann zeros.', 'what_it_cant_be': 'Of...
+{'problem': 'Riemann Hypothesis', 'clay_number': 1, 'prize': '$1,000,000', 'status': 'OPEN', 'statement': 'All non-trivial zeros of zeta(s) have Re(s) = 1/2.', 'what_it_i ...
 ```
 
-**`rh_proof_stone`** — RH Proof I — Stone's theorem on self-adjoint Σ_RB
-  params: `—`  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
+**`rh_proof_stone`** — [RETRACTED, ACA-012] RH Proof I — Stone's theorem on self-adjoint Σ_RB
+  params: —  ·  confidence: `OPEN`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('rh_proof_stone', {})['result']
-{'proof': "I — Stone's theorem", 'template': 'Poincaré (SOLVED): trivial Σ_RB → S³. RH: self-adjoint Σ_RB → Re(s)=½.', 'hilbert_space': 'L²(ℝ₊, dx/x)  — Mellin transform space', 'proof_chain': ['1. H = L²(ℝ₊, dx/x)  (Mellin space; natural for ζ Dirichlet series).', '2. Σ_RB symmetric on H:  ⟨Hφ,ψ...
+{'proof': "I — Stone's theorem", 'template': 'Poincaré (SOLVED): trivial Σ_RB → S³. RH: self-adjoint Σ_RB → Re(s)=½.', 'hilbert_space': 'L²(ℝ₊, dx/x)  — Mellin transform  ...
 ```
 
-**`rh_proof_wiles_conjugate`** — RH Proof II — conjugate via Wiles; Frey curve impossible
-  params: `—`  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
+**`rh_proof_wiles_conjugate`** — [RETRACTED, ACA-012] RH Proof II — conjugate via Wiles; Frey curve impossible
+  params: —  ·  confidence: `OPEN`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('rh_proof_wiles_conjugate', {})['result']
-{'proof': 'II — Wiles Modularity Theorem (conjugate)', 'two_solved_certs': ['Poincaré (Perelman 2003): Σ_RB geometry validated.', 'FLT (Wiles 1995): R̂†=B̂ exactness certified. RH follows.'], 'proof_chain': ['1. Suppose ζ(σ₀+it₀)=0 with σ₀≠½.', '2. Functional eq ξ(s)=ξ(1−s): also ζ(1−σ₀+it₀)=0.',...
+{'proof': 'II — Wiles Modularity Theorem (conjugate)', 'two_solved_certs': ['Poincaré (Perelman 2003): Σ_RB geometry validated.', 'FLT (Wiles 1995): R̂†=B̂ exactness cert ...
 ```
 
-**`rh_noether_balance_scan`** — RH Numerical — σ=½ derived from Noether balance scan
-  params: `—`  ·  confidence: `COMPUTATIONAL`  ·  signature: `() -> Dict[str, Any]`
+**`rh_noether_balance_scan`** — [RETRACTED as a derivation, ACA-012] RH Numerical — σ=½ from the Noether balance (definitional)
+  params: —  ·  confidence: `OPEN`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('rh_noether_balance_scan', {})['result']
-{'test_A_method': 'G_p(σ)/G_p(1−σ) = p^{1−2σ}; ratio = 1 iff σ=½', 'scan_A': [{'sigma': 0.1, 'ratio_G_fwd/G_bwd': 1.741101, 'distance_from_unity': 0.741101}, {'sigma': 0.15, 'ratio_G_fwd/G_bwd': 1.624505, 'distance_from_unity': 0.624505}, {'sigma': 0.2, 'ratio_G_fwd/G_bwd': 1.515717, 'distance_fr...
+{'test_A_method': 'G_p(σ)/G_p(1−σ) = p^{1−2σ}; ratio = 1 iff σ=½', 'scan_A': [{'sigma': 0.1, 'ratio_G_fwd/G_bwd': 1.741101, 'distance_from_unity': 0.741101}, {'sigma': 0. ...
 ```
 
 **`rh_spectral_decomposition`** — RH Spectral — explicit formula, onset residual
-  params: `—`  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('rh_spectral_decomposition', {})['result']
-{'explicit_formula': 'ψ(x) = x − Σ_ρ x^ρ/ρ − ln(2π) − ½ln(1−x⁻²)', 'x_value': 10.0, 'psi_ground_state': 10.0, 'psi_spectral_sum': 0.131085, 'psi_correction': 1.837877, 'psi_x_computed': 8.031038, 'psi_x_exact_approx': 7.832014, 'spectral_terms': [{'n': 1, 'gamma_n': 14.134725, 'term_re': 0.205500...
+{'explicit_formula': 'ψ(x) = x − Σ_ρ x^ρ/ρ − ln(2π) − ½ln(1−x⁻²)', 'x_value': 10.0, 'psi_ground_state': 10.0, 'psi_spectral_sum': 0.131085, 'psi_correction': 1.837877, 'p ...
 ```
 
-**`yang_mills_mass_gap`** — Yang-Mills mass gap — min eigenvalue at σ=1 > 0  [OPEN]
-  params: `—`  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
+**`rh_pi_factor_symmetry`** — Pi centres the functional equation: |Xi(s)-Xi(1-s)| with and without pi^(-s/2)
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `(points: tuple = ((0.3, 7.1), (0.8, 2.5), (0.25, 14.0), (0.62, 0.4))) -> Dict[str, Any]`
+```python
+>>> module.run('rh_pi_factor_symmetry', {})['result']
+{'rows': [{'s': (0.3, 7.1), 'with_pi': 2.5037089277034066e-33, 'without_pi': 0.012434473703341917, 'theta_deg': 54.0}, {'s': (0.8, 2.5), 'with_pi': 3.0814879110195774e-32 ...
+```
+
+**`rh_zero_phase`** — Hardy phase at the zeros: theta(gamma_n)/pi - (n-1) about -1/2
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `(n_zeros: int = 30) -> Dict[str, Any]`
+```python
+>>> module.run('rh_zero_phase', {})['result']
+{'rows': [{'n': 1, 'gamma': 14.134725141734695, 'theta_over_pi': -0.5502528294686911, 'offset': -0.5502528294686911}, {'n': 2, 'gamma': 21.022039638771556, 'theta_over_pi ...
+```
+
+**`rh_gram_points`** — Gram points and the failures of Gram law
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `(t_max: float = 300.0) -> Dict[str, Any]`
+```python
+>>> module.run('rh_gram_points', {})['result']
+{'n_points': 137, 'failures': [{'n': 126, 'g': 282.4547208234622, 'Z': -0.027629498857141634}, {'n': 134, 'g': 295.58390697422817, 'Z': -0.016900390903382304}], 'first_fa ...
+```
+
+**`rh_flow_sign`** — Flow of xi prime over xi: parity under sigma -> 1-sigma and u(sigma-1/2) > 0 on a grid
+  params: —  ·  confidence: `THEORETICAL`  ·  signature: `(sigmas: tuple = (0.1, 0.2, 0.3, 0.4, 0.45), t_max: float = 30.0, dt: float = 0.5) -> Dict[str, Any]`
+```python
+>>> module.run('rh_flow_sign', {})['result']
+{'parity_residual': 1.7763568394002505e-14, 'grid_points': 600, 'violations': 0, 'min_u_over_sigma_minus_half': 0.04625383190290877, 'label': 'OURS-CALCULATED (a picture  ...
+```
+
+**`rh_hadamard_heartbeat`** — Zero circles: sum 1/rho against 1 + gamma_E/2 - ln(4 pi)/2
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `(n_zeros: int = 100) -> Dict[str, Any]`
+```python
+>>> module.run('rh_hadamard_heartbeat', {})['result']
+{'n_zeros': 100, 'partial_sum': 0.019984852403923805, 'tail_estimate': 0.0031142547422975957, 'closed_form': 0.02309570896612101, 'difference': 3.3981801003911405e-06, 'f ...
+```
+
+**`rh_cayley_equator`** — Critical line = unit circle under w = (s-1)/s
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `(n_zeros: int = 50) -> Dict[str, Any]`
+```python
+>>> module.run('rh_cayley_equator', {})['result']
+{'max_abs_w_minus_1_on_zeros': 2.220446049250313e-16, 'abs_w_sigma_0p4': 1.0004999988941636, 'abs_w_sigma_0p6': 0.9995002509797938, 'label': 'ESTABLISHED (Cayley map); a  ...
+```
+
+**`rh_ledger`** — RiemannHypothesisProof executable ledger (14 identities)
+  params: —  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
+```python
+>>> module.run('rh_ledger', {})['result']
+{'status': 'ran', 'source': 'RiemannHypothesisProof/rhp/ledger.py', 'rows': [{'name': 'Ω_ζΣ: four independent routes agree (closed form, contraction, Newton, bisection on ...
+```
+
+**`riemann_hypothesis_before_2026_11_29`** — [RETRACTED, ACA-012] the earlier RH master function (two proofs)
+  params: —  ·  confidence: `OPEN`  ·  signature: `() -> Dict[str, Any]`
+```python
+>>> module.run('riemann_hypothesis_before_2026_11_29', {})['result']
+{'problem': 'Riemann Hypothesis', 'clay_number': 1, 'prize': '$1,000,000', 'status': 'OPEN — two independent proofs, numerical verification', 'statement': 'All non-trivia ...
+```
+
+**`yang_mills_mass_gap`** — Yang-Mills existence and mass gap — the statement, the label of each step, the computed gauge theory  [OPEN]
+  params: —  ·  confidence: `OPEN`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('yang_mills_mass_gap', {})['result']
-{'problem': 'Yang-Mills Existence and Mass Gap', 'clay_number': 2, 'prize': '$1,000,000', 'status': 'OPEN', 'statement': 'Yang-Mills theory exists on ℝ⁴ with mass gap Δ > 0.', 'what_it_is': 'Gauge field facet of Σ_RB at σ=1.', 'what_it_cant_be': 'Δ = 0 requires G_p(1) = 0, but p^{-1} > 0 for all ...
+{'problem': 'Yang-Mills Existence and Mass Gap', 'clay_number': 2, 'prize': '$1,000,000', 'status': 'OPEN', 'statement': 'For any compact simple gauge group G, a non-triv ...
+```
+
+**`ym_instanton`** — BPST instanton: F from A = closed form, self-dual, action 8 pi^2, charge 1
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `(rho: float = 1.0) -> Dict[str, Any]`
+```python
+>>> module.run('ym_instanton', {})['result']
+{'field_strength_residual': 5.915046230597909e-11, 'self_duality_residual': 0.0, 'action': 78.95683520871486, 'eight_pi_squared': 78.95683520871486, 'charge': 1.0, 'F_squ ...
+```
+
+**`ym_running_coupling`** — One-loop running coupling, b0 = 11N/(48 pi^2), Lambda invariant
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `(N: int = 3, g2_ref: float = 1.0, mu_ref: float = 1.0) -> Dict[str, Any]`
+```python
+>>> module.run('ym_running_coupling', {})['result']
+{'N': 3, 'b0': 0.06965831375410722, 'Lambda': 0.0007632735210301798, 'flow': [(1.0, 1.0), (2.0, 0.9119370417480146), (5.0, 0.8168456696131893), (10.0, 0.7571235542297021) ...
+```
+
+**`ym_u1_2d`** — 2D U(1) Wilson loops: exact (I1/I0)^(RT) against Monte Carlo
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `(beta: float = 1.5, L: int = 8, sweeps: int = 3000, therm: int = 300, seed: int = 2) -> Dict[str, Any]`
+```python
+>>> module.run('ym_u1_2d', {})['result']
+{'beta': 1.5, 'plaquette_exact': 0.5961332388312907, 'string_tension_exact': 0.5172910818154438, 'loops': {(1, 1): {'exact': 0.5961332388312907, 'measured': 0.59453878422 ...
+```
+
+**`ym_su2_lattice`** — SU(2) lattice Metropolis: plaquette, Wilson loops, Creutz ratio (d = 2 exact check, d = 4)
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `(beta: float = 1.0, L: int = 4, sweeps: int = 40, therm: int = 20, seed: int = 5, step: float = 0.6, d: int = 4) -> Dict[str, Any]`
+```python
+>>> module.run('ym_su2_lattice', {})['result']
+{'beta': 1.0, 'L': 4, 'd': 4, 'plaquette': (0.2458470578550802, 0.004357826395600894), 'loops': {(1, 1): (0.2458470578550802, 0.004357826395600894), (1, 2): (0.0651892374 ...
+```
+
+**`ym_strong_coupling`** — Leading strong-coupling SU(2): plaquette beta/4, string tension -ln(beta/4)
+  params: `beta`  ·  confidence: `ESTABLISHED`  ·  signature: `(beta: float) -> Dict[str, Any]`
+```python
+>>> module.run('ym_strong_coupling', {...})['result']      # needs its arguments: ym_strong_coupling() missing 1 required positional argument: 'beta'
+```
+
+**`yang_mills_mass_gap_before_2026_11_29`** — [RETRACTED, ACA-013] the earlier derivation of a gap from G_p(1) = 1/p
+  params: —  ·  confidence: `OPEN`  ·  signature: `() -> Dict[str, Any]`
+```python
+>>> module.run('yang_mills_mass_gap_before_2026_11_29', {})['result']
+{'problem': 'Yang-Mills Existence and Mass Gap', 'clay_number': 2, 'prize': '$1,000,000', 'status': 'OPEN', 'statement': 'Yang-Mills theory exists on ℝ⁴ with mass gap Δ > ...
 ```
 
 **`navier_stokes`** — Navier-Stokes — real projection of Σ_RB lacks i  [OPEN]
-  params: `—`  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('navier_stokes', {})['result']
-{'problem': 'Navier-Stokes Existence and Smoothness', 'clay_number': 3, 'prize': '$1,000,000', 'status': 'OPEN', 'statement': 'Do smooth NS solutions exist globally in ℝ³, or do they blow up?', 'what_it_is': 'Real projection of Σ_RB at σ=1 (Yang-Mills minus i).', 'what_it_cant_be': 'Globally smoo...
+{'problem': 'Navier-Stokes Existence and Smoothness', 'clay_number': 3, 'prize': '$1,000,000', 'status': 'OPEN', 'statement': 'Do smooth NS solutions exist globally in ℝ³ ...
 ```
 
 **`p_vs_np`** — P vs NP — Red (analytic) vs Blue (elliptic) complexity  [OPEN]
-  params: `—`  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('p_vs_np', {})['result']
-{'problem': 'P vs NP', 'clay_number': 4, 'prize': '$1,000,000', 'status': 'OPEN', 'statement': 'Does P = NP?', 'what_it_is': 'Red channel (xp): analytic, O(1) per step — this is P.', 'what_it_cant_be': 'P = NP — adjoint ≠ computationally equivalent. 1=1 ≠ 1! in cost.', 'what_it_means': 'Complexit...
+{'problem': 'P vs NP', 'clay_number': 4, 'prize': '$1,000,000', 'status': 'OPEN', 'statement': 'Does P = NP?', 'what_it_is': 'Red channel (xp): analytic, O(1) per step —  ...
 ```
 
 **`hodge_conjecture`** — Hodge — algebraic cycles from inductive prime sum  [OPEN]
-  params: `—`  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('hodge_conjecture', {})['result']
-{'problem': 'Hodge Conjecture', 'clay_number': 5, 'prize': '$1,000,000', 'status': 'OPEN', 'statement': 'Every Hodge class on a projective complex algebraic variety is algebraic.', 'what_it_is': 'Algebraic cycles generated inductively by Σ_p over primes.', 'what_it_cant_be': 'Hodge classes outsid...
+{'problem': 'Hodge Conjecture', 'clay_number': 5, 'prize': '$1,000,000', 'status': 'OPEN', 'statement': 'Every Hodge class on a projective complex algebraic variety is al ...
 ```
 
 **`birch_swinnerton_dyer`** — BSD — rank(E) = ord L(E,1) = Blue eigenspace multiplicity  [OPEN]
-  params: `—`  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('birch_swinnerton_dyer', {})['result']
-{'problem': 'Birch and Swinnerton-Dyer', 'clay_number': 6, 'prize': '$1,000,000', 'status': 'OPEN (proved for rank 0, 1)', 'statement': 'rank(E) = ord_{s=1} L(E,s) for all elliptic curves E/ℚ.', 'what_it_is': 'L(E,s) = Blue Euler product. rank(E) = Blue eigenspace dimension.', 'what_it_cant_be': ...
+{'problem': 'Birch and Swinnerton-Dyer', 'clay_number': 6, 'prize': '$1,000,000', 'status': 'OPEN (proved for rank 0, 1)', 'statement': 'rank(E) = ord_{s=1} L(E,s) for al ...
 ```
 
 **`poincare_conjecture`** — Poincaré — trivial Σ_RB → S³  [SOLVED — validation]
-  params: `—`  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('poincare_conjecture', {})['result']
-{'problem': 'Poincaré Conjecture', 'clay_number': 7, 'prize': '$1,000,000 (declined)', 'status': 'SOLVED — Perelman 2003–2006', 'statement': 'Every simply-connected compact orientable 3-manifold ≅ S³.', 'what_it_is': 'Trivial Σ_RB facet on compact 3-manifold → S³.', 'what_it_cant_be': 'A simply-c...
+{'problem': 'Poincaré Conjecture', 'clay_number': 7, 'prize': '$1,000,000 (declined)', 'status': 'SOLVED — Perelman 2003–2006', 'statement': 'Every simply-connected compa ...
 ```
+
 
 ---
 
-### Running via the registry
-
-```python
-from ValaQuenta.modules.clay_millennium.tools import ClayMillenniumModule
-
-m = ClayMillenniumModule()
-m.formulary()                              # list every Equation this module exposes
-m.run('clay_summary', {})                     # -> {'result': ..., 'equation': ..., 'params': ...}
-m.viewer_data('clay_summary', {}, 'text')     # -> {'text': '...formatted...'}
-```
+*Theory page: [`clay_millennium.md`](../clay_millennium.md).*

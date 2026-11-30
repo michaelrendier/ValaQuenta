@@ -104,3 +104,72 @@ def test_the_number_of_gram_points_equals_floor_of_theta_over_pi_plus_one():
     import mpmath as mp
     mp.mp.dps = 20
     assert M.rh_gram_points(300.0)['n_points'] == int(mp.floor(mp.siegeltheta(300) / mp.pi)) + 1     # an independent count: theta is increasing
+
+
+# ---- Yang-Mills (ACA-013): gauge theory computed ----------------------------------------------------------
+
+def test_the_bpst_instanton_field_strength_from_the_potential_is_self_dual_with_action_8_pi_squared_and_charge_1():
+    r = M.ym_instanton(1.3)
+    assert r['field_strength_residual'] < 1e-8 and r['self_duality_residual'] < 1e-12
+    assert r['action'] == pytest.approx(8 * math.pi ** 2, rel=1e-9) and r['charge'] == pytest.approx(1.0, abs=1e-12)
+
+
+def test_the_one_loop_coupling_runs_down_with_the_scale_and_lambda_is_invariant():
+    for N in (2, 3):
+        r = M.ym_running_coupling(N)
+        assert r['b0'] == pytest.approx(11 * N / (48 * math.pi ** 2), rel=1e-12)
+        g = [x[1] for x in r['flow']]
+        assert all(a > b for a, b in zip(g, g[1:])) and r['lambda_invariance_residual'] < 1e-12 and r['beta_function_residual'] < 1e-8
+
+
+def test_2d_u1_wilson_loops_equal_the_exact_bessel_ratio_to_the_area():
+    r = M.ym_u1_2d(1.5, L=8, sweeps=900, therm=200)
+    assert r['plaquette_exact'] == pytest.approx(0.5961332, abs=1e-6) and r['string_tension_exact'] == pytest.approx(0.5172911, abs=1e-6)
+    for k in ((1, 1), (1, 2), (2, 2), (2, 3)):
+        v = r['loops'][k]
+        assert abs(v['measured'] - v['exact']) < 4 * v['error'] + 0.004, k
+
+
+def test_the_su2_lattice_code_reproduces_the_exact_2d_plaquette_i2_over_i1():
+    from scipy.special import iv
+    r = M.ym_su2_lattice(1.0, L=8, sweeps=400, therm=80, d=2)
+    ex = float(iv(2, 1.0) / iv(1, 1.0))
+    assert abs(r['plaquette'][0] - ex) < 4 * r['plaquette'][1] + 0.004
+    assert abs(r['loops'][(1, 2)][0] - ex ** 2) < 4 * r['loops'][(1, 2)][1] + 0.006
+
+
+def test_the_4d_su2_loops_fall_with_area_and_the_plaquette_is_below_the_leading_strong_coupling_term():
+    r = M.ym_su2_lattice(1.5, L=4, sweeps=120, therm=30, d=4)
+    w = {k: v[0] for k, v in r['loops'].items()}
+    assert w[(1, 1)] > w[(1, 2)] > w[(2, 2)] > 0 and r['plaquette'][0] < M.ym_strong_coupling(1.5)['plaquette']
+    assert r['creutz_ratio_2_2'] > 0.5 and 0.2 < r['acceptance'] < 0.9
+
+
+def test_specimen_a_metropolis_that_changes_both_parities_at_once_misses_the_exact_u1_plaquette():
+    # the bug found in the first version of ym_u1_2d: the proposal was applied to every link when evaluating the local action, so the neighbours
+    # of the other parity changed in the same plaquette. The exact result catches it: 0.504 against 0.596.
+    import numpy as np
+    rng = np.random.default_rng(2); L = 8; beta = 1.5
+    th = rng.uniform(-np.pi, np.pi, size=(2, L, L)); par = np.add.outer(np.arange(L), np.arange(L)) % 2
+    plaq = lambda t: t[0] + np.roll(t[1], -1, axis=0) - np.roll(t[0], -1, axis=1) - t[1]
+    def la(t, mu, new):
+        t2 = t.copy(); t2[mu] = new; P = plaq(t2)
+        return np.cos(P) + np.cos(np.roll(P, 1, axis=1 if mu == 0 else 0))
+    vals = []
+    for sw in range(1200):
+        for mu in (0, 1):
+            for pr in (0, 1):
+                prop = th[mu] + rng.uniform(-1, 1, size=(L, L))                       # the buggy form: every link proposed
+                acc = (np.log(rng.uniform(size=(L, L))) < beta * (la(th, mu, prop) - la(th, mu, th[mu]))) & (par == pr)
+                th[mu] = np.where(acc, prop, th[mu])
+        if sw > 200:
+            vals.append(np.cos(plaq(th)).mean())
+    assert abs(np.mean(vals) - M._bessel_ratio(beta)) > 0.05
+
+
+def test_the_retired_yang_mills_derivation_is_arithmetic_and_labelled():
+    r = M.yang_mills_mass_gap_before_2026_11_29()
+    assert r['G_min'] == pytest.approx(1 / 29) and r['retracted']['aca'] == 'ACA-013' and r['confidence'] == 'OPEN'
+    n = M.yang_mills_mass_gap()
+    st = dict((k, v) for k, _, v in n['steps'])
+    assert n['status'] == 'OPEN' and st['4'] == 'OPEN' and st['5'].startswith('OPEN') and len(n['not_built']) == 4

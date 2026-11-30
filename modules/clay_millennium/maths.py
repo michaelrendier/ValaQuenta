@@ -561,7 +561,8 @@ def riemann_hypothesis_before_2026_11_29() -> Dict[str, Any]:
 
 # ── Problem 2: Yang-Mills Existence and Mass Gap ───────────────────────────────
 
-def yang_mills_mass_gap() -> Dict[str, Any]:
+@_retracted('ACA-013', 'the "derivation" is G_p(1) = p^-1 > 0 for every prime, hence a minimum eigenvalue above zero, hence a gap: no operator, no spectrum and no computation stands behind steps 3-6 (G_min is 1/29, arithmetic); "Delta = 0 requires G_p(1) = 0" is a non sequitur; "lattice QCD: mass gap confirmed numerically, ESTABLISHED" carries no number or source in the engine; the 0.000707 residue is the rounding of d* (ACA-001)', 'OPEN')
+def yang_mills_mass_gap_before_2026_11_29() -> Dict[str, Any]:
     r"""
     Yang-Mills Existence and Mass Gap
     Clay Problem #2.  Prize: $1,000,000.  Status: OPEN.
@@ -1424,6 +1425,7 @@ def riemann_hypothesis() -> Dict[str, Any]:
         'pi_factor':      rh_pi_factor_symmetry(),
         'zero_phase':     rh_zero_phase(30),
         'gram_points':    rh_gram_points(300.0),
+        'flow_sign':      rh_flow_sign(),
         'hadamard_heartbeat': rh_hadamard_heartbeat(60),
         'cayley_equator': rh_cayley_equator(50),
         'ledger':         rh_ledger(),
@@ -1432,4 +1434,350 @@ def riemann_hypothesis() -> Dict[str, Any]:
         'confidence':     'OPEN',
         'retracted':      {'aca': 'ACA-012', 'note': 'the "two independent proofs" of the earlier version are retracted; see riemann_hypothesis_before_2026_11_29'},
         'latex':          r'\zeta(\tfrac12+i\gamma_n)=0\;\Leftarrow\;\Sigma_{RB}^\dagger=\Sigma_{RB}\ (\text{step 4, OPEN})',
+    }
+
+
+# ══ Yang–Mills (Clean House 2026-11-29, ACA-013): gauge theory computed ══════════════════════════════════════
+#
+# What is computed here is classical and lattice Yang–Mills with the standard definitions; the Clay statement (a quantum Yang–Mills theory on R^4 with a mass gap)
+# is OPEN and nothing below constructs it. Labels: ESTABLISHED (literature), OURS, THEORETICAL, OPEN, suffix :CALCULATED for what this code reproduces.
+
+def _eta() -> Any:
+    """The 't Hooft symbols eta^a_{mu nu} (a = 1..3, mu, nu = 1..4): eta^a_{ij} = eps_{aij}, eta^a_{i4} = delta_{ai}, eta^a_{4j} = -delta_{aj}.
+
+    :returns: an array of shape (3, 4, 4)
+    """
+    import numpy as np
+    e = np.zeros((3, 4, 4))
+    for a in range(3):
+        for i in range(3):
+            for j in range(3):
+                e[a, i, j] = (a - i) * (i - j) * (j - a) / 2.0                 # the Levi-Civita symbol on 0..2
+        e[a, a, 3], e[a, 3, a] = 1.0, -1.0
+    return e
+
+
+def ym_instanton(rho: float = 1.0) -> Dict[str, Any]:
+    """The BPST instanton (SU(2), regular gauge, g = 1) checked three ways: the field strength computed from the potential, self-duality, and the action 8 pi^2.
+
+    A^a_mu = 2 eta^a_{mu nu} x_nu / (x^2 + rho^2); the closed form F^a_{mu nu} = -4 eta^a_{mu nu} rho^2/(x^2 + rho^2)^2 is compared at random points with
+    F = d_mu A_nu - d_nu A_mu + eps^{abc} A^b_mu A^c_nu computed by central differences; the dual F~ = (1/2) eps_{mu nu rho sigma} F_{rho sigma} is compared with F;
+    the action S = (1/4) int F^a_{mu nu} F^a_{mu nu} d^4x = 8 pi^2 and the topological charge Q = (1/32 pi^2) int F F~ d^4x = 1 are integrated numerically
+    (F F = 192 rho^4/(r^2 + rho^2)^4, volume element 2 pi^2 r^3 dr).
+
+    :param rho: the instanton size
+    :returns: the residuals, the action, the charge, the action density at the centre (192 rho^4 / (4 rho^8) / 4 ...) and the labels
+    """
+    import itertools
+    import numpy as np
+    from scipy.integrate import quad
+    eta = _eta()
+
+    def A(x):
+        r2 = float(np.dot(x, x)) + rho * rho
+        return np.einsum('amn,n->am', eta, x) * 2.0 / r2                          # A[a, mu]
+
+    def F_closed(x):
+        return -4.0 * eta * rho * rho / (float(np.dot(x, x)) + rho * rho) ** 2    # F[a, mu, nu]
+
+    def F_numeric(x, h=1e-5):
+        d = np.zeros((4, 3, 4))                                                   # d[mu, a, nu] = d_mu A^a_nu
+        for mu in range(4):
+            e = np.zeros(4)
+            e[mu] = h
+            d[mu] = (A(x + e) - A(x - e)) / (2 * h)
+        a0 = A(x)
+        F = np.zeros((3, 4, 4))
+        for a in range(3):
+            for mu in range(4):
+                for nu in range(4):
+                    comm = sum(((a - b) * (b - c) * (c - a) / 2.0) * a0[b, mu] * a0[c, nu] for b in range(3) for c in range(3))
+                    F[a, mu, nu] = d[mu, a, nu] - d[nu, a, mu] + comm
+        return F
+
+    eps4 = np.zeros((4, 4, 4, 4))
+    for perm in itertools.permutations(range(4)):
+        eps4[perm] = np.linalg.det(np.eye(4)[list(perm)])
+    rng = np.random.default_rng(3)
+    res_F = res_sd = 0.0
+    for _ in range(5):
+        x = rng.normal(size=4) * rho
+        Fc, Fn = F_closed(x), F_numeric(x)
+        res_F = max(res_F, float(np.abs(Fc - Fn).max()))
+        dual = 0.5 * np.einsum('mnrs,ars->amn', eps4, Fc)
+        res_sd = max(res_sd, float(np.abs(dual - Fc).max()))
+    ff = lambda r: 192.0 * rho ** 4 / (r * r + rho * rho) ** 4
+    S = 0.25 * quad(lambda r: ff(r) * 2 * np.pi ** 2 * r ** 3, 0, np.inf)[0]
+    Q = quad(lambda r: ff(r) * 2 * np.pi ** 2 * r ** 3, 0, np.inf)[0] / (32 * np.pi ** 2)
+    ff_check = float(np.einsum('amn,amn->', F_closed(np.array([0.3, -0.2, 0.5, 0.1])), F_closed(np.array([0.3, -0.2, 0.5, 0.1]))))
+    return {'field_strength_residual': res_F, 'self_duality_residual': res_sd, 'action': S, 'eight_pi_squared': 8 * np.pi ** 2, 'charge': Q,
+            'F_squared_closed_form_residual': abs(ff_check - ff(float(np.linalg.norm([0.3, -0.2, 0.5, 0.1])))),
+            'label': 'ESTABLISHED (Belavin, Polyakov, Schwartz, Tyupkin 1975); computed here :CALCULATED'}
+
+
+def _bessel_ratio(beta: float) -> float:
+    """I_1(beta)/I_0(beta), the average plaquette of 2D U(1) lattice gauge theory.
+
+    :param beta: the coupling
+    :returns: the ratio
+    """
+    from scipy.special import iv
+    return float(iv(1, beta) / iv(0, beta))
+
+
+def ym_u1_2d(beta: float = 1.5, L: int = 8, sweeps: int = 3000, therm: int = 300, seed: int = 2) -> Dict[str, Any]:
+    """2D U(1) lattice gauge theory: Wilson loops exactly, and by Metropolis Monte Carlo.
+
+    In two dimensions the plaquettes are independent, so <W(R, T)> = (I_1(beta)/I_0(beta))^(R T) exactly (area law with string tension sigma = -ln(I_1/I_0));
+    the Monte Carlo (periodic L x L lattice, checkerboard Metropolis on the link angles) is an independent computation of the same loops.
+
+    :param beta: the coupling
+    :param L: the lattice size
+    :param sweeps: sweeps
+    :param therm: thermalisation sweeps
+    :param seed: seed
+    :returns: the exact string tension, and for each (R, T) the exact and measured loop with its error
+    """
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    th = rng.uniform(-np.pi, np.pi, size=(2, L, L))                                  # th[mu, x, y]
+    par = (np.add.outer(np.arange(L), np.arange(L)) % 2)
+
+    def plaq(th):
+        return th[0] + np.roll(th[1], -1, axis=0) - np.roll(th[0], -1, axis=1) - th[1]       # theta_P at x in the (0,1) plane
+
+    def local_action(th, mu, new):
+        t2 = th.copy()
+        t2[mu] = new
+        P = plaq(t2)
+        if mu == 0:
+            return np.cos(P) + np.cos(np.roll(P, 1, axis=1))                         # plaquettes at x and x - e_1 contain link (0, x)
+        return np.cos(P) + np.cos(np.roll(P, 1, axis=0))                             # link (1, x): plaquettes at x and x - e_0
+
+    meas = {(R, T): [] for R in (1, 2, 3) for T in (1, 2, 3)}
+    for sw in range(sweeps + therm):
+        for mu in (0, 1):
+            for pr in (0, 1):
+                mask = par == pr
+                prop = np.where(mask, th[mu] + rng.uniform(-1.0, 1.0, size=(L, L)), th[mu])      # only this parity changes, so neighbours in a plaquette are untouched
+                dS = beta * (local_action(th, mu, prop) - local_action(th, mu, th[mu]))
+                acc = (np.log(rng.uniform(size=(L, L))) < dS) & mask
+                th[mu] = np.where(acc, prop, th[mu])
+        if sw >= therm:
+            for (R, T) in meas:
+                tot = np.zeros((L, L))
+                for i in range(R):
+                    tot += np.roll(th[0], -i, axis=0)
+                for j in range(T):
+                    tot += np.roll(np.roll(th[1], -R, axis=0), -j, axis=1)
+                for i in range(R):
+                    tot -= np.roll(np.roll(th[0], -i, axis=0), -T, axis=1)
+                for j in range(T):
+                    tot -= np.roll(th[1], -j, axis=1)
+                meas[(R, T)].append(float(np.cos(tot).mean()))
+    r = _bessel_ratio(beta)
+    rows = {}
+    for k, v in meas.items():
+        v = np.asarray(v)
+        nb = 20
+        bl = v[:len(v) // nb * nb].reshape(nb, -1).mean(axis=1)
+        rows[k] = {'exact': r ** (k[0] * k[1]), 'measured': float(v.mean()), 'error': float(bl.std(ddof=1) / np.sqrt(nb))}
+    return {'beta': beta, 'plaquette_exact': r, 'string_tension_exact': -math.log(r), 'loops': rows, 'label': 'ESTABLISHED (exactly solvable); Monte Carlo :CALCULATED'}
+
+
+def _q_mul(a: Any, b: Any) -> Any:
+    """Product of SU(2) elements stored as (a0, a1, a2, a3) with U = a0 + i a.sigma: (a0 b0 - a.b, a0 b + b0 a - a x b).
+
+    :param a: array (..., 4)
+    :param b: array (..., 4)
+    :returns: the product, same shape
+    """
+    import numpy as np
+    a0, av, b0, bv = a[..., :1], a[..., 1:], b[..., :1], b[..., 1:]
+    return np.concatenate([a0 * b0 - (av * bv).sum(-1, keepdims=True), a0 * bv + b0 * av - np.cross(av, bv)], axis=-1)
+
+
+def _q_dag(a: Any) -> Any:
+    """The conjugate (inverse) of an SU(2) element in the quaternion form.
+
+    :param a: array (..., 4)
+    :returns: the conjugate
+    """
+    import numpy as np
+    return np.concatenate([a[..., :1], -a[..., 1:]], axis=-1)
+
+
+def ym_su2_lattice(beta: float = 1.0, L: int = 4, sweeps: int = 40, therm: int = 20, seed: int = 5, step: float = 0.6, d: int = 4) -> Dict[str, Any]:
+    """SU(2) lattice gauge theory in ``d`` dimensions (Wilson action S = beta sum (1 - 1/2 Tr U_P)) by checkerboard Metropolis: plaquette, Wilson loops, Creutz ratio.
+
+    Links are unit quaternions; each (direction, parity) block is updated at once (links of one direction and one site parity share no plaquette).
+    The Creutz ratio chi(2,2) = -ln [W(2,2) W(1,1) / (W(1,2) W(2,1))] estimates the string tension a^2 sigma.
+
+    :param beta: the coupling
+    :param L: the lattice size (L^d sites)
+    :param sweeps: measured sweeps
+    :param therm: thermalisation sweeps
+    :param seed: seed
+    :param step: the Metropolis proposal width
+    :param d: the number of dimensions (4 for the physical case; 2 is exactly solvable: <1/2 Tr U_P> = I_2(beta)/I_1(beta))
+    :returns: the average plaquette and loops with block errors, the Creutz ratio, the acceptance
+    """
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    U = rng.normal(size=(d,) + (L,) * d + (4,))
+    U /= np.linalg.norm(U, axis=-1, keepdims=True)                                    # a hot start
+    idx = np.indices((L,) * d).sum(axis=0) % 2
+
+    def sh(A, mu, k=1):
+        return np.roll(A, -k, axis=mu)                                                # A at x + k e_mu
+
+    def staple(U, mu):
+        """sum over nu != mu of the two staples closing link (mu, x) into plaquettes, as a quaternion sum (without the link itself)."""
+        S = np.zeros(U.shape[1:])
+        for nu in range(d):
+            if nu == mu:
+                continue
+            S += _q_mul(_q_mul(sh(U[nu], mu), _q_dag(sh(U[mu], nu))), _q_dag(U[nu]))
+            back = sh(U[nu], nu, -1)                                                  # U_nu(x - nu)
+            S += _q_mul(_q_mul(_q_dag(sh(back, mu)), _q_dag(sh(U[mu], nu, -1))), back)
+        return S
+
+    acc_n = acc_t = 0
+    P, W = [], {(R, T): [] for R in (1, 2) for T in (1, 2)}
+    for sw in range(sweeps + therm):
+        for mu in range(d):
+            for pr in (0, 1):
+                S = staple(U, mu)
+                old = (_q_mul(U[mu], S))[..., 0]                                       # (1/2) Tr(U S) summed over the 6 staples
+                v = rng.normal(size=U[mu].shape) * step
+                v[..., 0] = 1.0
+                v /= np.linalg.norm(v, axis=-1, keepdims=True)
+                new_link = _q_mul(v, U[mu])
+                new = (_q_mul(new_link, S))[..., 0]
+                acc = (np.log(rng.uniform(size=old.shape)) < beta * (new - old)) & (idx == pr)
+                U[mu] = np.where(acc[..., None], new_link, U[mu])
+                acc_n += int(acc.sum())
+                acc_t += int((idx == pr).sum())
+        U /= np.linalg.norm(U, axis=-1, keepdims=True)
+        if sw >= therm:
+            ps, loops = [], {k: [] for k in W}
+            for mu in range(d):
+                for nu in range(mu + 1, d):
+                    ps.append(_q_mul(_q_mul(_q_mul(U[mu], sh(U[nu], mu)), _q_dag(sh(U[mu], nu))), _q_dag(U[nu]))[..., 0].mean())
+                    for (R, T) in W:
+                        loops[(R, T)].append(_wilson(U, mu, nu, R, T).mean())
+            P.append(float(np.mean(ps)))
+            for k in W:
+                W[k].append(float(np.mean(loops[k])))
+    nb = 5
+
+    def stat(v):
+        v = np.asarray(v)
+        b = v[:len(v) // nb * nb].reshape(nb, -1).mean(axis=1)
+        return float(v.mean()), float(b.std(ddof=1) / np.sqrt(nb))
+    w = {k: stat(v) for k, v in W.items()}
+    chi = -math.log(w[(2, 2)][0] * w[(1, 1)][0] / (w[(1, 2)][0] * w[(2, 1)][0])) if min(x[0] for x in w.values()) > 0 else float('nan')
+    return {'beta': beta, 'L': L, 'd': d, 'plaquette': stat(P), 'loops': w, 'creutz_ratio_2_2': chi, 'acceptance': acc_n / max(acc_t, 1),
+            'label': 'ESTABLISHED (Creutz 1980: SU(2) lattice Monte Carlo); the run :CALCULATED'}
+
+
+def _wilson(U: Any, mu: int, nu: int, R: int, T: int) -> Any:
+    """The R x T Wilson loop 1/2 Tr in the (mu, nu) plane at every site (quaternion real part), for a periodic lattice.
+
+    :param U: links, shape (d, L, ..., L, 4)
+    :param mu: first direction
+    :param nu: second direction
+    :param R: extent in mu
+    :param T: extent in nu
+    :returns: the array of loop values over the sites
+    """
+    import numpy as np
+
+    def line(m, n, start_shift):
+        """product of n links along m starting at x + start_shift (a dict direction -> shift)."""
+        out = None
+        for i in range(n):
+            link = U[m]
+            for d, k in start_shift.items():
+                link = np.roll(link, -k, axis=d)
+            link = np.roll(link, -i, axis=m)
+            out = link if out is None else _q_mul(out, link)
+        return out
+    a = line(mu, R, {})
+    b = line(nu, T, {mu: R})
+    c = line(mu, R, {nu: T})
+    d = line(nu, T, {})
+    return _q_mul(_q_mul(_q_mul(a, b), _q_dag(c)), _q_dag(d))[..., 0]
+
+
+def ym_strong_coupling(beta: float) -> Dict[str, Any]:
+    """The leading strong-coupling results for SU(2): <1/2 Tr U_P> = beta/4 and the string tension a^2 sigma = -ln(beta/4) (so W(R, T) = (beta/4)^(R T)).
+
+    :param beta: the coupling (small)
+    :returns: the plaquette, the Wilson loop law and the string tension
+    """
+    return {'beta': beta, 'plaquette': beta / 4.0, 'string_tension': -math.log(beta / 4.0), 'label': 'ESTABLISHED (character expansion, leading order)'}
+
+
+def ym_running_coupling(N: int = 3, g2_ref: float = 1.0, mu_ref: float = 1.0) -> Dict[str, Any]:
+    """The one-loop running of the Yang-Mills coupling: b0 = 11 N / (48 pi^2), g^2(mu) = 1/(b0 ln(mu^2/Lambda^2)) and the invariant Lambda (dimensional transmutation).
+
+    Pure Yang-Mills has no mass parameter; the coupling g^2(mu) at one scale fixes Lambda = mu exp(-1/(2 b0 g^2(mu))), the only scale of the theory.
+    Checks: d g/d ln mu = -b0 g^3 by a numerical derivative, and Lambda unchanged along the flow.
+
+    :param N: the gauge group SU(N)
+    :param g2_ref: g^2 at the reference scale mu_ref
+    :param mu_ref: the reference scale
+    :returns: b0, Lambda, g^2 at several scales (the flow decreases with mu: asymptotic freedom), and the residuals of the two checks
+    """
+    b0 = 11.0 * N / (48.0 * math.pi ** 2)
+    Lam = mu_ref * math.exp(-1.0 / (2.0 * b0 * g2_ref))
+    g2 = lambda mu: 1.0 / (b0 * math.log(mu * mu / (Lam * Lam)))
+    mus = [mu_ref * f for f in (1.0, 2.0, 5.0, 10.0, 100.0, 1e4)]
+    h = 1e-5
+    dg = (math.sqrt(g2(mu_ref * math.exp(h))) - math.sqrt(g2(mu_ref * math.exp(-h)))) / (2 * h)
+    lam_flow = [m * math.exp(-1.0 / (2.0 * b0 * g2(m))) for m in mus]
+    return {'N': N, 'b0': b0, 'Lambda': Lam, 'flow': [(m, g2(m)) for m in mus], 'beta_function_residual': abs(dg + b0 * g2(mu_ref) ** 1.5),
+            'lambda_invariance_residual': max(abs(x - Lam) for x in lam_flow), 'label': 'ESTABLISHED (Gross-Wilczek, Politzer 1973); computed here :CALCULATED'}
+
+
+YM_STEPS = [
+    ('1', 'classical Yang-Mills: F = dA - dA + [A, A], the action (1/4) int F^2, instantons of action 8 pi^2/g^2', 'ESTABLISHED; the BPST instanton checked here :CALCULATED (ym_instanton)'),
+    ('2', 'asymptotic freedom and dimensional transmutation: g^2(mu) falls with mu, and the only scale is Lambda', 'ESTABLISHED (Gross-Wilczek, Politzer); one-loop :CALCULATED (ym_running_coupling)'),
+    ('3', 'lattice regularisation: Wilson loops obey an area law at strong coupling, with string tension -ln(beta/4) for SU(2)', 'ESTABLISHED; 2D exact and Monte Carlo agree, 4D SU(2) Monte Carlo :CALCULATED (ym_u1_2d, ym_su2_lattice)'),
+    ('4', 'existence of a quantum Yang-Mills theory on R^4 for every compact simple gauge group (the continuum limit of step 3)', 'OPEN'),
+    ('5', 'a mass gap: the Hamiltonian has a gap Delta > 0 above the vacuum', 'OPEN; no glueball mass is computed here'),
+]
+YM_NOT_BUILT = ['a glueball mass from correlators of lattice operators', 'a continuum extrapolation (scaling of the string tension with beta)', 'SU(3)', 'a Hamiltonian spectrum']
+
+
+def yang_mills_mass_gap() -> Dict[str, Any]:
+    """Yang-Mills existence and mass gap: the statement, the label of each step, and the gauge-theory computations (rebuilt 2026-11-29).
+
+    The old record, which derived a gap from G_p(1) = p^-1 > 0, is kept as :func:`yang_mills_mass_gap_before_2026_11_29` with its retraction.
+    The Monte Carlo blocks use short runs (a few seconds); the functions take longer runs as parameters.
+
+    :returns: the problem record: statement, steps with labels, the computed blocks, what is not built
+    """
+    return {
+        'problem':        'Yang-Mills Existence and Mass Gap',
+        'clay_number':    2,
+        'prize':          '$1,000,000',
+        'status':         'OPEN',
+        'statement':      'For any compact simple gauge group G, a non-trivial quantum Yang-Mills theory exists on R^4 and has a mass gap Delta > 0 (Jaffe and Witten, Clay Mathematics Institute).',
+        'what_it_is':     'A gauge field A with field strength F and action (1/4) int F^2 whose quantum theory has only massive excitations above the vacuum.',
+        'what_it_cant_be': 'A theory with a massless gluon spectrum: a gap Delta = 0.',
+        'what_it_means':  'Confinement of colour charge and a mass scale (Lambda) generated by a dimensionless coupling.',
+        'steps':          YM_STEPS,
+        'instanton':      ym_instanton(),
+        'running_coupling': {N: ym_running_coupling(N) for N in (2, 3)},
+        'u1_2d':          ym_u1_2d(1.5, L=8, sweeps=600, therm=150),
+        'su2_2d_exact_check': ym_su2_lattice(1.0, L=8, sweeps=300, therm=60, d=2),
+        'su2_4d':         ym_su2_lattice(1.5, L=4, sweeps=80, therm=30, d=4),
+        'strong_coupling': ym_strong_coupling(1.5),
+        'not_built':      YM_NOT_BUILT,
+        'open_part':      'Steps 4 and 5: the continuum quantum theory and its gap.',
+        'confidence':     'OPEN',
+        'retracted':      {'aca': 'ACA-013', 'note': 'the derivation of a gap from G_p(1) = p^-1 > 0 is retracted; see yang_mills_mass_gap_before_2026_11_29'},
+        'latex':          r'\Delta=\inf\,\mathrm{spec}(H)\setminus\{0\}>0\ (\text{OPEN})',
     }

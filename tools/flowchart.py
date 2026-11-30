@@ -95,9 +95,17 @@ def parse(name, files):
     return nodes, edges, external, data
 
 
-def build(name, files) -> Chart | None:
-    """Lay the derived graph out as a Chart (lanes = files; rows = call depth)."""
+def build(name, files, only=None, title=None) -> Chart | None:
+    """Lay the derived graph out as a Chart (lanes = files; rows = call depth). ``only``: a set of public names to keep (one problem of a larger engine)."""
     nodes, edges, external, data = parse(name, files)
+    if only is not None:
+        keep = {k for k, v in nodes.items() if v["name"] in only}
+        nodes = {k: v for k, v in nodes.items() if k in keep}
+        edges = {(a, b) for a, b in edges if a in keep and (b in keep or b.startswith("ext:"))}
+        used = {b[4:] for a, b in edges if b.startswith("ext:")}
+        external = {k: v for k, v in external.items() if k in used}
+        data = {k: {u for u in v if u in keep} for k, v in data.items()}
+        data = {k: v for k, v in data.items() if v}
     if not nodes:
         return None
     if len(nodes) > MAX_NODES:                            # keep the picture legible: the most-connected nodes first
@@ -133,7 +141,7 @@ def build(name, files) -> Chart | None:
     if data:
         lanes.append(("stored data", "files the code opens"))
     lane_of = {"stored data": len(lanes) - 1}
-    ch = Chart(f"{name}: code flow", f"derived from the source by ast · {len(nodes)} public names · arrows = calls (or references) found in the code · tools/flowchart.py",
+    ch = Chart(title or f"{name}: code flow", f"derived from the source by ast · {len(nodes)} public names · arrows = calls (or references) found in the code · tools/flowchart.py",
                lanes, lane_w=300, row_h=84, top=104)
     ids = {}
     perlane = {}
