@@ -1,7 +1,7 @@
 # Engine: The Two Trees: Telperion (the primes) and Laurelin (the factors)
 
 <!-- engine-facts:begin -->
-**Version:** 0.1 · **Confidence floor:** OPEN · **Equations:** 12 · **Toolbox:** [every equation with its parameters](toolbox/51_two_trees.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+**Version:** 0.1 · **Confidence floor:** OPEN · **Equations:** 14 · **Toolbox:** [every equation with its parameters](toolbox/51_two_trees.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
 **Module:** `modules/two_trees/` (`maths.py`, `tools.py`)
@@ -25,6 +25,8 @@
 | first 100 zeros (mpmath, not typed), mean of n - w_n | 1.3750 (spread 0.218); the smooth part of N(T) predicts (computed from the Riemann-Siegel theta) about 1.375 | `zero_unfold_residual` |
 | primes to 10⁶ on the residues {1, 11, 15} mod 16 (the gap residues come from the Niemeier Coxeter numbers) | share 0.3747 against 3/8 = 0.375: a property of mod 16 (Dirichlet), not of the Monster | `silver_leaves` |
 | n ≤ 10⁶ by number of prime factors | primes 78498, semiprimes 210035 | `laurelin_factor_census` |
+| THE ANGLE π/8 and the two Lindblad resonance ratios (flat curve: κ/Ω = √2) | tan(π/8) = √2 − 1 and both ratios (1 + √2 = 1/tan(π/8); 1 − √2/2 = tan(π/8)/√2) hold to 10⁻¹⁶; they follow from √2 alone, so the angle is not an independent appearance in the galaxy; the angle itself is a definition | `the_angle_and_lindblad` |
+| zero-divisor products (e_a + s e_{b+8})(e_c + t e_{d+8}) = 0 ("an addition equals a subtraction") | all 336 ordered pairs cancel as two pairs of opposite terms on two basis elements; the octonions give 0 (counted) | `addition_equals_subtraction` |
 
 ## Assigned inputs (not findings)
 

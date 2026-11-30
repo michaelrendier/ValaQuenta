@@ -29,7 +29,7 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 ```
 
 **`conservation_identity`** — B(n)+R(n)+M(n)=1 in exact rationals (an identity of the definitions)
-  params: `limit`  ·  confidence: `DEFINITIONAL`  ·  signature: `(limit=5000)`
+  params: `limit`  ·  confidence: `ESTABLISHED`  ·  signature: `(limit=5000)`
 ```python
 >>> module.run('conservation_identity', {})['result']
 {'limit': 5000, 'held_for_all_n': True, 'label': 'DEFINITIONAL'}
@@ -43,7 +43,7 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 ```
 
 **`cd_tower`** — The Cayley-Dickson tower with the assigned twist of each tree
-  params: —  ·  confidence: `ASSIGNED`  ·  signature: `()`
+  params: —  ·  confidence: `THEORETICAL`  ·  signature: `()`
 ```python
 >>> module.run('cd_tower', {})['result']
 [{'k': 0, 'name': 'R', 'dim': 1, 'sigma': 1.0, 'telperion_twist_deg': 0.0, 'laurelin_twist_deg': -0.0, 'separation_deg': 0.0, 'label': 'sigma and the twists ASSIGNED (def ...
@@ -96,6 +96,20 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 ```python
 >>> module.run('laurelin_factor_census', {})['result']
 {'limit': 100000, 'by_omega': {1: 9592, 2: 23378, 3: 25556, 4: 18744, 5: 11185, 6: 5933, 7: 2973, 8: 1418, 9: 671, 10: 306, 11: 138, 12: 63, 13: 25, 14: 11, 15: 4, 16: 2} ...
+```
+
+**`the_angle_and_lindblad`** — THE ANGLE (pi/8) and the two Lindblad ratios: identities of sqrt(2), computed
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `()`
+```python
+>>> module.run('the_angle_and_lindblad', {})['result']
+{'angle_deg': 22.5, 'tan_angle_minus_sqrt2_minus_1': -1.1102230246251565e-16, 'sixteen_angles_minus_2pi': 0.0, 'bar_ratio': 2.414213562373095, 'bar_minus_1_over_tan': 0.0 ...
+```
+
+**`addition_equals_subtraction`** — Zero-divisor products of the sedenions: the four basis terms cancel in pairs (octonions: none)
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `()`
+```python
+>>> module.run('addition_equals_subtraction', {})['result']
+{'ordered_zero_pairs': 336, 'cancel_as_two_opposite_pairs': 336, 'cancel_on_one_basis_element': 0, 'other': 0, 'octonion_zero_pairs': 0, 'octonion_note': 'the octonions a ...
 ```
 
 ### Shell commands

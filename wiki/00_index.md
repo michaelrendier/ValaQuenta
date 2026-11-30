@@ -13,7 +13,7 @@ Computed from the repository by `tools/doc_facts.py` (every value is `:CALCULATE
 |---|---|---|
 | package version | 0.159 | `python3 -c 'import ValaQuenta; print(ValaQuenta.__version__)'` |
 | registered engines | 51 | `python3 -c 'from ValaQuenta.__main__ import _register_all; print(len(_register_all().list_modules()))'` |
-| registered equations | 594 | `sum of len(registry.list_equations(m)) over registry.list_modules()` |
+| registered equations | 596 | `sum of len(registry.list_equations(m)) over registry.list_modules()` |
 | confidence floors of the engines | CONJECTURE 1, ESTABLISHED 16, OPEN 12, THEORETICAL 22 | `registry.get_module(m).confidence_floor over registry.list_modules()` |
 | module directories with a manifest | 51 | `ls modules/*/manifest.json | wc -l` |
 | library directories (no manifest, imported by engines) | `sigma_cavitation`, `spherical`, `translator_common` | `directories of modules/ without manifest.json` |
@@ -24,7 +24,7 @@ Computed from the repository by `tools/doc_facts.py` (every value is `:CALCULATE
 | Clay Millennium Problems gallery (its own gallery) | 35 pages | `ls gallery/clay_millennium/canvas2d_*.html | wc -l` |
 | papers | 1 engineering paper (26 numbered sections, 20 of them engine sections) and 7 Clay problem papers | `grep -c '^## [0-9]' paper/*.md; grep -c '^## [0-9]*[.] Engine' paper/*.md; ls paper/clay/*/PAPER.md` |
 | test files | 35 | `ls tests/test_*.py | wc -l` |
-| tests collected | 713 | `python3 -m pytest --collect-only -q` |
+| tests collected | 715 | `python3 -m pytest --collect-only -q` |
 
 <!-- facts:end -->
 

@@ -75,3 +75,13 @@ def test_factor_census_semiprimes():
 def test_record_lists_open_step():
     r = T.two_trees()
     assert r["steps"][-1]["label"].startswith("OPEN") and r["not_built"]
+
+
+def test_angle_identities_are_sqrt2():
+    r = T.the_angle_and_lindblad()
+    assert abs(r["tan_angle_minus_sqrt2_minus_1"]) < 1e-12 and abs(r["bar_minus_1_over_tan"]) < 1e-12 and abs(r["two_arm_minus_tan_over_sqrt2"]) < 1e-12
+
+
+def test_zero_products_cancel_in_pairs_and_octonions_have_none():
+    r = T.addition_equals_subtraction()
+    assert r["ordered_zero_pairs"] == 336 and r["cancel_as_two_opposite_pairs"] == 336 and r["octonion_zero_pairs"] == 0

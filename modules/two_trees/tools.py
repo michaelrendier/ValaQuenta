@@ -12,6 +12,8 @@ from typing import Dict, List, Any
 
 from ...engine.registry import EquationModule, Equation
 from .maths import (
+    addition_equals_subtraction,
+    the_angle_and_lindblad,
     two_trees,
     cd_tower,
     conservation_identity,
@@ -201,6 +203,30 @@ class TwoTreesModule(EquationModule):
                 compute=lambda limit=100000: laurelin_factor_census(limit),
                 display_options=['text'],
                 process='Composites by number of prime factors; semiprimes',
+            ),
+            Equation(
+                name='the_angle_and_lindblad',
+                display='THE ANGLE (pi/8) and the two Lindblad ratios: identities of sqrt(2), computed',
+                latex='the_angle_and_lindblad',
+                radian_form='tan(pi/8) = sqrt(2) - 1 and kappa/Omega = sqrt(2) give both Lindblad ratios; no information beyond sqrt(2).',
+                confidence='ESTABLISHED:CALCULATED',
+                code_verified=True,
+                params=[],
+                compute=lambda: the_angle_and_lindblad(),
+                display_options=['text'],
+                process='THE ANGLE (pi/8) and the two Lindblad ratios: identities of sqrt(2), computed',
+            ),
+            Equation(
+                name='addition_equals_subtraction',
+                display='Zero-divisor products of the sedenions: the four basis terms cancel in pairs (octonions: none)',
+                latex='addition_equals_subtraction',
+                radian_form='All 336 ordered zero-product pairs cancel as two pairs of opposite terms; the octonions have none.',
+                confidence='ESTABLISHED:CALCULATED',
+                code_verified=True,
+                params=[],
+                compute=lambda: addition_equals_subtraction(),
+                display_options=['text'],
+                process='Zero-divisor products of the sedenions: the four basis terms cancel in pairs (octonions: none)',
             ),
         ]
 

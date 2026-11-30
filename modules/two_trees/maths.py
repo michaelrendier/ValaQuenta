@@ -185,6 +185,61 @@ def fano_lines_check() -> Dict[str, Any]:
             "reading": "the author's list is a Fano plane in a different labelling of the seven points; the engine's Cayley-Dickson basis uses the xor lines", "label": "CALCULATED"}
 
 
+def the_angle_and_lindblad() -> Dict[str, Any]:
+    """THE ANGLE (pi/8 = 22.5 degrees, the author's definition 2 pi / 16) and the two Lindblad conditions it is said to appear in, computed.
+    For a flat rotation curve the epicyclic frequency is kappa = sqrt(2) Omega, so the pattern speeds are Omega_p / Omega = 1 -+ sqrt(2)/m: the m = 1 outer Lindblad resonance gives 1 + sqrt(2)
+    and the m = 2 inner Lindblad resonance gives 1 - sqrt(2)/2.
+
+    :returns: tan(pi/8) against sqrt(2) - 1, 16 x pi/8 against 2 pi, the two Lindblad ratios against 1/tan(pi/8) and tan(pi/8)/sqrt(2), and the reading: both come from kappa/Omega = sqrt(2) and tan(pi/8) = sqrt(2) - 1, so any relation built from sqrt(2) matches; the angle is not an independent appearance
+    """
+    ang = math.pi / 8
+    bar = 1 + math.sqrt(2)
+    arm = 1 - math.sqrt(2) / 2
+    return {"angle_deg": math.degrees(ang), "tan_angle_minus_sqrt2_minus_1": math.tan(ang) - (math.sqrt(2) - 1), "sixteen_angles_minus_2pi": 16 * ang - 2 * math.pi,
+            "bar_ratio": bar, "bar_minus_1_over_tan": bar - 1 / math.tan(ang), "two_arm_ratio": arm, "two_arm_minus_tan_over_sqrt2": arm - math.tan(ang) / math.sqrt(2),
+            "reading": "both Lindblad ratios follow from kappa/Omega = sqrt(2) (flat curve) and tan(pi/8) = sqrt(2) - 1; the identities hold to rounding and carry no information beyond sqrt(2)",
+            "label": "the identities are CALCULATED; the angle is a DEFINITION (ASSIGNED)"}
+
+
+def addition_equals_subtraction() -> Dict[str, Any]:
+    """The zero-lattice claim 'an addition equals a subtraction': for each ordered zero-divisor pair of diagonals (e_a + s e_{b+8})(e_c + t e_{d+8}) = 0 of the sedenions, the four basis products
+    cancel. Counts, from the multiplication table, how the four terms cancel (two pairs of opposite signs on two basis elements, or all four on one), and runs the same test for the octonions (none).
+
+    :returns: the number of ordered pairs, how many cancel as two pairs of opposite terms, how many on a single basis element, and the number of zero-product pairs among all two-term sums e_i +- e_j of the eight octonion basis elements, counted the same way
+    """
+    from ..box_kite.maths import basis_mul, zero_divisor_pairs
+    pairs = zero_divisor_pairs()
+    two_pairs = one_elem = other = 0
+    for (a, b, s), (c, d, t) in pairs:
+        terms = [(1.0, basis_mul(a, c)), (float(t), basis_mul(a, d + 8)), (float(s), basis_mul(b + 8, c)), (float(s * t), basis_mul(b + 8, d + 8))]
+        acc: Dict[int, float] = {}
+        for coef, (sign, idx) in terms:
+            acc[idx] = acc.get(idx, 0.0) + coef * sign
+        assert all(abs(v) < 1e-12 for v in acc.values())
+        if len(acc) == 2:
+            two_pairs += 1
+        elif len(acc) == 1:
+            one_elem += 1
+        else:
+            other += 1
+    oct_zero = 0
+    for i in range(8):
+        for j in range(i + 1, 8):
+            for si in (1, -1):
+                for k in range(8):
+                    for m in range(k + 1, 8):
+                        for sk in (1, -1):
+                            acc: Dict[int, float] = {}
+                            for ci, ai in ((1.0, i), (float(si), j)):
+                                for ck, bk in ((1.0, k), (float(sk), m)):
+                                    sg, ix = basis_mul(ai, bk)
+                                    acc[ix] = acc.get(ix, 0.0) + ci * ck * sg
+                            oct_zero += all(abs(v) < 1e-12 for v in acc.values())
+    return {"ordered_zero_pairs": len(pairs), "cancel_as_two_opposite_pairs": two_pairs, "cancel_on_one_basis_element": one_elem, "other": other, "octonion_zero_pairs": oct_zero,
+            "octonion_note": "the octonions are a division algebra (the norm is multiplicative, first_failure_of_norm), so a count other than zero would be a bug",
+            "label": "CALCULATED"}
+
+
 def _von_mangoldt(limit: int) -> List[float]:
     lam = [0.0] * (limit + 1)
     for p in prime_sieve(limit):
@@ -284,7 +339,8 @@ TT_STEPS = [
     ("6", "The zeros are the vortices; their unfolding runs on the index", "CALCULATED", "zero_unfold_residual"),
     ("7", "Telperion's silver leaves are the primes at the Niemeier-gap residues mod 16", "CALCULATED; a property of mod 16", "silver_leaves"),
     ("8", "The factor side: composites by number of prime factors; semiprimes", "CALCULATED", "laurelin_factor_census"),
-    ("9", "A prime passes through the sedenions with no zero-divisor pair, a composite a.b becomes one", "OPEN: no map from an integer to a zero-divisor pair is defined", ""),
+    ("9", "THE ANGLE pi/8 appears in both Lindblad resonance conditions; an addition equals a subtraction in the zero-divisor products","CALCULATED; the angle appearance is the sqrt(2) identity, not independent","the_angle_and_lindblad, addition_equals_subtraction"),
+    ("10", "A prime passes through the sedenions with no zero-divisor pair, a composite a.b becomes one", "OPEN: no map from an integer to a zero-divisor pair is defined", ""),
 ]
 TT_KNOWN = ["partition, conservation (identity), crossings 9, 11, 13", "Dirichlet split of zeta and its support", "norm failure at 16 and the 84/336/42/7 zero-divisor counts", "silver-leaf share"]
 TT_NOT_BUILT = ["integer -> zero-divisor pair map (Fermat's Nightmare shaking the composites loose)", "the shakeable-leaf conjecture (RSA semiprime as a marginally bound leaf)", "Abrikosov-vortex reading of the zeros (zero_lattice, telperion not yet ported)",
@@ -299,5 +355,5 @@ def two_trees() -> Dict[str, Any]:
     return {"statement": "Telperion (the primes) and Laurelin (the factors) partition the integers with the Mingling {0, 1}; each meets the zeta zeros and the sedenion zero divisors",
             "steps": [dict(zip(("n", "claim", "label", "code"), s)) for s in TT_STEPS], "partition": partition(5000), "conservation": conservation_identity(2000),
             "crossings": mingling_crossings(100000), "norm": first_failure_of_norm(100), "zero_divisors": zero_divisor_locus(), "fano": fano_lines_check(),
-            "dirichlet": dirichlet_split(), "zero_unfold": zero_unfold_residual(20), "silver": silver_leaves(50000), "factors": laurelin_factor_census(20000),
+            "angle": the_angle_and_lindblad(), "cancellation": addition_equals_subtraction(), "dirichlet": dirichlet_split(), "zero_unfold": zero_unfold_residual(20), "silver": silver_leaves(50000), "factors": laurelin_factor_census(20000),
             "known": TT_KNOWN, "not_built": TT_NOT_BUILT}

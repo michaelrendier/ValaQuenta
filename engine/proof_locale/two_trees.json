@@ -187,6 +187,26 @@
      "english": "Composites by number of prime factors; semiprimes"
     }
    ]
+  },
+  "the_angle_and_lindblad": {
+   "descriptive": "THE ANGLE (pi/8) and the two Lindblad ratios: identities of sqrt(2), computed. [ESTABLISHED:CALCULATED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "the_angle_and_lindblad",
+     "english": "THE ANGLE (pi/8) and the two Lindblad ratios: identities of sqrt(2), computed"
+    }
+   ]
+  },
+  "addition_equals_subtraction": {
+   "descriptive": "Zero-divisor products of the sedenions: the four basis terms cancel in pairs (octonions: none). [ESTABLISHED:CALCULATED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "addition_equals_subtraction",
+     "english": "Zero-divisor products of the sedenions: the four basis terms cancel in pairs (octonions: none)"
+    }
+   ]
   }
  }
 }

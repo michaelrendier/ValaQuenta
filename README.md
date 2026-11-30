@@ -24,7 +24,7 @@ Computed from the repository by `tools/doc_facts.py` (every value is `:CALCULATE
 |---|---|---|
 | package version | 0.159 | `python3 -c 'import ValaQuenta; print(ValaQuenta.__version__)'` |
 | registered engines | 51 | `python3 -c 'from ValaQuenta.__main__ import _register_all; print(len(_register_all().list_modules()))'` |
-| registered equations | 594 | `sum of len(registry.list_equations(m)) over registry.list_modules()` |
+| registered equations | 596 | `sum of len(registry.list_equations(m)) over registry.list_modules()` |
 | confidence floors of the engines | CONJECTURE 1, ESTABLISHED 16, OPEN 12, THEORETICAL 22 | `registry.get_module(m).confidence_floor over registry.list_modules()` |
 | module directories with a manifest | 51 | `ls modules/*/manifest.json | wc -l` |
 | library directories (no manifest, imported by engines) | `sigma_cavitation`, `spherical`, `translator_common` | `directories of modules/ without manifest.json` |
@@ -35,7 +35,7 @@ Computed from the repository by `tools/doc_facts.py` (every value is `:CALCULATE
 | Clay Millennium Problems gallery (its own gallery) | 35 pages | `ls gallery/clay_millennium/canvas2d_*.html | wc -l` |
 | papers | 1 engineering paper (26 numbered sections, 20 of them engine sections) and 7 Clay problem papers | `grep -c '^## [0-9]' paper/*.md; grep -c '^## [0-9]*[.] Engine' paper/*.md; ls paper/clay/*/PAPER.md` |
 | test files | 35 | `ls tests/test_*.py | wc -l` |
-| tests collected | 713 | `python3 -m pytest --collect-only -q` |
+| tests collected | 715 | `python3 -m pytest --collect-only -q` |
 
 <!-- facts:end -->
 
@@ -156,7 +156,7 @@ every equation with its parameters, confidence and a worked call.
 | `bracketing_firing_order` | Bracketing, Firing Order, and Set Membership | 9 | ESTABLISHED | [toolbox](wiki/toolbox/01_bracketing_firing_order.md) · [wiki](wiki/bracketing_firing_order.md) |
 | `oblique_gear` | The Oblique Gear Across Scale (Black Hole / Galaxy) | 14 | OPEN | [toolbox](wiki/toolbox/16_oblique_gear.md) · — |
 | `nightmare_group` | The Nightmare Group: the Monster and its 70 siblings (Fermat's Monster) | 25 | OPEN | [toolbox](wiki/toolbox/50_nightmare_group.md) · [wiki](wiki/nightmare_group.md) |
-| `two_trees` | The Two Trees: Telperion (the primes) and Laurelin (the factors) | 12 | OPEN | [toolbox](wiki/toolbox/51_two_trees.md) · [wiki](wiki/two_trees.md) |
+| `two_trees` | The Two Trees: Telperion (the primes) and Laurelin (the factors) | 14 | OPEN | [toolbox](wiki/toolbox/51_two_trees.md) · [wiki](wiki/two_trees.md) |
 | `prime_gauge_field` | The Prime Gauge Field | 5 | THEORETICAL | [toolbox](wiki/toolbox/35_prime_gauge_field.md) · [wiki](wiki/prime_gauge_field.md) |
 | `spectral_primes` | Spectral Representation of the Primes (Spin / Wobble) | 5 | OPEN | [toolbox](wiki/toolbox/17_spectral_primes.md) · — |
 | `basile` | Basile: Invertible Location Maps (Library of Babel / Babelia) | 17 | ESTABLISHED | [toolbox](wiki/toolbox/39_basile.md) · [wiki](wiki/basile.md) |

@@ -151,6 +151,20 @@
         "params": [
           "limit"
         ]
+      },
+      {
+        "name": "the_angle_and_lindblad",
+        "equation": "the_angle_and_lindblad",
+        "label": "The Angle And Lindblad",
+        "desc": "THE ANGLE (pi/8) and the two Lindblad ratios: identities of sqrt(2), computed",
+        "params": []
+      },
+      {
+        "name": "addition_equals_subtraction",
+        "equation": "addition_equals_subtraction",
+        "label": "Addition Equals Subtraction",
+        "desc": "Zero-divisor products of the sedenions: the four basis terms cancel in pairs (octonions: none)",
+        "params": []
       }
     ],
     "display_modes": [
