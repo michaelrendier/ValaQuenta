@@ -306,3 +306,15 @@ Pass ordered by problem: Riemann (this section), then Yang–Mills, Navier–Sto
 ### clay_millennium: engine close (v0.2, 2026-11-30)
 
 All seven problems rebuilt; the Σ_RB "derivations" of ACA-012 to ACA-018 are retracted and kept as `*_before_2026_11_29`; 49 registry equations; version 0.2, confidence floor OPEN; seven papers and seven code flow charts under `paper/clay/`; 35 gallery pages in `gallery/clay_millennium/` (its own gallery, apart from any repository); wiki, toolbox, notebook, README, Ainulindale overview table and `CTX_CLAY_MILLENNIUM` brought up to date.
+
+### Documentation pass (2026-11-30)
+
+| where | outcome | evidence | date |
+|---|---|---|---|
+| install instructions (`install.sh`, `INSTALL.md`, README) | HOLDS: a clean clone of the repository, `bash install.sh --no-jupyter`, `verify_install.py` passes, and the test suite in the clone gives 449 passed, 11 skipped | clone in a scratch directory | 2026-11-30 |
+| the numbers the README and the wiki index stated (version, 46 engines / 463 equations, 71 tests, 87 and 91 notebooks, "70 notebooks executed clean") | FAILS (stale): replaced by a generated block (49 engines, 557 equations, the collected tests, 109 notebooks) written by `tools/doc_facts.py`, each `:CALCULATED`, checked by `tests/test_doc_facts.py` | `tests/test_doc_facts.py` | 2026-11-30 |
+| the header (version, floor, equations) of the engine wiki pages | FAILS for 22 of 49 pages (missing or stale); now generated for all 49 | `test_every_engine_wiki_page_carries_its_registry_header` | 2026-11-30 |
+| the Status column of the wiki index | FAILS for 5 engines (noether, angular_rank, constants, inversion, clay_millennium differed from the registry floor); now written from the registry | `test_the_status_of_every_engine_row_…` | 2026-11-30 |
+| "the 70 notebooks … executed clean (393/393)"; the rest not re-run | HOLDS-WITH-CHANGE: all 109 executed on 2026-11-30: 33 failed at first (28: a rename slip that left `A_PI` undefined after `OMEGA_ZS = …`; 3: import lists missing names the cells use; 1: a notebook that assumed a convergence defect fixed in August; 1 box_kite export missing from the package `__init__`), all fixed; result 105 of 109 ran clean (705 code cells), 2 unrunnable here (need the BulletCluster data or the network), 2 archived frozen originals of retracted work | `docs/NOTEBOOK_RUN.json`, `NOTEBOOK_CATALOG.ipynb` | 2026-11-30 |
+| relative links in the README, wiki, toolbox and INSTALL | HOLDS after one false positive (a `](x)` inside inline code) | `test_no_relative_link_is_broken` | 2026-11-30 |
+| my own errors | the first CI run of this pass failed: `doc_facts` registered the engines a second time inside the full suite (4 tests); fixed by using the registry another test had already filled; the first published gallery index was therefore stale until the second run passed | CI runs of 2026-11-30 | 2026-11-30 |
