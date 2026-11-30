@@ -60,6 +60,7 @@ from .modules.translator_vsa import VSATranslatorModule
 from .modules.udeo_crypto import UDEOCryptoModule
 from .modules.bracketing_firing_order import BracketingFiringOrderModule
 from .modules.oblique_gear import ObliqueGearModule
+from .modules.nightmare_group import NightmareGroupModule
 from .modules.prime_gauge_field import PrimeGaugeFieldModule
 from .modules.spectral_primes import SpectralPrimesModule
 from .modules.basile import BasileModule
@@ -112,6 +113,7 @@ def _register_all():
     register(UDEOCryptoModule())
     register(BracketingFiringOrderModule())
     register(ObliqueGearModule())
+    register(NightmareGroupModule())
     register(PrimeGaugeFieldModule())
     register(SpectralPrimesModule())
     register(BasileModule())

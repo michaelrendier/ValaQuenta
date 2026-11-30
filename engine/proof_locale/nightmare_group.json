@@ -1,0 +1,335 @@
+{
+ "engine": "nightmare_group",
+ "display": "The Nightmare Group: the Monster and its 70 siblings (Fermat's Monster)",
+ "descriptive": "Lists the 71 holomorphic c = 24 vertex operator algebras by their weight-one Lie algebras, checks the cited tables against independent computations, and reads them against the Fermat side. TO: tables, identities, residues and counts as plain data.",
+ "operators": [
+  {
+   "symbol": "V♮",
+   "english": "the moonshine module: the holomorphic VOA of central charge 24 with V_1 = 0, whose automorphism group is the Monster",
+   "role": "the moonshine module: the holomorphic VOA of central charge 24 with V_1 = 0, whose automorphism group is the Monster",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "N",
+   "english": "dim V_1, the dimension of the weight-one Lie algebra of an entry of Schellekens' list",
+   "role": "dim V_1, the dimension of the weight-one Lie algebra of an entry of Schellekens' list",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "h∨/k",
+   "english": "the dual Coxeter number over the level of a component of V_1; equal to (N − 24)/24 for every component (the very strange formula)",
+   "role": "the dual Coxeter number over the level of a component of V_1; equal to (N − 24)/24 for every component (the very strange formula)",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "r",
+   "english": "the common ratio (N − 24)/24: the Coxeter number h for a lattice entry, defined here for every entry",
+   "role": "the common ratio (N − 24)/24: the Coxeter number h for a lattice entry, defined here for every entry",
+   "tier": "OURS"
+  },
+  {
+   "symbol": "J",
+   "english": "j(τ) − 744 = q⁻¹ + 196884 q + …, the character of V♮",
+   "role": "j(τ) − 744 = q⁻¹ + 196884 q + …, the character of V♮",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "θ_L",
+   "english": "the theta series of a Niemeier lattice, E4³ + (roots − 720)Δ",
+   "role": "the theta series of a Niemeier lattice, E4³ + (roots − 720)Δ",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "|M|",
+   "english": "the order of the Monster, the sum of the squares of its 194 irreducible degrees",
+   "role": "the order of the Monster, the sum of the squares of its 194 irreducible degrees",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "X₀⁺(p)",
+   "english": "the curve X₀(p) modulo the Fricke involution; genus 0 exactly for the 15 supersingular primes",
+   "role": "the curve X₀(p) modulo the Fricke involution; genus 0 exactly for the 15 supersingular primes",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "{1,11,15}",
+   "english": "the residues modulo 16 that no Niemeier Coxeter number reaches",
+   "role": "the residues modulo 16 that no Niemeier Coxeter number reaches",
+   "tier": "ESTABLISHED"
+  }
+ ],
+ "ordering": [
+  {
+   "n": 1,
+   "op": "read the cited table",
+   "english": "the 71 entries with N and the spin-1 algebra, each source named in data.py"
+  },
+  {
+   "n": 2,
+   "op": "check it",
+   "english": "dim V_1 = N, the very strange formula, the lattice entries against Niemeier, the Monster order from its degrees"
+  },
+  {
+   "n": 3,
+   "op": "compute around it",
+   "english": "theta and j, supersingular primes, Thompson decompositions, Heegner values, the Fermat curves and the Fermat cubic"
+  },
+  {
+   "n": 4,
+   "op": "read it against the Fermat side",
+   "english": "the Niemeier gap and its fill, the slot map, with the exact control and the look-elsewhere scan; OPEN where no map is defined"
+  }
+ ],
+ "equations": {
+  "nightmare_group": {
+   "descriptive": "The Nightmare Group: the Monster and its 70 siblings, a label on every step and the computed checks. Statement, nine labelled steps, and every computed check in one record; step 9 (the Fermat map and a forced Monster) is OPEN.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "nightmare_group",
+     "english": "The Nightmare Group: the Monster and its 70 siblings, a label on every step and the computed checks"
+    }
+   ]
+  },
+  "schellekens_census": {
+   "descriptive": "The 71 weight-one structures against two computed identities: dim V_1 = N and h^v/k = (N-24)/24. 69 of 69 non-abelian entries pass both; 24 lattice entries, 47 non-lattice.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "schellekens_census",
+     "english": "The 71 weight-one structures against two computed identities: dim V_1 = N and h^v/k = (N-24)/24"
+    }
+   ]
+  },
+  "lattice_entries_against_niemeier": {
+   "descriptive": "The lattice entries of the table against the 23 Niemeier root systems enumerated from their defining condition. All 23 root systems are lattice entries; the 24th lattice entry is the Leech lattice.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "lattice_entries_against_niemeier",
+     "english": "The lattice entries of the table against the 23 Niemeier root systems enumerated from their defining condition"
+    }
+   ]
+  },
+  "slot_map": {
+   "descriptive": "Slot of every entry modulo m by r = (N-24)/24: lattice, siblings, Leech (r=0), moonshine module (r=-1). The siblings sit on the Niemeier-gap residues 1, 11, 15; with V-natural at r = -1 = 15 all 16 residues are reached.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "slot_map",
+     "english": "Slot of every entry modulo m by r = (N-24)/24: lattice, siblings, Leech (r=0), moonshine module (r=-1)"
+    }
+   ]
+  },
+  "slot_scan": {
+   "descriptive": "Look-elsewhere count for the slot map over the moduli 2 to 48. Complete for every modulus up to 18: 16 is not special.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "slot_scan",
+     "english": "Look-elsewhere count for the slot map over the moduli 2 to 48"
+    }
+   ]
+  },
+  "universal_weight_two": {
+   "descriptive": "Character of the 24 lattice entries from theta and eta against J + N: dim V_2 = 196884 for all. 196884, 21493760, ... equal for every lattice entry; the Leech kissing number 196560 from theta.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "universal_weight_two",
+     "english": "Character of the 24 lattice entries from theta and eta against J + N: dim V_2 = 196884 for all"
+    }
+   ]
+  },
+  "e8_cubed_is_j": {
+   "descriptive": "The E8^3 lattice VOA has character j(tau) itself; the moonshine module has j - 744. Constant term 744 = 3 dim E8; entries 68 and 69 have N = 744.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "e8_cubed_is_j",
+     "english": "The E8^3 lattice VOA has character j(tau) itself; the moonshine module has j - 744"
+    }
+   ]
+  },
+  "leech_kissing_number": {
+   "descriptive": "Leech kissing number from E4^3 - 720 Delta. 196560.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "leech_kissing_number",
+     "english": "Leech kissing number from E4^3 - 720 Delta"
+    }
+   ]
+  },
+  "monster_order_from_degrees": {
+   "descriptive": "Monster order and primes as the sum of the squares of its 194 cited degrees. 808017424794512875886459904961710757005754368000000000 = 2^46 3^20 5^9 7^6 11^2 13^3 17 19 23 29 31 41 47 59 71.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "monster_order_from_degrees",
+     "english": "Monster order and primes as the sum of the squares of its 194 cited degrees"
+    }
+   ]
+  },
+  "supersingular_primes_by_genus": {
+   "descriptive": "The 15 supersingular primes as the primes with X_0^+(p) of genus 0 (class numbers and Riemann-Hurwitz). Equals the Monster primes from the degrees and the typed list of hypergon_constructibility.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "supersingular_primes_by_genus",
+     "english": "The 15 supersingular primes as the primes with X_0^+(p) of genus 0 (class numbers and Riemann-Hurwitz)"
+    }
+   ]
+  },
+  "mckay_thompson_check": {
+   "descriptive": "First five coefficients of J beyond 1/q against Thompson decompositions into Monster degrees. All five equal.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "mckay_thompson_check",
+     "english": "First five coefficients of J beyond 1/q against Thompson decompositions into Monster degrees"
+    }
+   ]
+  },
+  "leech_and_monster_arithmetic": {
+   "descriptive": "196560 and 196883 factorised; the difference 323 = 17 x 19. Leech number uses only primes with (p-1) | 24; the Monster degree none of them.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "leech_and_monster_arithmetic",
+     "english": "196560 and 196883 factorised; the difference 323 = 17 x 19"
+    }
+   ]
+  },
+  "gap_and_fill": {
+   "descriptive": "The Niemeier gap, the supersingular primes, overlap and union, and the exact control (15 of the 20 primes up to 71). Union is all 16 residues; the primes land in 9 residues (not only on the gap); 69.8 % of random 15-subsets of the primes up to 71 also cover the gap.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "gap_and_fill",
+     "english": "The Niemeier gap, the supersingular primes, overlap and union, and the exact control (15 of the 20 primes up to 71)"
+    }
+   ]
+  },
+  "j_mod16_theorem_check": {
+   "descriptive": "j = 1/Delta mod 16 because E4 = 1 mod 16; tau(n) odd iff n is an odd square; c(7) = 15 mod 16. The earlier engine's theorem holds on the computed coefficients.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "j_mod16_theorem_check",
+     "english": "j = 1/Delta mod 16 because E4 = 1 mod 16; tau(n) odd iff n is an odd square; c(7) = 15 mod 16"
+    }
+   ]
+  },
+  "heegner_j_values": {
+   "descriptive": "The nine Heegner numbers and j(tau_D) integer values from the q-series; e^(pi sqrt 163) = 640320^3 + 744 - 7.5e-13. Integers to 1e-43 or better; all nine are perfect cubes.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "heegner_j_values",
+     "english": "The nine Heegner numbers and j(tau_D) integer values from the q-series; e^(pi sqrt 163) = 640320^3 + 744 - 7.5e-13"
+    }
+   ]
+  },
+  "fermat_curve_counts": {
+   "descriptive": "Fermat curves over F_p: brute-force count = Jacobi-sum formula; Weil bound ratio below 1. n = 3, 4, 5, 7: max ratios 0.98, 0.94, 0.74, 0.38.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "fermat_curve_counts",
+     "english": "Fermat curves over F_p: brute-force count = Jacobi-sum formula; Weil bound ratio below 1"
+    }
+   ]
+  },
+  "fermat_exceptional_primes": {
+   "descriptive": "Primes with no solution of x^n + y^n = z^n mod p (xyz != 0), certified complete to the Weil threshold. n = 3: 2, 7, 13.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "fermat_exceptional_primes",
+     "english": "Primes with no solution of x^n + y^n = z^n mod p (xyz != 0), certified complete to the Weil threshold"
+    }
+   ]
+  },
+  "fermat_cubic_ap_check": {
+   "descriptive": "The Fermat cubic as the conductor-27 curve: a_p three ways (brute force, Gauss 4p = L^2 + 27M^2, Weierstrass count). Agree for all 77 primes below 400 (p != 3); root number +1.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "fermat_cubic_ap_check",
+     "english": "The Fermat cubic as the conductor-27 curve: a_p three ways (brute force, Gauss 4p = L^2 + 27M^2, Weierstrass count)"
+    }
+   ]
+  },
+  "fermat_near_misses": {
+   "descriptive": "The Simpsons near-misses of x^12 + y^12 = z^12 with the exact integer residual. Agree to 9.56 and 10.72 digits.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "fermat_near_misses",
+     "english": "The Simpsons near-misses of x^12 + y^12 = z^12 with the exact integer residual"
+    }
+   ]
+  },
+  "frey_discriminant_check": {
+   "descriptive": "Discriminant of the Frey curve y^2 = x(x-A)(x+B) is 16 A^2 B^2 (A+B)^2. 200 random pairs.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "frey_discriminant_check",
+     "english": "Discriminant of the Frey curve y^2 = x(x-A)(x+B) is 16 A^2 B^2 (A+B)^2"
+    }
+   ]
+  },
+  "cd_norm_failures": {
+   "descriptive": "Cayley-Dickson norm multiplicativity at dimensions 2, 4, 8 and 16. Holds to 3e-16 through dimension 8; fails for every random pair at 16.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "cd_norm_failures",
+     "english": "Cayley-Dickson norm multiplicativity at dimensions 2, 4, 8 and 16"
+    }
+   ]
+  },
+  "pythagorean_and_survival": {
+   "descriptive": "Fermat solution counts, the partition primes + composites + {0, 1} = N + 1, and primes as sums of two perfect powers. 127 triples (n = 2, c <= 200), none for n = 3, 4; 26 primes up to 200 are sums of two perfect powers.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "pythagorean_and_survival",
+     "english": "Fermat solution counts, the partition primes + composites + {0, 1} = N + 1, and primes as sums of two perfect powers"
+    }
+   ]
+  },
+  "primes_mod16_control": {
+   "descriptive": "Primes by residue modulo 16 against Dirichlet equidistribution. Largest deviation 0.9 % at 100,000.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "primes_mod16_control",
+     "english": "Primes by residue modulo 16 against Dirichlet equidistribution"
+    }
+   ]
+  },
+  "fermat_sedenion_locality": {
+   "descriptive": "The Fermat-sedenion factoring locality test re-measured: 1 hit of 97 against a 0.17 % random rate, 10 tests. Tail 0.15 (times 10 tests: 1.0): no signal.",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "fermat_sedenion_locality",
+     "english": "The Fermat-sedenion factoring locality test re-measured: 1 hit of 97 against a 0.17 % random rate, 10 tests"
+    }
+   ]
+  },
+  "j_coefficients": {
+   "descriptive": "Coefficients of J = j - 744 from E4^3/Delta, q^-1 upward. [1, 0, 196884, 21493760, 864299970, ...]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "j_coefficients",
+     "english": "Coefficients of J = j - 744 from E4^3/Delta, q^-1 upward"
+    }
+   ]
+  }
+ }
+}

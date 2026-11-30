@@ -12,19 +12,19 @@ Computed from the repository by `tools/doc_facts.py` (every value is `:CALCULATE
 | fact | value | reproduce |
 |---|---|---|
 | package version | 0.159 | `python3 -c 'import ValaQuenta; print(ValaQuenta.__version__)'` |
-| registered engines | 49 | `python3 -c 'from ValaQuenta.__main__ import _register_all; print(len(_register_all().list_modules()))'` |
-| registered equations | 557 | `sum of len(registry.list_equations(m)) over registry.list_modules()` |
-| confidence floors of the engines | CONJECTURE 1, ESTABLISHED 16, OPEN 10, THEORETICAL 22 | `registry.get_module(m).confidence_floor over registry.list_modules()` |
-| module directories with a manifest | 49 | `ls modules/*/manifest.json | wc -l` |
+| registered engines | 50 | `python3 -c 'from ValaQuenta.__main__ import _register_all; print(len(_register_all().list_modules()))'` |
+| registered equations | 582 | `sum of len(registry.list_equations(m)) over registry.list_modules()` |
+| confidence floors of the engines | CONJECTURE 1, ESTABLISHED 16, OPEN 11, THEORETICAL 22 | `registry.get_module(m).confidence_floor over registry.list_modules()` |
+| module directories with a manifest | 50 | `ls modules/*/manifest.json | wc -l` |
 | library directories (no manifest, imported by engines) | `sigma_cavitation`, `spherical`, `translator_common` | `directories of modules/ without manifest.json` |
-| wiki pages | 79 | `ls wiki/*.md | wc -l` |
-| toolbox pages (one per engine, generated) | 49 | `ls wiki/toolbox/*.md | wc -l, less the index` |
-| notebooks | 109; last recorded execution: 105 of 109 ran clean (705 code cells), 2 unrunnable here (external data), 2 archived (frozen retracted originals, not meant to run), 0 failed | `python3 tools/notebook_catalog.py; python3 tools/run_notebooks.py (docs/NOTEBOOK_RUN.json)` |
+| wiki pages | 80 | `ls wiki/*.md | wc -l` |
+| toolbox pages (one per engine, generated) | 50 | `ls wiki/toolbox/*.md | wc -l, less the index` |
+| notebooks | 110; last recorded execution: 106 of 110 ran clean (713 code cells), 2 unrunnable here (external data), 2 archived (frozen retracted originals, not meant to run), 0 failed | `python3 tools/notebook_catalog.py; python3 tools/run_notebooks.py (docs/NOTEBOOK_RUN.json)` |
 | engine galleries (no Clay) | 13 engines, 94 pages | `python3 gallery/build_index.py` |
 | Clay Millennium Problems gallery (its own gallery) | 35 pages | `ls gallery/clay_millennium/canvas2d_*.html | wc -l` |
-| papers | 1 engineering paper (25 numbered sections, 19 of them engine sections) and 7 Clay problem papers | `grep -c '^## [0-9]' paper/*.md; grep -c '^## [0-9]*[.] Engine' paper/*.md; ls paper/clay/*/PAPER.md` |
-| test files | 33 | `ls tests/test_*.py | wc -l` |
-| tests collected | 670 | `python3 -m pytest --collect-only -q` |
+| papers | 1 engineering paper (26 numbered sections, 20 of them engine sections) and 7 Clay problem papers | `grep -c '^## [0-9]' paper/*.md; grep -c '^## [0-9]*[.] Engine' paper/*.md; ls paper/clay/*/PAPER.md` |
+| test files | 34 | `ls tests/test_*.py | wc -l` |
+| tests collected | 700 | `python3 -m pytest --collect-only -q` |
 
 <!-- facts:end -->
 
@@ -98,6 +98,7 @@ The engines README leads with. Notebooks: [notebooks/engines/](../notebooks/engi
 | [basile.md](basile.md) | `modules/basile/` | ESTABLISHED | Library of Babel / Babelia: invertible LCG + xorshift location maps; published constants audited (a·a⁻¹ ≡ 1, masks are powers of two); an image is shown at ~7×10⁴ locations; the published Euclid keeps 23 divisions |
 | [addition_matrix.md](addition_matrix.md) | `modules/addition_matrix/` | ESTABLISHED | addition matrix mod 10ᵏ: columns as rotors (CRT: ℤ/2ᵐ × ℤ/5ᵐ), closed-form count of the factor search's live states = (v₂+1)(v₅+1)·4·10ᶜ unit-group torsors, K = 0 address (unique, not isolated) |
 | [oblique_gear.md](oblique_gear.md) | `modules/oblique_gear/` | OPEN | Black-hole crank angle vs galaxy tangent — REFUTED as stated, ~3.84° gap; shared d* survives |
+| [nightmare_group.md](nightmare_group.md) | `modules/nightmare_group/` | OPEN | The Monster and its 70 siblings: the 71 weight-one structures of the holomorphic c = 24 VOAs (Schellekens), checked: dim V₁ = N and h∨/k = (N−24)/24 for 69 of 69; 24 lattice + 47 sibling entries; Leech 196560 from θ; Monster order and 15 primes from its 194 degrees; supersingular primes by genus; the slot map r = (N−24)/24 puts the siblings on {1, 11, 15}; the Fermat reading OPEN |
 | [spectral_primes.md](spectral_primes.md) | `modules/spectral_primes/` | OPEN | Spin (non-resonant) vs wobble (carries the primes); crossing pinned at σ=0.500000 to machine precision |
 | [bracketing_firing_order.md](bracketing_firing_order.md) | `modules/bracketing_firing_order/` | ESTABLISHED | Bell(16)=10,480,142,147; firing order (3,1,2) on [Scale,Sign,Add]→[Add,Scale,Sign]; set-membership generalizes Recamán |
 | [udeo_crypto.md](udeo_crypto.md) | `modules/udeo_crypto/` | OPEN | six mechanisms scored against a random-guess control: all at chance except where the Hash is exposed; d ≡ e (mod 4) is the one proven result (1 bit) |
