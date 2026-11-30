@@ -31,8 +31,27 @@ labelled as a reading.
 Replaces ``bao_mass_gap`` (2026-11-21). The old name is retired because no BAO
 data, scale or measurement enters Δ.
 
+CLEAN HOUSE 2026-11-29 (ACA-011). What was measured, and what the file now says:
+
+    * Δ follows the TYPED d* one for one (Δ = 1.7e-5 at 0.2463, −6.4e-6 at 0.24631): it is the
+      rounding of the typed d*, a property of the typed digits, not of W(1). See
+      :func:`delta_vs_typed_d_star`.
+    * "no check compares a constant to itself" (the validate() docstring and the wiki) -- RETRACTED.
+      Four of the ten checks are definitional or self-comparisons (the running value against the
+      constants file it was copied from; the hub weight against its own definition twice; G_2(1/2)
+      against the same expression). :func:`validate` now labels each one. Text kept below.
+    * The explicit-formula check "within 0.5 of the exact ψ at x = 10.5" passes at a point away
+      from the jumps of ψ; it does not converge in the sense the status ESTABLISHED suggests: over
+      x in 5.5..50 the rms error is 0.70 (10 zeros) and 0.38 (200 zeros), the maximum about 1.8-2
+      near prime powers. See :func:`explicit_formula_convergence`.
+    * Δ·10³ = 0.70736 against 1/√2 = 0.70711 (relative gap 3.5e-4): the gap in Δ is 2.5e-7, the
+      movement of Δ under the rounding of the typed d* is ±1.15e-3 (4,600 times larger). See
+      :func:`gap_vs_inverse_sqrt2`; the registered tests of 2026-11-21 are in
+      ``experiments/inductive_onset_tests.py``.
+    * The census counts "about 120 / about 15" in the wiki were stale (live: 267 / 54).
+
 Author:  O Captain My Captain
-Version: 0.2
+Version: 0.3
 """
 
 import math
@@ -283,7 +302,9 @@ def symbols() -> Dict[str, Any]:
             note='the author: "Omega_riemann_zeta was d*, A_fermat was the Lambert W fixed point: my Alpha and Omega, not to be '
                  'confused with the other Omega (the standard omega constant W(1)), hence the RZ and PI subscripts"'),
         'first_code_2026_04_15': dict(ALPHA='1/137.035999084 (neural fine structure constant, the minimum coupling)',
-                                      OMEGA='the Lambert W fixed point (0.5671…, the maximum coupling)', where='code/core/smnnip_lagrangian_pure.py'),
+                                      OMEGA='the Lambert W fixed point (0.5671…, the maximum coupling)',
+                                      where='PtolemyDesktop/Archive/ainulindale_smip_core/smnnip_lagrangian_pure.py (read 2026-11-29: ALPHA = 1/137.035999084, OMEGA = 0.56714329040978384); '
+                                            'the path recorded before, code/core/smnnip_lagrangian_pure.py, does not exist'),
         'readme_2026_04_15': dict(A_pi='1/137.036 (domain floor)', Omega_zeta_Sigma='W(1) = 0.5671… (domain ceiling)', d_star='0.24600'),
         'rhp_four_dstar_2026_11_12': dict(digits='d* = 0.2463 on the Riemann/entropy side', gap_count='W(1) = 0.5671 on the Fermat/inertia side',
                                           where='RiemannHypothesisProof/docs/four_dstar_2026-11-12.md'),
@@ -314,9 +335,14 @@ def interpretations() -> Dict[str, Any]:
 
 
 def validate() -> Dict[str, Any]:
-    """Run the checks. Each compares two independently computed quantities.
+    """Run the checks, each labelled INDEPENDENT, DEFINITIONAL, SELF-COMPARISON or LOOSE.
 
-    :returns: the checks and whether all pass
+    The first version of this docstring said "each compares two independently
+    computed quantities" (and the wiki said no check compares a constant to
+    itself). [RETRACTED 2026-11-29, ACA-011: four of the ten are definitional
+    or self-comparisons; ``kinds`` says which.]
+
+    :returns: the checks, their kinds, and whether all pass
     """
     ind = induction()
     on = onset_residual()
@@ -336,7 +362,20 @@ def validate() -> Dict[str, Any]:
         'coupling_G2_half_is_inverse_sqrt2': abs(cp['G_2_half'] - 2.0 ** -0.5) < 1e-15,
         'explicit_formula_within_half_of_exact_at_x_10p5': abs(ef['error']) < 0.5,
     }
-    return {'checks': checks, 'n_checks': len(checks), 'all_pass': all(checks.values()),
+    kinds = {
+        'omega_by_induction_equals_lambert_w1': 'INDEPENDENT (80-digit iteration against the constants file)',
+        'omega_satisfies_w_exp_w_equals_1': 'INDEPENDENT (a property of the constant, not its definition)',
+        'ln_omega_equals_minus_omega': 'INDEPENDENT (log of the induced value against the value)',
+        'measured_rate_equals_omega_over_ln10': 'INDEPENDENT (measured slope against Omega/ln10)',
+        'running_value_is_the_constants_file_value': 'SELF-COMPARISON (D_STAR_RUN is assigned from C.D_STAR)',
+        'delta_equals_ln10_times_rate_difference': 'INDEPENDENT (uses ln W = -W; the two sides take different routes)',
+        'hub_weight_is_one_minus_depth_squared': 'DEFINITIONAL (the weight is the e_0 share; the fiber is built with e_0 = sqrt(1 - depth^2))',
+        'pure_hub_has_weight_one': 'DEFINITIONAL (e_0 share of e_0)',
+        'coupling_G2_half_is_inverse_sqrt2': 'SELF-COMPARISON (the same expression 2**-0.5 on both sides)',
+        'explicit_formula_within_half_of_exact_at_x_10p5': 'LOOSE (tolerance 0.5 at one point away from the jumps of psi; see explicit_formula_convergence)',
+    }
+    return {'checks': checks, 'kinds': kinds, 'n_checks': len(checks), 'all_pass': all(checks.values()),
+            'n_independent': sum(k.startswith('INDEPENDENT') for k in kinds.values()),
             'explicit_formula_error': ef['error'], 'measured_rates': ind['digits_per_step_measured']}
 
 
@@ -359,3 +398,103 @@ def summary() -> Dict[str, Any]:
         'delta': on['delta'], 'd_star_running': D_STAR_RUN, 'd_star_boundary': D_STAR_BOUNDARY,
         'agreeing_decimals': on['agreeing_decimals'], 'all_pass': v['all_pass'],
     }
+
+
+# ── Clean House 2026-11-29 (ACA-011): what the residual is, measured ───────────────────────────────────────────
+
+def delta_vs_typed_d_star(values: tuple = (0.2455, 0.246, 0.2461, 0.2463, 0.24631, 0.2465)) -> Dict[str, Any]:
+    """Recompute Δ = W(1) − d*·ln 10 for retyped values of d*.
+
+    If Δ were a property of W(1) it would not move when d* is retyped; it moves one for one.
+    Half a unit of the last typed digit of 0.246 is 5e-4, which moves Δ by 1.15e-3, larger than Δ.
+
+    :param values: typed values of d*
+    :type values: tuple
+    :returns: keys ``delta`` (value of d* to Δ), ``half_unit_movement`` (5e-4·ln 10), ``delta_working``,
+              ``working_over_movement`` (Δ for 0.246 divided by that movement)
+    :rtype: dict[str, typing.Any]
+    """
+    d = {v: A_PI - v * LN10 for v in values}
+    mv = 0.5e-3 * LN10
+    w = A_PI - 0.246 * LN10
+    return {'delta': d, 'half_unit_movement': mv, 'delta_working': w, 'working_over_movement': w / mv}
+
+
+def gap_vs_inverse_sqrt2(tolerance_factor: float = 1.01, grid: int = 20001) -> Dict[str, Any]:
+    """Δ·10³ against 1/√2, with the movement of Δ under the rounding of d*, and how common such a near match is.
+
+    The family is fixed here before it is read: mantissas a/√b and a/b with a, b in 1..9 that lie in
+    [0.1, 1). The null is the fraction of ``grid`` log-spaced targets in [3e-4, 1.4e-3] (the range of Δ for d*
+    typed to 3 digits) that lie within the same relative gap of a member of the family. Deterministic.
+
+    :param tolerance_factor: the null's tolerance is the relative gap times this
+    :type tolerance_factor: float
+    :param grid: number of targets
+    :type grid: int
+    :returns: keys ``delta``, ``closed_form`` (1/(1000√2)), ``relative_gap``, ``absolute_gap``, ``input_uncertainty``,
+              ``uncertainty_over_gap``, ``family_size``, ``null_fraction``, ``delta_in_family``
+    :rtype: dict[str, typing.Any]
+    """
+    delta = A_PI - D_STAR_RUN * LN10
+    closed = 1.0 / (1000.0 * math.sqrt(2.0))
+    rel = abs(delta / closed - 1.0)
+    fam = sorted({a / math.sqrt(b) for a in range(1, 10) for b in range(1, 10)} | {a / b for a in range(1, 10) for b in range(1, 10)})
+    fam = [c for c in fam if 0.1 <= c < 1.0]
+    tol = rel * tolerance_factor
+
+    def near(t: float) -> bool:
+        m = t / 10.0 ** (math.floor(math.log10(t)) + 1)          # mantissa in [0.1, 1)
+        return any(abs(m / c - 1.0) < tol for c in fam)
+
+    lo, hi = math.log10(3e-4), math.log10(1.4e-3)
+    frac = sum(near(10.0 ** (lo + (hi - lo) * i / (grid - 1))) for i in range(grid)) / grid
+    unc = 0.5e-3 * LN10
+    return {'delta': delta, 'closed_form': closed, 'relative_gap': rel, 'absolute_gap': abs(delta - closed),
+            'input_uncertainty': unc, 'uncertainty_over_gap': unc / abs(delta - closed),
+            'family_size': len(fam), 'null_fraction': frac, 'delta_in_family': near(delta)}
+
+
+_ZERO_CACHE: List[float] = []
+
+
+def _zeros_mpmath(n: int) -> List[float]:
+    """The imaginary parts of the first ``n`` nontrivial zeros, from mpmath (cached).
+
+    :param n: how many
+    :type n: int
+    :returns: gamma_1 .. gamma_n
+    :rtype: list[float]
+    """
+    import mpmath as mp
+    mp.mp.dps = 20
+    while len(_ZERO_CACHE) < n:
+        _ZERO_CACHE.append(float(mp.zetazero(len(_ZERO_CACHE) + 1).imag))
+    return _ZERO_CACHE[:n]
+
+
+def explicit_formula_convergence(ns: tuple = (10, 20, 40, 60), n_x: int = 30) -> Dict[str, Any]:
+    """The error of the truncated explicit formula against the exact ψ, over a grid of x, as zeros are added.
+
+    The check in :func:`validate` is one point (x = 10.5) at a tolerance of 0.5. ψ jumps by ln p at each prime power,
+    so the truncated sum is worst near them (a Gibbs-type overshoot) and converges only slowly: this reports the rms and
+    the maximum error over ``n_x`` non-integer x in 5.5..~35 for each number of zeros, with zeros from mpmath.
+
+    :param ns: numbers of zeros used
+    :type ns: tuple
+    :param n_x: number of x values, spaced 0.9 apart from 5.5
+    :type n_x: int
+    :returns: keys ``rows`` (list of dicts ``zeros``, ``rms``, ``max``), ``x_range``
+    :rtype: dict[str, typing.Any]
+    """
+    Z = _zeros_mpmath(max(ns))
+    xs = [5.5 + 0.9 * i for i in range(n_x)]
+    exact = {x: _psi_exact(x) for x in xs}
+    rows = []
+    for n in ns:
+        errs = []
+        for x in xs:
+            lx = math.log(x)
+            t = sum(2.0 * math.sqrt(x) * (0.5 * math.cos(g * lx) + g * math.sin(g * lx)) / (0.25 + g * g) for g in Z[:n])
+            errs.append(x - t - math.log(2.0 * math.pi) - 0.5 * math.log(1.0 - x ** -2) - exact[x])
+        rows.append({'zeros': n, 'rms': math.sqrt(sum(e * e for e in errs) / len(errs)), 'max': max(abs(e) for e in errs)})
+    return {'rows': rows, 'x_range': (xs[0], xs[-1])}

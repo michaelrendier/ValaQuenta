@@ -131,3 +131,16 @@ Not touched, with reason: `notebooks/engines/11_galactic_cavity.ipynb` (its own 
 | ACA pages | no ACA-010 line | `aca_repo_page.py` entries for ValaQuenta and Ainulindale |
 
 Not touched, with reason: `VAPMIP/docs/wiki/Operating-L-IO.md` §4 (VAPMIP carries the author's uncommitted edits and this is a manual written 2026-08-15; the corrections are in `wiki/angular_rank.md` and here); `VAPMIP/notebooks/tuning_the_engine/specs/phase_27.py` (Tuning-the-Engine is never edited; its check "residual ≈ 0.40 within 0.03" passes at 0.3852, and it already says the 0.402 is a small-sample value); `GenerationalLineage/engine/valaquenta_calibration.py` ("DESCRIPTIVE-OK" verdict agrees with the page's status, which has changed; its own pass); `NOTEBOOK_CATALOG.ipynb` (no generator).
+
+## inductive_onset_residual 0.3 (2026-11-29, ACA-011)
+
+| downstream | what was stale | change |
+|---|---|---|
+| `ValaQuenta/wiki/00_index.md` (row and a question row), `wiki/results_at_a_glance.md` | "ESTABLISHED, Δ = 1/(1000√2), 7/7 checks, 0 free params"; "approximate identity (0.035%)"; "the 1/√2 factor is explained" | row rewritten; correction note beside the kept text |
+| `ValaQuenta/wiki/berry_keating.md` | "ignition impulse of recombination (§ The gap is the first motion)" | RETRACTED note (the section no longer exists) |
+| `Ainulindale/wiki/56`, `03`, `07` | "within 0.035% of 1/(1000√2)", "≈ 1/(1000√2)" without the input uncertainty | one bracketed correction each |
+| README | `inductive_onset_residual` row 10 equations | 13 (`tools/sync_engine_tables.py`); function list extended |
+| `~/.clauderc_ValaQuenta` | no context block for this engine (and not in `VALAQUENTA_ENGINE_INDEX`) | `CTX_INDUCTIVE_ONSET_RESIDUAL` added; engine added to the index; mirrored to `ContextPlease/claude/clauderc/` |
+| ACA pages | no ACA-011 line | `aca_repo_page.py` entries for ValaQuenta and Ainulindale |
+
+Not touched, with reason: `ValaQuenta/modules/h_rb_hat/sigma16.py` (`GAP_CLOSED_FORM = 1/(1000√2)`, a constant comment; the `h_rb_hat` engine is queued for work after Clean House); `Ainulindale/wiki/105`, `120`, `123`, `75b` (already carry their own corrections from ACA-001/ACA-006 or are retraction pages); `Ainulindale/wiki/25_sedenion_manual.md` (GAP placed at e₁₅ as a quantity, no equality claimed); `ValaQuenta/modules/circle_atlas/maths.py` (`bao_ring`, a constructed model, already labelled); `FourthAgePapers/DStar/` (the registered tests; its own record).

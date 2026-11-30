@@ -73,7 +73,7 @@ The engines README leads with. Notebooks: [notebooks/engines/](../notebooks/engi
 
 | Page | Engine | Floor | Key Result |
 |------|--------|-------|-----------|
-| [inductive_onset_residual.md](inductive_onset_residual.md) | `modules/inductive_onset_residual/` | ESTABLISHED | **Δ=0.0007073575=1/(1000√2)** NOT 1/√2000; residual between the induction rate and the running d*; invariant in n; 7/7 checks, 0 free params |
+| [inductive_onset_residual.md](inductive_onset_residual.md) | `modules/inductive_onset_residual/` | OPEN (arithmetic ESTABLISHED:CALCULATED) | Δ=0.0007073575 = the rounding of the typed d*=0.246 (follows the typed value); **not** =1/(1000√2): a near match inside the input uncertainty (ACA-011); induction rate Ω/ln10 re-derived (mpmath); 5 of 10 checks independent, labelled |
 | [clay_millennium.md](clay_millennium.md) | `modules/clay_millennium/` | THEORETICAL | 7 problems mapped; **1 solved, 6 open** |
 | [turing_diagonal.md](turing_diagonal.md) | `modules/turing_diagonal/` | ESTABLISHED | i²=−1 = Cantor = Gödel = Enigma; D_n/n!→1/e |
 | [singularity_null.md](singularity_null.md) | `modules/singularity_null/` | THEORETICAL | Singularity IS identity; circle says NULL one way |
@@ -138,7 +138,7 @@ Engines where this convention is load-bearing:
 
 | Question | Location |
 |----------|----------|
-| Why 10³ in GAP ≈ 1/(1000√2)? | inductive_onset_residual.md |
+| Why 10³ in GAP ≈ 1/(1000√2)? (a near match inside the input uncertainty, ACA-011: there is no 10³ to explain) | inductive_onset_residual.md |
 | Why up/down not forward/backward? | noether.md; Ainulindale wiki/61 |
 | Corpus and lexicon engines (untested — no binary corpus loaded) | corpus.md, lexicon.md |
 | Prime-channel encoder has ~85% common mode; concepts do not separate | translator_discocat.md; translator_vsa.md |

@@ -32,7 +32,7 @@ example). Formal spec: [wiki/add_scale_sign.md](add_scale_sign.md) ·
 
 ## inductive_onset_residual — W(1) by induction and the d* residual
 
-Iterating x → e^(−x) gains −log₁₀ W(1) = W(1)/ln 10 = 0.2463072015 digits per step (d*, Boundary). The code runs d* = 0.24600; Δ = W(1) − 0.24600·ln 10 = 0.000707357533 = ln 10·(d*_induced − d*_running). See [wiki/inductive_onset_residual.md](inductive_onset_residual.md). (Replaces the retired `bao_mass_gap`.)
+Iterating x → e^(−x) gains −log₁₀ W(1) = W(1)/ln 10 = 0.2463072015 digits per step (d*, Boundary). The code runs d* = 0.24600; Δ = W(1) − 0.24600·ln 10 = 0.000707357533 = ln 10·(d*_induced − d*_running). See [wiki/inductive_onset_residual.md](inductive_onset_residual.md). (Replaces the retired `bao_mass_gap`.) *[2026-11-29, ACA-011: Δ follows the typed d* one for one — it is the rounding of 0.246 — and `1/(1000√2)` is a near match inside the input uncertainty, not an identity.]*
 
 ## hamiltonian.py — H = xp
 
@@ -118,5 +118,7 @@ Do not write `GAP = 1/√2000`. Write `GAP ≈ 1/(1000√2)`:
 ```
 
 The 1/√2 factor is explained (σ=½ symmetry, first CD doubling). The 10³ factor is an open question.
+
+> *[Correction 2026-11-29, ACA-011: "approximate identity (0.035% error)" and "explained" are not supported. Δ = ln 10·(d*_induced − 0.246) is the rounding of the typed d*; half a unit of the last typed digit moves it by 1.15e-3, 4,600 times the 2.5e-7 gap to 1/(1000√2); about 1.4% of random targets match a family of 36 such forms at this tolerance. See `wiki/inductive_onset_residual.md`.]*
 
 ---

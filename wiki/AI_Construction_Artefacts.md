@@ -18,10 +18,11 @@
 - **ACA-008** `derivation_chain`: a 'functional equation verified' that compares a number with its conjugate, six 'drop-outs' (a gap that is the rounding of d*, a 'unique' H = xp that is one of many scale invariants, a Noether balance zero by definition, a phase wave with no node, a literal Langlands flag, a BSD rank typed wrongly), an observer 'spectrum' that is the input list; found 2026-11-29, eleven computed replacements and 31 tests added, originals in `INFRACTIONS.md`.
 - **ACA-009** `oblique_gear`: 'SPARC-confirmed, mean 0.249 vs 0.246, p = 0.794, 175 galaxies' reproduces (N = 97, the baryonic fraction) but follows the assumed stellar M/L (0.246 at M/L = 0.4905), its interval holds 1/4 and 1/phi^3 and the prediction's form was changed after the data; the two ESTABLISHED statuses relabelled; found 2026-11-29, eight computed replacements and 18 tests added, originals in `INFRACTIONS.md`.
 - **ACA-010** `angular_rank`: 'the two applications are the same measurement' (they are independent), 'a kernel fraction near 0.25 is evidence of nothing' (0.25 is the null for concentration; the null for 'internal' is 0), a `reportable` flag that fired on noise about half the time, and the phonetic-face 0.4020 as 'real angular content' (0.385, equal to its column-shuffled null); found 2026-11-29, three computed nulls and 15 tests added, originals in `INFRACTIONS.md`.
+- **ACA-011** `inductive_onset_residual`: 'each check compares two independently computed quantities' (five of ten do), the explicit-formula 'ESTABLISHED' check (one point at a loose tolerance), 'Δ = 1/(1000√2), ESTABLISHED' in the wiki index (a near match inside the input uncertainty; Δ is the rounding of the typed d*), stale census counts and a missing source path; found 2026-11-29, three computed functions and 11 tests added, originals in `INFRACTIONS.md`.
 - **ACA-004** `relativity` binary-pulsar note: numbers from memory, corrected and pinned (X-72).
 - **ACA-005** caught in process (2026-11-28): numbers in gallery About panels that had not been computed, and a wrong constant in the zeta law, found by running the code before publication.
 
-## Statements changed here (21 lines in 13 files)
+## Statements changed here (24 lines in 16 files)
 
 The original text of every line is kept in the [changelog](https://github.com/michaelrendier/ContextPlease/blob/main/INFRACTIONS.md).
 
@@ -35,9 +36,12 @@ The original text of every line is kept in the [changelog](https://github.com/mi
 - `ValaQuenta/modules/tier6_physics/maths.py` (3)
 - `ValaQuenta/modules/tier7_cosmos/maths.py` (1)
 - `ValaQuenta/modules/tier8_sedenion/maths.py` (1)
+- `ValaQuenta/wiki/00_index.md` (1)
+- `ValaQuenta/wiki/berry_keating.md` (1)
 - `ValaQuenta/wiki/inductive_onset_residual.md` (1)
 - `ValaQuenta/wiki/inversion.md` (1)
 - `ValaQuenta/wiki/pi_derivations.md` (1)
+- `ValaQuenta/wiki/results_at_a_glance.md` (1)
 
 <!-- aca-generated:end -->
 

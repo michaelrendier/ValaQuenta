@@ -5,8 +5,8 @@
   "type": "engine",
   "name": "inductive_onset_residual",
   "display": "Inductive onset residual",
-  "version": "0.2",
-  "summary": "W(1) by induction (digits per step = d*), the d* the code runs with, the residual between them, the 0_RB hub weight, the couplings p^(-sigma), a live d* census.",
+  "version": "0.3",
+  "summary": "W(1) by induction (digits per step = Omega/ln10 = d* Boundary), the d* the code runs with and the residual between them (the rounding of the typed d*, computed: it follows the typed value), the 0_RB hub weight, the couplings p^(-sigma), the explicit formula with its convergence, a live d* census; 13 equations; validate() labels which checks are independent (ACA-011).",
   "confidence_floor": "OPEN",
   "license": "GPL-3.0-only",
   "entry": {
@@ -16,7 +16,7 @@
   "permissions": [],
   "dependencies": {},
   "provenance": {
-    "origin": "Replaces bao_mass_gap (first committed 2026-07-31) on 2026-11-21. Name from the Inductive Self-Adjoint Geometric Coupling Hamiltonian. The BAO, Yang-Mills and compactification readings are recorded in maths.interpretations() as readings.",
+    "origin": "Replaces bao_mass_gap (first committed 2026-07-31) on 2026-11-21. Name from the Inductive Self-Adjoint Geometric Coupling Hamiltonian. The BAO, Yang-Mills and compactification readings are recorded in maths.interpretations() as readings. Clean House 2026-11-29 (ACA-011): validate() independence claim, the explicit-formula check, the 1/(1000 sqrt2) near match, the census counts and a source path measured and corrected; nothing removed.",
     "authors": [
       "Cody Michael Allison"
     ],

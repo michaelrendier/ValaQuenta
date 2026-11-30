@@ -66,7 +66,7 @@ UI registration).
 
 | Import | What it is | Public API | Results |
 |---|---|---|---|
-| `ValaQuenta.modules.inductive_onset_residual` | Inductive onset residual | `induction`, `onset_residual`, `hub_fiber`, `couplings`, `explicit_formula`, `census`, `validate` | [wiki](wiki/inductive_onset_residual.md) |
+| `ValaQuenta.modules.inductive_onset_residual` | Inductive onset residual | `induction`, `onset_residual`, `hub_fiber`, `couplings`, `explicit_formula`, `census`, `validate`, `delta_vs_typed_d_star`, `gap_vs_inverse_sqrt2`, `explicit_formula_convergence` | [wiki](wiki/inductive_onset_residual.md) |
 | `ValaQuenta.capacitor` | Capacitor — The semantic low-pass filter. | `Capacitor` | [wiki](wiki/capacitor.md) |
 | `ValaQuenta.corpus` | CorpusProcessor — Feed any text archive to the ValaQuenta. | `CorpusProcessor` | [wiki](wiki/corpus.md) |
 | `ValaQuenta.fixed_point` | Fixed Point Engine — The Boundary | `v_nball`, `v_nball_peak`, `transformer_profile`, `FixedPoint`, `two_fixed_points`, `angular_quantum_sequence` … | [wiki](wiki/fixed_point.md) |
@@ -90,7 +90,7 @@ every equation with its parameters, confidence and a worked call.
 
 | Module | Engine | Equations | Confidence floor | Reference |
 |---|---|---|---|---|
-| `inductive_onset_residual` | Inductive onset residual | 10 | OPEN | [toolbox](wiki/toolbox/11_inductive_onset_residual.md) · [wiki](wiki/inductive_onset_residual.md) |
+| `inductive_onset_residual` | Inductive onset residual | 13 | OPEN | [toolbox](wiki/toolbox/11_inductive_onset_residual.md) · [wiki](wiki/inductive_onset_residual.md) |
 | `inversion` | Inside-Out Inversion Engine (I\|O) | 7 | ESTABLISHED | [toolbox](wiki/toolbox/07_inversion.md) · [wiki](wiki/inversion.md) |
 | `lagrangian` | L_NN Ainulindale Lagrangian | 8 | THEORETICAL | [toolbox](wiki/toolbox/08_lagrangian.md) · [wiki](wiki/lagrangian.md) |
 | `noether` | Noether Currents ∂_μJ^μ = 0 | 6 | THEORETICAL | [toolbox](wiki/toolbox/09_noether.md) · [wiki](wiki/noether.md) |

@@ -163,3 +163,25 @@ Census script and output: `ContextPlease/claude/scratchpad/2026-11-29_angular_ra
 | notebook `16_angular_rank.ipynb` | HOLDS-WITH-CHANGE: re-executed (37 cells, 0 errors); three retraction notes, sections 8–11 added | `notebooks/engines/16_angular_rank.ipynb` | 2026-11-29 |
 | **my own errors this pass** | (a) I wrote that a residual of 0.027 would score SCALAR; the threshold is 0.01 and it scores COLLAPSED (test failed, corrected). (b) I wrote that a change of 1e-13 is visible in the datum stamp from one lucky draw; the resolution is relative (about 1e-12), docstring and test corrected. (c) The winding test had an `or` that could not fail; replaced by an exact assertion (−4) | `tests/test_angular_rank.py` | 2026-11-29 |
 | my own error, found after the push (CI): a `.. note::` in the middle of the field list of `null_occupancy_matched` broke the Sphinx build (warnings are errors); I had not built the docs locally. Fixed in the next commit; from now on `sphinx-build -W` runs before every engine push | `modules/angular_rank/maths.py` | 2026-11-29 |
+
+## inductive_onset_residual (engine 17; 2026-11-29; ACA-011)
+
+Census script and output: `ContextPlease/claude/scratchpad/2026-11-29_inductive_onset_residual/`. The engine had 8 tests (written in the 2026-11-28 retraction of `bao_mass_gap`, ACA-001); this pass adds 11 (19 in all).
+
+| where | outcome | evidence | date |
+|---|---|---|---|
+| induction: digits per step = −log₁₀ W(1) = W(1)/ln 10; error ratio → W(1) | HOLDS (mpmath 40 digits: W(1) agrees with `A_PI` to 3e-17; ratios 0.5671433) | `test_the_error_ratio_of_the_iteration_is_omega_by_an_independent_mpmath_route` | 2026-11-29 |
+| "that rate is d* (Boundary)" | DEFINITIONAL (d* Boundary is defined as Ω/ln 10) | wiki | 2026-11-29 |
+| Δ = 0.000707357533 "the residual" | HOLDS-WITH-CHANGE: the rounding of the typed 0.246; follows the typed value (T1) | `delta_vs_typed_d_star`; `test_specimen_delta_follows_the_typed_d_star_one_for_one` | 2026-11-29 |
+| wiki index, results_at_a_glance: "Δ = 1/(1000√2)", "ESTABLISHED", "approximate identity (0.035%)", "the 1/√2 is explained" | FAILS as an equality / status (T6, T9): gap 2.5e-7 against input uncertainty 1.15e-3 (4,600×); ~1.4% of random targets match a family of 36 | `gap_vs_inverse_sqrt2`; `test_the_near_match_to_inverse_sqrt2_…` | 2026-11-29 |
+| `validate` docstring, wiki, tools: "each check compares two independently computed quantities / no check compares a constant to itself" | FAILS (T2): 5 of 10 independent; 2 definitional, 2 self-comparisons, 1 loose; now labelled in `kinds` | `test_the_validate_checks_are_labelled_and_four_are_not_independent` | 2026-11-29 |
+| explicit formula ESTABLISHED, "within 0.5 of exact ψ at x = 10.5, 20 zeros" | HOLDS-WITH-CHANGE: a theorem; one point away from the jumps; rms 0.62 → 0.37 over 10 → 60 zeros, maximum ~1.5; error 0.503 at x = 50.5 with 20 zeros | `explicit_formula_convergence` | 2026-11-29 |
+| code zero table (20 zeros) | HOLDS (7e-7 against mpmath) | `test_the_code_zero_table_matches_mpmath_to_1e_6` | 2026-11-29 |
+| wiki census "about 120 / about 15 files" | HOLDS-WITH-CHANGE: live 267 / 54 / 16 over 17 repositories | `census()` | 2026-11-29 |
+| `symbols()` first code, `code/core/smnnip_lagrangian_pure.py` | HOLDS-WITH-CHANGE: path did not exist; file at `PtolemyDesktop/Archive/ainulindale_smip_core/` (values read) | `test_the_symbols_record_names_a_source_file_that_exists` | 2026-11-29 |
+| 0_RB hub weight, couplings p^(−σ) | DEFINITIONAL | `validate()['kinds']` | 2026-11-29 |
+| BAO / Yang–Mills / compactification readings | RETRACTED (ACA-001), kept in `interpretations()` | wiki | 2026-11-28 |
+| "point becomes a circle", "G₂(½) in 1/(1000√2)" | NO-MACHINERY (CONJECTURE, labelled) | `interpretations()` | 2026-11-29 |
+| `NOTES_2026-08-31_bao_mass_gap_original.md` ("first motion of recombination", "Perfect Perturbation", "Δ > 0 ESTABLISHED") | RETRACTED: banner added above the kept text | file | 2026-11-29 |
+| notebook `19_inductive_onset_residual.ipynb` | HOLDS-WITH-CHANGE: re-executed (13 cells, 0 errors), sections 6–9 added | notebook | 2026-11-29 |
+| **my own errors this pass** | (a) the first family for the near-match null was built with a division by 10 that put 1/√2 outside its own family; caught when `delta_in_family` read False, fixed. (b) my census-script null function carried a dead `and False` branch; replaced by the deterministic grid in `gap_vs_inverse_sqrt2`. (c) my `pkill` earlier in the session killed its own shell; (d) the angular_rank docs warning (previous row) | `modules/inductive_onset_residual/maths.py` | 2026-11-29 |

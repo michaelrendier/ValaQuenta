@@ -1,7 +1,7 @@
 """
 ValaQuenta.modules.inductive_onset_residual.tools
 =================================================
-InductiveOnsetResidualModule: the registry contract. Ten equations, each of which runs.
+InductiveOnsetResidualModule: the registry contract. Thirteen equations, each of which runs.
 
     summary           the one-screen view
     induction         W(1) built by x -> e^-x; digits gained per step = d*
@@ -12,9 +12,12 @@ InductiveOnsetResidualModule: the registry contract. Ten equations, each of whic
     explicit_formula  the explicit formula against the exact Chebyshev psi
     census            which repositories write which d* value (live scan)
     symbols           which symbol names which constant, by source
-    validate          the checks
+    validate          the checks, each labelled INDEPENDENT / DEFINITIONAL / SELF-COMPARISON / LOOSE
+    delta_vs_typed_d_star           the residual follows the typed d* (2026-11-29)
+    gap_vs_inverse_sqrt2            the near match to 1/(1000 sqrt2) against its input uncertainty and a null
+    explicit_formula_convergence    the truncated explicit formula, rms and maximum error against the zeros used
 
-Version: 0.2
+Version: 0.3
 """
 from typing import Any, Dict, List
 
@@ -38,7 +41,7 @@ class InductiveOnsetResidualModule(EquationModule):
     def display_name(self): return 'Inductive onset residual'
 
     @property
-    def version(self): return '0.2'
+    def version(self): return '0.3'
 
     @property
     def description(self):
@@ -57,23 +60,29 @@ class InductiveOnsetResidualModule(EquationModule):
             eq('summary', 'Inductive onset residual: summary', r'\Delta=\Omega-d^*\ln 10', 'Induction rate against the running d*.',
                'THEORETICAL', [], M.summary, 'One-screen summary.'),
             eq('induction', 'W(1) by induction: digits per step = d*', r'-\log_{10}\Omega=\Omega/\ln 10', 'Iterate x -> exp(-x); error shrinks by W(1) per step.',
-               'ESTABLISHED', [], M.induction, 'The induction construction and its measured rate.'),
+               'ESTABLISHED:CALCULATED', [], M.induction, 'The induction construction and its measured rate.'),
             eq('running_value', 'The d* the code runs with', r'd^*_{run}=0.24600', 'engine.constants.D_STAR beside the induced rate.',
                'OPEN', [], M.running_value, 'The running value.'),
             eq('onset_residual', 'Residual between the running d* and the induced d*', r'\Delta=\ln 10\,(d^*_{ind}-d^*_{run})', 'Delta and the agreeing decimals.',
                'THEORETICAL', [], M.onset_residual, 'Delta and the first differing digit.'),
             eq('hub_fiber', '0_RB fixed-point weight of a fiber', r'w=1-\mathrm{depth}^2', 'Hub weight; depth at which w equals each constant.',
-               'ESTABLISHED', ['depth'], M.hub_fiber, 'The 0_RB hub.'),
+               'ESTABLISHED:CALCULATED', ['depth'], M.hub_fiber, 'The 0_RB hub (the weight is the definition of the e_0 share).'),
             eq('couplings', 'Geometric couplings G_p(sigma) = p^(-sigma)', r'G_p(\sigma)=p^{-\sigma}', 'Coupling table at the sigma facets.',
-               'ESTABLISHED', [], M.couplings, 'The couplings.'),
+               'ESTABLISHED:CALCULATED', [], M.couplings, 'The couplings.'),
             eq('explicit_formula', 'Explicit formula against exact psi', r'\psi(x)=x-\sum_\rho x^\rho/\rho-\ln 2\pi', 'Summed over zero pairs; error against the exact psi.',
-               'ESTABLISHED', ['x', 'n_zeros'], M.explicit_formula, 'The explicit formula check.'),
+               'ESTABLISHED:CALCULATED', ['x', 'n_zeros'], M.explicit_formula, 'The explicit formula at one x (see explicit_formula_convergence).'),
             eq('census', 'Where each d* value is written', r'\#\{\text{files}\}', 'Live scan of the sibling repositories.',
                'COMPUTATIONAL', [], M.census, 'Census of the d* values.'),
             eq('symbols', 'Which symbol names which constant', r'\Omega_{RZ},\,A_{Fermat}', 'Assignments by source.',
                'OPEN', [], M.symbols, 'The symbol assignments, by source.'),
             eq('validate', 'Validation', r'\{\text{checks}\}', 'Each check compares two independent computations.',
-               'THEORETICAL', [], M.validate, 'Run the checks.'),
+               'THEORETICAL:CALCULATED', [], M.validate, 'Run the checks; each is labelled.'),
+            eq('delta_vs_typed_d_star', 'The residual follows the typed d*', r'\Delta(d^*)=\Omega-d^*\ln 10', 'Delta for retyped d*; half a unit of the last digit moves it by 1.15e-3.',
+               'ESTABLISHED:CALCULATED', [], M.delta_vs_typed_d_star, 'Delta against typed d*.'),
+            eq('gap_vs_inverse_sqrt2', 'The near match to 1/(1000 sqrt 2)', r'\Delta\cdot10^{3}\ \text{vs}\ 1/\sqrt2', 'Relative gap 3.5e-4; input uncertainty 4,600 times the gap; the family and its null.',
+               'ESTABLISHED:CALCULATED', [], M.gap_vs_inverse_sqrt2, 'Gap, uncertainty, null fraction.'),
+            eq('explicit_formula_convergence', 'Truncated explicit formula: error against zeros used', r'\mathrm{rms}_x\,[\psi_N(x)-\psi(x)]', 'rms and maximum error over x for N zeros (mpmath zeros).',
+               'ESTABLISHED:CALCULATED', [], M.explicit_formula_convergence, 'Convergence of the explicit formula.'),
         ]
 
     def run(self, equation_name: str, params: Dict[str, Any]) -> Dict[str, Any]:

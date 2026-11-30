@@ -68,7 +68,7 @@ is the line on which the functional-equation reflection is amplitude-perfect
 the zeros — a Chladni figure. The **onset residual `Δ`** is then the width of the
 first band above that nodal line: the first stroke of the same engine, the
 ignition impulse of recombination (`wiki/inductive_onset_residual.md` §"The gap is the first
-motion"). Third bearing on `Re(s) = ½`, alongside Courant `Y₁⁰` and the
+motion"). *[RETRACTED 2026-11-29, ACA-011: that section no longer exists; Δ is the rounding of the typed d*, with no recombination quantity in it. Text kept.]* Third bearing on `Re(s) = ½`, alongside Courant `Y₁⁰` and the
 vanishing Noether current — none closes C1.
 
 ## Generational Lineage — calibration (2026-08-28)

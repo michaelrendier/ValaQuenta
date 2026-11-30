@@ -1734,11 +1734,39 @@ Four statements did not hold as written. (1) "The two applications are the same 
 
 Linear algebra on a fixed 16-dimensional algebra: the kernel and image of one operator, and the discipline of a null for each question asked of a number. The new functions are nulls (`internal_channel_check`, `null_occupancy_matched`, `angular_residual_null`); no function was removed.
 
-## 20. Engines to come (dependency order)
+## 20. Engine 17 · `inductive_onset_residual` — the rate of x ↦ e^(−x) against the typed d* `OPEN:CALCULATED` · checks relabelled (ACA-011)
 
-`inductive_onset_residual`, `clay_millennium` · the remaining engines and the top-level files. Order and rationale: `RESTRUCTURE_CHANGELOG.md`.
+Module [`modules/inductive_onset_residual/`](https://github.com/michaelrendier/ValaQuenta/blob/main/modules/inductive_onset_residual/) (0.3): `maths.py`, `tools.py` (13 equations), tests `tests/test_inductive_onset_residual.py` (19; 8 before), notebook `notebooks/core/19_inductive_onset_residual.ipynb` (13 cells, executed), ledger `CLEAN_HOUSE_LEDGER.md`, record `ContextPlease/AI_CONSTRUCTION_ARTEFACTS.md` (ACA-011). Iterating x ↦ e^(−x) converges to W(1) = 0.5671…, gaining −log₁₀ W(1) digits per step; because ln W(1) = −W(1) that rate is W(1)/ln 10 = 0.24631, which this repository defines as d* (Boundary). The engine compares that rate with the three-digit 0.246 the code runs with; their difference Δ = 0.000707 is the rounding of the typed d*.
 
-## 21. Measurements and where they live
+### 20.1 What it computes
+
+**the induced rate, and the residual against the typed d***
+
+```
+>>> from ValaQuenta.modules.inductive_onset_residual import maths as IO
+>>> r = IO.induction()
+>>> print(round(r['digits_per_step_exact'], 10), round(r['omega_by_induction'], 12))
+>>> d = IO.delta_vs_typed_d_star()
+>>> print(round(d['delta'][0.246], 9), round(d['delta'][0.2463], 9), round(d['delta'][0.24631], 9))
+0.2463072015 0.56714329041
+0.000707358 1.6582e-05 -6.444e-06
+```
+
+The rate agrees with an independent mpmath computation of W(1) to 3e-17 and the measured error ratio is 0.5671433. Δ moves with the typed value: 7.07e-4 at 0.246, 1.7e-5 at 0.2463, −6.4e-6 at 0.24631; half a unit of the last typed digit moves it by 1.15e-3.
+
+### 20.2 What was claimed, and what was measured (Prime Directive 5)
+
+The validate function said each check compares two independently computed quantities and the wiki said none compares a constant to itself; five of the ten checks are independent, two are definitional (the hub weight), two are self-comparisons (the running value against its own copy, and 2^(−½) against the same expression) and one is loose, and each is now labelled. The explicit-formula check (a tolerance of 0.5 at x = 10.5) is one point away from the jumps of ψ; over 30 non-integer x the rms error falls from 0.62 to 0.37 as the zeros used grow from 10 to 60 and the maximum stays near 1.5. The near match of Δ·10³ = 0.70736 to 1/√2 = 0.70711 is a relative gap of 3.5e-4, 4,600 times smaller than the input uncertainty, and a family of 36 such forms matches about 1.4% of log-spaced targets. The census counts quoted in the wiki (about 120 and about 15 files) were stale (267 and 54), and one source path did not exist. The BAO, Yang–Mills and compactification readings were retracted on 2026-11-28 (ACA-001) and stay recorded.
+
+### 20.3 Shape of the exploration
+
+A fixed-point iteration, its contraction rate, and the discipline of reading a residual against the precision of the typed constant it is a residual of. The side tables (hub weight, couplings, explicit formula, census, symbol record) share the constants and not the computation.
+
+## 21. Engines to come (dependency order)
+
+`clay_millennium` · the remaining engines and the top-level files. Order and rationale: `RESTRUCTURE_CHANGELOG.md`.
+
+## 22. Measurements and where they live
 
 | what | where |
 |---|---|
@@ -1755,7 +1783,7 @@ Linear algebra on a fixed 16-dimensional algebra: the kernel and image of one op
 | symbol disambiguation | `wiki/DISAMBIGUATION_NOTES.md` |
 | change record | `RESTRUCTURE_CHANGELOG.md`, `PROPAGATION_LEDGER.md` |
 
-## 22. Related work
+## 23. Related work
 
 | work | relation |
 |---|---|
@@ -1765,7 +1793,7 @@ Linear algebra on a fixed 16-dimensional algebra: the kernel and image of one op
 | Berry & Keating (1999), H = xp and the Riemann zeros | the red operator R̂ = xp |
 | Stevens et al. (2017), the first SHA-1 collision | the SHA-1 retrospective of the hypercomplex Laplacian |
 
-## 23. Conclusion
+## 24. Conclusion
 
 Engine 0 fixes the constants once; engine 1 documents Ĥ_RB through the sigma_rb map (ψ in, sigma_rb out), its tests, its flow and its failure modes; engine 2 reads the Tier 0 constants at their σ-facets and withdraws what the record withdrew; engine 3 is the one implementation of the Hyperwebster address and the T32/GF(2) algebra, with its square law, its detector and, for the claim it once carried, the control it lacked; engine 4 proves the one finite theorem under the "N-shape" claim (the Niemeier gap) and records, with exact controls, what around it is only arithmetic; engine 5 derives the 42 assessors and seven box-kites from the Cayley–Dickson table alone, replaces a quoted group order by the enumerated one (1344 = 8 · 168, non-split), and shows five pictures that recompute their own numbers. Each later engine is added the same way and regenerated by `paper/make_paper.py`.
 
