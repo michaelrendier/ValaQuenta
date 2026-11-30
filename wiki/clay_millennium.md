@@ -11,7 +11,7 @@
 
 ---
 
-> **Clean House 2026-11-29 (ACA-012 and following).** The engine is being updated one problem at a time, each with its own paper (`paper/clay/<problem>/PAPER.md`), its own code flow chart beside it, and a box in the gallery (`gallery/clay_millennium/`: the statement of the problem, then its visualizations). **Riemann and Yang–Mills are done** (Yang–Mills pictures next); Navier–Stokes, P versus NP, Hodge, Birch and Swinnerton-Dyer and Poincaré follow. Tests: `tests/test_clay_millennium.py`.
+> **Clean House 2026-11-29 (ACA-012 and following).** The engine is being updated one problem at a time, each with its own paper (`paper/clay/<problem>/PAPER.md`), its own code flow chart beside it, and a box in the gallery (`gallery/clay_millennium/`: the statement of the problem, then its visualizations). **Riemann, Yang–Mills and Navier–Stokes are done**; P versus NP, P versus NP, Hodge, Birch and Swinnerton-Dyer and Poincaré follow. Tests: `tests/test_clay_millennium.py`.
 
 ## Riemann (rebuilt 2026-11-29 from `RiemannHypothesisProof`)
 
@@ -42,6 +42,20 @@ The earlier master function and its four sub-functions (`rh_proof_stone`, `rh_pr
 | `ym_strong_coupling` | leading strong coupling: plaquette β/4, σa² = −ln(β/4) | 4D at β = 1: 0.248 against 0.25 |
 
 The earlier derivation of a gap from G_p(1) = p⁻¹ > 0 (`yang_mills_mass_gap_before_2026_11_29`) is **RETRACTED (ACA-013)**, kept with a `retracted` key, the old confidence and a banner. Not built (`YM_NOT_BUILT`): a glueball mass from lattice correlators, a continuum extrapolation, SU(3), a Hamiltonian spectrum. Paper: [`paper/clay/yangmills/PAPER.md`](../paper/clay/yangmills/PAPER.md); chart: `paper/clay/yangmills/yangmills_flow.svg`.
+
+## Navier–Stokes (rebuilt 2026-11-29)
+
+`navier_stokes_existence()` now returns the statement (Fefferman), the label of each step (`NS_STEPS`: 1 the equations and their scaling, 4 two-dimensional smoothness, Taylor–Green and Burgers are computed; 2 Leray, 3 Caffarelli–Kohn–Nirenberg and 6 Tao are **cited, not recomputed**; **5, three-dimensional global regularity or blow-up, is OPEN**) and these computations:
+
+| function | computes | result |
+|---|---|---|
+| `ns_taylor_green_2d` | the exact 2D Taylor–Green solution: residual of the equations, energy decay | 5e-9; rate 0.4000 = 4ν |
+| `ns_burgers`, `ns_burgers_exact`, `ns_burgers_slope` | viscous Burgers: a spectral solver against the exact Cole–Hopf/Bessel series; the largest slope | 2.2e-7 (ν = 0.05); finite slope, growing as ν falls; inviscid shock time 1 |
+| `ns_tg3d` | 3D Taylor–Green, pseudo-spectral RK4: dE/dt = −2νZ, nonlinear transfer, divergence, spectra | 2e-4; 6e-18; 4e-17; E(0) = 1/8 |
+| `ns_vorticity_2d` | 2D decaying turbulence: snapshots, energy and enstrophy | enstrophy non-increasing |
+| `ns_scaling` | the exponent 1 − 3/p of the L^p norm under u → λu(λx, λ²t) | L³ critical; energy exponent −1/2 |
+
+The earlier derivation (NS as "Yang–Mills minus i", the eddy period from the speed of sound) is **RETRACTED (ACA-014)**: `navier_stokes_existence_before_2026_11_29`, kept with a `retracted` key, the old confidence and a banner. Not built (`NS_NOT_BUILT`): a 3D singularity search, a high-resolution Beale–Kato–Majda study, an inertial-range spectrum, Tao's averaged equation. Paper: [`paper/clay/navierstokes/PAPER.md`](../paper/clay/navierstokes/PAPER.md).
 
 ## What it computes
 

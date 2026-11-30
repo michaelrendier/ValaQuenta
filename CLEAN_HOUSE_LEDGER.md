@@ -224,3 +224,19 @@ Pass ordered by problem: Riemann (this section), then Yang–Mills, Navier–Sto
 | existence of the continuum quantum theory; the gap | OPEN (steps 4, 5) | `YM_STEPS` | 2026-11-29 |
 | glueball mass, continuum scaling, SU(3), the Hamiltonian spectrum | NO-MACHINERY (listed in `YM_NOT_BUILT`) | `YM_NOT_BUILT` | 2026-11-29 |
 | my own error | the first `ym_u1_2d` Monte Carlo applied the proposal to every link when evaluating the local action, so neighbours of the other parity changed in the same plaquette; it read 0.504 against the exact 0.596 and was caught only because an exact answer existed; fixed and pinned by a specimen test. I also first wrote the About numbers from memory (the Riemann gallery, ψ(10.5)); computed afterwards | `test_specimen_a_metropolis_that_changes_both_parities_…` | 2026-11-29 |
+
+### Navier–Stokes (ACA-014)
+
+| where | outcome | evidence | date |
+|---|---|---|---|
+| `navier_stokes_existence`: "NS = the real projection of Yang–Mills minus i; complex nodes of ψ project to real singularities; blow-up = a complex standing-wave node" | FAILS (T1, T5, T9): no equation, solution or computation; steps 1–6 assert; "consistent with Tao" has no content | `test_specimen_the_retired_eddy_period_uses_the_speed_of_sound_…` | 2026-11-29 |
+| the "eddy standing-wave period" T = 2L/c (L = 1 mm, c = 340 m/s) and the galaxy/eddy "scale ratio" | FAILS (T5): the sound speed does not enter incompressible Navier–Stokes, and the ratio of two arbitrary lengths means nothing | same test | 2026-11-29 |
+| "Leray 1934, CKN 1982, Tao 2016: ESTABLISHED" (statements about the literature) | HOLDS as citations, labelled "cited, not recomputed" in the new record | `NS_STEPS` | 2026-11-29 |
+| the 2D Taylor–Green vortex is an exact solution; energy decays as e^(−4νt) | HOLDS: residual 5e-9 by central differences, divergence 2e-12, measured rate 0.4000 = 4ν | `ns_taylor_green_2d` | 2026-11-29 |
+| viscous Burgers: shock at t* = 1 inviscidly; the viscous solution is smooth | HOLDS: exact Cole–Hopf/Bessel series equals −sin x at t = 0; the spectral solver agrees to 2.2e-7 (ν = 0.05); the maximum slope is finite, peaks near t = 1.5 and grows as ν falls | `ns_burgers`, `ns_burgers_slope` | 2026-11-29 |
+| 3D Taylor–Green (pseudo-spectral RK4, 32³): dE/dt = −2νZ | HOLDS: 2.0e-4 (relative); nonlinear energy transfer 6e-18; divergence 4e-17; spectrum at the cut-off 1.7e-7 of the peak; E(0) = 1/8 | `ns_tg3d` | 2026-11-29 |
+| 2D enstrophy never grows; mean vorticity 0 | HOLDS | `ns_vorticity_2d` | 2026-11-29 |
+| scaling: the energy is supercritical, L³ critical | HOLDS (exact fractions; the numerical L^p norm of a zoomed Gaussian scales as λ^(1−3/p) to 1e-4 in the gallery) | `ns_scaling` | 2026-11-29 |
+| 3D global regularity or blow-up | OPEN (step 5) | `NS_STEPS` | 2026-11-29 |
+| a 3D singularity search, high-resolution BKM, an inertial-range spectrum, Tao's averaged equation | NO-MACHINERY (`NS_NOT_BUILT`) | `NS_NOT_BUILT` | 2026-11-29 |
+| my own error | the registry rejected two confidence labels of mine (`DEFINITIONAL` and `OURS:CALCULATED` are not tiers); and I first wrote the Navier–Stokes gallery About text with claims about the vorticity peak and the spectrum before the data existed; they are checked against the baked data before the page is published | `tests/test_registry.py` | 2026-11-29 |

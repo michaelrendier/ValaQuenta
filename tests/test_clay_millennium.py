@@ -173,3 +173,55 @@ def test_the_retired_yang_mills_derivation_is_arithmetic_and_labelled():
     n = M.yang_mills_mass_gap()
     st = dict((k, v) for k, _, v in n['steps'])
     assert n['status'] == 'OPEN' and st['4'] == 'OPEN' and st['5'].startswith('OPEN') and len(n['not_built']) == 4
+
+
+# ---- Navier-Stokes (ACA-014): fluid computations ---------------------------------------------------------
+
+def test_the_2d_taylor_green_vortex_solves_the_equations_and_its_energy_decays_at_4_nu():
+    r = M.ns_taylor_green_2d(0.1, 0.7)
+    assert r['residual'] < 1e-7 and r['divergence'] < 1e-9 and r['energy_decay_rate_measured'] == pytest.approx(0.4, abs=1e-9)
+
+
+def test_the_two_exact_burgers_routes_agree_where_the_series_is_accurate_and_the_hopf_cole_integral_does_not_lose_digits():
+    import numpy as np
+    x = np.array([0.0, 0.3, 1.0, 2.0, 3.0, 4.5])
+    assert np.abs(M.ns_burgers_exact(x, 0.0, 0.05) + np.sin(x)).max() < 1e-12
+    for t in (0.5, 1.0, 2.0):
+        assert np.abs(M.ns_burgers_exact(x, t, 0.1) - M.ns_burgers_series(x, t, 0.1)).max() < 1e-10
+        assert np.abs(M.ns_burgers_exact(x, t, 0.05) - M.ns_burgers_series(x, t, 0.05)).max() < 1e-7      # about 9 digits are lost to cancellation at a = 10
+    assert np.abs(M.ns_burgers_series(x, 1.0, 0.02) - M.ns_burgers_exact(x, 1.0, 0.02)).max() > 1.0     # the series is useless at a = 25: 22 digits lost
+    assert np.abs(M.ns_burgers_exact(x, 1.0, 0.02)).max() <= 1.0 + 1e-9                                  # the stable route respects the maximum principle
+
+
+def test_the_burgers_solver_agrees_with_the_exact_solution():
+    r = M.ns_burgers(0.05, N=256, T=1.5, dt=5e-4)
+    assert r['max_error_vs_exact'] < 1e-5 and r['inviscid_shock_time'] == 1.0
+
+
+def test_the_viscous_burgers_slope_is_finite_peaks_near_the_shock_time_and_grows_as_the_viscosity_falls():
+    a, b, c = (M.ns_burgers_slope(nu, tmax=3.0, nt=60) for nu in (0.1, 0.05, 0.02))
+    assert c['max_slope'] > b['max_slope'] > a['max_slope'] > 1.0 and c['max_slope'] < 1e3 and 0.8 < b['time_of_max_slope'] < 2.0 and b['slopes'][-1] < b['max_slope']
+
+
+def test_3d_taylor_green_obeys_the_energy_identity_conserves_energy_in_the_nonlinear_term_and_stays_divergence_free():
+    r = M.ns_tg3d(0.02, N=16, T=2.0, dt=0.02)
+    assert r['E'][0] == pytest.approx(0.125, rel=1e-12) and r['E'][-1] < r['E'][0]
+    assert r['energy_identity_residual'] < 5e-3 and r['nonlinear_energy_transfer'] < 1e-13 and r['divergence'] < 1e-12
+
+
+def test_the_2d_enstrophy_never_grows_and_the_mean_vorticity_is_zero():
+    r = M.ns_vorticity_2d(0.01, N=32, times=(0.0, 2.0, 4.0), dt=0.02)
+    assert r['enstrophy_nonincreasing'] and abs(r['mean_vorticity']) < 1e-12 and r['Z'][-1] < r['Z'][0]
+
+
+def test_the_energy_is_supercritical_and_l3_is_the_critical_space():
+    r = M.ns_scaling()
+    assert r['critical_L_p'] == [3] and r['energy_exponent'] == '-1/2' and r['energy_is_supercritical'] and r['critical_H_s'] == ['1/2']
+
+
+def test_specimen_the_retired_eddy_period_uses_the_speed_of_sound_which_incompressible_flow_does_not_have():
+    old = M.navier_stokes_existence_before_2026_11_29()
+    assert old['eddy_period_s'] == pytest.approx(2e-3 / 340.0) and old['retracted']['aca'] == 'ACA-014' and old['confidence'] == 'OPEN'
+    n = M.navier_stokes_existence()
+    st = dict((k, v) for k, _, v in n['steps'])
+    assert n['status'] == 'OPEN' and st['5'] == 'OPEN' and st['2'].startswith('ESTABLISHED') and len(n['not_built']) == 4

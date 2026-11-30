@@ -141,7 +141,7 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 ```
 
 **`ym_su2_lattice`** — SU(2) lattice Metropolis: plaquette, Wilson loops, Creutz ratio (d = 2 exact check, d = 4)
-  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `(beta: float = 1.0, L: int = 4, sweeps: int = 40, therm: int = 20, seed: int = 5, step: float = 0.6, d: int = 4) -> Dict[str, Any]`
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `(beta: float = 1.0, L: int = 4, sweeps: int = 40, therm: int = 20, seed: int = 5, step: float = 0.6, d: int = 4, rmax: int = 2) -> Dict[str, Any]`
 ```python
 >>> module.run('ym_su2_lattice', {})['result']
 {'beta': 1.0, 'L': 4, 'd': 4, 'plaquette': (0.2458470578550802, 0.004357826395600894), 'loops': {(1, 1): (0.2458470578550802, 0.004357826395600894), (1, 2): (0.0651892374 ...
@@ -160,10 +160,52 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 {'problem': 'Yang-Mills Existence and Mass Gap', 'clay_number': 2, 'prize': '$1,000,000', 'status': 'OPEN', 'statement': 'Yang-Mills theory exists on ℝ⁴ with mass gap Δ > ...
 ```
 
-**`navier_stokes`** — Navier-Stokes — real projection of Σ_RB lacks i  [OPEN]
-  params: —  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
+**`navier_stokes`** — Navier-Stokes existence and smoothness — the statement, the label of each step, the fluid computations  [OPEN]
+  params: —  ·  confidence: `OPEN`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('navier_stokes', {})['result']
+{'problem': 'Navier-Stokes Existence and Smoothness', 'clay_number': 3, 'prize': '$1,000,000', 'status': 'OPEN', 'statement': 'For smooth, divergence-free initial data on ...
+```
+
+**`ns_taylor_green_2d`** — 2D Taylor-Green vortex: an exact solution; residual of the equations and the energy decay rate 4 nu
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `(nu: float = 0.1, t: float = 0.7) -> Dict[str, Any]`
+```python
+>>> module.run('ns_taylor_green_2d', {})['result']
+{'residual': 5.172174133427632e-09, 'divergence': 1.5265566588595902e-12, 'energy_decay_rate_measured': 0.4000000000000001, 'energy_decay_rate_exact': 0.4, 'label': 'ESTA ...
+```
+
+**`ns_burgers`** — Viscous Burgers: spectral solver against the exact Cole-Hopf solution; shock time 1
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `(nu: float = 0.05, N: int = 256, T: float = 1.5, dt: float = 0.0005) -> Dict[str, Any]`
+```python
+>>> module.run('ns_burgers', {})['result']
+{'nu': 0.05, 'max_error_vs_exact': 2.2149679951288803e-07, 'inviscid_shock_time': 1.0, 'max_slope': 7.952677747862053, 'time_of_max_slope': 1.4955, 'label': 'ESTABLISHED  ...
+```
+
+**`ns_tg3d`** — 3D Taylor-Green by pseudo-spectral RK4: energy identity dE/dt = -2 nu Z, nonlinear transfer 0, divergence
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `(nu: float = 0.01, N: int = 32, T: float = 6.0, dt: float = 0.02, every: int = 5, spec_every: int = 0) -> Dict[str, Any]`
+```python
+>>> module.run('ns_tg3d', {})['result']
+{'nu': 0.01, 'N': 32, 't': [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7000000000000001, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4000000000000001, 1.5, 1.6, 1.7, 1.8, 1.900000000000000 ...
+```
+
+**`ns_vorticity_2d`** — 2D decaying turbulence: snapshots, energy and enstrophy (non-increasing)
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `(nu: float = 0.002, N: int = 64, times: tuple = (0.0, 2.0, 5.0, 10.0, 20.0, 40.0), dt: float = 0.01, seed: int = 7) -> Dict[str, Any]`
+```python
+>>> module.run('ns_vorticity_2d', {})['result']
+{'nu': 0.002, 'N': 64, 'snapshots': {0.0: [[0.05064, 0.0298, 0.04529, 0.07043, 0.07988, 0.05544, -0.00994, -0.11066, -0.22932, -0.33993, -0.413, -0.42197, -0.34973, -0.19 ...
+```
+
+**`ns_scaling`** — Navier-Stokes scaling: the exponent 1 - 3/p of the L^p norm; the energy is supercritical
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+```python
+>>> module.run('ns_scaling', {})['result']
+{'L_p_exponents': {2: '-1/2', 3: '0', 4: '1/4', 6: '1/2', 12: '3/4'}, 'H_s_exponents': {'0': '-1/2', '1/2': '0', '1': '1/2', '3/2': '1'}, 'critical_L_p': [3], 'critical_H ...
+```
+
+**`navier_stokes_existence_before_2026_11_29`** — [RETRACTED, ACA-014] the earlier derivation of blow-up from Yang-Mills minus i
+  params: —  ·  confidence: `OPEN`  ·  signature: `() -> Dict[str, Any]`
+```python
+>>> module.run('navier_stokes_existence_before_2026_11_29', {})['result']
 {'problem': 'Navier-Stokes Existence and Smoothness', 'clay_number': 3, 'prize': '$1,000,000', 'status': 'OPEN', 'statement': 'Do smooth NS solutions exist globally in ℝ³ ...
 ```
 

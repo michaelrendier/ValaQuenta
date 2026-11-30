@@ -41,6 +41,37 @@
   K.gue = s => 32 / (PI * PI) * s * s * Math.exp(-4 * s * s / PI);
   K.poisson = s => Math.exp(-s);
   K.spacings = n => { const Z = D.riemann.zeros, out = []; for (let k = 0; k + 1 < Math.min(n, Z.length); k++) out.push((Z[k + 1] - Z[k]) * Math.log(Z[k] / (2 * PI)) / (2 * PI)); return out; };
+  // ---------------- Yang-Mills: Bessel functions, the instanton, the running coupling ----------------
+  K.besselI = (n, x) => { let t = Math.pow(x / 2, n), f = 1; for (let k = 1; k <= n; k++) f *= k; let term = t / f, sum = term; for (let k = 1; k < 80; k++) { term *= (x / 2) * (x / 2) / (k * (k + n)); sum += term; } return sum; };
+  K.u1Plaq = b => K.besselI(1, b) / K.besselI(0, b);                 // <cos> of 2D U(1)
+  K.su2Plaq2d = b => K.besselI(2, b) / K.besselI(1, b);              // <1/2 Tr U> of 2D SU(2)
+  K.instDensity = (r2, rho) => 0.25 * 192 * Math.pow(rho, 4) / Math.pow(r2 + rho * rho, 4);       // (1/4) F^a_{mu nu} F^a_{mu nu}
+  K.instAction = (rho, R) => { const n = 20000, h = (R || 200 * rho) / n; let s = 0; for (let i = 0; i <= n; i++) { const r = i * h, w = (i === 0 || i === n) ? 1 : (i % 2 ? 4 : 2); s += w * K.instDensity(r * r, rho) * 2 * PI * PI * r * r * r; } return s * h / 3; };
+  K.running = (N, g2ref, muref) => { const b0 = 11 * N / (48 * PI * PI), Lam = muref * Math.exp(-1 / (2 * b0 * g2ref)); return {b0, Lam, g2: mu => 1 / (b0 * Math.log(mu * mu / (Lam * Lam)))}; };
+  // ---------------- Navier-Stokes: Burgers by the Cole-Hopf / Bessel series, contours, norms ----------------
+  K.burgers = (x, t, nu, ny) => {                                                    // the Hopf-Cole integral, as in the Python engine (u0 = -sin x)
+    if (t <= 1e-12) return -Math.sin(x);
+    ny = ny || 8000; const h = 24 / (ny - 1); let gmin = Infinity; const G = new Float64Array(ny);
+    for (let i = 0; i < ny; i++) { const y = -12 + i * h; G[i] = Math.cos(x + y) - 1 + y * y / (2 * t); if (G[i] < gmin) gmin = G[i]; }
+    let num = 0, den = 0; for (let i = 0; i < ny; i++) { const y = -12 + i * h, w = Math.exp(-(G[i] - gmin) / (2 * nu)); num += -y / t * w; den += w; }
+    return num / den;
+  };
+  // marching squares on an N x N periodic-free grid f[i][j]: returns segments [x0, y0, x1, y1] in grid coordinates for the level
+  K.contour = (f, level) => {
+    const n = f.length, m = f[0].length, out = [];
+    const lerp = (a, b) => (level - a) / (b - a);
+    for (let i = 0; i < n - 1; i++) for (let j = 0; j < m - 1; j++) {
+      const a = f[i][j], b = f[i + 1][j], c = f[i + 1][j + 1], d = f[i][j + 1];
+      const code = (a > level ? 1 : 0) | (b > level ? 2 : 0) | (c > level ? 4 : 0) | (d > level ? 8 : 0);
+      if (code === 0 || code === 15) continue;
+      const P = [[i + lerp(a, b), j], [i + 1, j + lerp(b, c)], [i + lerp(d, c), j + 1], [i, j + lerp(a, d)]];     // edges: bottom, right, top, left
+      const segs = { 1: [[3, 0]], 2: [[0, 1]], 3: [[3, 1]], 4: [[1, 2]], 5: [[3, 0], [1, 2]], 6: [[0, 2]], 7: [[3, 2]], 8: [[2, 3]], 9: [[0, 2]], 10: [[0, 1], [2, 3]], 11: [[1, 2]], 12: [[1, 3]], 13: [[0, 1]], 14: [[3, 0]] }[code];
+      segs.forEach(([e1, e2]) => out.push([P[e1][0], P[e1][1], P[e2][0], P[e2][1]]));
+    }
+    return out;
+  };
+  // the L^p norm of u_lambda(x) = lambda exp(-lambda^2 |x|^2) on R^3 by Simpson integration in r (independent of the closed form)
+  K.lpNorm = (p, lam) => { const n = 4000, R = 12 / lam, h = R / n; let s = 0; for (let i = 0; i <= n; i++) { const r = i * h, w = (i === 0 || i === n) ? 1 : (i % 2 ? 4 : 2); s += w * Math.pow(lam * Math.exp(-lam * lam * r * r), p) * 4 * PI * r * r; } return Math.pow(s * h / 3, 1 / p); };
   // ---------------- the self-check ----------------
   K.selfCheck = () => {
     const bad = []; let ok = 0, n = 0;
@@ -60,6 +91,30 @@
     t('the first zero 14.134725 is a sign change of the baked Z', R.zval[140] * R.zval[141] < 0);
     t('300 zeros are baked and increasing', R.zeros.length === 300 && R.zeros.every((z, i) => i === 0 || z > R.zeros[i - 1]));
     t('the Hadamard constant is 0.0230957', Math.abs(c.hadamard - (1 + 0.5772156649015329 / 2 - .5 * Math.log(4 * PI))) < 1e-12);
+    if (D.yangmills) {
+      const Y = D.yangmills;
+      t('instanton: the action density at a point equals the Python closed form', Math.abs(K.instDensity(.3 * .3 + .2 * .2 + .5 * .5 + .1 * .1, 1) - Y.instanton.density_at[0][4]) < 1e-12);
+      t('instanton: the integrated action equals 8 pi^2 (Simpson, 1e-6) and the engine\'s value', Math.abs(K.instAction(1) - 8 * PI * PI) < 1e-6 && Math.abs(K.instAction(1) - Y.instanton.action) < 1e-6);
+      t('instanton: the action does not depend on the size (rho = 0.5 and 2)', Math.abs(K.instAction(.5) - 8 * PI * PI) < 1e-6 && Math.abs(K.instAction(2) - 8 * PI * PI) < 1e-6);
+      ['2', '3'].forEach(N => { const r = K.running(+N, 1, 1), y = Y.running[N]; t('running coupling SU(' + N + '): b0, Lambda and g^2 at six scales equal the engine', Math.abs(r.b0 - y.b0) < 1e-14 && Math.abs(r.Lam - y.Lambda) < 1e-14 && y.flow.every(f => Math.abs(r.g2(f[0]) - f[1]) < 1e-12)); });
+      t('2D U(1): I1/I0 at beta = 1.5 equals the engine\'s exact plaquette and string tension', Math.abs(K.u1Plaq(1.5) - Y.u1.plaquette_exact) < 1e-12 && Math.abs(-Math.log(K.u1Plaq(1.5)) - Y.u1.string_tension) < 1e-12);
+      t('2D U(1): every baked exact loop equals (I1/I0)^(RT)', Object.entries(Y.u1.loops).every(([k, v]) => { const [R, T] = k.split(',').map(Number); return Math.abs(Math.pow(K.u1Plaq(1.5), R * T) - v.exact) < 1e-12; }));
+      t('2D SU(2): I2/I1 at beta = 1 equals scipy (0.24019372387)', Math.abs(K.su2Plaq2d(1) - 0.24019372387008978) < 1e-11);
+      t('the Monte Carlo 2D SU(2) plaquette is within 4 errors of I2/I1', Math.abs(Y.su2_2d.plaquette[0] - K.su2Plaq2d(1)) < 4 * Y.su2_2d.plaquette[1] + .004);
+      t('the 4D plaquette scan has 8 points and increases with beta', Y.plaq_scan.length === 8 && Y.plaq_scan.every((p, i) => i === 0 || p[1] > Y.plaq_scan[i - 1][1]));
+    }
+    if (D.navierstokes) {
+      const Nn = D.navierstokes, Bx = Nn.burgers_exact;
+      t('Burgers: the solution at t = 0 is -sin x', [0.5, 1, 2, 4].every(x => Math.abs(K.burgers(x, 0, .05) + Math.sin(x)) < 1e-7));
+      t('Burgers: all 56 baked exact values (nu = 0.05, 0.02; four times; seven points) equal the JavaScript Hopf-Cole integral to 1e-9', Bx.cases.every(([nu, tt, vals]) => Bx.x.every((x, i) => Math.abs(K.burgers(x, tt, nu) - vals[i]) < 1e-9)));
+      t('Burgers: the maximum slope of the viscous solution falls in [0.8, 2.0] in time and grows as the viscosity falls', ['0.1', '0.05', '0.02'].every(k => Nn.burgers_slopes[k].tmax > .8 && Nn.burgers_slopes[k].tmax < 2) && Nn.burgers_slopes['0.02'].max > Nn.burgers_slopes['0.05'].max && Nn.burgers_slopes['0.05'].max > Nn.burgers_slopes['0.1'].max);
+      t('scaling: the numerical L^p norm of u_lambda scales as lambda^(1-3/p) for p = 2, 3, 6 (Simpson, 1e-4)', [2, 3, 6].every(p => Math.abs(Math.log(K.lpNorm(p, 2) / K.lpNorm(p, 1)) / Math.log(2) - (1 - 3 / p)) < 1e-4));
+      t('scaling: the engine reports L^3 critical and energy exponent -1/2', Nn.scaling.critical_L_p[0] === 3 && Nn.scaling.energy_exponent === '-1/2');
+      ['0.02', '0.01', '0.005'].forEach(nu => { const T = Nn.tg3d[nu], E = T.E, tt = T.t; let worst = 0, scale = 0; for (let i = 2; i < E.length - 2; i++) { const dE = (E[i + 1] - E[i - 1]) / (tt[i + 1] - tt[i - 1]); worst = Math.max(worst, Math.abs(dE + 2 * +nu * T.Z[i])); scale = Math.max(scale, Math.abs(dE)); }
+        t('3D Taylor-Green nu = ' + nu + ': dE/dt = -2 nu Z over the run (relative 2e-2), E(0) = 1/8', worst / scale < 2e-2 && Math.abs(E[0] - .125) < 1e-12); });
+      t('2D vorticity: the baked enstrophy never increases and the snapshots have mean vorticity near 0', Nn.vort2d.Z.every((z, i) => i === 0 || z <= Nn.vort2d.Z[i - 1] * (1 + 1e-9)) && Object.values(Nn.vort2d.snapshots).every(f => Math.abs(f.flat().reduce((a, b) => a + b, 0) / f.length / f.length) < 1e-3));
+      t('2D Taylor-Green (Python): residual < 1e-7 and decay rate 4 nu', Nn.tg2d.residual < 1e-7 && Math.abs(Nn.tg2d.energy_decay_rate_measured - .4) < 1e-9);
+    }
     const el = document.getElementById('selfcheck');
     if (el) el.innerHTML = ok === n ? '<span class="ok">self-check: ' + ok + ' of ' + n + ' JavaScript values equal the Python engine\'s (clay_millennium)</span>' : '<span class="bad">self-check: ' + (n - ok) + ' of ' + n + ' differ: ' + bad.slice(0, 6).join('; ') + '</span>';
     return {ok, n, bad};

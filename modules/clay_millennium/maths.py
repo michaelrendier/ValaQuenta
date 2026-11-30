@@ -661,7 +661,8 @@ def yang_mills_mass_gap_before_2026_11_29() -> Dict[str, Any]:
 
 # ── Problem 3: Navier-Stokes Existence and Smoothness ─────────────────────────
 
-def navier_stokes_existence() -> Dict[str, Any]:
+@_retracted('ACA-014', 'the "derivation" is that NS is Yang-Mills with the imaginary part dropped and that complex nodes project to real singularities: no equation, solution or computation stands behind steps 1-6; the "eddy standing-wave period" 2L/c uses the speed of sound, which does not enter incompressible Navier-Stokes, and the galaxy/eddy "scale ratio" is the ratio of two arbitrary lengths; "consistent with Tao" has no content', 'OPEN')
+def navier_stokes_existence_before_2026_11_29() -> Dict[str, Any]:
     """
     Navier-Stokes Existence and Smoothness
     Clay Problem #3.  Prize: $1,000,000.  Status: OPEN.
@@ -1607,7 +1608,7 @@ def _q_dag(a: Any) -> Any:
     return np.concatenate([a[..., :1], -a[..., 1:]], axis=-1)
 
 
-def ym_su2_lattice(beta: float = 1.0, L: int = 4, sweeps: int = 40, therm: int = 20, seed: int = 5, step: float = 0.6, d: int = 4) -> Dict[str, Any]:
+def ym_su2_lattice(beta: float = 1.0, L: int = 4, sweeps: int = 40, therm: int = 20, seed: int = 5, step: float = 0.6, d: int = 4, rmax: int = 2) -> Dict[str, Any]:
     """SU(2) lattice gauge theory in ``d`` dimensions (Wilson action S = beta sum (1 - 1/2 Tr U_P)) by checkerboard Metropolis: plaquette, Wilson loops, Creutz ratio.
 
     Links are unit quaternions; each (direction, parity) block is updated at once (links of one direction and one site parity share no plaquette).
@@ -1620,6 +1621,7 @@ def ym_su2_lattice(beta: float = 1.0, L: int = 4, sweeps: int = 40, therm: int =
     :param seed: seed
     :param step: the Metropolis proposal width
     :param d: the number of dimensions (4 for the physical case; 2 is exactly solvable: <1/2 Tr U_P> = I_2(beta)/I_1(beta))
+    :param rmax: the largest loop extent measured (loops R x T with 1 <= R, T <= rmax; needs L > rmax)
     :returns: the average plaquette and loops with block errors, the Creutz ratio, the acceptance
     """
     import numpy as np
@@ -1643,7 +1645,7 @@ def ym_su2_lattice(beta: float = 1.0, L: int = 4, sweeps: int = 40, therm: int =
         return S
 
     acc_n = acc_t = 0
-    P, W = [], {(R, T): [] for R in (1, 2) for T in (1, 2)}
+    P, W = [], {(R, T): [] for R in range(1, rmax + 1) for T in range(1, rmax + 1)}
     for sw in range(sweeps + therm):
         for mu in range(d):
             for pr in (0, 1):
@@ -1676,7 +1678,7 @@ def ym_su2_lattice(beta: float = 1.0, L: int = 4, sweeps: int = 40, therm: int =
         b = v[:len(v) // nb * nb].reshape(nb, -1).mean(axis=1)
         return float(v.mean()), float(b.std(ddof=1) / np.sqrt(nb))
     w = {k: stat(v) for k, v in W.items()}
-    chi = -math.log(w[(2, 2)][0] * w[(1, 1)][0] / (w[(1, 2)][0] * w[(2, 1)][0])) if min(x[0] for x in w.values()) > 0 else float('nan')
+    chi = -math.log(w[(2, 2)][0] * w[(1, 1)][0] / (w[(1, 2)][0] * w[(2, 1)][0])) if (2, 2) in w and min(x[0] for x in w.values()) > 0 else float('nan')
     return {'beta': beta, 'L': L, 'd': d, 'plaquette': stat(P), 'loops': w, 'creutz_ratio_2_2': chi, 'acceptance': acc_n / max(acc_t, 1),
             'label': 'ESTABLISHED (Creutz 1980: SU(2) lattice Monte Carlo); the run :CALCULATED'}
 
@@ -1780,4 +1782,359 @@ def yang_mills_mass_gap() -> Dict[str, Any]:
         'confidence':     'OPEN',
         'retracted':      {'aca': 'ACA-013', 'note': 'the derivation of a gap from G_p(1) = p^-1 > 0 is retracted; see yang_mills_mass_gap_before_2026_11_29'},
         'latex':          r'\Delta=\inf\,\mathrm{spec}(H)\setminus\{0\}>0\ (\text{OPEN})',
+    }
+
+
+# ══ Navier–Stokes (Clean House 2026-11-29, ACA-014): fluid computations ══════════════════════════════════════
+#
+# Computed here: an exact 2D solution, viscous Burgers (exact and numerical), a 3D pseudo-spectral Taylor–Green simulation, a 2D decaying-vorticity simulation and the
+# scaling table. The Clay statement (global smooth solutions in R^3, or finite-time blow-up) is OPEN; nothing below decides it.
+
+def ns_taylor_green_2d(nu: float = 0.1, t: float = 0.7) -> Dict[str, Any]:
+    """The 2D Taylor-Green vortex, an exact solution: u = (cos x sin y, -sin x cos y) e^(-2 nu t), p = -(1/4)(cos 2x + cos 2y) e^(-4 nu t).
+
+    The Navier-Stokes residual u_t + (u.grad)u + grad p - nu lap u and the divergence are evaluated at random points by central differences of the closed form;
+    the kinetic energy decays as e^(-4 nu t) (measured rate against 4 nu).
+
+    :param nu: the viscosity
+    :param t: the time of the evaluation
+    :returns: the maximum residual, the maximum divergence, the measured and exact energy decay rates
+    """
+    import numpy as np
+
+    def fields(x, y, tt):
+        e = math.exp(-2 * nu * tt)
+        return np.array([math.cos(x) * math.sin(y) * e, -math.sin(x) * math.cos(y) * e]), -0.25 * (math.cos(2 * x) + math.cos(2 * y)) * e * e
+
+    rng = np.random.default_rng(4)
+    h = 1e-4
+    res = div = 0.0
+    for _ in range(8):
+        x, y = rng.uniform(0, 2 * math.pi, 2)
+        u, _p = fields(x, y, t)
+        ut = (fields(x, y, t + h)[0] - fields(x, y, t - h)[0]) / (2 * h)
+        ux = (fields(x + h, y, t)[0] - fields(x - h, y, t)[0]) / (2 * h)
+        uy = (fields(x, y + h, t)[0] - fields(x, y - h, t)[0]) / (2 * h)
+        px = (fields(x + h, y, t)[1] - fields(x - h, y, t)[1]) / (2 * h)
+        py = (fields(x, y + h, t)[1] - fields(x, y - h, t)[1]) / (2 * h)
+        lap = (fields(x + h, y, t)[0] + fields(x - h, y, t)[0] + fields(x, y + h, t)[0] + fields(x, y - h, t)[0] - 4 * u) / (h * h)
+        r = ut + u[0] * ux + u[1] * uy + np.array([px, py]) - nu * lap
+        res = max(res, float(np.abs(r).max()))
+        div = max(div, abs(float(ux[0] + uy[1])))
+    E = lambda tt: 0.5 * 0.5 * math.exp(-4 * nu * tt) * 2 * 0.5            # mean of (1/2)|u|^2 over the period cell: (1/2)(<cos^2 sin^2> + <sin^2 cos^2>) e^(-4 nu t) = e^(-4 nu t)/8 ... see below
+    xs = np.linspace(0, 2 * math.pi, 64, endpoint=False)
+    X, Yg = np.meshgrid(xs, xs, indexing='ij')
+    def Emean(tt):
+        e = math.exp(-2 * nu * tt)
+        return float((0.5 * ((np.cos(X) * np.sin(Yg) * e) ** 2 + (np.sin(X) * np.cos(Yg) * e) ** 2)).mean())
+    rate = -math.log(Emean(t + 0.5) / Emean(t)) / 0.5
+    return {'residual': res, 'divergence': div, 'energy_decay_rate_measured': rate, 'energy_decay_rate_exact': 4 * nu,
+            'label': 'ESTABLISHED (an exact solution of the 2D Navier-Stokes equations); checked here :CALCULATED'}
+
+
+def ns_burgers_series(x: Any, t: float, nu: float) -> Any:
+    """The exact viscous Burgers solution from u(x, 0) = -sin x by the Cole-Hopf transform and the Bessel generating function (valid for moderate nu only).
+
+    u = -2 nu phi_x/phi with phi_t = nu phi_xx and phi = I_0(a) + 2 sum (-1)^n I_n(a) e^(-nu n^2 t) cos(n x), a = 1/(2 nu), so
+    u = 4 nu sum (-1)^n n I_n(a) e^(-nu n^2 t) sin(n x) / phi (the scaled ive is used, the common factor e^a cancels).
+
+    The series sums terms of size e^a to a result of size e^(-a) near the shock: the cancellation costs about 2a/ln 10 digits, so it is accurate for nu >= 0.05
+    (a = 10, about 9 digits lost) and useless at nu = 0.02 (a = 25: 22 digits lost). :func:`ns_burgers_exact` has no such loss; this one is its cross-check.
+
+    :param x: the positions (array)
+    :param t: the time
+    :param nu: the viscosity
+    :returns: u(x, t)
+    """
+    import numpy as np
+    from scipy.special import ive
+    a = 1.0 / (2.0 * nu)
+    nmax = int(max(40, 8 * a))
+    x = np.asarray(x, dtype=float)
+    num = np.zeros_like(x)
+    den = float(ive(0, a)) * np.ones_like(x)
+    for n in range(1, nmax + 1):
+        w = ((-1) ** n) * float(ive(n, a)) * math.exp(-nu * n * n * t)
+        num += n * w * np.sin(n * x)
+        den += 2 * w * np.cos(n * x)
+    return 4 * nu * num / den
+
+
+def ns_burgers_exact(x: Any, t: float, nu: float, ny: int = 8000) -> Any:
+    """The exact viscous Burgers solution from u(x, 0) = -sin x by the Hopf-Cole integral, stable for every viscosity.
+
+    u(x, t) = [int (x - y)/t exp(-G/(2 nu)) dy] / [int exp(-G/(2 nu)) dy], G(y; x, t) = int_0^y u0 + (x - y)^2/(2 t) = cos y - 1 + (x - y)^2/(2 t);
+    the integrals over y in [x - 12, x + 12] are done by the trapezoid rule with the exponent's minimum subtracted (log-sum-exp), so nothing cancels.
+    At t = 0 the solution is u0 = -sin x.
+
+    :param x: the positions (array)
+    :param t: the time
+    :param nu: the viscosity
+    :param ny: the number of quadrature points
+    :returns: u(x, t)
+    """
+    import numpy as np
+    x = np.atleast_1d(np.asarray(x, dtype=float))
+    if t <= 1e-12:
+        return -np.sin(x)
+    y = np.linspace(-12.0, 12.0, ny)
+    out = np.empty_like(x)
+    for k, xv in enumerate(x):
+        yy = xv + y
+        G = np.cos(yy) - 1.0 + y ** 2 / (2.0 * t)
+        w = np.exp(-(G - G.min()) / (2.0 * nu))
+        out[k] = float((-y / t * w).sum() / w.sum())                              # (x - position)/t = -displacement/t
+    return out
+
+
+def ns_burgers(nu: float = 0.05, N: int = 256, T: float = 1.5, dt: float = 5e-4) -> Dict[str, Any]:
+    """Viscous Burgers by a dealiased pseudo-spectral RK4 solver against the exact Cole-Hopf solution, and the largest slope.
+
+    The inviscid solution forms a shock at t* = 1/max(-u0') = 1 (u0 = -sin x, u0' = -cos x). The viscous solution is smooth for all time: its largest slope
+    over time is finite and grows as the viscosity falls.
+
+    :param nu: the viscosity
+    :param N: the number of grid points
+    :param T: the final time
+    :param dt: the time step
+    :returns: the maximum difference from the exact solution at T, the shock time, and the maximum slope over [0, T] with the time it occurs
+    """
+    import numpy as np
+    x = np.linspace(0, 2 * math.pi, N, endpoint=False)
+    k = np.fft.fftfreq(N, 1.0 / N)
+    mask = np.abs(k) < N / 3.0
+    uh = np.fft.fft(-np.sin(x))
+
+    def rhs(uh):
+        u = np.fft.ifft(uh * mask).real
+        return -0.5j * k * np.fft.fft(u * u) * mask - nu * k * k * uh
+
+    steps = int(round(T / dt))
+    slope_max, t_slope = 0.0, 0.0
+    for i in range(steps):
+        a1 = rhs(uh)
+        a2 = rhs(uh + 0.5 * dt * a1)
+        a3 = rhs(uh + 0.5 * dt * a2)
+        a4 = rhs(uh + dt * a3)
+        uh = uh + dt / 6.0 * (a1 + 2 * a2 + 2 * a3 + a4)
+        if i % 10 == 0:
+            sl = float(np.abs(np.fft.ifft(1j * k * uh).real).max())
+            if sl > slope_max:
+                slope_max, t_slope = sl, (i + 1) * dt
+    u = np.fft.ifft(uh * mask).real
+    ex = ns_burgers_exact(x, steps * dt, nu)
+    return {'nu': nu, 'max_error_vs_exact': float(np.abs(u - ex).max()), 'inviscid_shock_time': 1.0, 'max_slope': slope_max, 'time_of_max_slope': t_slope,
+            'label': 'ESTABLISHED (Hopf 1950, Cole 1951); solver against the exact solution :CALCULATED'}
+
+
+def ns_burgers_slope(nu: float, tmax: float = 3.0, nt: int = 100) -> Dict[str, Any]:
+    """The largest slope over x of the exact viscous Burgers solution as a function of time, for one viscosity (the Hopf-Cole integral; the slope near x = 0 by central differences).
+
+    :param nu: the viscosity
+    :param tmax: the largest time
+    :param nt: the number of times
+    :returns: the times, the slopes, the maximum slope and when it occurs
+    """
+    import numpy as np
+    x = np.linspace(-0.5, 0.5, 401)
+    h = x[1] - x[0]
+    ts = np.linspace(0.0, tmax, nt + 1)
+    sl = []
+    for t in ts:
+        u = ns_burgers_exact(x, float(t), nu)
+        sl.append(float(np.abs(np.gradient(u, h)).max()))
+    i = int(np.argmax(sl))
+    return {'nu': nu, 'times': [float(v) for v in ts], 'slopes': sl, 'max_slope': sl[i], 'time_of_max_slope': float(ts[i])}
+
+
+def ns_tg3d(nu: float = 0.01, N: int = 32, T: float = 6.0, dt: float = 0.02, every: int = 5, spec_every: int = 0) -> Dict[str, Any]:
+    """Incompressible Navier-Stokes in the periodic box (2 pi)^3: a dealiased (2/3 rule) pseudo-spectral RK4 simulation of the Taylor-Green vortex.
+
+    u0 = (sin x cos y cos z, -cos x sin y cos z, 0). The rotational form u x omega is projected onto divergence-free fields. Recorded every ``every`` steps:
+    the energy E = <|u|^2>/2, the enstrophy Z = <|omega|^2>/2, the largest vorticity, the energy spectrum. Checks that do not share the integrator's answer: the
+    identity dE/dt = -2 nu Z (the energy changes only through the viscosity), the energy transfer of the nonlinear term (zero), the divergence, and the
+    spectrum amplitude near the cut-off relative to its peak (resolution).
+
+    :param nu: the viscosity
+    :param N: the grid points per direction
+    :param T: the final time
+    :param dt: the time step
+    :param every: record every this many steps
+    :param spec_every: if positive, also record the energy spectrum every this many steps (``spectra``: a list of (time, spectrum))
+    :returns: the time series, the final spectrum, the check residuals
+    """
+    import numpy as np
+    x = np.arange(N) * 2 * math.pi / N
+    X, Y, Z_ = np.meshgrid(x, x, x, indexing='ij')
+    u0 = np.array([np.sin(X) * np.cos(Y) * np.cos(Z_), -np.cos(X) * np.sin(Y) * np.cos(Z_), np.zeros_like(X)])
+    k1 = np.fft.fftfreq(N, 1.0 / N)
+    KX, KY, KZ = np.meshgrid(k1, k1, k1, indexing='ij')
+    Kv = np.array([KX, KY, KZ])
+    K2 = KX ** 2 + KY ** 2 + KZ ** 2
+    K2i = np.where(K2 > 0, 1.0 / np.where(K2 > 0, K2, 1), 0.0)
+    mask = (np.abs(KX) < N / 3.0) & (np.abs(KY) < N / 3.0) & (np.abs(KZ) < N / 3.0)
+    f3 = lambda a: np.fft.fftn(a, axes=(1, 2, 3))
+    i3 = lambda a: np.fft.ifftn(a, axes=(1, 2, 3)).real
+    uh = f3(u0) * mask
+    N6 = float(N ** 6)
+
+    def vort_hat(uh):
+        return 1j * np.array([KY * uh[2] - KZ * uh[1], KZ * uh[0] - KX * uh[2], KX * uh[1] - KY * uh[0]])
+
+    def rhs(uh):
+        u = i3(uh)
+        w = i3(vort_hat(uh))
+        nl = f3(np.cross(u, w, axis=0)) * mask
+        nl = nl - Kv * ((Kv * nl).sum(axis=0) * K2i)                              # project onto divergence-free fields
+        return nl - nu * K2 * uh
+
+    def stats(uh):
+        e2 = (np.abs(uh) ** 2).sum(axis=0)
+        E = 0.5 * float(e2.sum()) / N6
+        Zs = 0.5 * float((K2 * e2).sum()) / N6
+        wm = float(np.sqrt((i3(vort_hat(uh)) ** 2).sum(axis=0)).max())
+        return E, Zs, wm
+
+    kmag = np.sqrt(K2)
+    shell = np.rint(kmag).astype(int)
+    nsh = N // 2
+    ts, Es, Zs, Ws, spectra = [], [], [], [], []
+    steps = int(round(T / dt))
+    max_transfer = 0.0
+    for i in range(steps + 1):
+        if i % every == 0:
+            E, Zz, wm = stats(uh)
+            ts.append(i * dt); Es.append(E); Zs.append(Zz); Ws.append(wm)
+        if spec_every and i % spec_every == 0:
+            e2s = 0.5 * (np.abs(uh) ** 2).sum(axis=0) / N6
+            spectra.append((i * dt, [float(e2s[shell == sh].sum()) for sh in range(1, nsh)]))
+        if i == steps:
+            break
+        a1 = rhs(uh)
+        if i % every == 0:
+            nlp = a1 + nu * K2 * uh                                                # the nonlinear part only
+            max_transfer = max(max_transfer, abs(float(np.real((np.conj(uh) * nlp).sum())) / N6))
+        a2 = rhs(uh + 0.5 * dt * a1)
+        a3 = rhs(uh + 0.5 * dt * a2)
+        a4 = rhs(uh + dt * a3)
+        uh = uh + dt / 6.0 * (a1 + 2 * a2 + 2 * a3 + a4)
+    e2 = 0.5 * (np.abs(uh) ** 2).sum(axis=0) / N6
+    spec = [float(e2[shell == s].sum()) for s in range(1, nsh)]
+    dE = np.gradient(np.asarray(Es), np.asarray(ts))
+    ident = float(np.max(np.abs(dE[2:-2] + 2 * nu * np.asarray(Zs)[2:-2])) / max(abs(dE[2:-2]).max(), 1e-12))
+    div = float(np.abs((Kv * uh).sum(axis=0)).max()) / N ** 3
+    return {'nu': nu, 'N': N, 't': ts, 'E': Es, 'Z': Zs, 'max_vorticity': Ws, 'spectrum': spec, 'spectra': spectra, 'energy_identity_residual': ident, 'nonlinear_energy_transfer': max_transfer,
+            'divergence': div, 'resolution_ratio': spec[-1] / max(spec) if spec and max(spec) > 0 else float('nan'),
+            'label': 'ESTABLISHED (the Taylor-Green flow, spectral method); the run :CALCULATED'}
+
+
+def ns_vorticity_2d(nu: float = 0.002, N: int = 64, times: tuple = (0.0, 2.0, 5.0, 10.0, 20.0, 40.0), dt: float = 0.01, seed: int = 7) -> Dict[str, Any]:
+    """2D decaying turbulence by a pseudo-spectral vorticity equation: snapshots of the vorticity, and the energy and enstrophy over time.
+
+    omega_t + u.grad omega = nu lap omega, u from the stream function (lap psi = -omega). In 2D the enstrophy cannot grow (it falls by 2 nu <|grad omega|^2>),
+    which is why smooth solutions of the 2D equations exist for all time (Ladyzhenskaya); the run checks the enstrophy is non-increasing and the mean of omega is zero.
+
+    :param nu: the viscosity
+    :param N: the grid points per direction
+    :param times: the snapshot times
+    :param dt: the time step
+    :param seed: the seed of the random initial vorticity (a band of wavenumbers 3..6)
+    :returns: the snapshots (list of N x N arrays as nested lists), the energy and enstrophy series, and the checks
+    """
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    k1 = np.fft.fftfreq(N, 1.0 / N)
+    KX, KY = np.meshgrid(k1, k1, indexing='ij')
+    K2 = KX ** 2 + KY ** 2
+    K2i = np.where(K2 > 0, 1.0 / np.where(K2 > 0, K2, 1), 0.0)
+    mask = (np.abs(KX) < N / 3.0) & (np.abs(KY) < N / 3.0)
+    band = (np.sqrt(K2) >= 3) & (np.sqrt(K2) <= 6)
+    wh = (rng.normal(size=(N, N)) + 1j * rng.normal(size=(N, N))) * band
+    w0 = np.fft.ifft2(wh).real
+    wh = np.fft.fft2(w0 / np.abs(w0).max() * 2.0) * mask
+    wh[0, 0] = 0.0
+
+    def rhs(wh):
+        psi = wh * K2i
+        u = np.fft.ifft2(1j * KY * psi).real
+        v = np.fft.ifft2(-1j * KX * psi).real
+        wx = np.fft.ifft2(1j * KX * wh).real
+        wy = np.fft.ifft2(1j * KY * wh).real
+        return -np.fft.fft2(u * wx + v * wy) * mask - nu * K2 * wh
+
+    snaps, ts, Es, Zs = {}, [], [], []
+    steps = int(round(max(times) / dt))
+    want = {int(round(t / dt)): t for t in times}
+    for i in range(steps + 1):
+        if i in want:
+            snaps[want[i]] = np.fft.ifft2(wh).real.round(5).tolist()
+        if i % 20 == 0:
+            ts.append(i * dt)
+            Zs.append(0.5 * float((np.abs(wh) ** 2).sum()) / N ** 4)
+            Es.append(0.5 * float((K2i * np.abs(wh) ** 2).sum()) / N ** 4)
+        if i == steps:
+            break
+        a1 = rhs(wh); a2 = rhs(wh + 0.5 * dt * a1); a3 = rhs(wh + 0.5 * dt * a2); a4 = rhs(wh + dt * a3)
+        wh = wh + dt / 6.0 * (a1 + 2 * a2 + 2 * a3 + a4)
+    nonincr = all(Zs[j + 1] <= Zs[j] * (1 + 1e-9) for j in range(len(Zs) - 1))
+    return {'nu': nu, 'N': N, 'snapshots': snaps, 't': ts, 'E': Es, 'Z': Zs, 'enstrophy_nonincreasing': nonincr, 'mean_vorticity': float(np.fft.ifft2(wh).real.mean()),
+            'label': 'ESTABLISHED (2D global regularity, Ladyzhenskaya 1959); the run :CALCULATED'}
+
+
+def ns_scaling() -> Dict[str, Any]:
+    """The scaling of Navier-Stokes: u_lambda(x, t) = lambda u(lambda x, lambda^2 t) is a solution when u is, and the exponent of ||u_lambda||_{L^p(R^3)} = lambda^(1 - 3/p) ||u||_p.
+
+    The conserved or controlled quantity of a Leray solution is the energy (p = 2): exponent 1 - 3/2 = -1/2 < 0, so the energy is supercritical (it gets weaker under
+    zooming in, the small scales are not controlled by it). The critical space is L^3 (exponent 0). The Sobolev space H^s(R^3) has exponent s - 1/2 - ... = s - 1/2 (critical at s = 1/2).
+    Computed with exact fractions.
+
+    :returns: the exponents for several p and s, the critical ones, and the supercritical energy
+    """
+    from fractions import Fraction as F
+    lp = {p: F(1) - F(3, p) for p in (2, 3, 4, 6, 12)}
+    hs = {s: F(s) - F(1, 2) for s in (F(0), F(1, 2), F(1), F(3, 2))}
+    return {'L_p_exponents': {p: str(v) for p, v in lp.items()}, 'H_s_exponents': {str(s): str(v) for s, v in hs.items()},
+            'critical_L_p': [p for p, v in lp.items() if v == 0], 'critical_H_s': [str(s) for s, v in hs.items() if v == 0], 'energy_exponent': str(lp[2]),
+            'energy_is_supercritical': lp[2] < 0, 'label': 'ESTABLISHED (scaling); computed here :CALCULATED'}
+
+
+NS_STEPS = [
+    ('1', 'the incompressible Navier-Stokes equations u_t + (u.grad)u + grad p = nu lap u, div u = 0 on R^3 (or the periodic box) and their scaling', 'ESTABLISHED; scaling :CALCULATED (ns_scaling)'),
+    ('2', 'weak (Leray) solutions exist for all time with finite energy', 'ESTABLISHED (Leray 1934; cited, not recomputed)'),
+    ('3', 'partial regularity: the singular set of a suitable weak solution has one-dimensional Hausdorff measure zero', 'ESTABLISHED (Caffarelli, Kohn, Nirenberg 1982; cited)'),
+    ('4', 'in two dimensions the solution is smooth for all time (the enstrophy cannot grow); exact solutions and viscous Burgers are smooth', 'ESTABLISHED; the 2D runs, the Taylor-Green solution and Burgers :CALCULATED'),
+    ('5', 'for smooth data in three dimensions: a smooth solution for all time, or a finite-time singularity', 'OPEN'),
+    ('6', 'an averaged Navier-Stokes equation can blow up in finite time', 'ESTABLISHED (Tao 2016; cited, not recomputed)'),
+]
+NS_NOT_BUILT = ['a search for a 3D finite-time singularity (high-resolution Euler or Navier-Stokes)', 'a Beale-Kato-Majda integral at several viscosities at high resolution', 'a turbulent inertial-range spectrum (the runs here are at 32^3)', 'the averaged equation of Tao']
+
+
+def navier_stokes_existence() -> Dict[str, Any]:
+    """Navier-Stokes existence and smoothness: the statement, the label of each step, and the fluid computations (rebuilt 2026-11-29).
+
+    The old record, which derived blow-up from "Yang-Mills minus i", is kept as :func:`navier_stokes_existence_before_2026_11_29` with its retraction.
+    The simulations use short low-resolution runs here (seconds); the functions take longer runs as parameters.
+
+    :returns: the problem record
+    """
+    tg = ns_tg3d(0.02, N=16, T=2.0, dt=0.02)
+    return {
+        'problem': 'Navier-Stokes Existence and Smoothness',
+        'clay_number': 3,
+        'prize': '$1,000,000',
+        'status': 'OPEN',
+        'statement': 'For smooth, divergence-free initial data on R^3 with suitable decay, does the Navier-Stokes system have a smooth solution for all time, or can a singularity form in finite time? (Fefferman, Clay Mathematics Institute.)',
+        'what_it_is': 'A velocity field u(x, t) with the pressure fixed by incompressibility, losing energy to viscosity.',
+        'what_it_cant_be': 'A solution whose energy grows, or (in two dimensions) whose enstrophy grows.',
+        'what_it_means': 'Whether viscosity always wins over the nonlinear steepening of the flow at small scales.',
+        'steps': NS_STEPS,
+        'scaling': ns_scaling(),
+        'taylor_green_2d': ns_taylor_green_2d(),
+        'burgers': ns_burgers(0.1, N=128, T=1.5, dt=1e-3),
+        'tg3d': {k: tg[k] for k in ('nu', 'N', 'energy_identity_residual', 'nonlinear_energy_transfer', 'divergence', 'resolution_ratio')},
+        'not_built': NS_NOT_BUILT,
+        'open_part': 'Step 5: three-dimensional global regularity or blow-up.',
+        'confidence': 'OPEN',
+        'retracted': {'aca': 'ACA-014', 'note': 'the "NS = Yang-Mills minus i" derivation of blow-up is retracted; see navier_stokes_existence_before_2026_11_29'},
+        'latex': r'u_t+(u\cdot\nabla)u+\nabla p=\nu\Delta u,\ \nabla\cdot u=0\ (\text{global regularity OPEN})',
     }
