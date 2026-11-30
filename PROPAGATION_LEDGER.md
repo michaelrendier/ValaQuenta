@@ -144,3 +144,16 @@ Not touched, with reason: `VAPMIP/docs/wiki/Operating-L-IO.md` §4 (VAPMIP carri
 | ACA pages | no ACA-011 line | `aca_repo_page.py` entries for ValaQuenta and Ainulindale |
 
 Not touched, with reason: `ValaQuenta/engines/operators/h_rb_hat/sigma16.py` (`GAP_CLOSED_FORM = 1/(1000√2)`, a constant comment; the `h_rb_hat` engine is queued for work after Clean House); `Ainulindale/wiki/105`, `120`, `123`, `75b` (already carry their own corrections from ACA-001/ACA-006 or are retraction pages); `Ainulindale/wiki/25_sedenion_manual.md` (GAP placed at e₁₅ as a quantity, no equality claimed); `ValaQuenta/engines/foundations/circle_atlas/maths.py` (`bao_ring`, a constructed model, already labelled); `FourthAgePapers/DStar/` (the registered tests; its own record).
+- 2026-11-30 · layout restructure · .claude: 25 files rewritten, 0 skipped
+- 2026-11-30 · layout restructure · AbrikosovTree: 3 files rewritten, 0 skipped
+- 2026-11-30 · layout restructure · Ainulindale: 75 files rewritten, 0 skipped
+- 2026-11-30 · layout restructure · BulletCluster: 4 files rewritten, 0 skipped
+- 2026-11-30 · layout restructure · FourthAgePapers: 71 files rewritten, 0 skipped
+- 2026-11-30 · layout restructure · GenerationalLineage: 13 files rewritten, 0 skipped
+- 2026-11-30 · layout restructure · MultiplicationMatrixExplorer: 4 files rewritten, 0 skipped
+- 2026-11-30 · layout restructure · PtolemyDesktop: 7 files rewritten, 0 skipped
+- 2026-11-30 · layout restructure · RiemannHypothesisProof: 18 files rewritten, 0 skipped
+- 2026-11-30 · layout restructure · SedenionSpectralRelativity: 6 files rewritten, 0 skipped
+- 2026-11-30 · layout restructure · TuringStack: 5 files rewritten, 0 skipped
+- 2026-11-30 · layout restructure · UniversalSynth: 5 files rewritten, 0 skipped
+- 2026-11-30 · layout restructure · VAPMIP: 86 files rewritten, 0 skipped
