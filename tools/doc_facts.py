@@ -94,7 +94,7 @@ def facts(quick: bool = False) -> list:
         ("wiki pages", str(_count("wiki/*.md")), "ls wiki/*.md | wc -l"),
         ("toolbox pages (one per engine, generated)", str(_count("wiki/toolbox/*.md") - 1), "ls wiki/toolbox/*.md | wc -l, less the index"),
         ("notebooks", f"{len(_notebooks())}; last recorded execution: {_runs()}", "python3 tools/notebook_catalog.py; python3 tools/run_notebooks.py (docs/NOTEBOOK_RUN.json)"),
-        ("engine galleries (no Clay)", f"{len(gi.ENGINES)} engines, {gpages} pages", "python3 gallery/build_index.py"),
+        ("engine galleries (no Clay)", f"{len(gi.ENGINES)} engines, {gpages} pages", "python3 gallery/build_gallery.py"),
         ("Clay Millennium Problems gallery (its own gallery)", f"{_count('gallery/clay_millennium/canvas2d_*.html')} pages", "ls gallery/clay_millennium/canvas2d_*.html | wc -l"),
         ("papers", f"1 engineering paper ({_secs()[0]} numbered sections, {_secs()[1]} of them engine sections) and {_count('paper/clay/*/PAPER.md')} Clay problem papers", "grep -c '^## [0-9]' paper/*.md; grep -c '^## [0-9]*[.] Engine' paper/*.md; ls paper/clay/*/PAPER.md"),
         ("test files", str(_count("tests/test_*.py")), "ls tests/test_*.py | wc -l"),

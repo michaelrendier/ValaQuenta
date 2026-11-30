@@ -1,7 +1,7 @@
 # Engine: The Nightmare Group: the Monster and its 70 siblings (Fermat's Monster)
 
 <!-- engine-facts:begin -->
-**Version:** 0.1 · **Confidence floor:** OPEN · **Equations:** 25 · **Paper:** [section 22 of the engineering paper (engine 19)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Toolbox:** [every equation with its parameters](toolbox/50_nightmare_group.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+**Version:** 0.1 · **Confidence floor:** OPEN · **Equations:** 25 · **Paper:** [section 22 of the engineering paper (engine 19)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [6 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/nightmare_group/index.html) · **Toolbox:** [every equation with its parameters](toolbox/50_nightmare_group.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
 **Module:** `engines/number_theory_and_crypto/nightmare_group/` (`maths.py`, `data.py`, `tools.py`)

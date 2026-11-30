@@ -1,7 +1,7 @@
 # Engine: The Two Trees: Telperion (the primes) and Laurelin (the factors)
 
 <!-- engine-facts:begin -->
-**Version:** 0.1 · **Confidence floor:** OPEN · **Equations:** 14 · **Toolbox:** [every equation with its parameters](toolbox/51_two_trees.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+**Version:** 0.1 · **Confidence floor:** OPEN · **Equations:** 14 · **Gallery:** [15 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/two_trees/index.html) · **Toolbox:** [every equation with its parameters](toolbox/51_two_trees.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
 **Module:** `engines/riemann_and_primes/two_trees/` (`maths.py`, `tools.py`)

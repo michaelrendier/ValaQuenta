@@ -31,7 +31,7 @@ Computed from the repository by `tools/doc_facts.py` (every value is `:CALCULATE
 | wiki pages | 81 | `ls wiki/*.md | wc -l` |
 | toolbox pages (one per engine, generated) | 51 | `ls wiki/toolbox/*.md | wc -l, less the index` |
 | notebooks | 111; last recorded execution: 107 of 111 ran clean (720 code cells), 2 unrunnable here (external data), 2 archived (frozen retracted originals, not meant to run), 0 failed | `python3 tools/notebook_catalog.py; python3 tools/run_notebooks.py (docs/NOTEBOOK_RUN.json)` |
-| engine galleries (no Clay) | 13 engines, 94 pages | `python3 gallery/build_index.py` |
+| engine galleries (no Clay) | 15 engines, 114 pages | `python3 gallery/build_gallery.py` |
 | Clay Millennium Problems gallery (its own gallery) | 35 pages | `ls gallery/clay_millennium/canvas2d_*.html | wc -l` |
 | papers | 1 engineering paper (26 numbered sections, 20 of them engine sections) and 7 Clay problem papers | `grep -c '^## [0-9]' paper/*.md; grep -c '^## [0-9]*[.] Engine' paper/*.md; ls paper/clay/*/PAPER.md` |
 | test files | 35 | `ls tests/test_*.py | wc -l` |
