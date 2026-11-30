@@ -85,6 +85,22 @@ The earlier definition (P = what the Red channel solves, NP = what the Blue chan
 
 The earlier derivation (one algebraic cycle per prime, rational coupling G_p(1) = 1/p giving rational Hodge classes, Red/Blue as H^{p,q}/H^{q,p}) is **RETRACTED (ACA-016)**: `hodge_conjecture_before_2026_11_29`, kept with a `retracted` key, the old confidence and a banner. Not built (`HODGE_NOT_BUILT`): a proof or counterexample outside the known families, explicit cycles on the Fermat varieties, Mumford–Tate groups, Deligne's absolute classes. Paper: [`paper/clay/hodge/PAPER.md`](../paper/clay/hodge/PAPER.md). Gallery: five pages in the Hodge box (torus, diamond, Jacobian ring, Fermat ranks, landscape).
 
+## Birch and Swinnerton-Dyer (rebuilt 2026-11-29)
+
+`birch_swinnerton_dyer()` now returns the statement (Wiles, Clay), the label of each step (`BSD_STEPS`: 1 Mordell, 2 modularity and the functional equation (cited; the continuation is computed), 5 the Gross–Zagier/Kolyvagin cases are **cited, not recomputed** (`BSD_KNOWN`); 3, 4 and 6, the analytic rank, the points and the leading-coefficient formula, are computed for four curves; **7, rank = analytic rank for every curve, is OPEN**) and these computations (pure Python and mpmath, no PARI):
+
+| function | computes | result |
+|---|---|---|
+| `ec_ap`, `ec_an` | traces a_p by point counts; the Dirichlet coefficients of L | 37a1: −2, −3, −2, −1, −5, −2 |
+| `ec_root_number`, `ec_completed_l`, `ec_l_value` | the completed L-function, the root number found from the independence of the cut-off | w = +1, −1, +1, −1 for 11a3, 37a1, 389a1, 5077a1 |
+| `ec_analytic_rank` | order of vanishing at s = 1 and L^(r)(1)/r! by Cauchy's formula | 0, 1, 2, 3 and 0.2538419, 0.3059998, 0.7593165, 1.7318499 |
+| `ec_points`, `ec_canonical_height`, `ec_regulator` | rational points by search, heights by doubling in exact arithmetic | regulators 0.0511114, 0.152459, 0.417143 |
+| `ec_real_period`, `ec_tamagawa`, `ec_torsion` | Ω by quadrature, c_p, torsion | Ω = 6.3460465, 5.9869173, 4.9804251, 4.1516880; torsion 5, 1, 1, 1 |
+| `ec_bsd` | the quotient L^(r)(1)/r! · |tors|² / (Ω Reg ∏c) | 1.000000000, 1.000000002, 1.0000052, 1.0000004 (Ш of order 1) |
+| `ec_np_growth` | the 1965 growth of ∏ N_p/p and its slope in log log x | 0.10, 1.07, 2.11, 3.41 at 30,000 primes (rank 3: 2.88 at 8,000) |
+
+The earlier derivation (L(E, s) as a Blue Euler product; rank as a Blue eigenspace) is **RETRACTED (ACA-017)**: `birch_swinnerton_dyer_before_2026_11_29`, kept with a `retracted` key, the old confidence and a banner. Not built (`BSD_NOT_BUILT`): descent, additive reduction, composite conductors, Heegner points, the p-adic L-function. Paper: [`paper/clay/bsd/PAPER.md`](../paper/clay/bsd/PAPER.md). Gallery: five pages in the BSD box (chord and rational points, L-function near s = 1, growth, both sides, Hasse landscape).
+
 ## What it computes
 
 All 7 Clay Millennium Problems derived from Σ_RB. RH engine: two independent proofs (Stone / Wiles conjugate), Noether balance scan, spectral decomposition + onset residual. Poincaré (SOLVED) and FLT (Wiles 1995) validate the framework. 6 open problems: RH, Yang-Mills, NS, P/NP, Hodge, BSD.

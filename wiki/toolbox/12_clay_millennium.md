@@ -272,10 +272,45 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 {'problem': 'Hodge Conjecture', 'clay_number': 5, 'prize': '$1,000,000', 'status': 'OPEN', 'statement': 'Every Hodge class on a projective complex algebraic variety is al ...
 ```
 
-**`birch_swinnerton_dyer`** — BSD — rank(E) = ord L(E,1) = Blue eigenspace multiplicity  [OPEN]
-  params: —  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
+**`birch_swinnerton_dyer`** — Birch and Swinnerton-Dyer — the statement, the label of each step, four curves with computed traces  [OPEN]
+  params: —  ·  confidence: `OPEN`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('birch_swinnerton_dyer', {})['result']
+{'problem': 'Birch and Swinnerton-Dyer Conjecture', 'clay_number': 6, 'prize': '$1,000,000', 'status': 'OPEN', 'statement': 'For an elliptic curve E over Q, the rank of t ...
+```
+
+**`ec_ap`** — Trace of Frobenius a_p = p + 1 - #E(F_p) of an elliptic curve
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `()`
+```python
+>>> module.run('ec_ap', {})['result']
+[-2, -3, -2, -1, -5, -2]
+```
+
+**`ec_analytic_rank`** — Order of vanishing of L(E, s) at s = 1 and the leading coefficient, from the approximate functional equation
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `()`
+```python
+>>> module.run('ec_analytic_rank', {})['result']
+{'w': 1, 'taylor': [0.25384186085591065, 0.30870853396317227, 0.011328054217920195, -0.03670687762043531, 0.008856179853078055], 'order': 0, 'leading': 0.2538418608559106 ...
+```
+
+**`ec_bsd`** — BSD quotient L^(r)(1)/r! |tors|^2 / (Omega Reg prod c_p) of one curve from computed quantities
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `()`
+```python
+>>> module.run('ec_bsd', {})['result']
+{'label': '37a1', 'ainv': [0, 0, 1, -1, 0], 'conductor': 37, 'discriminant': 37, 'root_number': -1, 'analytic_rank': 1, 'leading_coefficient': 0.3059997738340538, 'points ...
+```
+
+**`ec_np_growth`** — Growth of prod N_p/p over good primes and its slope against log log x (the 1965 experiment)
+  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `()`
+```python
+>>> module.run('ec_np_growth', {})['result']
+{'primes': 429, 'slope': 1.1234251872188483, 'series': [(2, 0.9162907318741551), (3, 1.7635885922613588), (5, 2.2335922215070942), (7, 2.4849066497880004), (11, 2.9202247 ...
+```
+
+**`birch_swinnerton_dyer_before_2026_11_29`** — [RETRACTED, ACA-017] the earlier derivation from a Blue Euler product
+  params: —  ·  confidence: `OPEN`  ·  signature: `() -> Dict[str, Any]`
+```python
+>>> module.run('birch_swinnerton_dyer_before_2026_11_29', {})['result']
 {'problem': 'Birch and Swinnerton-Dyer', 'clay_number': 6, 'prize': '$1,000,000', 'status': 'OPEN (proved for rank 0, 1)', 'statement': 'rank(E) = ord_{s=1} L(E,s) for al ...
 ```
 

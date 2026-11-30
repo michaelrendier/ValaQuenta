@@ -116,7 +116,7 @@ every equation with its parameters, confidence and a worked call.
 | `constants` | Tier 0 Constants — π φ e √ i derived from H_RB | 11 | THEORETICAL | [toolbox](wiki/toolbox/03_constants.md) · [wiki](wiki/constants.md) |
 | `derivation_chain` | Derivation Chain — Tiers 1–5 | 25 | OPEN | [toolbox](wiki/toolbox/04_derivation_chain.md) · [wiki](wiki/derivation_chain.md) |
 | `h_rb_hat` | Σ_RB RedBlue Summed Integral | 16 | THEORETICAL | [toolbox](wiki/toolbox/05_h_rb_hat.md) · [wiki](wiki/h_rb_hat.md) |
-| `clay_millennium` | Clay Millennium Problems — Σ_RB derivations | 39 | THEORETICAL | [toolbox](wiki/toolbox/12_clay_millennium.md) · [wiki](wiki/clay_millennium.md) |
+| `clay_millennium` | Clay Millennium Problems — Σ_RB derivations | 44 | THEORETICAL | [toolbox](wiki/toolbox/12_clay_millennium.md) · [wiki](wiki/clay_millennium.md) |
 | `tier6_physics` | Tier 6 — Full Physics: QM + Standard Model | 10 | THEORETICAL | [toolbox](wiki/toolbox/18_tier6_physics.md) · [wiki](wiki/tier6_physics.md) |
 | `tier7_cosmos` | Tier 7 — Cosmology + Mathematics + Standard Model from H_RB | 15 | THEORETICAL | [toolbox](wiki/toolbox/19_tier7_cosmos.md) · [wiki](wiki/tier7_cosmos.md) |
 | `tier8_sedenion` | Tier 8 — D-CS: Sedenion Self-Organisation Paper | 10 | THEORETICAL | [toolbox](wiki/toolbox/20_tier8_sedenion.md) · [wiki](wiki/tier8_sedenion.md) |

@@ -977,7 +977,8 @@ def hodge_conjecture_before_2026_11_29() -> Dict[str, Any]:
 
 # ── Problem 6: Birch and Swinnerton-Dyer ──────────────────────────────────────
 
-def birch_swinnerton_dyer() -> Dict[str, Any]:
+@_retracted('ACA-017', 'the "derivation" says L(E,s) is the Euler product of the Blue channel B_p = p^2/2 + wp(x; g2(p), g3(p)) and that rank(E) is the dimension of a Blue eigenspace at s = 1: no curve, a_p, L-value or rational point is computed; the function evaluates euler_product(1.0) (the zeta pole) and blue_energy at primes, which are not the L-function of any curve; the "validation" lists Coates-Wiles as "rank 0, CM case" and Kolyvagin as "rank <= 1 for modular curves" without the analytic-rank hypotheses, and states the Euler product equals L(E,s) as "formally correct"', 'THEORETICAL')
+def birch_swinnerton_dyer_before_2026_11_29() -> Dict[str, Any]:
     """
     Birch and Swinnerton-Dyer Conjecture (BSD)
     Clay Problem #6.  Prize: $1,000,000.  Status: OPEN.
@@ -2649,3 +2650,547 @@ def hodge_cm_depth(tau: complex, bound: int = 12) -> float:
                 if best is None or v < best:
                     best = v
     return math.log10(max(best, 1e-16))
+
+
+# ══ Birch and Swinnerton-Dyer (Clean House 2026-11-29, ACA-017): L-functions, ranks and the BSD quotient computed ═══════════════════════════════
+#
+# Computed here, in pure Python and mpmath (no PARI): the traces a_p of four elliptic curves by counting points; the L-function by the approximate functional equation, with the root
+# number found from the independence of the cut-off; the analytic rank as the order of vanishing at s = 1; rational points by search, canonical heights by repeated doubling, the
+# regulator; the real period by an integral; and the BSD quotient L^(r)(1)/(r! Omega Reg prod c_p) with the torsion, which BSD says is |Sha|. The conjecture itself is OPEN.
+
+EC_CURVES = {'11a3': (0, -1, 1, 0, 0), '37a1': (0, 0, 1, -1, 0), '389a1': (0, 1, 1, -2, 0), '5077a1': (0, 0, 1, -7, 6)}   # [a1, a2, a3, a4, a6], Cremona labels
+
+
+def _legendre(a: int, p: int) -> int:
+    """The Legendre symbol (a / p) for an odd prime p."""
+    a %= p
+    if a == 0:
+        return 0
+    return 1 if pow(a, (p - 1) // 2, p) == 1 else -1
+
+
+def ec_invariants(ainv: tuple) -> Dict[str, Any]:
+    """The invariants b2, b4, b6, b8, c4, c6 and the discriminant of the Weierstrass equation y^2 + a1 x y + a3 y = x^3 + a2 x^2 + a4 x + a6.
+
+    :param ainv: (a1, a2, a3, a4, a6)
+    :returns: dict with b2, b4, b6, b8, c4, c6, disc
+    """
+    a1, a2, a3, a4, a6 = ainv
+    b2 = a1 * a1 + 4 * a2
+    b4 = 2 * a4 + a1 * a3
+    b6 = a3 * a3 + 4 * a6
+    b8 = a1 * a1 * a6 + 4 * a2 * a6 - a1 * a3 * a4 + a2 * a3 * a3 - a4 * a4
+    c4 = b2 * b2 - 24 * b4
+    c6 = -b2 ** 3 + 36 * b2 * b4 - 216 * b6
+    disc = -b2 * b2 * b8 - 8 * b4 ** 3 - 27 * b6 * b6 + 9 * b2 * b4 * b6
+    return {'b2': b2, 'b4': b4, 'b6': b6, 'b8': b8, 'c4': c4, 'c6': c6, 'disc': disc}
+
+
+def ec_count_points(ainv: tuple, p: int) -> int:
+    """The number of points of the Weierstrass cubic over F_p, counting the point at infinity (and the singular point if the reduction is bad).
+
+    :param ainv: (a1, a2, a3, a4, a6)
+    :param p: a prime
+    :returns: the projective point count
+    """
+    a1, a2, a3, a4, a6 = ainv
+    n = 1
+    for x in range(p):
+        f = (x * x * x + a2 * x * x + a4 * x + a6) % p
+        if p == 2:
+            n += sum(1 for y in range(2) if (y * y + a1 * x * y + a3 * y - f) % 2 == 0)
+        else:
+            d = ((a1 * x + a3) ** 2 + 4 * f) % p
+            n += 1 + _legendre(d, p)
+    return n
+
+
+def ec_ap(ainv: tuple, p: int) -> int:
+    """The trace a_p = p + 1 - #E(F_p): for good reduction the Frobenius trace; for bad reduction 1 (split multiplicative), -1 (non-split) or 0 (additive), which the naive count gives for a minimal model.
+
+    :param ainv: (a1, a2, a3, a4, a6) of a minimal model
+    :param p: a prime
+    :returns: a_p
+    """
+    return p + 1 - ec_count_points(ainv, p)
+
+
+def _primes_upto(n: int) -> List[int]:
+    sieve = bytearray([1]) * (n + 1)
+    sieve[0:2] = b'\x00\x00'
+    for i in range(2, int(n ** 0.5) + 1):
+        if sieve[i]:
+            sieve[i * i::i] = bytearray(len(sieve[i * i::i]))
+    return [i for i in range(2, n + 1) if sieve[i]]
+
+
+def ec_an(ainv: tuple, nmax: int) -> List[int]:
+    """The Dirichlet coefficients a_1 .. a_nmax of L(E, s): multiplicative, with a_(p^k) = a_p a_(p^(k-1)) - p a_(p^(k-2)) at a good prime and a_p^k at a bad one.
+
+    :param ainv: (a1, a2, a3, a4, a6) of a minimal model
+    :param nmax: the largest index
+    :returns: the list a[0..nmax] with a[0] = 0
+    """
+    disc = ec_invariants(ainv)['disc']
+    a = [0] * (nmax + 1)
+    a[1] = 1
+    ap = {p: ec_ap(ainv, p) for p in _primes_upto(nmax)}
+    for n in range(2, nmax + 1):
+        m, out = n, 1
+        for p in ap:
+            if p * p > m:
+                break
+            if m % p == 0:
+                k = 0
+                while m % p == 0:
+                    m //= p
+                    k += 1
+                if disc % p == 0:
+                    t = ap[p] ** k
+                else:
+                    t0, t1 = 1, ap[p]
+                    for _ in range(k - 1):
+                        t0, t1 = t1, ap[p] * t1 - p * t0
+                    t = t1
+                out *= t
+        if m > 1:
+            out *= ap[m]
+        a[n] = out
+    return a
+
+
+
+def _lambda_cut(an: List[int], N: int, s, B, mp) -> Any:
+    """I(s, B) = sum_n a_n (sqrt(N)/(2 pi n))^s Gamma(s, 2 pi n B / sqrt(N)): the integral of theta(y) y^(s-1) from B to infinity, with theta(y) = sum a_n exp(-2 pi n y / sqrt(N))."""
+    r = mp.sqrt(N)
+    tot = mp.mpf(0)
+    for n in range(1, len(an)):
+        if an[n]:
+            tot += an[n] * (r / (2 * mp.pi * n)) ** s * mp.gammainc(s, 2 * mp.pi * n * B / r)
+    return tot
+
+
+def ec_completed_l(ainv: tuple, N: int, w: int, s, A: float = 1.0, nmax: int = 0, dps: int = 30) -> Any:
+    """The completed L-function Lambda(s) = N^(s/2) (2 pi)^(-s) Gamma(s) L(E, s) from the approximate functional equation with the cut-off A and the root number w.
+
+    Lambda(s) = I(s, A) + w I(2 - s, 1/A), where theta(1/y) = w y^2 theta(y) (modularity). For the correct w the value does not depend on A; for the wrong w it does.
+
+    :param ainv: (a1, a2, a3, a4, a6) of a minimal model
+    :param N: the conductor
+    :param w: the root number, +1 or -1
+    :param s: the point (mpmath number)
+    :param A: the cut-off
+    :param nmax: the number of coefficients (0: enough for dps digits at the smaller of A and 1/A)
+    :param dps: working precision (decimal digits)
+    :returns: Lambda(s)
+    """
+    import mpmath as mp
+    mp.mp.dps = dps
+    lo = min(A, 1.0 / A)
+    nmax = nmax or int(dps * 2.31 * mp.sqrt(N) / (2 * mp.pi * lo)) + 10
+    an = _an_cache(ainv, nmax)
+    return _lambda_cut(an, N, mp.mpmathify(s), mp.mpf(A), mp) + w * _lambda_cut(an, N, 2 - mp.mpmathify(s), 1 / mp.mpf(A), mp)
+
+
+def ec_l_value(ainv: tuple, N: int, w: int, s: float) -> float:
+    """L(E, s) at a real s > 0 from the completed function: L(s) = Lambda(s) (2 pi)^s / (N^(s/2) Gamma(s)).
+
+    :param ainv: (a1, a2, a3, a4, a6) of a minimal model
+    :param N: the conductor
+    :param w: the root number
+    :param s: the point
+    :returns: L(E, s)
+    """
+    import mpmath as mp
+    lam = ec_completed_l(ainv, N, w, mp.mpf(s), 1.0)
+    return float(lam * (2 * mp.pi) ** mp.mpf(s) / (mp.mpf(N) ** (mp.mpf(s) / 2) * mp.gamma(mp.mpf(s))))
+
+
+_AN_CACHE: Dict[tuple, List[int]] = {}
+
+
+def _an_cache(ainv: tuple, nmax: int) -> List[int]:
+    key = tuple(ainv)
+    if key not in _AN_CACHE or len(_AN_CACHE[key]) <= nmax:
+        _AN_CACHE[key] = ec_an(ainv, nmax)
+    return _AN_CACHE[key]
+
+
+def ec_root_number(ainv: tuple, N: int) -> Dict[str, Any]:
+    """The root number w, found without being told: the sign for which Lambda(s) computed with two different cut-offs agrees (the wrong sign gives a mismatch of order 1).
+
+    :param ainv: (a1, a2, a3, a4, a6) of a minimal model
+    :param N: the conductor
+    :returns: w and the two mismatches |Lambda_A(s) - Lambda_1(s)| for w = +1 and w = -1 at s = 1.3
+    """
+    import mpmath as mp
+    mm = {}
+    for w in (1, -1):
+        v1 = ec_completed_l(ainv, N, w, mp.mpf('1.3'), 1.0)
+        v2 = ec_completed_l(ainv, N, w, mp.mpf('1.3'), 1.25)
+        mm[w] = float(abs(v1 - v2))
+    best = 1 if mm[1] < mm[-1] else -1
+    return {'w': best, 'mismatch_plus': mm[1], 'mismatch_minus': mm[-1]}
+
+
+def ec_analytic_rank(ainv: tuple, N: int, w: int = 0, maxord: int = 4) -> Dict[str, Any]:
+    """The order of vanishing of L(E, s) at s = 1 and the leading Taylor coefficient L^(r)(1)/r!, by Cauchy's formula on a circle of radius 0.4 about s = 1 with 16 points (40 digits; the aliasing error is of the size of the 16th-next coefficient times 0.4^16).
+
+    Lambda(s) = N^(s/2) (2 pi)^(-s) Gamma(s) L(s) and Gamma(1) = 1, so L^(r)(1)/r! is the r-th Taylor coefficient of Lambda(1 + x) (2 pi / sqrt N)^(1+x) / Gamma(1+x) at the first
+    one that is not zero to the working precision. The root number is found first if not given.
+
+    :param ainv: (a1, a2, a3, a4, a6) of a minimal model
+    :param N: the conductor
+    :param w: the root number (0: determined by :func:`ec_root_number`)
+    :param maxord: the largest order tried
+    :returns: the root number, the Taylor coefficients, the order of vanishing and the leading coefficient
+    """
+    import mpmath as mp
+    w = w or ec_root_number(ainv, N)['w']
+    mp.mp.dps = 40
+    nmax = int(40 * 2.31 * mp.sqrt(N) / (2 * mp.pi)) + 10
+    an = _an_cache(ainv, nmax)
+    rN = mp.sqrt(N)
+    Lam = lambda s: _lambda_cut(an, N, s, mp.mpf(1), mp) + w * _lambda_cut(an, N, 2 - s, mp.mpf(1), mp)
+    Lf = lambda x: Lam(1 + x) * (2 * mp.pi / rN) ** (1 + x) / mp.gamma(1 + x)
+    M, rho = 16, mp.mpf('0.4')                                                     # Cauchy's formula on a circle: c_k = (1/M) sum_j f(rho e^(i t_j)) e^(-i k t_j) / rho^k
+    vals = [Lf(rho * mp.expjpi(2 * mp.mpf(j) / M)) for j in range(M)]
+    coeffs = [sum(vals[j] * mp.expjpi(-2 * mp.mpf(j * k) / M) for j in range(M)).real / M / rho ** k for k in range(maxord + 1)]
+    tol = mp.mpf('1e-6')                                                           # the coefficients below the order are zero to about 1e-8 (aliasing and the length of the series)
+    order = next((k for k, c in enumerate(coeffs) if abs(c) > tol), None)
+    return {'w': w, 'taylor': [float(c) for c in coeffs], 'order': order, 'leading': float(coeffs[order]) if order is not None else None,
+            'zero_noise': float(max([abs(c) for c in coeffs[:order]] + [0])) if order else 0.0}
+
+
+def _frac_add(P, Q, ainv):
+    """The sum of two rational points of y^2 + a1 x y + a3 y = x^3 + a2 x^2 + a4 x + a6 by the chord-and-tangent rule, in exact rational arithmetic; None is the point at infinity.
+
+    :param P: (x, y) as Fractions, or None
+    :param Q: (x, y) as Fractions, or None
+    :param ainv: (a1, a2, a3, a4, a6)
+    :returns: the point P + Q
+    """
+    a1, a2, a3, a4, a6 = ainv
+    if P is None:
+        return Q
+    if Q is None:
+        return P
+    x1, y1 = P
+    x2, y2 = Q
+    if x1 == x2:
+        if y1 + y2 + a1 * x2 + a3 == 0:
+            return None
+        lam = (3 * x1 * x1 + 2 * a2 * x1 + a4 - a1 * y1) / (2 * y1 + a1 * x1 + a3)
+    else:
+        lam = (y2 - y1) / (x2 - x1)
+    nu = y1 - lam * x1
+    x3 = lam * lam + a1 * lam - a2 - x1 - x2
+    y3 = -(lam + a1) * x3 - nu - a3
+    return (x3, y3)
+
+
+def _frac_neg(P, ainv):
+    return None if P is None else (P[0], -P[1] - ainv[0] * P[0] - ainv[2])
+
+
+def ec_points(ainv: tuple, height_bound: int = 60) -> List[tuple]:
+    """The rational points (x, y) with x = a/b^2 in lowest terms, |a| <= height_bound and b <= height_bound // 4 + 1, found by search (x then y from the quadratic, an exact rational square root).
+
+    :param ainv: (a1, a2, a3, a4, a6)
+    :param height_bound: the bound on |a|
+    :returns: a list of (x, y) pairs of Fractions, one of each pair {P, -P} is not removed
+    """
+    from fractions import Fraction
+    from math import gcd, isqrt
+    a1, a2, a3, a4, a6 = ainv
+    out = []
+    for b in range(1, height_bound // 4 + 2):
+        for a in range(-height_bound, height_bound + 1):
+            if gcd(a, b) != 1:
+                continue
+            x = Fraction(a, b * b)
+            # y^2 + (a1 x + a3) y - f(x) = 0, f = x^3 + a2 x^2 + a4 x + a6
+            f = x ** 3 + a2 * x * x + a4 * x + a6
+            t = a1 * x + a3
+            d = t * t + 4 * f
+            if d < 0:
+                continue
+            n, m = d.numerator, d.denominator
+            rn, rm = isqrt(n), isqrt(m)
+            if rn * rn != n or rm * rm != m:
+                continue
+            r = Fraction(rn, rm)
+            for sgn in ((1, -1) if r else (1,)):
+                out.append((x, (-t + sgn * r) / 2))
+    return out
+
+
+def _naive_height(x) -> Any:
+    import math
+    return math.log(max(abs(x.numerator), x.denominator))
+
+
+def ec_canonical_height(P, ainv: tuple, n: int = 8) -> float:
+    """The canonical height of a point, h-hat(P) = lim h(2^n P) / 4^n, from n doublings in exact rational arithmetic (h = log max(|num|, den) of the x-coordinate); h-hat is the normalisation of the BSD formula (calibrated against the regulator of 37a1 below).
+
+    The error after n doublings is at most about (1/4^n) times a constant of the curve (1e-5 for n = 8).
+
+    :param P: (x, y) of Fractions
+    :param ainv: (a1, a2, a3, a4, a6)
+    :param n: the number of doublings
+    :returns: the canonical height (float)
+    """
+    Q = P
+    for _ in range(n):
+        Q = _frac_add(Q, Q, ainv)
+        if Q is None:
+            return 0.0
+    return _naive_height(Q[0]) / 4 ** n
+
+
+_HCACHE: Dict[tuple, float] = {}
+
+
+def _hhat(P, ainv: tuple, n: int) -> float:
+    """ec_canonical_height with a cache (the doublings dominate the cost)."""
+    key = (tuple(ainv), P if P is None else (P[0], P[1]), n)
+    if key not in _HCACHE:
+        _HCACHE[key] = 0.0 if P is None else ec_canonical_height(P, ainv, n)
+    return _HCACHE[key]
+
+
+def ec_height_pairing(P, Q, ainv: tuple, n: int = 9) -> float:
+    """The height pairing <P, Q> = (h-hat(P + Q) - h-hat(P) - h-hat(Q)) / 2, so that <P, P> = h-hat(P); the diagonal is computed directly, because h-hat(2P) needs two more doublings of a number four times larger.
+
+    :param P: (x, y) of Fractions
+    :param Q: (x, y) of Fractions
+    :param ainv: (a1, a2, a3, a4, a6)
+    :param n: the number of doublings
+    :returns: the pairing
+    """
+    if P == Q:
+        return _hhat(P, ainv, n)
+    return (_hhat(_frac_add(P, Q, ainv), ainv, n) - _hhat(P, ainv, n) - _hhat(Q, ainv, n)) / 2
+
+
+def ec_regulator(ainv: tuple, rank: int, height_bound: int = 40, n: int = 9) -> Dict[str, Any]:
+    """The regulator of the subgroup generated by the points of smallest height found by search: points are collected, ordered by canonical height (5 doublings), and a point is
+    added when the Gram determinant of the set stays positive; the determinant of the pairing matrix of the ``rank`` points kept is the regulator of the lattice they span (an upper
+    bound for the regulator of the Mordell-Weil group: it is divided by the square of the index if the points do not generate).
+
+    :param ainv: (a1, a2, a3, a4, a6)
+    :param rank: the number of independent points to keep
+    :param height_bound: the search bound of :func:`ec_points`
+    :param n: doublings for the final heights
+    :returns: the points kept, their heights, the pairing matrix and its determinant
+    """
+    import numpy as np
+    if rank == 0:
+        return {'points': [], 'heights': [], 'gram': [], 'regulator': 1.0, 'found': 0}
+    pts, seen = [], set()
+    for P in ec_points(ainv, height_bound):
+        key = (P[0], min(P[1], _frac_neg(P, ainv)[1]))
+        if key not in seen:
+            seen.add(key)
+            pts.append(P)
+    pts.sort(key=lambda P: _hhat(P, ainv, 5))
+    keep = []
+    for P in pts[:40]:
+        trial = keep + [P]
+        G = np.array([[ec_height_pairing(a, b, ainv, 5) for b in trial] for a in trial])
+        if np.linalg.det(G) > 1e-2 * np.prod(np.diag(G)):
+            keep = trial
+        if len(keep) == rank:
+            break
+    G = np.array([[ec_height_pairing(a, b, ainv, n) for b in keep] for a in keep])
+    return {'points': [(str(P[0]), str(P[1])) for P in keep], 'heights': [float(G[i, i]) for i in range(len(keep))], 'gram': G.tolist(), 'regulator': float(np.linalg.det(G)), 'found': len(keep)}
+
+
+def ec_real_period(ainv: tuple) -> float:
+    """The real period Omega = the integral of |dx / (2y + a1 x + a3)| over E(R) (both components when the discriminant is positive), by numerical quadrature.
+
+    :param ainv: (a1, a2, a3, a4, a6) of a minimal model
+    :returns: Omega (float, 25 digits internally)
+    """
+    import mpmath as mp
+    mp.mp.dps = 25
+    I = ec_invariants(ainv)
+    f = lambda x: abs(4 * x ** 3 + I['b2'] * x ** 2 + 2 * I['b4'] * x + I['b6'])                 # abs: the rounding at an end point can make the root's value a tiny negative number
+    roots = sorted([r.real for r in mp.polyroots([4, I['b2'], 2 * I['b4'], I['b6']], maxsteps=200, extraprec=50) if abs(r.imag) < 1e-15], reverse=True)
+    e1 = roots[0]
+    tot = 2 * mp.quad(lambda x: 1 / mp.sqrt(f(x)), [e1, e1 + 1, mp.inf])
+    if len(roots) == 3:
+        tot += 2 * mp.quad(lambda x: 1 / mp.sqrt(f(x)), [roots[2], (roots[1] + roots[2]) / 2, roots[1]])
+    return float(tot)
+
+
+def ec_tamagawa(ainv: tuple) -> Dict[int, int]:
+    """The Tamagawa numbers c_p at the primes of multiplicative reduction of a minimal model: c_p = v_p(disc) when the reduction is split (a_p = 1), and 2 when non-split with v_p(disc) even, else 1.
+
+    :param ainv: (a1, a2, a3, a4, a6) of a minimal model
+    :returns: {p: c_p}; raises NotImplementedError at a prime of additive reduction
+    """
+    disc = abs(ec_invariants(ainv)['disc'])
+    out = {}
+    for p in _primes_upto(min(disc, 100000)):
+        if disc % p:
+            continue
+        v = 0
+        while disc % p == 0:
+            disc //= p
+            v += 1
+        ap = ec_ap(ainv, p)
+        if ap == 0:
+            raise NotImplementedError('additive reduction at %d' % p)
+        out[p] = v if ap == 1 else (2 if v % 2 == 0 else 1)
+    if disc > 1:
+        raise NotImplementedError('discriminant has a prime factor above 100000')
+    return out
+
+
+def ec_torsion(ainv: tuple, height_bound: int = 60) -> Dict[str, Any]:
+    """The torsion subgroup, from the points found by search whose multiples reach the point at infinity within 12 steps, and an upper bound for its order, the gcd of #E(F_p) over the odd good primes p < 60.
+
+    :param ainv: (a1, a2, a3, a4, a6)
+    :param height_bound: the search bound
+    :returns: the order found, the upper bound, and the orders of the points
+    """
+    from math import gcd
+    disc = ec_invariants(ainv)['disc']
+    g = 0
+    for p in _primes_upto(60):
+        if p > 2 and disc % p:
+            g = gcd(g, ec_count_points(ainv, p))
+    tors = [None]
+    orders = {}
+    for P in ec_points(ainv, height_bound):
+        Q, k = P, 1
+        while Q is not None and k < 13:
+            Q = _frac_add(Q, P, ainv)
+            k += 1
+        if Q is None:
+            tors.append(P)
+            orders[(str(P[0]), str(P[1]))] = k
+    return {'order': len(tors), 'bound': g, 'orders': sorted(set(orders.values()))}
+
+
+def ec_bsd(label: str) -> Dict[str, Any]:
+    """The Birch and Swinnerton-Dyer quotient of one curve from computed quantities: the leading coefficient L^(r)(1)/r! of the L-function (r = the analytic rank found), the real period, the regulator of the points found, the Tamagawa numbers and the torsion.
+
+    BSD says r = rank and L^(r)(1)/r! = Omega * Reg * prod c_p * |Sha| / |tors|^2, so the quotient computed here, L^(r)(1)/r! * |tors|^2 / (Omega * Reg * prod c_p), is the order of the Tate-Shafarevich group the conjecture predicts. The curve's rank is not used as an input: r is the order of vanishing found from the L-series, the number of points of infinite order is searched independently, and the two are compared.
+
+    :param label: a key of :data:`EC_CURVES`
+    :returns: the analytic rank, the points found, the regulator, the period, the Tamagawa product, the torsion order and the quotient
+    """
+    ainv = EC_CURVES[label]
+    I = ec_invariants(ainv)
+    N = abs(I['disc'])
+    an = ec_analytic_rank(ainv, N)
+    r = an['order']
+    reg = ec_regulator(ainv, r)
+    om = ec_real_period(ainv)
+    cp = ec_tamagawa(ainv)
+    tors = ec_torsion(ainv)
+    prod_c = 1
+    for v in cp.values():
+        prod_c *= v
+    q = an['leading'] * tors['order'] ** 2 / (om * reg['regulator'] * prod_c)
+    return {'label': label, 'ainv': list(ainv), 'conductor': N, 'discriminant': I['disc'], 'root_number': an['w'], 'analytic_rank': r, 'leading_coefficient': an['leading'],
+            'points_found': reg['found'], 'points': reg['points'], 'regulator': reg['regulator'], 'real_period': om, 'tamagawa': {str(k): v for k, v in cp.items()},
+            'torsion_order': tors['order'], 'torsion_bound': tors['bound'], 'quotient': q, 'rank_agrees': reg['found'] == r}
+
+
+def ec_count_points_fast(ainv: tuple, p: int) -> int:
+    """The point count of ec_count_points with numpy: the number of y with y^2 = r is tabulated for every residue r and summed over x at the discriminant of the quadratic in y (p = 2 falls back to the loop).
+
+    :param ainv: (a1, a2, a3, a4, a6)
+    :param p: a prime
+    :returns: the projective point count
+    """
+    import numpy as np
+    if p == 2:
+        return ec_count_points(ainv, 2)
+    a1, a2, a3, a4, a6 = ainv
+    sol = np.bincount((np.arange(p, dtype=np.int64) ** 2) % p, minlength=p)
+    x = np.arange(p, dtype=np.int64)
+    f = (x * x % p * x + a2 * x * x + a4 * x + a6) % p
+    d = ((a1 * x + a3) ** 2 + 4 * f) % p
+    return 1 + int(sol[d].sum())
+
+
+def ec_np_growth(ainv: tuple, X: int = 30000, xmin: int = 200) -> Dict[str, Any]:
+    """The growth of the partial product over the primes of good reduction, prod_(p <= x) N_p / p with N_p = #E(F_p) (the experiment of Birch and Swinnerton-Dyer, 1965), and the slope of its logarithm against log log x for x >= xmin: BSD says the product grows like C (log x)^r with r the rank (the conjecture of the original paper).
+
+    :param ainv: (a1, a2, a3, a4, a6) of a minimal model
+    :param X: the largest prime
+    :param xmin: the smallest x of the fit
+    :returns: the number of primes, the slope, and the cumulative log-product at about 120 log-spaced primes; the histogram of a_p / (2 sqrt p) in 20 bins
+    """
+    import numpy as np
+    disc = ec_invariants(ainv)['disc']
+    ps = [p for p in _primes_upto(X) if disc % p]
+    cum, tot, ap_n = [], 0.0, []
+    for p in ps:
+        n = ec_count_points_fast(ainv, p)
+        tot += np.log(n / p)
+        cum.append(tot)
+        ap_n.append((p + 1 - n) / (2 * p ** 0.5))
+    ps_a, cum_a = np.array(ps, dtype=float), np.array(cum)
+    m = ps_a >= xmin
+    slope = float(np.polyfit(np.log(np.log(ps_a[m])), cum_a[m], 1)[0])
+    idx = sorted(set(int(i) for i in np.unique(np.round(np.geomspace(1, len(ps), 120)).astype(int) - 1)))
+    hist = np.histogram(ap_n, bins=20, range=(-1, 1))[0]
+    return {'primes': len(ps), 'slope': slope, 'series': [(int(ps[i]), float(cum[i])) for i in idx], 'sato_tate': [int(h) for h in hist]}
+
+
+BSD_KNOWN = [
+    ('Mordell 1922', 'the group E(Q) of rational points is finitely generated: E(Q) = torsion + Z^rank', 'ESTABLISHED (cited, not re-read)'),
+    ('Wiles; Taylor-Wiles; Breuil-Conrad-Diamond-Taylor 2001', 'every elliptic curve over Q is modular, so L(E, s) continues to the whole plane with a functional equation', 'ESTABLISHED (cited, not re-read); used here in the form theta(1/y) = w y^2 theta(y)'),
+    ('Gross-Zagier 1986; Kolyvagin 1988-90', 'if ord_(s=1) L(E, s) <= 1 then the rank equals it and Sha is finite', 'ESTABLISHED (cited, not re-read)'),
+    ('Coates-Wiles 1977', 'for CM curves, L(E, 1) != 0 implies rank 0', 'ESTABLISHED (cited, not re-read)'),
+    ('Bhargava-Shankar 2010-15', 'the average rank of elliptic curves over Q is bounded', 'cited by name only; NOT verified here'),
+]
+BSD_STEPS = [
+    ('1', 'E(Q) is finitely generated (Mordell)', 'ESTABLISHED (cited)'),
+    ('2', 'L(E, s) = prod_p (local factor), continued to all s with Lambda(s) = w Lambda(2 - s) (modularity)', 'ESTABLISHED (cited); the continuation is computed here :CALCULATED (ec_completed_l, ec_root_number)'),
+    ('3', 'the analytic rank is the order of vanishing of L(E, s) at s = 1', 'ESTABLISHED (definition); found for four curves :CALCULATED (ec_analytic_rank): 0, 1, 2, 3'),
+    ('4', 'the rank of E(Q) is the number of independent points of infinite order', 'ESTABLISHED (definition); points searched for the four curves :CALCULATED (ec_regulator)'),
+    ('5', 'rank 0 and rank 1 curves: the two ranks agree (Gross-Zagier, Kolyvagin) when the analytic rank is at most 1', 'ESTABLISHED (cited)'),
+    ('6', 'the leading Taylor coefficient: L^(r)(1)/r! = Omega Reg prod c_p |Sha| / |tors|^2 for four curves, with |Sha| = 1', 'the quotient is computed :CALCULATED (ec_bsd); the formula is the refined BSD conjecture (OPEN in general)'),
+    ('7', 'for every elliptic curve over Q, rank = ord_(s=1) L(E, s)', 'OPEN'),
+]
+BSD_NOT_BUILT = ['a proof or counterexample of rank = analytic rank for any curve of analytic rank at least 2', 'descent (a computation of the rank independent of the search for points, and of Sha)',
+                 'Tamagawa numbers at primes of additive reduction and minimal-model reduction', 'curves outside the four prime-conductor curves; the Heegner-point and Euler-system constructions',
+                 'the p-adic L-function and the Iwasawa main conjecture']
+
+
+def birch_swinnerton_dyer() -> Dict[str, Any]:
+    """The Birch and Swinnerton-Dyer conjecture: the statement, the label of each step, and the computed L-functions, ranks and BSD quotients of four elliptic curves (rebuilt 2026-11-29).
+
+    The old record, which derived the conjecture from a Blue-channel Euler product, is kept as :func:`birch_swinnerton_dyer_before_2026_11_29` with its retraction.
+
+    :returns: the problem record
+    """
+    curves = []
+    for name in EC_CURVES:
+        a = EC_CURVES[name]
+        ap = [ec_ap(a, p) for p in (2, 3, 5, 7, 11, 13)]
+        curves.append({'label': name, 'ainv': list(a), 'discriminant': ec_invariants(a)['disc'], 'a_p_2_to_13': ap})
+    return {
+        'problem': 'Birch and Swinnerton-Dyer Conjecture',
+        'clay_number': 6,
+        'prize': '$1,000,000',
+        'status': 'OPEN',
+        'statement': 'For an elliptic curve E over Q, the rank of the group E(Q) of rational points equals the order of vanishing of L(E, s) at s = 1. (Wiles, Clay Mathematics Institute.)',
+        'what_it_is': 'The statement that an analytic object (the L-function at one point) counts an algebraic one (independent rational points).',
+        'what_it_cant_be': 'A curve whose rank differs from its analytic rank.',
+        'what_it_means': 'Whether the local point counts N_p, multiplied over all primes, know the global group of rational points.',
+        'steps': BSD_STEPS,
+        'known_results': BSD_KNOWN,
+        'curves': curves,
+        'not_built': BSD_NOT_BUILT,
+        'open_part': 'Step 7.',
+        'confidence': 'OPEN',
+        'retracted': {'aca': 'ACA-017', 'note': 'the "Blue Euler product is L(E, s)" derivation is retracted; see birch_swinnerton_dyer_before_2026_11_29'},
+        'latex': r'\operatorname{rank}E(\mathbb{Q})\overset{?}{=}\operatorname{ord}_{s=1}L(E,s),\quad \frac{L^{(r)}(1)}{r!}=\frac{\Omega\,\mathrm{Reg}\prod c_p\,|Ш|}{|E_{\mathrm{tors}}|^2}',
+    }

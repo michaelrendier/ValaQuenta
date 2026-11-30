@@ -23,6 +23,7 @@ PROBLEMS = {
     "navierstokes": ["navier_stokes_existence", "navier_stokes_existence_before_2026_11_29", "ns_taylor_green_2d", "ns_burgers", "ns_burgers_exact", "ns_burgers_slope", "ns_tg3d", "ns_vorticity_2d", "ns_scaling"],
     "pnp": ["p_vs_np", "p_vs_np_before_2026_11_29", "sat_random_3sat", "sat_verify", "sat_dpll", "sat_count_models", "sat_phase_transition", "sat_walksat", "sat_landscape"],
     "hodge": ["hodge_conjecture", "hodge_conjecture_before_2026_11_29", "hodge_hypersurface", "hodge_fermat_classes", "hodge_exe", "hodge_cm_depth", "_jacobian_ring_dims"],
+    "bsd": ["birch_swinnerton_dyer", "birch_swinnerton_dyer_before_2026_11_29", "ec_invariants", "ec_count_points", "ec_count_points_fast", "ec_ap", "ec_an", "ec_completed_l", "ec_root_number", "ec_analytic_rank", "ec_l_value", "ec_points", "ec_canonical_height", "ec_height_pairing", "ec_regulator", "ec_real_period", "ec_tamagawa", "ec_torsion", "ec_bsd", "ec_np_growth"],
     "yangmills": ["yang_mills_mass_gap", "yang_mills_mass_gap_before_2026_11_29", "ym_instanton", "ym_running_coupling", "ym_u1_2d", "ym_su2_lattice", "ym_strong_coupling"],
 }
 

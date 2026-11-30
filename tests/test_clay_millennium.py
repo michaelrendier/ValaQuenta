@@ -363,3 +363,108 @@ def test_the_cm_landscape_has_valleys_at_quadratic_points_and_is_shallow_elsewhe
     assert all(d <= -15 for d in deep)
     assert M.hodge_cm_depth(1j * math.pi / 3) > -3 and M.hodge_cm_depth(complex(0.37, 0.91)) > -3                # transcendental / non-quadratic at this bound
     assert M.hodge_cm_depth(complex(0.3, 1.1)) > -3                                                        # a CM point whose smallest relation (13, -6, 10) lies outside the bound 12
+
+
+# ---- Birch and Swinnerton-Dyer (ACA-017): L-functions, ranks, the BSD quotient computed ------------------
+
+def test_the_traces_reproduce_the_classical_q_expansions_of_11a_and_37a():
+    assert [M.ec_ap(M.EC_CURVES['11a3'], p) for p in (2, 3, 5, 7, 11, 13)] == [-2, -1, 1, -2, 1, 4]
+    assert [M.ec_ap(M.EC_CURVES['37a1'], p) for p in (2, 3, 5, 7, 11, 13)] == [-2, -3, -2, -1, -5, -2]
+
+
+def test_hasse_bound_and_the_fast_count_agree_for_every_curve():
+    for ainv in M.EC_CURVES.values():
+        disc = M.ec_invariants(ainv)['disc']
+        for p in M._primes_upto(400):
+            if disc % p:
+                assert abs(M.ec_ap(ainv, p)) <= 2 * math.sqrt(p) and M.ec_count_points_fast(ainv, p) == M.ec_count_points(ainv, p)
+
+
+def test_the_dirichlet_coefficients_are_multiplicative_and_obey_the_prime_power_recursion():
+    for ainv in (M.EC_CURVES['37a1'], M.EC_CURVES['389a1']):
+        a = M.ec_an(ainv, 400)
+        for m, n in ((3, 7), (4, 15), (8, 25), (9, 35), (11, 13)):
+            assert a[m * n] == a[m] * a[n]
+        assert a[9] == a[3] ** 2 - 3 and a[25] == a[5] ** 2 - 5 and a[49] == a[7] ** 2 - 7
+
+
+def test_the_root_number_is_found_from_the_cutoff_independence_not_assumed():
+    for lab, N, w in (('11a3', 11, 1), ('37a1', 37, -1), ('389a1', 389, 1)):
+        r = M.ec_root_number(M.EC_CURVES[lab], N)
+        assert r['w'] == w
+        right, wrong = (r['mismatch_plus'], r['mismatch_minus']) if w == 1 else (r['mismatch_minus'], r['mismatch_plus'])
+        assert right < 1e-12 and wrong > 1e-3
+
+
+def test_the_analytic_ranks_0_1_2_and_the_leading_coefficients():
+    r0 = M.ec_analytic_rank(M.EC_CURVES['11a3'], 11)
+    assert r0['order'] == 0 and r0['leading'] == pytest.approx(0.2538418608559, abs=1e-9)
+    r1 = M.ec_analytic_rank(M.EC_CURVES['37a1'], 37)
+    assert r1['order'] == 1 and r1['leading'] == pytest.approx(0.3059997738340, abs=1e-9)
+    r2 = M.ec_analytic_rank(M.EC_CURVES['389a1'], 389)
+    assert r2['order'] == 2 and r2['leading'] == pytest.approx(0.7593165002861, abs=1e-8) and r2['zero_noise'] < 1e-6
+
+
+def test_the_group_law_is_exact_associative_and_has_inverses():
+    from fractions import Fraction as F
+    a = M.EC_CURVES['389a1']
+    P, Q, R = (F(0), F(0)), (F(1), F(0)), (F(-1), F(1))
+    assert M._frac_add(P, M._frac_neg(P, a), a) is None
+    lhs, rhs = M._frac_add(M._frac_add(P, Q, a), R, a), M._frac_add(P, M._frac_add(Q, R, a), a)
+    assert lhs == rhs
+    x, y = lhs
+    a1, a2, a3, a4, a6 = a
+    assert y * y + a1 * x * y + a3 * y == x ** 3 + a2 * x * x + a4 * x + a6
+
+
+def test_the_canonical_height_matches_the_regulator_of_37a_and_the_pairing_is_symmetric_and_quadratic():
+    from fractions import Fraction as F
+    a = M.EC_CURVES['37a1']
+    P = (F(0), F(0))
+    assert M.ec_canonical_height(P, a, 10) == pytest.approx(0.0511114082, abs=2e-9)       # a regression pin of the computed value (10 doublings)
+    b = M.EC_CURVES['389a1']
+    Q, R = (F(0), F(0)), (F(1), F(0))
+    assert M.ec_height_pairing(Q, R, b, 7) == pytest.approx(M.ec_height_pairing(R, Q, b, 7), abs=1e-12)
+    assert M.ec_canonical_height(M._frac_add(Q, Q, b), b, 7) == pytest.approx(4 * M.ec_canonical_height(Q, b, 7), abs=1e-4)
+
+
+def test_the_bsd_quotient_is_the_order_of_sha_and_comes_out_1_for_three_curves():
+    r0 = M.ec_bsd('11a3')
+    assert r0['torsion_order'] == 5 and r0['real_period'] == pytest.approx(6.3460465213978, abs=1e-9) and r0['quotient'] == pytest.approx(1.0, abs=1e-9)
+    r1 = M.ec_bsd('37a1')
+    assert r1['analytic_rank'] == 1 == r1['points_found'] and r1['rank_agrees'] and r1['quotient'] == pytest.approx(1.0, abs=1e-6)
+    assert r1['real_period'] == pytest.approx(5.986917292463, abs=1e-9) and r1['regulator'] == pytest.approx(0.0511114082399, abs=1e-8)
+    r2 = M.ec_bsd('389a1')
+    assert r2['analytic_rank'] == 2 == r2['points_found'] and r2['regulator'] == pytest.approx(0.152459385, abs=1e-6) and r2['quotient'] == pytest.approx(1.0, abs=1e-4)
+
+
+def test_specimen_the_quotient_is_not_forced_to_1_a_non_generator_changes_it_by_the_square_of_the_index():
+    # Directive #5: the 1 is not in the inputs. Use the point (1, 0) of 37a1 (not a generator: it is a multiple of the generator (0, 0)): the regulator quadruples and the quotient is 1/4.
+    from fractions import Fraction as F
+    a = M.EC_CURVES['37a1']
+    h_gen = M.ec_canonical_height((F(0), F(0)), a, 9)
+    h_other = M.ec_canonical_height((F(1), F(0)), a, 9)
+    assert h_other / h_gen == pytest.approx(4.0, abs=1e-3)
+    an = M.ec_analytic_rank(a, 37)
+    q = an['leading'] / (M.ec_real_period(a) * h_other)
+    assert q == pytest.approx(0.25, abs=1e-4)
+
+
+def test_the_np_growth_slopes_rise_with_the_rank_and_rank_3_overshoots_at_this_x():
+    s = [M.ec_np_growth(M.EC_CURVES[k], 8000, 200)['slope'] for k in ('11a3', '37a1', '389a1', '5077a1')]
+    assert s[0] < 0.5 and 0.7 < s[1] < 1.5 and 1.6 < s[2] < 2.6 and s[3] > s[2] > s[1] > s[0]
+
+
+def test_the_retired_bsd_derivation_is_arithmetic_and_labelled_and_the_new_record_leaves_step_7_open():
+    old = M.birch_swinnerton_dyer_before_2026_11_29()
+    assert old['retracted']['aca'] == 'ACA-017' and old['confidence'] == 'THEORETICAL'
+    n = M.birch_swinnerton_dyer()
+    st = dict((k, v) for k, _, v in n['steps'])
+    assert n['status'] == 'OPEN' and st['7'] == 'OPEN' and st['5'].startswith('ESTABLISHED') and len(n['known_results']) == 5 and len(n['not_built']) == 5 and len(n['curves']) == 4
+
+
+def test_the_l_value_at_s_1_of_11a_equals_the_leading_coefficient_and_the_5077_curve_has_rank_3_and_quotient_1():
+    assert M.ec_l_value(M.EC_CURVES['11a3'], 11, 1, 1.0) == pytest.approx(0.2538418608559, abs=1e-9)
+    r = M.ec_bsd('5077a1')
+    assert r['analytic_rank'] == 3 == r['points_found'] and r['rank_agrees'] and r['torsion_order'] == 1
+    assert r['regulator'] == pytest.approx(0.4171434, abs=1e-5) and r['real_period'] == pytest.approx(4.151688, abs=1e-6) and r['quotient'] == pytest.approx(1.0, abs=1e-5)

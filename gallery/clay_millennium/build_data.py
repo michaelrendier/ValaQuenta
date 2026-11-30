@@ -15,7 +15,7 @@ from ValaQuenta.modules.clay_millennium import maths as M
 from ValaQuenta.modules.inductive_onset_residual import maths as IO
 
 mp.mp.dps = 20
-WHICH = sys.argv[1:] or ["riemann", "yangmills", "navierstokes", "pnp", "hodge"]                # python3 build_data.py [problem ...]: only those are recomputed, the others are kept
+WHICH = sys.argv[1:] or ["riemann", "yangmills", "navierstokes", "pnp", "hodge", "bsd"]                # python3 build_data.py [problem ...]: only those are recomputed, the others are kept
 OUT = os.path.join(HERE, "clay_data.js")
 data = {}
 if os.path.exists(OUT):
@@ -130,6 +130,37 @@ if "hodge" in WHICH:
         exe.append({"name": nm, "re": a, "im": b, "cm": r["cm"], "relation": r["relation"], "discriminant": r["discriminant"], "picard": r["picard_number"]})
     depth = [{"re": a, "im": b, "depth": M.hodge_cm_depth(complex(a, b), 12)} for a, b in ((0, 1), (-0.5, math.sqrt(3) / 2), (0, math.sqrt(2)), (0.5, math.sqrt(7) / 2), (0.37, 0.91), (0.3, 1.1), (0.5, 0.5), (0.2, 0.75))]
     data["hodge"] = {"hypersurfaces": hs, "fermat2": fer2, "fermat4": fer4, "exe": exe, "depth": depth}
+# ---- Birch and Swinnerton-Dyer --------------------------------------------------------------------------------
+if "bsd" in WHICH:
+    from fractions import Fraction
+    bs = {}
+    NS = {"11a3": 11, "37a1": 37, "389a1": 389, "5077a1": 5077}
+    for lab, ainv in M.EC_CURVES.items():
+        N = NS[lab]
+        r = M.ec_bsd(lab) if lab != "5077a1" else json.load(open(os.environ["BSD5077"])) if os.environ.get("BSD5077") else M.ec_bsd(lab)
+        w = r["root_number"]
+        g = M.ec_np_growth(ainv, 30000, 200)
+        seen, pts = set(), []
+        for P in M.ec_points(ainv, 60):
+            key = (P[0], min(P[1], M._frac_neg(P, ainv)[1]))
+            if key not in seen:
+                seen.add(key)
+                pts.append([str(P[0]), str(P[1])])
+        pts = pts[:40]
+        sums = []
+        for i in range(min(len(pts), 8)):
+            for j in range(i, min(len(pts), 8)):
+                A = (Fraction(pts[i][0]), Fraction(pts[i][1])); B = (Fraction(pts[j][0]), Fraction(pts[j][1]))
+                S = M._frac_add(A, B, ainv)
+                sums.append([i, j, None if S is None else [str(S[0]), str(S[1])]])
+        bs[lab] = {"ainv": list(ainv), "N": N, "w": w, "rank": r["analytic_rank"], "leading": r["leading_coefficient"], "regulator": r["regulator"], "omega": r["real_period"], "tors": r["torsion_order"],
+                   "tamagawa": r["tamagawa"], "quotient": r["quotient"], "gens": r["points"], "an": M.ec_an(ainv, 600), "ap": {str(p): M.ec_ap(ainv, p) for p in M._primes_upto(80)},
+                   "Lvals": [[s_, M.ec_l_value(ainv, N, w, s_)] for s_ in (0.5, 0.8, 1.3, 1.6)], "growth": {"slope": g["slope"], "series": g["series"], "sato_tate": g["sato_tate"], "primes": g["primes"]},
+                   "points": pts, "sums": sums}
+    from fractions import Fraction as _F
+    a37 = M.EC_CURVES["37a1"]
+    bs["37a1"]["heights"] = [{"pt": [str(P[0]), str(P[1])], "h": M.ec_canonical_height(P, a37, 9)} for P in [(_F(0), _F(0)), (_F(1), _F(0)), (_F(-1), _F(0)), (_F(2), _F(2)), (_F(6), _F(14)), (_F(1, 4), _F(-3, 8))]]
+    data["bsd"] = bs
 open(OUT, "w", encoding="utf-8").write(
     "// Baked by build_data.py from ValaQuenta/modules/clay_millennium (Clean House 2026-11-29) and mpmath. Do not edit.\nwindow.CLAYDATA = " + json.dumps(data, separators=(",", ":")) + ";\n")
 print("wrote clay_data.js:", {k: len(json.dumps(v)) for k, v in data.items()}, "bytes")
