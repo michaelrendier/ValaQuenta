@@ -19,4 +19,41 @@ html.embed .ct-bar,html.embed .ct-foot,html.embed header.pg nav{display:none}htm
 @media (max-width:700px){main,footer.pgfoot{padding:10px 16px}}
 
 /* components shared by the engine galleries */
-
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0}
+label{color:var(--mut)}
+select,input,button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+button{cursor:pointer}
+canvas{display:block;max-width:100%;border:1px solid var(--line);border-radius:6px;background:var(--card);touch-action:none;image-rendering:pixelated}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 4px 0 10px;border:1px solid var(--line)}
+code,.mono{font-family:ui-monospace,DejaVu Sans Mono,monospace;font-size:.93em}
+.pre{white-space:pre-wrap}
+.info{min-height:5.6em}
+.ok{color:var(--ok);font-weight:600}
+.bad{color:var(--bad);font-weight:600}
+.tag{display:inline-block;font:12px monospace;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin-right:6px}
+table{border-collapse:collapse}
+td,th{padding:2px 8px;text-align:left;border-bottom:1px solid var(--line)}
+.ct a{color:#9fb3ff;text-decoration:none;margin:0 8px}
+footer li{margin:2px 0}
+@media (max-width:700px){header,main,footer{padding:10px 16px}}
+fieldset.ed{border:1px solid var(--line);border-radius:8px;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+fieldset.ed legend{color:var(--mut);font-weight:600}
+input[type=range]{vertical-align:middle;width:150px}
+.grid16{display:grid;grid-template-columns:repeat(8,1fr);gap:4px 8px;margin:6px 0}
+.grid16 label{font-size:12px;display:block}
+.grid16 input{width:100%;padding:2px 4px;font-size:13px}
+.tabs button.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.mat td{font:12px ui-monospace,monospace;text-align:right}
+.cell-y{color:var(--ok);font-weight:700}
+.cell-n{color:var(--bad);font-weight:700}
+.cell-u{color:var(--mut)}
+tr.sel td{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.opr{cursor:pointer}
+.o-FAILS{color:var(--bad);font-weight:700}
+.o-HOLDS{color:var(--ok);font-weight:700}
+.o-DEF{color:var(--mut);font-weight:700}
+.o-UN{color:var(--inv);font-weight:700}
+.crow{cursor:pointer}
+.crow:hover td{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.pair{display:flex;flex-wrap:wrap;gap:12px}

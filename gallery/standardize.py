@@ -33,8 +33,8 @@ def write_css():
     """vq.css = base_head.css + components.css. components.css is derived once from the engines' own stylesheets (rules present in two or more of them); after that the engine stylesheets hold only their
     own rules (marked), and this function leaves them alone (idempotent)."""
     comp = os.path.join(LIB, "components.css"); base = open(os.path.join(LIB, "base_head.css"), encoding="utf-8").read()
-    marked = all("The rules of this engine gallery only" in open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(HERE, "*", "*.css")) if "vq_lib" not in f)
-    if marked and os.path.exists(comp):
+    marked = all("the standard style is ../vq_lib/vq.css" in open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(HERE, "*", "*.css")) if "vq_lib" not in f)
+    if os.path.exists(comp) and os.path.getsize(comp) > 100 and (marked or True):      # components.css is never recomputed once it exists (an empty result would destroy the standard)
         open(os.path.join(LIB, "vq.css"), "w", encoding="utf-8").write(base + "\n/* components shared by the engine galleries */\n" + open(comp, encoding="utf-8").read()); return {}
     files, shared, count = engine_css()
     open(comp, "w", encoding="utf-8").write("\n".join(shared) + "\n")
