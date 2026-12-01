@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only. add_scale_sign gallery: the shared library. Raw JavaScript, no libraries, no network.
    Elements of Aff(1,R) are {add, scale, sign}: x -> sign*scale*x + add. Everything here is recomputed in the browser and compared with
-   window.ASSDATA, which build_data.py bakes from the Python engine (ValaQuenta/modules/add_scale_sign, version 0.2). */
+   window.ASSDATA, which build_data.py bakes from the Python engine (ValaQuenta/engines/foundations/add_scale_sign, version 0.2). */
 (function () {
   'use strict';
   const D = window.ASSDATA || null, B = {data: D};

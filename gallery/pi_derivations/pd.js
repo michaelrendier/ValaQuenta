@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only. pi_derivations gallery: the shared library. Raw JavaScript, no libraries, no network.
-   Each routine mirrors the body of the Python route in ValaQuenta/modules/pi_derivations/maths.py (0.2) so the self-check compares like with like; nothing here reads
+   Each routine mirrors the body of the Python route in ValaQuenta/engines/foundations/pi_derivations/maths.py (0.2) so the self-check compares like with like; nothing here reads
    Math.PI to compute a route (Math.PI appears only in the self-check as the comparison reference, and in axes labels). Everything is compared with window.PDDATA,
    baked by build_data.py from the Python engine. */
 (function () {

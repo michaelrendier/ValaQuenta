@@ -66,6 +66,7 @@ def engines():
                               generated_by=[], referenced_in=[], desc=f"Interactive page of the `{name}` gallery (raw Canvas 2D or WebGL, no libraries, no network).", links=[dict(label="Engine gallery page list", url=f"{d}/index.html")], o=(1, d, k)))
     return items
 def main():
+    import standardize; standardize.main()      # every page of every engine gallery in the one standard style (idempotent)
     items = engines()
     for it in items: it["o"] = list(it["o"])
     groups = [dict(name=CATTITLE[c], blurb=CATBLURB[c]) for c in CATTITLE]

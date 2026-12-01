@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only. inversion gallery: the shared library. Raw JavaScript, no libraries, no network.
-   Each routine mirrors the Python of ValaQuenta/modules/inversion/maths.py (0.2) and circle_atlas/maths.py (0.2) so the self-check compares like with like.
+   Each routine mirrors the Python of ValaQuenta/engines/operators/inversion/maths.py (0.2) and circle_atlas/maths.py (0.2) so the self-check compares like with like.
    Everything is compared with window.IVDATA, baked by build_data.py from the Python engines. */
 (function () {
   'use strict';

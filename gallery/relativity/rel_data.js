@@ -1,4 +1,4 @@
-// Baked by build_data.py from ValaQuenta/modules/relativity (version 0.2). Do not edit.
+// Baked by build_data.py from ValaQuenta/engines/physics/relativity (version 0.2). Do not edit.
 window.RELDATA = {
  "spaces": {
   "minkowski": {

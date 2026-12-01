@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only. circle_atlas gallery: the shared library. Raw JavaScript, no libraries, no network.
-   Each routine mirrors the Python of ValaQuenta/modules/circle_atlas/maths.py (0.2) so the self-check compares like with like. Everything is compared with
+   Each routine mirrors the Python of ValaQuenta/engines/foundations/circle_atlas/maths.py (0.2) so the self-check compares like with like. Everything is compared with
    window.CADATA, baked by build_data.py from the Python engines. */
 (function () {
   'use strict';

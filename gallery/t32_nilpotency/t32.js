@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// t32.js -- JavaScript port of ValaQuenta/modules/t32_nilpotency/maths.py (t32_mul, Hyperwebster address, square law, detector).
+// t32.js -- JavaScript port of ValaQuenta/engines/foundations/t32_nilpotency/maths.py (t32_mul, Hyperwebster address, square law, detector).
 // The port checks itself against vectors baked from the Python module (t32_data.js); each page prints the result in #selfcheck.
 (function () {
   const D = window.T32DATA, T = {};

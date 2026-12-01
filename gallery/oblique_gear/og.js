@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only. oblique_gear gallery: the shared library. Raw JavaScript, no libraries, no network.
-   Each routine mirrors the Python of ValaQuenta/modules/oblique_gear/maths.py (0.2) so the self-check compares like with like.
+   Each routine mirrors the Python of ValaQuenta/engines/operators/oblique_gear/maths.py (0.2) so the self-check compares like with like.
    Everything is compared with window.OGDATA, baked by build_data.py from the Python engine and the public SPARC tables. */
 (function () {
   'use strict';

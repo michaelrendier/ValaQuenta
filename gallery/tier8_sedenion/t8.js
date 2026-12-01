@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only. tier8_sedenion gallery: the shared library. Raw JavaScript, no libraries, no network.
    The Cayley-Dickson product, the left-multiplication matrix L_a, its singular values (square roots of the eigenvalues of L^T L by Jacobi rotations),
    the zero-divisor partners of a unit a, the de Sitter attractor and the logarithmic law of the zeta mean square.  Everything computed here is compared
-   with window.T8DATA, which build_data.py bakes from the Python engine (ValaQuenta/modules/tier8_sedenion, version 0.2).  The zeta values themselves are
+   with window.T8DATA, which build_data.py bakes from the Python engine (ValaQuenta/engines/sedenion_algebra/tier8_sedenion, version 0.2).  The zeta values themselves are
    baked from mpmath (a complex zeta function is not reimplemented here). */
 (function () {
   'use strict';

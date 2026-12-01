@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only. relativity gallery: the shared library. Raw JavaScript, no libraries, no network.
    Boosts and the Thomas-Wigner rotation, the Schwarzschild orbit and light-ray equations (RK4 in the angle), Peters' binary-pulsar
    formula, and the jurisdiction (set-membership) table.  Everything is recomputed here and compared with window.RELDATA, which
-   build_data.py bakes from the Python engine (ValaQuenta/modules/relativity, version 0.2). */
+   build_data.py bakes from the Python engine (ValaQuenta/engines/physics/relativity, version 0.2). */
 (function () {
   'use strict';
   const D = window.RELDATA || null, K = {data: D};

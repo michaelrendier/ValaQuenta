@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only. derivation_chain gallery: the shared library. Raw JavaScript, no libraries, no network.
-   Each routine mirrors the Python of ValaQuenta/modules/derivation_chain/maths.py (0.2) so the self-check compares like with like.
+   Each routine mirrors the Python of ValaQuenta/engines/riemann_and_primes/derivation_chain/maths.py (0.2) so the self-check compares like with like.
    Everything is compared with window.DCDATA, baked by build_data.py from the Python engine (mpmath for ξ, PARI for the curves). */
 (function () {
   'use strict';

@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only. clay_millennium gallery: the shared library. Raw JavaScript, no libraries, no network.
-   Each routine mirrors the Python of ValaQuenta/modules/clay_millennium/maths.py (Clean House 2026-11-29) so the self-check compares like with like.
+   Each routine mirrors the Python of ValaQuenta/engines/riemann_and_primes/clay_millennium/maths.py (Clean House 2026-11-29) so the self-check compares like with like.
    Everything is compared with window.CLAYDATA, baked by build_data.py from the Python engine and mpmath. */
 (function () {
   'use strict';

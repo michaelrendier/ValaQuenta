@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only. bracketing_firing_order gallery: the shared library. Raw JavaScript, no libraries, no network.
    Plans (brackets that carry firing orders) over 16-component vectors, the four orderings A-D, both readings, the evolving vector,
    exact counts (BigInt), set membership. Everything is recomputed here and compared with window.BFDATA, which build_data.py bakes
-   from the Python engine (ValaQuenta/modules/bracketing_firing_order, version 0.2). */
+   from the Python engine (ValaQuenta/engines/foundations/bracketing_firing_order, version 0.2). */
 (function () {
   'use strict';
   const D = window.BFDATA || null, B = {data: D};

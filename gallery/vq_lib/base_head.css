@@ -1,0 +1,19 @@
+/* SPDX-License-Identifier: GPL-3.0-only. THE standard style of every ValaQuenta gallery page: the tokens, header, navigation, contact bar, cards and controls of the VAPMIP gallery page
+   (michaelrendier.github.io/VAPMIP/image_gallery/VAPMIP_Gallery.html). Colour tokens on :root; dark under prefers-color-scheme and [data-theme=dark]. Engine-specific rules live in <engine>/<name>.css. */
+:root{--bg:#f4f6fb;--fg:#1b2033;--mut:#5a6483;--card:#fff;--line:#d9deee;--acc:#3b5bdb;--chk1:#e9ecf5;--chk2:#f7f8fc;--nil:#2b6cb0;--inv:#c2600f;--zero:#111827;--ok:#237a3b;--bad:#b42318;--badge-fg:#000;--badge:#ffd34d;
+ --c1:#1f5fa8;--c2:#b5481a;--c3:#2a7d4f;--c4:#8a3fa0;--c5:#b08900;--c6:#157a85}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1020;--fg:#e6e9f5;--mut:#98a2c3;--card:#161b33;--line:#2a3257;--acc:#8fa6ff;--chk1:#1b2140;--chk2:#141932;--nil:#63a4ee;--inv:#f09a4d;--zero:#e6e9f5;--ok:#6fd08c;--bad:#ff8f84;--badge-fg:#000;
+ --c1:#8ec0ff;--c2:#ff9f6b;--c3:#6fd39b;--c4:#d59bff;--c5:#ffd34d;--c6:#6fe0ea}}
+:root[data-theme=dark]{--bg:#0d1020;--fg:#e6e9f5;--mut:#98a2c3;--card:#161b33;--line:#2a3257;--acc:#8fa6ff;--chk1:#1b2140;--chk2:#141932;--nil:#63a4ee;--inv:#f09a4d;--zero:#e6e9f5;--ok:#6fd08c;--bad:#ff8f84;--badge-fg:#000;
+ --c1:#8ec0ff;--c2:#ff9f6b;--c3:#6fd39b;--c4:#d59bff;--c5:#ffd34d;--c6:#6fe0ea}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}[hidden]{display:none!important}
+.ct-bar,.ct-foot{font:13px/1.5 system-ui,sans-serif;color:#c9d1ff;background:#151a33;padding:6px 16px;display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ct-foot{margin-top:28px;padding:14px 16px;border-top:1px solid #2a3257;flex-direction:column;gap:4px;text-align:center}.ct-bar a,.ct-foot a{color:#9fb3ff;text-decoration:none}.ct-bar a:hover,.ct-foot a:hover{text-decoration:underline}
+.ct-bar b{color:#e6e9f5;font-weight:600}.ct-orcid{display:inline-block;width:14px;height:14px;border-radius:50%;background:#a6ce39;color:#fff;font:700 9px/14px sans-serif;text-align:center;margin-right:4px;vertical-align:-2px}.ct-sep{opacity:.4}
+header.pg{display:flex;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;flex-wrap:wrap;max-width:none}
+header.pg img{width:30px;height:30px;border-radius:6px}header.pg h1{font-size:18px;margin:0}header.pg .sp{flex:1}
+header.pg nav{display:flex;gap:8px;flex-wrap:wrap}header.pg nav a{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px;text-decoration:none;background:var(--card);color:var(--acc)}header.pg nav a:hover{border-color:var(--acc)}
+main,footer.pgfoot{max-width:1100px;margin:0 auto;padding:12px 16px}main>.lead{color:var(--mut);margin:4px 0 8px;max-width:90ch}
+h1{font-size:21px;margin:6px 0 2px}h2{font-size:17px;margin:1.2em 0 .4em}.sub,.lead{color:var(--mut)}a{color:var(--acc)}footer.pgfoot{color:var(--mut);font-size:13px}footer.pgfoot li{margin:2px 0}
+html.embed .ct-bar,html.embed .ct-foot,html.embed header.pg nav{display:none}html.embed header.pg{position:static;border-bottom:0;padding:8px 16px 0}
+@media (max-width:700px){main,footer.pgfoot{padding:10px 16px}}

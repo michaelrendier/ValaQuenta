@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import restructure as R
 PLACE = os.path.dirname(R.ROOT)
 SKIP = {"_worktrees", "archive", "Archive", "Build", "ContextPlease", "lambeq_env", "__pycache__", ".git", "node_modules", ".venv", "venv", "ValaQuenta", "DataSets", "bins", "PTorrent", "zips-11-21-26", "Tuning-the-Engine", "hist_wiki", "_build"}
-EXT = (".py", ".md", ".ipynb", ".sh", ".toml", ".yml", ".rst", ".txt")
+EXT = (".py", ".md", ".ipynb", ".sh", ".toml", ".yml", ".rst", ".txt", ".html", ".js")
 names = "|".join(sorted(R.NEW, key=len, reverse=True)); loose = "|".join(R.LOOSE)
 P1 = re.compile(r"ValaQuenta\.modules\.(%s)\b" % names)
 P2 = re.compile(r"ValaQuenta/modules/(%s)\b" % names)
