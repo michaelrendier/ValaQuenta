@@ -34,8 +34,8 @@ Computed from the repository by `tools/doc_facts.py` (every value is `:CALCULATE
 | engine galleries (no Clay) | 15 engines, 114 pages | `python3 gallery/build_gallery.py` |
 | Clay Millennium Problems gallery (its own gallery) | 35 pages | `ls gallery/clay_millennium/canvas2d_*.html | wc -l` |
 | papers | 1 engineering paper (26 numbered sections, 20 of them engine sections) and 7 Clay problem papers | `grep -c '^## [0-9]' paper/*.md; grep -c '^## [0-9]*[.] Engine' paper/*.md; ls paper/clay/*/PAPER.md` |
-| test files | 35 | `ls tests/test_*.py | wc -l` |
-| tests collected | 677 | `python3 -m pytest --collect-only -q` |
+| test files | 36 | `ls tests/test_*.py | wc -l` |
+| tests collected | 679 | `python3 -m pytest --collect-only -q` |
 
 <!-- facts:end -->
 
