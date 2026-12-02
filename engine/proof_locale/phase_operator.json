@@ -1,0 +1,244 @@
+{
+ "engine": "phase_operator",
+ "display": "The Phase Operator: the offset and the gate of one object",
+ "descriptive": "One object, two depictions: the offset phi and the gate e^(i phi) of G(phi) = exp(phi J). Splits an offset into gate and winding, reads the unit n-ball volume as an offset, takes a triangle's angle sum as its offset, continues the volume's scaling to complex dimension (the scalar phase scaling function t ln lambda), writes the gate, the arena change and the circle inversion as tier-0 maps in log-polar coordinates, and runs the gate through the Cayley-Dickson tower where it stops being an isometry.",
+ "operators": [
+  {
+   "symbol": "phi",
+   "english": "the offset: a real number, the coordinate on the Lie algebra (additive)",
+   "role": "the offset: a real number, the coordinate on the Lie algebra (additive)",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "e^(i phi)",
+   "english": "the gate: a point of the unit circle, the group element (multiplicative)",
+   "role": "the gate: a point of the unit circle, the group element (multiplicative)",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "J",
+   "english": "the quarter turn: J^2 = -1 (the square root of SIGN)",
+   "role": "the quarter turn: J^2 = -1 (the square root of SIGN)",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "G(phi)",
+   "english": "exp(phi J): the phase operator, one object with two depictions",
+   "role": "exp(phi J): the phase operator, one object with two depictions",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "V_n",
+   "english": "the unit n-ball volume pi^(n/2)/Gamma(n/2+1), read as an offset (Reading A, ASSIGNED)",
+   "role": "the unit n-ball volume pi^(n/2)/Gamma(n/2+1), read as an offset (Reading A, ASSIGNED)",
+   "tier": "ASSIGNED"
+  },
+  {
+   "symbol": "A_lambda",
+   "english": "the arena changer z -> lambda z: ADD(ln lambda) on u = ln r (tier 0)",
+   "role": "the arena changer z -> lambda z: ADD(ln lambda) on u = ln r (tier 0)",
+   "tier": "THEORETICAL"
+  },
+  {
+   "symbol": "I_R",
+   "english": "the circle inversion z -> R^2/conj(z): SIGN o ADD on u, theta untouched",
+   "role": "the circle inversion z -> R^2/conj(z): SIGN o ADD on u, theta untouched",
+   "tier": "THEORETICAL"
+  },
+  {
+   "symbol": "L_u",
+   "english": "left multiplication by a pure imaginary unit u: skew-symmetric in every Cayley-Dickson algebra",
+   "role": "left multiplication by a pure imaginary unit u: skew-symmetric in every Cayley-Dickson algebra",
+   "tier": "ESTABLISHED"
+  }
+ ],
+ "ordering": [
+  {
+   "n": 1,
+   "op": "offset_gate",
+   "english": "split the offset into the gate and the integer winding it loses"
+  },
+  {
+   "n": 2,
+   "op": "unwrap_path",
+   "english": "recover a sampled path from its gates while each step is below pi"
+  },
+  {
+   "n": 3,
+   "op": "ball_phase_table",
+   "english": "read the unit n-ball volume as an offset: the disk's gate is -1, the 3-ball's a cube root of unity"
+  },
+  {
+   "n": 4,
+   "op": "step_ratios",
+   "english": "the ratios between strata: pi/2, pi/2, pi^2/12"
+  },
+  {
+   "n": 5,
+   "op": "triangle_phase",
+   "english": "a triangle's offset is its angle sum"
+  },
+  {
+   "n": 6,
+   "op": "arena_lineage",
+   "english": "write the gate, the arena change and the inversion as tier-0 maps in log-polar coordinates"
+  },
+  {
+   "n": 7,
+   "op": "phase_scaling",
+   "english": "continue the scaling to complex dimension: modulus lambda^sigma, phase t ln lambda"
+  },
+  {
+   "n": 8,
+   "op": "critical_line_offset",
+   "english": "on the critical line the volume's offset is -theta - arctan(2t)"
+  },
+  {
+   "n": 9,
+   "op": "tower_gate",
+   "english": "the gate in the sedenions: defect, singular values, the law"
+  }
+ ],
+ "equations": {
+  "phase_operator": {
+   "descriptive": "The Phase Operator: the record, nine labelled steps and every computed check. [THEORETICAL:CALCULATED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "phase_operator",
+     "english": "The Phase Operator: the record, nine labelled steps and every computed check"
+    }
+   ]
+  },
+  "offset_gate": {
+   "descriptive": "Offset, gate, principal offset and integer winding; the gate keeps the offset mod 2 pi. [ESTABLISHED:CALCULATED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "offset_gate",
+     "english": "Offset, gate, principal offset and integer winding; the gate keeps the offset mod 2 pi"
+    }
+   ]
+  },
+  "unwrap_path": {
+   "descriptive": "A sampled path recovered from its gates: exact while each step is below pi, aliased above. [ESTABLISHED:CALCULATED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "unwrap_path",
+     "english": "A sampled path recovered from its gates: exact while each step is below pi, aliased above"
+    }
+   ]
+  },
+  "gate_characters": {
+   "descriptive": "The powers of the gate are orthogonal on the circle; cos and sin are orthogonal. [ESTABLISHED:CALCULATED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "gate_characters",
+     "english": "The powers of the gate are orthogonal on the circle; cos and sin are orthogonal"
+    }
+   ]
+  },
+  "ball_phase_table": {
+   "descriptive": "Reading A: the unit n-ball volume as offset and its gate, for point, line, disk, balls and spheres. [THEORETICAL:CALCULATED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "ball_phase_table",
+     "english": "Reading A: the unit n-ball volume as offset and its gate, for point, line, disk, balls and spheres"
+    }
+   ]
+  },
+  "step_ratios": {
+   "descriptive": "The ratios between strata: V_2/V_1 = V_4/V_2 = pi/2, V_8/V_4 = pi^2/12, V_n/V_(n-2) = 2 pi / n. [ESTABLISHED:CALCULATED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "step_ratios",
+     "english": "The ratios between strata: V_2/V_1 = V_4/V_2 = pi/2, V_8/V_4 = pi^2/12, V_n/V_(n-2) = 2 pi / n"
+    }
+   ]
+  },
+  "triangle_phase": {
+   "descriptive": "Reading B: the angle sum of a triangle (flat pi, spherical pi + area; hyperbolic CITED). [ESTABLISHED:CALCULATED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "triangle_phase",
+     "english": "Reading B: the angle sum of a triangle (flat pi, spherical pi + area; hyperbolic CITED)"
+    }
+   ]
+  },
+  "arena_lineage": {
+   "descriptive": "Gate, arena change and circle inversion as tier-0 ASS maps in log-polar coordinates, with their relations. [THEORETICAL:CALCULATED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "arena_lineage",
+     "english": "Gate, arena change and circle inversion as tier-0 ASS maps in log-polar coordinates, with their relations"
+    }
+   ]
+  },
+  "quarter_turn_lineage": {
+   "descriptive": "In the log plane the gate is the arena change turned by the quarter turn J (J A J^-1 = G_(ln lambda), J^2 = -1). [ESTABLISHED:CALCULATED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "quarter_turn_lineage",
+     "english": "In the log plane the gate is the arena change turned by the quarter turn J (J A J^-1 = G_(ln lambda), J^2 = -1)"
+    }
+   ]
+  },
+  "phase_scaling": {
+   "descriptive": "The scalar phase scaling function: V(lambda r)/V(r) at s = sigma + it has modulus lambda^sigma and phase t ln(lambda). [ESTABLISHED:CALCULATED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "phase_scaling",
+     "english": "The scalar phase scaling function: V(lambda r)/V(r) at s = sigma + it has modulus lambda^sigma and phase t ln(lambda)"
+    }
+   ]
+  },
+  "critical_line_offset": {
+   "descriptive": "The n-ball volume on the critical line: arg V_(1/2+it) = -theta(t) - arctan(2t). [ESTABLISHED:CALCULATED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "critical_line_offset",
+     "english": "The n-ball volume on the critical line: arg V_(1/2+it) = -theta(t) - arctan(2t)"
+    }
+   ]
+  },
+  "critical_line_zero_count": {
+   "descriptive": "arg zeta(1/2 + it_n) = -theta(t_n) + (n+1) pi at the midpoints between zeros: the gate sees the zero count. [ESTABLISHED:CALCULATED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "critical_line_zero_count",
+     "english": "arg zeta(1/2 + it_n) = -theta(t_n) + (n+1) pi at the midpoints between zeros: the gate sees the zero count"
+    }
+   ]
+  },
+  "tower_gate": {
+   "descriptive": "The gate in the sedenions: orthogonality defect, singular values, the defect law, Hilbert-Schmidt product, group laws. [ESTABLISHED:CALCULATED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "tower_gate",
+     "english": "The gate in the sedenions: orthogonality defect, singular values, the defect law, Hilbert-Schmidt product, group laws"
+    }
+   ]
+  },
+  "tower_scan": {
+   "descriptive": "The three directions (e1, random, zero divisor) over several offsets: law error, defect, HS error. [ESTABLISHED:CALCULATED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "tower_scan",
+     "english": "The three directions (e1, random, zero divisor) over several offsets: law error, defect, HS error"
+    }
+   ]
+  }
+ }
+}

@@ -62,6 +62,7 @@ from .engines.foundations.bracketing_firing_order import BracketingFiringOrderMo
 from .engines.operators.oblique_gear import ObliqueGearModule
 from .engines.number_theory_and_crypto.nightmare_group import NightmareGroupModule
 from .engines.riemann_and_primes.two_trees import TwoTreesModule
+from .engines.operators.phase_operator import PhaseOperatorModule
 from .engines.operators.prime_gauge_field import PrimeGaugeFieldModule
 from .engines.riemann_and_primes.spectral_primes import SpectralPrimesModule
 from .engines.language_and_semantics.basile import BasileModule
@@ -116,6 +117,7 @@ def _register_all():
     register(ObliqueGearModule())
     register(NightmareGroupModule())
     register(TwoTreesModule())
+    register(PhaseOperatorModule())
     register(PrimeGaugeFieldModule())
     register(SpectralPrimesModule())
     register(BasileModule())
