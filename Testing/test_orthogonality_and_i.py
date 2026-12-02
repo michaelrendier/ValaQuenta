@@ -286,3 +286,105 @@ def test_H7b_a_full_turn_of_the_axis_in_the_circle_it_is_a_diameter_of_costs_a_m
     print(f"H7b Berry phase: great circle {great:+.6f} (pi = {math.pi:.6f}); circle at colatitude 60 deg {small:+.6f} (pi(1-cos) = {math.pi * (1 - math.cos(math.pi / 3)):.6f})")
     assert abs(abs(great) - math.pi) < 1e-3
     assert abs(abs(small) - math.pi * (1 - math.cos(math.pi / 3))) < 1e-3 and abs(abs(small) - math.pi) > 0.5
+
+
+# ---------------------------------------------------------------------------------------------- Hilbert-Schmidt: the inner product on operators, used on moving pivots and on the sedenions
+def test_H8_hilbert_schmidt_is_the_entrywise_dot_product_and_its_norm_is_the_sum_of_squared_singular_values():
+    """<A,B> = tr(A^dagger B) = sum_ij conj(a_ij) b_ij (the dot product of two matrices read as long vectors); |A|^2 = sum of squared singular values = sum |a_ij|^2; unitarily invariant:
+    <UAV, UBV> = <A,B>.  Pauli matrices / sqrt(2) are an orthonormal basis of the 2x2 matrices.  IF FALSE: these would differ."""
+    for _ in range(200):
+        n = int(RNG.integers(2, 9)); A = RNG.normal(size=(n, n)) + 1j * RNG.normal(size=(n, n)); B = RNG.normal(size=(n, n)) + 1j * RNG.normal(size=(n, n))
+        assert abs(np.trace(A.conj().T @ B) - np.sum(A.conj() * B)) < 1e-10
+        assert abs(np.linalg.norm(A) ** 2 - np.sum(np.linalg.svd(A, compute_uv=False) ** 2)) < 1e-9
+        U = np.linalg.qr(RNG.normal(size=(n, n)) + 1j * RNG.normal(size=(n, n)))[0]; V = np.linalg.qr(RNG.normal(size=(n, n)) + 1j * RNG.normal(size=(n, n)))[0]
+        assert abs(np.trace((U @ A @ V).conj().T @ (U @ B @ V)) - np.trace(A.conj().T @ B)) < 1e-9
+    I2 = np.eye(2); sx = np.array([[0, 1], [1, 0]]); sy = np.array([[0, -1j], [1j, 0]]); sz = np.array([[1, 0], [0, -1]])
+    basis = [m / math.sqrt(2) for m in (I2, sx, sy, sz)]
+    G = np.array([[np.trace(a.conj().T @ b) for b in basis] for a in basis])
+    assert np.allclose(G, np.eye(4), atol=1e-12)
+    X = RNG.normal(size=(2, 2)) + 1j * RNG.normal(size=(2, 2)); coef = [np.trace(b.conj().T @ X) for b in basis]
+    assert np.allclose(sum(c * b for c, b in zip(coef, basis)), X, atol=1e-12)
+
+
+def affine(Q, p):
+    """rotation (or any linear map) Q about the pivot p:  x -> Q (x - p) + p = Q x + (I - Q) p.  Returned as the n x (n+1) matrix [Q | t], t = (I - Q) p."""
+    n = len(p); return np.hstack([Q, ((np.eye(n) - Q) @ p).reshape(n, 1)])
+
+
+def test_H9_moving_the_pivot_changes_the_output_by_a_constant_equal_to_the_hilbert_schmidt_distance():
+    """Q about pivot p versus the same Q about pivot q.  Every point moves by the SAME vector (I - Q)(p - q), of length 2 sin(theta/2)|p - q| in a plane; that length is exactly the
+    Hilbert-Schmidt distance |[Q|t_p] - [Q|t_q]| (only the translation column differs).  At theta = pi the shift is 2|p - q|.  A moved pivot is also a change of the matrix's orthogonality:
+    the n x (n+1) matrix [Q|t] has orthonormal rows only when t = 0.  IF FALSE: the shift would depend on the point or differ from the HS distance."""
+    for theta in (0.3, math.pi / 4, math.pi / 2, math.pi):
+        Q = rot(theta)
+        for _ in range(100):
+            p, q = RNG.normal(size=2), RNG.normal(size=2); x = RNG.normal(size=2)
+            shift = (affine(Q, p) @ np.append(x, 1)) - (affine(Q, q) @ np.append(x, 1))
+            assert np.allclose(shift, (np.eye(2) - Q) @ (p - q), atol=1e-12)
+            assert abs(np.linalg.norm(shift) - 2 * abs(math.sin(theta / 2)) * np.linalg.norm(p - q)) < 1e-10
+            assert abs(np.linalg.norm(affine(Q, p) - affine(Q, q)) - np.linalg.norm(shift)) < 1e-10
+    p = np.array([1.0, 2.0]); T = affine(rot(0.7), p)
+    assert not np.allclose(T @ T.T, np.eye(2))                                  # the affine matrix is not orthogonal-rowed when the pivot is off the origin ...
+    assert np.allclose(affine(rot(0.7), np.zeros(2)) @ affine(rot(0.7), np.zeros(2)).T, np.eye(2))   # ... and is when the pivot IS the origin (the 0 of the axes)
+    x, y = RNG.normal(size=2), RNG.normal(size=2); assert abs(np.linalg.norm(T @ np.append(x, 1) - T @ np.append(y, 1)) - np.linalg.norm(x - y)) < 1e-12     # but it is still an isometry (distances kept)
+
+
+def test_H10_forward_and_return_are_orthogonal_only_if_they_share_the_origin_and_otherwise_the_return_does_not_come_back():
+    """Forward R(theta) about pivot A, return R(-theta) about pivot B.  (a) Hilbert-Schmidt product of [Q|t] and [Q'|t'] = n cos(2 theta) + A^T (I - Q^T)^2 B: orthogonal at theta = pi/4 ONLY if the
+    translation term vanishes (a pivot at the origin, A or B = 0); otherwise the 'orthogonal at pi/4' result of H3d is moved.  (b) Doing the forward pass and then the return pass about a
+    DIFFERENT pivot leaves a net translation of length 2 sin(theta/2)|A - B|; with a shared pivot the return comes back exactly (zero).  IF FALSE: the shared-pivot and shifted-pivot cases would agree."""
+    th = math.pi / 4; Q, Qr = rot(th), rot(-th)
+    for _ in range(100):
+        A, B = RNG.normal(size=2), RNG.normal(size=2)
+        lhs = float(np.sum(affine(Q, A) * affine(Qr, B))); rhs = 2 * math.cos(2 * th) + float(A @ (np.eye(2) - Qr) @ (np.eye(2) - Qr) @ B)
+        assert abs(lhs - rhs) < 1e-10
+        x = RNG.normal(size=2); go = affine(Q, A) @ np.append(x, 1); back = affine(Qr, B) @ np.append(go, 1)
+        assert abs(np.linalg.norm(back - x) - 2 * abs(math.sin(th / 2)) * np.linalg.norm(A - B)) < 1e-10
+        assert np.allclose(affine(Qr, A) @ np.append(affine(Q, A) @ np.append(x, 1), 1), x, atol=1e-12)       # same pivot: the return comes back
+    assert abs(float(np.sum(affine(Q, np.zeros(2)) * affine(Qr, np.zeros(2))))) < 1e-12                      # pivot at the origin: orthogonal at pi/4 as before
+    A = np.array([1.0, 0.0]); assert abs(float(np.sum(affine(Q, A) * affine(Qr, A)))) > 0.05                  # pivot off the origin: no longer orthogonal at pi/4
+    print("H10 HS(forward, return) at theta = pi/4: pivot at origin = 0; pivot (1,0) for both =", f"{float(np.sum(affine(Q, A) * affine(Qr, A))):+.4f}")
+
+
+# the sedenions by the Cayley-Dickson doubling: (a,b)(c,d) = (ac - d* b, da + b c*)
+def cd_conj(v):
+    out = -v.copy(); out[0] = v[0]; return out
+
+
+def cd_mul(x, y):
+    if len(x) == 1:
+        return x * y
+    h = len(x) // 2; a, b, c, d = x[:h], x[h:], y[:h], y[h:]
+    return np.concatenate([cd_mul(a, c) - cd_mul(cd_conj(d), b), cd_mul(d, a) + cd_mul(b, cd_conj(c))])
+
+
+def L(a):
+    n = len(a); return np.stack([cd_mul(a, np.eye(n)[k]) for k in range(n)], axis=1)
+
+
+def test_H11_sedenion_left_multiplication_is_a_hilbert_schmidt_isometry_but_not_an_orthogonal_matrix():
+    """TWO KINDS OF ORTHOGONALITY ON ONE OBJECT.  (1) <L_a, L_b>_HS = 16 <a, b> exactly, for sedenions too (each basis unit multiplies by a signed permutation, which is orthogonal): orthogonal ELEMENTS
+    give orthogonal OPERATORS.  (2) L_a itself is an orthogonal matrix (L^T L = |a|^2 I) for the real, octonion and basis elements, and NOT for a generic sedenion: the defect |L^T L/|a|^2 - I|_HS
+    is the measurable 'what is missing' (the composition property |ab| = |a||b|).  (3) 84 combinations e_i +- e_j are zero divisors (L singular), the extreme case.
+    IF FALSE: the defect would vanish for random sedenions, or the isometry would fail."""
+    assert np.allclose(L(np.eye(16)[0]), np.eye(16))
+    for _ in range(100):
+        a, b = RNG.normal(size=16), RNG.normal(size=16)
+        assert abs(float(np.sum(L(a) * L(b))) - 16 * float(a @ b)) < 1e-9
+    # (2) the defect
+    defect = lambda a: np.linalg.norm(L(a).T @ L(a) / (a @ a) - np.eye(16))
+    octa = [np.concatenate([RNG.normal(size=8), np.zeros(8)]) for _ in range(50)]
+    gen = [RNG.normal(size=16) for _ in range(50)]
+    d_oct = max(defect(a) for a in octa); d_gen = [defect(a) for a in gen]
+    assert max(defect(np.eye(16)[k]) for k in range(16)) < 1e-12 and d_oct < 1e-12
+    assert min(d_gen) > 0.1
+    # (3) zero divisors: count e_i +- e_j with a singular L_a
+    zd = 0
+    for i in range(1, 16):
+        for j in range(i + 1, 16):
+            for s in (1, -1):
+                a = np.zeros(16); a[i] = 1; a[j] = s
+                if np.linalg.svd(L(a), compute_uv=False)[-1] < 1e-9:
+                    zd += 1
+    print(f"H11 HS isometry exact; orthogonality defect: basis/octonion elements {d_oct:.1e}, random sedenions min {min(d_gen):.2f} mean {np.mean(d_gen):.2f}; zero-divisor combinations e_i +- e_j found: {zd}")
+    assert zd == 84                                                                    # the repo's count (Ainulindale wiki 63/25): 84 zero divisors over 42 index pairs
