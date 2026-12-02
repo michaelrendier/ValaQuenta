@@ -1,0 +1,52 @@
+B1 growth exponent of P_N(sigma) with N  (slope of ln P_N against ln N between N = 1,000 and 100,000; the sum has stopped growing when the slope is ~0)
+  sigma   slope   P_1000   P_100000
+   0.00  +1.0000    1000.00000 100000.00000
+   0.25  +0.7176     149.82141   4081.79099
+   0.50  +0.4332      26.72147    196.45225
+   0.75  +0.1759       6.55131     14.72888
+   0.90  +0.0742       3.45900      4.86885
+   1.00  +0.0364       2.45741      2.90615
+   1.10  +0.0165       1.84806      1.99400
+   1.25  +0.0046       1.30863      1.33676
+   1.50  +0.0005       0.84747      0.84945
+   2.00  +0.0000       0.45223      0.45225
+   3.00  +0.0000       0.17476      0.17476
+
+B2 partial Euler product Pi_N(sigma) = prod (1 - p^-sigma)^-1: ln Pi at N = 1e3,1e4,1e5 and its slope against ln ln p_N (a convergent product has slope 0)
+  sigma 0.50: ln Pi = 28.47132 73.20207 198.42713   d lnPi / d ln(ln p_N) = +377.7463
+  sigma 0.75: ln Pi = 7.17114 10.46645 15.34970   d lnPi / d ln(ln p_N) = +18.1778
+  sigma 0.90: ln Pi = 3.86403 4.56551 5.27393   d lnPi / d ln(ln p_N) = +3.1337
+  sigma 1.00: ln Pi = 2.77312 3.02498 3.22186   d lnPi / d ln(ln p_N) = +0.9974
+  sigma 1.10: ln Pi = 2.09860 2.18953 2.24454   d lnPi / d ln(ln p_N) = +0.3244
+  sigma 1.50: ln Pi = 0.95817 0.95980 0.96015   d lnPi / d ln(ln p_N) = +0.0044
+  sigma 2.00: ln Pi = 0.49769 0.49770 0.49770   d lnPi / d ln(ln p_N) = +0.0000
+
+B3 roots (where the first prime stops dominating, etc.), all computed by root-finding on the exact prime zeta function P(s) = sum_k mu(k)/k ln zeta(k s)
+  P(s) = 1 at sigma = 1.39943107935241
+  2^-s = sum over p>2 of p^-s (the prime 2 carries half the sum) at sigma = 1.77954361113118
+  2^-s = 3^-s + 5^-s at sigma = 1.10870260837589  (the first non-dominance for a three-prime sum)
+  P(2) = 0.452247347143916   P(3) = 0.174762639217016   P(1/2): diverges
+
+B4 zeros of S_N(s) = sum_{p<=p_N} p^-s, N = 20 (the module default): scan |S| on sigma in [-3, 3], t in [0, 80], refine minima by Newton
+  43 distinct zeros with t > 0.  sigma range: [-1.3336, 1.4465]  (rightmost zero sets the zero-free half plane)
+  sigma histogram (bin 0.25): [0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 0, 6, 10, 9, 7, 1, 2, 2, 0, 0, 0, 0, 0, 0]
+  the 6 right-most zeros: ['0.7495+68.439i', '0.9059+57.133i', '1.1327+23.723i', '1.1609+52.711i', '1.2734+71.653i', '1.4465+38.116i']
+
+B5 the primes: psi(x) = sum_{p^k <= x} ln p against the explicit formula x - 2 Re sum_n x^{rho_n}/rho_n - ln 2pi - 1/2 ln(1 - x^-2) with rho_n = sigma0 + i t_n; t_n are the computed imaginary parts of the first K zeros of zeta (mpmath.zetazero), sigma0 scanned
+  sigma0   rms error K=50    K=150   (rms of psi_true - psi_formula over 849 x values in [60, 6000])
+   0.30         9.714       9.392
+   0.35         8.966       8.461
+   0.40         7.934       7.123
+   0.45         6.678       5.355
+   0.48         6.043       4.339
+   0.50         5.887       4.054
+   0.52         6.158       4.486
+   0.55         7.705       6.737
+   0.60        13.643      14.016
+   0.65        24.075      25.853
+   0.70        40.396      44.002
+  fluctuation exponent of the primes: max |psi(x) - x| in dyadic windows [x, 2x]: slope of ln(max) against ln x
+  slope = 0.503 over x = 32 ... 16384 (an exponent of 1/2 means the error grows as x^(1/2))
+
+B6 the sedenion lift B: C = sum_{p<=71} p^-(sigma + tau u) = alpha + beta u;  L_C is C-multiplication on the sedenions.  singular values of L_C (16x16) over (sigma, tau)
+  B6 failed: ImportError attempted relative import beyond top-level package
