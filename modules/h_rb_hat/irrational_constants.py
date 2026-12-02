@@ -107,3 +107,45 @@ def relation_rank(consts=None, maxcoeff=1000, additive=True, dps=100):
             cur.append(c); cursym.append(c.symbol)                  # a rejected relation does not make it dependent
     mp.mp.dps = 60
     return cursym, accepted, rejected
+
+
+# ------------------------------------------------------------------------------------------------- the Hamiltonian comprised of the constants
+class IrrationalHamiltonian:
+    """H = sum_i c_i N_i : a free Fock-space Hamiltonian whose single-particle energies are the constants (modes: the rational unit 1 and the irrational constants).  A state is an occupation vector n in N^m, E(n) = sum n_i c_i.
+    This generalises the primon gas (modes ln p, E = ln n, Z = zeta) to Beurling-type generalised primes g_i = e^(c_i):  Z(beta) = prod_i (1 - e^(-beta c_i))^(-1).
+    Ground state: the vacuum n = 0, E = 0 (all c_i > 0).  First excitations: the smallest constants.  DEGENERACY: two states share an energy exactly when their difference is an integer relation among the modes, so the
+    degenerate levels ARE the relation lattice found by `relation_rank`.   (A construction of this file; the repository has no such operator.)"""
+
+    def __init__(self, consts=None, with_unit=True, dps=80):
+        mp.mp.dps = dps; self.dps = dps
+        self.c = [c for c in (consts if consts is not None else CONSTANTS) if c.max_dps >= dps]
+        self.names = (["1"] if with_unit else []) + [c.symbol for c in self.c]
+        self.vals = ([mp.mpf(1)] if with_unit else []) + [c.value for c in self.c]
+        self.f = np.array([float(v) for v in self.vals])
+
+    def states_up_to(self, K):
+        """all occupation vectors with total occupation <= K, as an integer array"""
+        m = len(self.vals); out = []
+        def rec(i, left, cur):
+            if i == m: out.append(tuple(cur)); return
+            for k in range(left + 1):
+                cur.append(k); rec(i + 1, left - k, cur); cur.pop()
+        rec(0, K, []); return np.array(out, dtype=np.int16)
+
+    def energies(self, S):
+        return S.astype(float) @ self.f
+
+    def exact_degeneracies(self, K, tol_float=1e-9, tol_exact=None):
+        """pairs of distinct states whose energies agree to tol_exact (default 10^(-dps+20)) at dps digits.  Returns the list of (state_a, state_b)."""
+        S = self.states_up_to(K); E = self.energies(S); order = np.argsort(E); Es = E[order]
+        cand = np.nonzero(np.diff(Es) < tol_float)[0]; tol_exact = tol_exact or mp.mpf(10) ** (-(self.dps - 20)); out = []
+        for i in cand:
+            a, b = order[i], order[i + 1]; ea = sum(int(n) * v for n, v in zip(S[a], self.vals)); eb = sum(int(n) * v for n, v in zip(S[b], self.vals))
+            if abs(ea - eb) < tol_exact: out.append((tuple(int(x) for x in S[a]), tuple(int(x) for x in S[b])))
+        return out
+
+    def describe(self, state):
+        return " + ".join(f"{n}×{nm}" if n > 1 else nm for n, nm in zip(state, self.names) if n) or "vacuum"
+
+    def lowest(self, k=10):
+        i = np.argsort(self.f)[:k]; return [(self.names[j], float(self.f[j])) for j in i]
