@@ -388,3 +388,36 @@ def test_H11_sedenion_left_multiplication_is_a_hilbert_schmidt_isometry_but_not_
                     zd += 1
     print(f"H11 HS isometry exact; orthogonality defect: basis/octonion elements {d_oct:.1e}, random sedenions min {min(d_gen):.2f} mean {np.mean(d_gen):.2f}; zero-divisor combinations e_i +- e_j found: {zd}")
     assert zd == 84                                                                    # the repo's count (Ainulindale wiki 63/25): 84 zero divisors over 42 index pairs
+
+
+# ---------------------------------------------------------------------------------------------- Q: is the balance / the product sigma_RB quadratic?
+def test_Q1_the_balance_is_a_quadratic_form_of_signature_plus_minus_and_X_perp_Xdag_is_its_null_cone():
+    """<X, X^dagger> = Re tr(X^2) = |H|^2 - |K|^2 (dot part minus cross part) is a QUADRATIC form on the real space of n x n complex matrices.  Its signature is (n^2, n^2): n^2 positive directions (the Hermitian
+    matrices) and n^2 negative ones (the anti-Hermitian): the signature of Minkowski space.  X perp X^dagger is exactly its NULL CONE |H| = |K| (the light cone).  tr(X^2) is complex; X -> e^(i phi) X rotates it by 2 phi,
+    so the quarter turn (phi = pi/2) flips the sign of the balance and the eighth turn (phi = pi/4) turns it into the imaginary part: the DOUBLE angle of H3d (n cos 2 theta).  IF FALSE: the form would be definite,
+    or the angle would not double."""
+    n = 2; basis = []
+    for i in range(n):
+        for j in range(n):
+            for ph in (1, 1j):
+                E = np.zeros((n, n), complex); E[i, j] = ph; basis.append(E)                    # a real basis of the 8-dimensional real space
+    Qm = np.array([[np.real(np.trace(a @ b)) for b in basis] for a in basis])                  # the symmetric bilinear form Re tr(AB)
+    ev = np.linalg.eigvalsh((Qm + Qm.T) / 2); assert (ev > 1e-9).sum() == 4 and (ev < -1e-9).sum() == 4
+    for _ in range(300):
+        m = int(RNG.integers(2, 8)); X = RNG.normal(size=(m, m)) + 1j * RNG.normal(size=(m, m)); H, K = herm_parts(X)
+        assert abs(np.real(np.trace(X @ X)) - (np.linalg.norm(H) ** 2 - np.linalg.norm(K) ** 2)) < 1e-10
+        ph = RNG.uniform(0, 2 * math.pi); assert abs(np.trace((cmath.exp(1j * ph) * X) @ (cmath.exp(1j * ph) * X)) - cmath.exp(2j * ph) * np.trace(X @ X)) < 1e-10
+        Hs, Ks = herm_parts(1j * X); assert abs(np.linalg.norm(Hs) - np.linalg.norm(K)) < 1e-10 and abs(np.linalg.norm(Ks) - np.linalg.norm(H)) < 1e-10      # i X swaps dot and cross
+    print("Q1 signature of Re tr(X^2) on 2x2 complex matrices: 4 positive, 4 negative eigenvalues (a Minkowski-type form); iX swaps |H| and |K|")
+
+
+def test_Q2_the_red_times_blue_product_is_quadratic_in_the_input_and_blind_to_the_cross_part():
+    """sigma_RB,k = (a . c)(b . c) with a the cosine channel, b the sine channel of the input c is a QUADRATIC form c^T (a b^T) c: only the symmetric part of a b^T counts, the antisymmetric part (the cross a ^ b)
+    contributes exactly 0 on the diagonal.  The cross appears only when TWO different inputs are compared (prompt c, response c'): (a.c)(b.c') - (a.c')(b.c) = (a ^ b) . (c ^ c'), the forward-minus-return of the two orderings.
+    IF FALSE: the antisymmetric part would change the value on one input."""
+    for _ in range(200):
+        a, b, c, d = (RNG.normal(size=16) for _ in range(4))
+        A = np.outer(a, b); S = (A + A.T) / 2; N = (A - A.T) / 2
+        assert abs(c @ A @ c - c @ S @ c) < 1e-9 and abs(c @ N @ c) < 1e-9                            # one input: the cross does not exist
+        lhs = (a @ c) * (b @ d) - (a @ d) * (b @ c); rhs = float(np.sum((np.outer(a, b) - np.outer(b, a)) / 2 * (np.outer(c, d) - np.outer(d, c))))
+        assert abs(lhs - rhs) < 1e-9                                                                      # two inputs: the cross is the whole difference
