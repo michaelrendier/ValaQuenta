@@ -1,0 +1,36 @@
+B6 sedenion lift B, u = e1.  C = sum p^-(sigma+tau u), N = 20 primes.  columns: |C| (=sqrt(alpha^2+beta^2)), singular values of L_C (min, max), rank, |L_C - R_C|_F
+  sigma   tau        alpha       beta        |C|    min sv    max sv   rank   |L-R|_F
+  0.25    0.000     +9.5992     -0.0000     9.5992    9.5992    9.5992    16     0.0000
+  0.25    5.000     +0.1289     -0.8582     0.8678    0.8678    0.8678    16     6.4223
+  0.25   14.135     -4.1804     +0.0397     4.1806    4.1806    4.1806    16     0.2968
+  0.25   21.022     -2.9075     -0.6034     2.9694    2.9694    2.9694    16     4.5153
+  0.50    0.000     +4.9896     -0.0000     4.9896    4.9896    4.9896    16     0.0000
+  0.50    5.000     -0.1794     -0.1275     0.2201    0.2201    0.2201    16     0.9542
+  0.50   14.135     -2.5893     +0.1634     2.5945    2.5945    2.5945    16     1.2225
+  0.50   21.022     -1.7475     -0.4096     1.7949    1.7949    1.7949    16     3.0650
+  1.00    0.000     +1.7429     -0.0000     1.7429    1.7429    1.7429    16     0.0000
+  1.00    5.000     -0.2817     +0.1804     0.3345    0.3345    0.3345    16     1.3498
+  1.00   14.135     -1.2073     +0.1635     1.2183    1.2183    1.2183    16     1.2233
+  1.00   21.022     -0.7401     -0.2657     0.7863    0.7863    0.7863    16     1.9887
+  1.50    0.000     +0.8111     -0.0000     0.8111    0.8111    0.8111    16     0.0000
+  1.50    5.000     -0.2323     +0.1684     0.2869    0.2869    0.2869    16     1.2598
+  1.50   14.135     -0.6619     +0.1196     0.6727    0.6727    0.6727    16     0.8951
+  1.50   21.022     -0.3708     -0.1986     0.4206    0.4206    0.4206    16     1.4860
+  2.00    0.000     +0.4497     -0.0000     0.4497    0.4497    0.4497    16     0.0000
+  2.00    5.000     -0.1755     +0.1241     0.2149    0.2149    0.2149    16     0.9285
+  2.00   14.135     -0.3960     +0.0846     0.4049    0.4049    0.4049    16     0.6334
+  2.00   21.022     -0.2074     -0.1508     0.2564    0.2564    0.2564    16     1.1283
+
+zeros of C in the (sigma, tau) plane for N = 20 are the zeros of the finite prime sum (B4); at those points L_C has rank 0.  Check the rank at the B4 zero 1.1327+23.723i:
+  |C| = 0.00007
+  refined zero 1.132655+23.723230j: |C| = 9.60e-16, singular values of L_C max = 9.60e-16
+
+direction dependence: same (sigma, tau) = (0.5, 14.134725), 8 directions u (unit vectors of different sedenion types): |L_C - R_C|_F and zero-divisor partners of u
+  u = e1               |L-R|_F =   1.2225   sv(L_C) = 2.5945..2.5945   zero-divisor partners of u: 0
+  u = e3               |L-R|_F =   1.2225   sv(L_C) = 2.5945..2.5945   zero-divisor partners of u: 0
+  u = e7               |L-R|_F =   1.2225   sv(L_C) = 2.5945..2.5945   zero-divisor partners of u: 0
+  u = e8               |L-R|_F =   1.2225   sv(L_C) = 2.5945..2.5945   zero-divisor partners of u: 0
+  u = e15              |L-R|_F =   1.2225   sv(L_C) = 2.5945..2.5945   zero-divisor partners of u: 0
+  u = (e1+e10)/sqrt2   |L-R|_F =   1.2225   sv(L_C) = 2.5893..2.5996   zero-divisor partners of u: 0
+  u = (e3+e12)/sqrt2   |L-R|_F =   1.2225   sv(L_C) = 2.5893..2.5996   zero-divisor partners of u: 4
+  u = random           |L-R|_F =   1.2225   sv(L_C) = 2.5905..2.5984   zero-divisor partners of u: 0
