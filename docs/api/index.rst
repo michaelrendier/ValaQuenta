@@ -44,6 +44,7 @@ Each module has ``maths.py`` (the mathematics as plain functions) and, when regi
    modules/noether
    modules/noether_information
    modules/oblique_gear
+   modules/phase_operator
    modules/pi_derivations
    modules/prime_gauge_field
    modules/ptycho_weak_lensing

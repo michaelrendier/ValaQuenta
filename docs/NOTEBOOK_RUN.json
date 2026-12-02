@@ -448,6 +448,13 @@
   "error": ""
  },
  {
+  "path": "notebooks/engines/34_phase_operator.ipynb",
+  "status": "ok",
+  "code_cells": 7,
+  "seconds": 0.9,
+  "error": ""
+ },
+ {
   "path": "notebooks/h_rb_hat/01_fermat_riemann_dual_currents.ipynb",
   "status": "ok",
   "code_cells": 7,
