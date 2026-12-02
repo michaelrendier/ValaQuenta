@@ -234,3 +234,55 @@ def test_H3e_if_red_is_the_dot_part_and_blue_the_cross_part_then_the_Smith_gamma
         gamma = (np.linalg.norm(H) ** 2 - np.linalg.norm(K) ** 2) / (np.linalg.norm(H) ** 2 + np.linalg.norm(K) ** 2)
         cosang = hs(X, X.conj().T) / hs(X, X)
         assert abs(gamma - cosang) < 1e-12
+
+
+# ---------------------------------------------------------------------------------------------- H6/H7: two orthogonal rotations on the sphere (about the axis; of the axis)
+def stereo(z):                                         # complex plane -> unit sphere; |z| = 1 is the EQUATOR, 0 the south pole, infinity the north pole
+    d = 1 + abs(z) ** 2
+    return np.array([2 * z.real / d, 2 * z.imag / d, (abs(z) ** 2 - 1) / d])
+
+
+def test_H6_J_N_is_a_quarter_turn_about_the_polar_axis_after_a_reflection_through_the_equator():
+    """The Inside-Out map J_N(z) = i / conj(z), seen on the Riemann sphere, is S4: reflection through the equatorial plane (inside <-> outside, the inversion r -> 1/r) followed by a
+    QUARTER TURN ABOUT THE POLAR AXIS (theta + pi/2).  An improper rotation (det = -1), order 4, S4^2 = a half turn about the axis.
+    IF FALSE: the sphere images would not satisfy (x, y, h) -> (-y, x, -h)."""
+    S4 = np.array([[0, -1, 0], [1, 0, 0], [0, 0, -1.0]])
+    for _ in range(500):
+        z = complex(RNG.normal(), RNG.normal())
+        if abs(z) < 0.05:
+            continue
+        assert np.allclose(stereo(1j / z.conjugate()), S4 @ stereo(z), atol=1e-12)
+    assert abs(np.linalg.det(S4) + 1) < 1e-12 and np.allclose(np.linalg.matrix_power(S4, 4), np.eye(3))
+    assert np.allclose(S4 @ S4, np.diag([-1, -1, 1.0]))                                    # a half turn about the axis
+    assert not np.allclose(stereo(1 / z), S4 @ stereo(z))                                  # control: 1/z is not S4
+
+
+def test_H7a_rotation_about_the_axis_and_rotation_of_the_axis_do_not_commute_and_their_commutator_is_the_third_axis():
+    """Rotation about the polar axis (Jz) and rotation of the axis in a meridian plane (Jx) are generators about two ORTHOGONAL axes.  [Jx, Jy] = Jz: the third direction is the
+    CROSS of the first two (so(3) is the cross product).  IF FALSE: they would commute and no third axis would appear."""
+    Jx = np.array([[0, 0, 0], [0, 0, -1], [0, 1, 0.0]]); Jy = np.array([[0, 0, 1], [0, 0, 0], [-1, 0, 0.0]]); Jz = np.array([[0, -1, 0], [1, 0, 0], [0, 0, 0.0]])
+    assert np.allclose(Jx @ Jy - Jy @ Jx, Jz) and np.allclose(Jy @ Jz - Jz @ Jy, Jx) and np.allclose(Jz @ Jx - Jx @ Jz, Jy)
+    from scipy.linalg import expm
+    a, b = 0.7, 1.1
+    assert not np.allclose(expm(a * Jz) @ expm(b * Jx), expm(b * Jx) @ expm(a * Jz))
+    assert np.allclose(expm(a * Jz) @ expm(b * Jz), expm(b * Jz) @ expm(a * Jz))            # control: rotations about the SAME axis commute
+
+
+def test_H7b_a_full_turn_of_the_axis_in_the_circle_it_is_a_diameter_of_costs_a_minus_sign():
+    """The axis swings through the meridian circle (the circle of which the axis is a diameter).  After a FULL turn (2 pi) the axis is back but a spin-1/2 state has acquired a factor
+    -1; after 4 pi it is back.  U(t) = exp(-i t sigma_y / 2): U(2 pi) = -I, U(4 pi) = +I.  The same minus appears as the geometric (Berry) phase of carrying the axis once round ANY great circle:
+    phase = (1/2) x (solid angle) = pi; for a small circle at colatitude theta0 it is pi (1 - cos theta0) (control: not pi).
+    IF FALSE: the full turn would return +1, and the small circle would also give pi."""
+    from scipy.linalg import expm
+    sy = np.array([[0, -1j], [1j, 0]])
+    assert np.allclose(expm(-1j * 2 * math.pi * sy / 2), -np.eye(2)) and np.allclose(expm(-1j * 4 * math.pi * sy / 2), np.eye(2))
+    def berry(theta0, n=4000):                        # Pancharatnam product round the circle of colatitude theta0 (gauge invariant)
+        ps = [np.array([math.cos(theta0 / 2), cmath.exp(1j * f) * math.sin(theta0 / 2)]) for f in np.linspace(0, 2 * math.pi, n, endpoint=False)]
+        prod = 1 + 0j
+        for k in range(n):
+            prod *= np.vdot(ps[k], ps[(k + 1) % n])
+        return -cmath.phase(prod)                       # = (1/2) solid angle up to the sign convention of the orientation
+    great = berry(math.pi / 2); small = berry(math.pi / 3)
+    print(f"H7b Berry phase: great circle {great:+.6f} (pi = {math.pi:.6f}); circle at colatitude 60 deg {small:+.6f} (pi(1-cos) = {math.pi * (1 - math.cos(math.pi / 3)):.6f})")
+    assert abs(abs(great) - math.pi) < 1e-3
+    assert abs(abs(small) - math.pi * (1 - math.cos(math.pi / 3))) < 1e-3 and abs(abs(small) - math.pi) > 0.5
