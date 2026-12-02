@@ -57,7 +57,11 @@ def _mp():
 # ── 1. offset and gate ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 def gate(phi: float) -> complex:
-    """The gate of an offset: exp(i phi)."""
+    """The gate of an offset: exp(i phi).
+
+    :param phi: the offset (radians)
+    :returns: the unit complex number exp(i phi)
+    """
     return cmath.exp(1j * phi)
 
 
@@ -111,12 +115,20 @@ def gate_characters(nmax: int = 5, samples: int = 4000) -> Dict[str, Any]:
 # ── 2. Reading A: the unit n-ball as offset ──────────────────────────────────────────────────────────────────────────────────────────────────
 
 def ball_volume(n: float) -> float:
-    """Volume of the unit n-ball, V_n = pi^(n/2) / Gamma(n/2 + 1).  V_0 = 1 (point), V_1 = 2 (segment [-1, 1]), V_2 = pi, V_3 = 4 pi / 3."""
+    """Volume of the unit n-ball, V_n = pi^(n/2) / Gamma(n/2 + 1).  V_0 = 1 (point), V_1 = 2 (segment [-1, 1]), V_2 = pi, V_3 = 4 pi / 3.
+
+    :param n: the dimension (real; Gamma continues it between integers)
+    :returns: the volume V_n
+    """
     return math.pi ** (n / 2.0) / math.gamma(n / 2.0 + 1.0)
 
 
 def sphere_area(n: float) -> float:
-    """Area of the unit (n-1)-sphere in R^n: n V_n (S^0 = 2, S^1 = 2 pi, S^2 = 4 pi)."""
+    """Area of the unit (n-1)-sphere in R^n: n V_n (S^0 = 2, S^1 = 2 pi, S^2 = 4 pi).
+
+    :param n: the dimension of the embedding space R^n
+    :returns: the area n V_n
+    """
     return n * ball_volume(n)
 
 
@@ -257,7 +269,11 @@ def quarter_turn_lineage(lam: float = 2.5, points: int = 1000, seed: int = 7) ->
 # ── 5. Reading C: the n-ball volume at complex dimension; the scalar phase scaling function ────────────────────────────────────────────────
 
 def ball_volume_complex(s: complex) -> complex:
-    """V_s = pi^(s/2) / Gamma(s/2 + 1) at complex dimension s (mpmath, 30 digits)."""
+    """V_s = pi^(s/2) / Gamma(s/2 + 1) at complex dimension s (mpmath, 30 digits).
+
+    :param s: the complex dimension sigma + i t
+    :returns: the complex volume V_s
+    """
     mp = _mp()
     sc = mp.mpc(s.real, s.imag)
     return complex(mp.pi ** (sc / 2) / mp.gamma(sc / 2 + 1))

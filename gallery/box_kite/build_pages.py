@@ -275,7 +275,7 @@ cards = [
 ]
 cards_html = "".join(f'<div class="card"><h2 style="font-size:17px;margin:0"><a href="{u}">{html.escape(t)}</a></h2><span class="tag">canvas2d_</span><p>{html.escape(d)}</p></div>' for u, t, d in cards)
 cards_html += '<div class="card"><h2 style="font-size:17px;margin:0">OpenSCAD companion</h2><span class="tag">scad</span><p>A printable octahedron with the six assessors of any strut labelled on its vertices: <a href="box_kite_octahedron.scad">box_kite_octahedron.scad</a> (STL and renders beside it).</p><p><img src="box_kite_octahedron_A.png" alt="OpenSCAD render of the strut-1 octahedron" style="max-width:100%;border:1px solid var(--line);border-radius:6px"></p></div>'
-cards_html += '<div class="card"><h2 style="font-size:17px;margin:0">Code flow chart</h2><span class="tag">svg</span><p>The call graph of the engine in ISO 5807 symbols, derived from the source by <code>tools/flowchart.py</code>: <a href="../../docs/flowcharts/box_kite_flow.svg">box_kite.svg</a>.</p></div>'
+cards_html += '<div class="card"><h2 style="font-size:17px;margin:0">Code flow chart</h2><span class="tag">svg</span><p>The call graph of the engine in ISO 5807 symbols, derived from the source by <code>tools/flowchart.py</code>: <a href="../../docs/flowcharts/box_kite.svg">box_kite.svg</a>.</p></div>'
 src = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{html.escape(t)}</a>: {html.escape(d)}</li>' for u, t, d in SOURCES)
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Box-Kite Gallery</title>
