@@ -16,6 +16,10 @@ mp.mp.dps = 30
 P = PR.astype(float); LN = np.log(P)
 out = []
 def say(*a):
+    """Print a line and keep it in ``out``.
+
+    :param a: values, joined by spaces.
+    """
     s = " ".join(str(x) for x in a); print(s, flush=True); out.append(s)
 
 say("B1 growth exponent of P_N(sigma) with N  (slope of ln P_N against ln N between N = 1,000 and 100,000; the sum has stopped growing when the slope is ~0)")
@@ -32,6 +36,11 @@ for s in (0.5, 0.75, 0.9, 1.0, 1.1, 1.5, 2.0):
 say("\nB3 roots (where the first prime stops dominating, etc.), all computed by root-finding on the exact prime zeta function P(s) = sum_k mu(k)/k ln zeta(k s)")
 import sympy
 def Pz(s):
+    """Pz.
+
+    :param s: exponent, greater than 1.
+    :returns: the prime zeta function, by the Möbius series of log zeta.
+    """
     s = mp.mpf(s); t = mp.mpf(0)
     for k in range(1, 200):
         m = int(sympy.mobius(k))
@@ -44,7 +53,14 @@ r3 = mp.findroot(lambda s: mp.mpf(2) ** -s - (mp.mpf(3) ** -s + mp.mpf(5) ** -s)
 say("  P(2) =", mp.nstr(Pz(2), 15), "  P(3) =", mp.nstr(Pz(3), 15), "  P(1/2): diverges")
 
 say("\nB4 zeros of S_N(s) = sum_{p<=p_N} p^-s, N = 20 (the module default): scan |S| on sigma in [-3, 3], t in [0, 80], refine minima by Newton")
-def S(s, N=20): return sum(mp.mpf(int(p)) ** -s for p in PR[:N])
+def S(s, N=20):
+    """S.
+
+    :param s: exponent.
+    :param N: number of primes.
+    :returns: the partial prime sum.
+    """
+    return sum(mp.mpf(int(p)) ** -s for p in PR[:N])
 zs = []
 for sg in np.arange(-2.0, 2.01, 0.2):
     for t in np.arange(0.5, 80.0, 1.0):
@@ -68,6 +84,13 @@ psi = np.cumsum(psi)
 xs = np.arange(60.5, 6000.5, 7.0); true = psi[np.floor(xs).astype(int)]
 tn = np.array(ts)
 def formula(x, s0, K_):
+    """Formula.
+
+    :param x: point, greater than 1.
+    :param s0: real part given to the zeros.
+    :param K_: number of zero ordinates used.
+    :returns: the explicit-formula value of psi(x) with those zeros.
+    """
     rho = s0 + 1j * tn[:K_]; return x - 2 * np.real(np.sum(np.exp(rho * math.log(x)) / rho)) - math.log(2 * math.pi) - 0.5 * math.log(1 - x ** -2)
 say("  sigma0   rms error K=50    K=150   (rms of psi_true - psi_formula over %d x values in [60, 6000])" % len(xs))
 for s0 in (0.30, 0.35, 0.40, 0.45, 0.48, 0.50, 0.52, 0.55, 0.60, 0.65, 0.70):

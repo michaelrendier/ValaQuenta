@@ -15,6 +15,10 @@ BG, FG, RED, BLUE, GOLD = "#00093a", "#e8ecff", "#ff4b4b", "#4aa3ff", "#ffd24a"
 
 
 def main(out):
+    """Draw the three-panel plot of the scalar output.
+
+    :param out: directory that receives ``h_rb_hat_scale_0_to_1e6.png``.
+    """
     out = Path(out); rows = T.build()
     s = np.array([r["sigma"] for r in rows])
     lg = lambda x: float(mp.log10(x)) if x is not None and x > 0 else np.nan

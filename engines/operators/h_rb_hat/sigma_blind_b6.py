@@ -7,6 +7,10 @@ ROOT = Path(__file__).resolve().parents[3]; sys.path.insert(0, str(ROOT))
 from ValaQuenta.engines.operators.h_rb_hat import sigma16 as S16
 out = []
 def say(*a):
+    """Print a line and keep it in ``out``.
+
+    :param a: values, joined by spaces.
+    """
     s = " ".join(str(x) for x in a); print(s, flush=True); out.append(s)
 say("B6 sedenion lift B, u = e1.  C = sum p^-(sigma+tau u), N = 20 primes.  columns: |C| (=sqrt(alpha^2+beta^2)), singular values of L_C (min, max), rank, |L_C - R_C|_F")
 u = np.zeros(15); u[0] = 1.0

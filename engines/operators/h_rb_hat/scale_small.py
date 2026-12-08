@@ -15,6 +15,7 @@ NS = (20, 1000, 100_000)
 
 
 def grid():
+    """The values j·10^d, j = 1..10, d = -7..-1, sorted and without repeats, as floats."""
     g = []
     for d in range(-7, 0):
         g += [mp.mpf(j) * mp.mpf(10) ** d for j in range(1, 11)]
@@ -22,10 +23,23 @@ def grid():
 
 
 def deficit(sigma, N):
+    """Deficit.
+
+    :param sigma: exponent.
+    :param N: number of primes.
+    :returns: E·N minus the output, summed with ``expm1``.
+    """
     s = mp.mpf(sigma); return -E * mp.fsum(mp.expm1(-s * LN[i]) for i in range(N))
 
 
-def out(sigma, N): return E * N - deficit(sigma, N)
+def out(sigma, N):
+    """Out.
+
+    :param sigma: exponent.
+    :param N: number of primes.
+    :returns: the output, E·N minus ``deficit``.
+    """
+    return E * N - deficit(sigma, N)
 
 
 if __name__ == "__main__":

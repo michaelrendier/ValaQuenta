@@ -1,9 +1,11 @@
 """irrational_constants.py -- the natural irrational constants as ONE object, and the question 'are they axes?'   (Cody 2026-12-02)
 
 OBJECT.  `CONSTANTS` is an ordered table (name, symbol, value to 50 digits, what is KNOWN about its irrationality).  `IrrationalityOperator` is the diagonal self-adjoint operator K = diag(c_1 ... c_m) on R^m:
-its spectrum is the constants and its ground state is the smallest one; that is a definition, not a discovery (any list of reals has a smallest member).  The structural questions are the two relation lattices:
+its spectrum is the constants and its ground state is the smallest one; that is a definition, not a discovery (any list of reals has a smallest member).  The structural questions are the two relation lattices::
+
   additive      integer n with  n_0 + sum n_i c_i = 0                    (linear dependence over Q)
   multiplicative integer n with  prod c_i^(n_i) = 1, i.e. sum n_i ln c_i = 0   (the 'unit axes' reading: a free generating set of exponent lattices, as in the SI exponent lattice of wiki 97)
+
 `relation_rank` adds the constants one at a time and, with PSLQ at 60 digits and a coefficient bound, records the first integer relation found: the independent ones are the axes, the others are named with their relation.
 A relation found is a theorem only if it is an identity; the ABSENCE of a relation below the bound is evidence, not a proof of independence (stated in every report).
 Irrationality status is the standard literature, written from memory and NOT re-verified in this session; OPEN means no proof either way is known to the author of this file.
@@ -19,6 +21,7 @@ mp.mp.dps = 60
 
 @dataclass
 class Const:
+    """One named constant: how to evaluate it, what is known about it, and to how many digits."""
     name: str
     symbol: str
     fn: object                        # a function of nothing, evaluated at the CURRENT mpmath precision
@@ -27,6 +30,7 @@ class Const:
 
     @property
     def value(self):
+        """The constant at the current mpmath precision."""
         return self.fn()
 
 
@@ -64,6 +68,7 @@ CONSTANTS: List[Const] = _c()
 
 
 def vector() -> np.ndarray:
+    """The constants of ``CONSTANTS`` as a float array, in list order (sets ``mp.mp.dps`` to 30)."""
     mp.mp.dps = 30; return np.array([float(c.value) for c in CONSTANTS])
 
 
@@ -75,10 +80,18 @@ class IrrationalityOperator:
         mp.mp.dps = 30; self.K = np.diag([float(x.value) for x in self.c])
 
     def ground_state(self):
+        """The smallest diagonal entry of ``K``.
+
+        (symbol, value) of that constant.
+        """
         i = int(np.argmin(np.diag(self.K))); return self.c[i].symbol, float(self.c[i].value)
 
     def expectation(self, f):
-        """<f(K)> for a function f applied to the spectrum (e.g. the H_hat_RB scalar output as a function of sigma = the constant)"""
+        """<f(K)> for a function f applied to the spectrum (e.g. the H_hat_RB scalar output as a function of sigma = the constant)
+
+        :param f: function applied to each constant as a float.
+        :returns: list of ``f(value)``, in list order.
+        """
         return [f(float(x.value)) for x in self.c]
 
 
@@ -89,7 +102,14 @@ def _vec(vals, additive):
 def relation_rank(consts=None, maxcoeff=1000, additive=True, dps=100):
     """Add the constants one at a time.  PSLQ at `dps` digits on [1, v_1 .. v_k] (additive) or [ln v_1 .. ln v_k] (multiplicative) with coefficients bounded by maxcoeff.  A relation found is ACCEPTED only if it also
     holds to dps*2 digits (a spurious relation of k numbers at d digits is expected once the coefficients reach about 10^(d/k) and disappears at higher precision: found and rejected in the first run of this file).
-    Returns (independent symbols, [(symbol, accepted relation), ...], [(symbol, rejected relation)])."""
+    Returns (independent symbols, [(symbol, accepted relation), ...], [(symbol, rejected relation)]).
+
+    :param consts: constants to test (default ``CONSTANTS``).
+    :param maxcoeff: PSLQ coefficient bound.
+    :param additive: relations over [1, v_i] if true, over ln v_i if false.
+    :param dps: working digits.
+    :returns: (independent symbols, accepted relations, rejected relations).
+    """
     consts = consts if consts is not None else CONSTANTS
     consts = [c for c in consts if c.max_dps >= dps]
     cur, cursym, accepted, rejected = [], [], [], []
@@ -124,7 +144,11 @@ class IrrationalHamiltonian:
         self.f = np.array([float(v) for v in self.vals])
 
     def states_up_to(self, K):
-        """all occupation vectors with total occupation <= K, as an integer array"""
+        """all occupation vectors with total occupation <= K, as an integer array
+
+        :param K: largest total occupation.
+        :returns: int16 array, one occupation vector per row.
+        """
         m = len(self.vals); out = []
         def rec(i, left, cur):
             if i == m: out.append(tuple(cur)); return
@@ -133,10 +157,21 @@ class IrrationalHamiltonian:
         rec(0, K, []); return np.array(out, dtype=np.int16)
 
     def energies(self, S):
+        """Energies.
+
+        :param S: occupation vectors, one per row.
+        :returns: float energies ``S @ f``.
+        """
         return S.astype(float) @ self.f
 
     def exact_degeneracies(self, K, tol_float=1e-9, tol_exact=None):
-        """pairs of distinct states whose energies agree to tol_exact (default 10^(-dps+20)) at dps digits.  Returns the list of (state_a, state_b)."""
+        """pairs of distinct states whose energies agree to tol_exact (default 10^(-dps+20)) at dps digits.  Returns the list of (state_a, state_b).
+
+        :param K: largest total occupation.
+        :param tol_float: float gap below which a pair is rechecked.
+        :param tol_exact: gap accepted at ``dps`` digits.
+        :returns: list of (state_a, state_b).
+        """
         S = self.states_up_to(K); E = self.energies(S); order = np.argsort(E); Es = E[order]
         cand = np.nonzero(np.diff(Es) < tol_float)[0]; tol_exact = tol_exact or mp.mpf(10) ** (-(self.dps - 20)); out = []
         for i in cand:
@@ -145,7 +180,17 @@ class IrrationalHamiltonian:
         return out
 
     def describe(self, state):
+        """Describe.
+
+        :param state: occupation vector.
+        :returns: the occupied names as a sum, or "vacuum".
+        """
         return " + ".join(f"{n}×{nm}" if n > 1 else nm for n, nm in zip(state, self.names) if n) or "vacuum"
 
     def lowest(self, k=10):
+        """Lowest.
+
+        :param k: how many.
+        :returns: the ``k`` smallest (name, energy) pairs of ``f``.
+        """
         i = np.argsort(self.f)[:k]; return [(self.names[j], float(self.f[j])) for j in i]

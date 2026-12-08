@@ -14,6 +14,8 @@ ROOT = DOCS.parent
 API = DOCS / "api"
 
 STANDALONE_SKIP = {"__init__", "__main__", "verify_install"}
+# Run-once scripts that do their work at import (compute, read result files, write PDFs): autodoc would execute them.
+RUN_SCRIPTS = {"scale_small_plot", "sigma_blind_b6", "sigma_blind_map", "sigma_rb_walkthrough_pdf"}
 ENGINE_MODULES = ["registry", "manifest", "format", "units", "constants"]
 AUTO = "   :members:\n   :undoc-members:\n   :show-inheritance:\n"
 
@@ -78,7 +80,7 @@ def modules():
                 out += title(sub, "-")
                 out += automodule(f"ValaQuenta.engines.{category_of(d.name)}.{d.name}.{sub}")
         for extra in sorted(d.glob("*.py")):
-            if extra.stem not in {"__init__", "maths", "tools"}:
+            if extra.stem not in {"__init__", "maths", "tools"} | RUN_SCRIPTS:
                 out += title(extra.stem, "-")
                 out += automodule(f"ValaQuenta.engines.{category_of(d.name)}.{d.name}.{extra.stem}")
         write(API / "modules" / f"{d.name}.rst", out)

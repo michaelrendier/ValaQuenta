@@ -24,10 +24,42 @@ tools
    :undoc-members:
    :show-inheritance:
 
+irrational_constants
+--------------------
+
+.. automodule:: ValaQuenta.engines.operators.h_rb_hat.irrational_constants
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 oblique_sigma_rb
 ----------------
 
 .. automodule:: ValaQuenta.engines.operators.h_rb_hat.oblique_sigma_rb
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+scale_plot
+----------
+
+.. automodule:: ValaQuenta.engines.operators.h_rb_hat.scale_plot
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+scale_small
+-----------
+
+.. automodule:: ValaQuenta.engines.operators.h_rb_hat.scale_small
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+scale_table
+-----------
+
+.. automodule:: ValaQuenta.engines.operators.h_rb_hat.scale_table
    :members:
    :undoc-members:
    :show-inheritance:
