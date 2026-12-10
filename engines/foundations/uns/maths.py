@@ -6,7 +6,7 @@ Universal Native Space (UNS): the arena, as a coordinate system.
 A point of the arena is a distance and two angles.  This module defines the coordinates and the maps between them; it does not classify equations and
 it does not decide what an equation "means".  What it gives a graphing calculator is a place to put points and curves, a grid, and exact conversions.
 
-Native coordinates of a point in three dimensions:
+Native coordinates of a point in three dimensions::
 
     u      the depth: ``u = log_base(rho / unit)``, a signed number (negative inside the unit sphere); ``rho = unit * base**u`` is the radial
            magnitude and is never negative.  The centre ``rho = 0`` is the one point with no ``u`` (``u = -inf``).
