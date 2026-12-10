@@ -68,5 +68,6 @@ Each module has ``maths.py`` (the mathematics as plain functions) and, when regi
    modules/two_trees
    modules/udeo_crypto
    modules/units
+   modules/uns
    modules/witches_hat
    modules/zeta_uns_path

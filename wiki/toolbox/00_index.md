@@ -93,6 +93,7 @@ in the order found.
 | [50_nightmare_group.md](50_nightmare_group.md) | The Nightmare Group: the Monster and its 70 siblings (Fermat's Monster) | 2026-11-30 | `engines/number_theory_and_crypto/nightmare_group/` |
 | [51_two_trees.md](51_two_trees.md) | The Two Trees: Telperion (the primes) and Laurelin (the factors) | 2026-11-30 | `engines/riemann_and_primes/two_trees/` |
 | [52_phase_operator.md](52_phase_operator.md) | The Phase Operator: the offset and the gate of one object | 2026-12-02 | `modules/phase_operator/` |
+| [53_uns.md](53_uns.md) | Universal Native Space: the arena | 2026-12-10 | `engines/foundations/uns/` |
 
 **Not carried here** (no `tools.py`, so no tool-level API to document —
 see each one's own theory page for the maths): `hamiltonian.py`,

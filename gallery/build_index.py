@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ENGINES = [("hrb", 1, "h_rb_hat"), ("t32_nilpotency", 3, "t32_nilpotency"), ("hypergon_constructibility", 4, "hypergon_constructibility"), ("box_kite", 5, "box_kite"),
            ("add_scale_sign", 6, "add_scale_sign"), ("bracketing_firing_order", 7, "bracketing_firing_order"), ("relativity", 8, "relativity"), ("tier8_sedenion", 9, "tier8_sedenion"),
            ("pi_derivations", 10, "pi_derivations"), ("circle_atlas", 11, "circle_atlas"), ("inversion", 12, "inversion"), ("derivation_chain", 14, "derivation_chain"),
-           ("oblique_gear", 15, "oblique_gear"), ("nightmare_group", 19, "nightmare_group"), ("two_trees", 20, "two_trees"), ("phase_operator", 21, "phase_operator")]
+           ("oblique_gear", 15, "oblique_gear"), ("nightmare_group", 19, "nightmare_group"), ("two_trees", 20, "two_trees"), ("phase_operator", 21, "phase_operator"), ("uns", 22, "uns")]
 PURPOSE = {
     "hrb": "Ĥ_RB, the Noether Current Operator: a 16-component vector ψ goes in, the sigma_rb tilt and axis come out, with the currents J_red and J_blue (Ĥ_RB − Ĥ_BR = J_red + J_blue).",
     "t32_nilpotency": "The Hyperwebster address and the T32/GF(2) algebra: every word is nilpotent or an involutory unit (the square law), with a detector and a prime control.",
@@ -26,6 +26,7 @@ PURPOSE = {
     "inversion": "The (I|O) inversion map J_N: (r, θ) → (1/r, θ + π/2), of order 4 with no fixed point: what it computes and what was claimed of it.",
     "nightmare_group": "The Monster and its 70 siblings: the 71 holomorphic c = 24 VOAs, the lattices and modular forms behind them, the Monster from its degrees, and the Fermat side.",
     "two_trees": "Telperion (the primes) and Laurelin (the factors): the crossings, the split of zeta, the sedenion zero divisors, the zeros, and the nine views of the AbrikosovTree header.",
+    "uns": "The arena as a coordinate system (a distance and two angles, and the n-dimensional form) with the ten curves of the author's graph placed on its equator: rotate it with the mouse.",
     "phase_operator": "One object, two depictions: the offset and the gate of G(phi) = exp(phi J): winding, the unit n-ball volume as an offset, a triangle's angle sum, the tier-0 lineage of the gate and the arena change, the scalar phase scaling function, and the sedenion tower where the gate stops being an isometry.",
     "derivation_chain": "The author's derivation chain as a chain of claims with computed checks: what was computed, what was labelled, and what failed.",
     "oblique_gear": "One angle against another: the black-hole crank angle against the galaxy rotation-curve tangent angle (a data point), with a Wankel gear and a helix gauge as real-world checks.",

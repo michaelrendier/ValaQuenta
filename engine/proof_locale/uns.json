@@ -1,0 +1,131 @@
+{
+ "engine": "uns",
+ "display": "Universal Native Space: the arena",
+ "descriptive": "The arena as a coordinate system: a depth u = log_base(rho/unit) and two angles (polar from +z, azimuth), exact maps to Cartesian, the n-dimensional form, and flat curves placed on the equatorial plane. It does not classify equations.",
+ "operators": [
+  {
+   "symbol": "u",
+   "english": "the depth: log_base(rho/unit), signed; the centre has none",
+   "role": "the depth: log_base(rho/unit), signed; the centre has none",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "theta",
+   "english": "the polar angle from +z, 0 to pi",
+   "role": "the polar angle from +z, 0 to pi",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "phi",
+   "english": "the azimuth, -pi < phi <= pi",
+   "role": "the azimuth, -pi < phi <= pi",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "rho",
+   "english": "the radial magnitude unit*base^u, never negative",
+   "role": "the radial magnitude unit*base^u, never negative",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "base, unit",
+   "english": "the conventions of the radial coordinate (parameters, not constants)",
+   "role": "the conventions of the radial coordinate (parameters, not constants)",
+   "tier": "ESTABLISHED"
+  }
+ ],
+ "ordering": [
+  {
+   "n": 1,
+   "op": "roundtrip_error",
+   "english": "Cartesian to native and back"
+  },
+  {
+   "n": 2,
+   "op": "hyperspherical_roundtrip",
+   "english": "the n-dimensional form"
+  },
+  {
+   "n": 3,
+   "op": "flat_curves",
+   "english": "flat curves placed on the equatorial plane"
+  },
+  {
+   "n": 4,
+   "op": "crossings",
+   "english": "every crossing with native coordinates"
+  },
+  {
+   "n": 5,
+   "op": "base_invariance",
+   "english": "what the base and the unit move"
+  },
+  {
+   "n": 6,
+   "op": "shells",
+   "english": "the radial shells"
+  }
+ ],
+ "equations": {
+  "roundtrip_error": {
+   "descriptive": "Cartesian to native and back. [ESTABLISHED:CALCULATED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "roundtrip_error",
+     "english": "Cartesian to native and back"
+    }
+   ]
+  },
+  "hyperspherical_roundtrip": {
+   "descriptive": "the n-dimensional form. [ESTABLISHED:CALCULATED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "hyperspherical_roundtrip",
+     "english": "the n-dimensional form"
+    }
+   ]
+  },
+  "flat_curves": {
+   "descriptive": "flat curves placed on the equatorial plane. [ESTABLISHED:CALCULATED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "flat_curves",
+     "english": "flat curves placed on the equatorial plane"
+    }
+   ]
+  },
+  "crossings": {
+   "descriptive": "every crossing with native coordinates. [ESTABLISHED:CALCULATED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "crossings",
+     "english": "every crossing with native coordinates"
+    }
+   ]
+  },
+  "base_invariance": {
+   "descriptive": "what the base and the unit move. [ESTABLISHED:CALCULATED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "base_invariance",
+     "english": "what the base and the unit move"
+    }
+   ]
+  },
+  "shells": {
+   "descriptive": "the radial shells. [ESTABLISHED:CALCULATED]",
+   "ordering": [
+    {
+     "n": 1,
+     "op": "shells",
+     "english": "the radial shells"
+    }
+   ]
+  }
+ }
+}

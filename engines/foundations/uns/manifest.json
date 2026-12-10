@@ -1,0 +1,140 @@
+{
+ "schema": "valaquenta.plugin/1",
+ "format_version": 1,
+ "id": "org.ainulindale.uns",
+ "type": "engine",
+ "name": "uns",
+ "display": "Universal Native Space: the arena",
+ "version": "0.1",
+ "summary": "The arena as a coordinate system: a depth u = log_base(rho/unit) and two angles (polar from +z, azimuth), exact maps to Cartesian, the n-dimensional form, and flat curves placed on the equatorial plane. It does not classify equations.",
+ "confidence_floor": "ESTABLISHED",
+ "license": "GPL-3.0-only",
+ "entry": {
+  "module": "ValaQuenta.engines.foundations.uns",
+  "class": "UnsModule"
+ },
+ "permissions": [],
+ "dependencies": {},
+ "provenance": {
+  "origin": "Cody, 2026-12-10: 'i want UNS space to put in a graphing calculator ... a sphere is 2 angles and a distance to travel ... this must be an arena, not a particular cutout of that arena'; and the graph of eight functions (graph_curves.svg, 2026-12-02) to be seen in 3-D. Built from the record of the radial complex spherical coordinates (Ainulindale wiki 133 section 1, the Native Space primer 2026-05-16) and the chart of RiemannHypothesisProof rhp/uns.py. Not built in Add:Scale:Sign (the author, 2026-12-10).",
+  "authors": [
+   "Cody Michael Allison"
+  ],
+  "created": "2026-12-10",
+  "status_label": "ESTABLISHED:CALCULATED",
+  "predecessors": [
+   "zeta_uns_path",
+   "circle_atlas"
+  ],
+  "citations": [
+   "Wikipedia, 'Spherical coordinate system' and 'n-sphere' (hyperspherical coordinates); CITED, not re-read."
+  ],
+  "wiki": {
+   "ainulindale": "Ainulindale/wiki/154_the_uns_arena.md",
+   "valaquenta": "ValaQuenta/wiki/uns.md"
+  },
+  "notebook": "",
+  "proof_locale": "ValaQuenta/engine/proof_locale/uns.json"
+ },
+ "environment": {
+  "constants": [],
+  "native_space": "spherical complex radial polar",
+  "arithmetic": "float64 (numpy); no fitted constant; the base and unit are parameters",
+  "requires_engines": [],
+  "external": [
+   "numpy"
+  ]
+ },
+ "ui": {
+  "menu": {
+   "label": "Universal Native Space",
+   "group": "Foundations",
+   "order": 110,
+   "blurb": "The arena as a coordinate system, and flat curves placed on its equator."
+  },
+  "tools": [
+   {
+    "name": "roundtrip_error",
+    "equation": "roundtrip_error",
+    "label": "Roundtrip Error",
+    "desc": "Cartesian to native and back: the largest errors, including the centre, the poles and the axes",
+    "params": [
+     "n_points",
+     "seed"
+    ]
+   },
+   {
+    "name": "hyperspherical_roundtrip",
+    "equation": "hyperspherical_roundtrip",
+    "label": "Hyperspherical Roundtrip",
+    "desc": "The n-dimensional construction (a distance and n-1 angles): round-trip error for n from 2 to max_n",
+    "params": [
+     "max_n",
+     "n_points",
+     "seed"
+    ]
+   },
+   {
+    "name": "flat_curves",
+    "equation": "flat_curves",
+    "label": "Flat Curves",
+    "desc": "The ten curves of the author's graph as flat curves on the equatorial plane of the arena",
+    "params": [
+     "base",
+     "unit",
+     "n"
+    ]
+   },
+   {
+    "name": "crossings",
+    "equation": "crossings",
+    "label": "Crossings",
+    "desc": "Every crossing and tangent touch of two curves inside the window, with native coordinates",
+    "params": [
+     "base",
+     "unit"
+    ]
+   },
+   {
+    "name": "base_invariance",
+    "equation": "base_invariance",
+    "label": "Base Invariance",
+    "desc": "Change the base and the unit: the angles and the placement do not move, the depth scales by ln(10)/ln(base)",
+    "params": [
+     "n"
+    ]
+   },
+   {
+    "name": "shells",
+    "equation": "shells",
+    "label": "Shells",
+    "desc": "The radial shells at integer depths",
+    "params": [
+     "base",
+     "unit",
+     "u_min",
+     "u_max"
+    ]
+   }
+  ],
+  "display_modes": [
+   "text"
+  ],
+  "analysis_lenses": [
+   "emerge",
+   "spectral",
+   "lineage",
+   "calibrate"
+  ],
+  "proof": {
+   "guided": false,
+   "academic": false
+  },
+  "desktop": {
+   "window": "PDesktopWindow",
+   "surface": "svg",
+   "opengl": true,
+   "pgui_widgets": []
+  }
+ }
+}
