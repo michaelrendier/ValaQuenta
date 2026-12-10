@@ -204,3 +204,10 @@ Value sphere, t < 400, 19,975 samples: Re ζ > 0 for 81.9% (76% at 25,000 zeros 
 
 **Shape of the exploration.** A chain of claims across functional equations, scale symmetry (dilations), elliptic curves and a sum over Cayley–Dickson strata, held together by one defined operator H_RB. Taken one link at a time, the links that compute are the functional equation of ξ, the dilation invariants, ranks of curves and an explicit formula for ψ(x); the links that join them are labels.
 
+
+## Name collisions found 2026-12-10 (author's request: "i will disambiguate on my end as well")
+| name | meaning here | where | not to be confused with |
+|---|---|---|---|
+| General Sterling 10 | the Ultra Fractal formula `General_Sterling_10`, the 10th of the series `General_Sterling_04 … 35` (Sterlingware by Stephen C. Ferguson, converted to UF by Ammar Muqaddas, 2005): z − (z³ sin z − 1)/(3 z² cos z) + c, a Newton-like iteration in the parameter plane. The 10 is its place in the series | `PtolemyDesktop/Archimedes/Maths/Formula/UFformulary/amm.ufm` | James Stirling's polynomials and numbers (Stirling); an exponent of 10 (ten basins); the S10 polynomial of `LorenzStirling.py`, which is not in the formulary (ledger X-88) |
+| Sterling / Stirling | Sterling: the Sterlingware formula series. Stirling: James Stirling (Stirling numbers, polynomials, the factorial approximation), present in the formulary as `StirlingPolynomials`, `Stirling2`, `ShiftedStirling` (om.ufm, om2.ufm) and as one method of the `Rootfinding` formula | same | each other: a search for one misses the other |
+| Lorenz / Lorentz | Lorenz: Edward Lorenz's chaotic system, dx/dt = σ(y − x), dy/dt = x(ρ − z) − y, dz/dt = xy − βz (σ = 10, ρ = 28, β = 8/3); also Ludvig Lorenz (the Lorenz gauge, Lorenz–Lorentz relation) and Anton Lorenz (the formulary author `alf.ufm`). Lorentz: Hendrik Lorentz (the Lorentz transformations, the Lorentz force) | chaos work; relativity engine | each other; and the σ of the Lorenz system is not σ_ζ, σ_RB or any sigma of the notebook above |
