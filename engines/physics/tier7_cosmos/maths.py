@@ -41,6 +41,7 @@ import cmath
 import numpy as np
 _trapz = getattr(np, 'trapezoid', None) or np.trapz   # np.trapz was removed in NumPy 2.0
 from typing import Dict, List, Any
+from ValaQuenta.engine.aca_labels import report_with_narrative as _report_with_narrative, retracted as _retracted   # falsifiability sweep 2026-12-15
 
 A_PI = 0.5671432904097838
 D_STAR   = 0.24600
@@ -114,6 +115,7 @@ def e_k(k, dim=16):
 # ENGINE 1 — EXPLICIT FORMULA AS DE SITTER EXPANSION
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-023')
 def explicit_formula_de_sitter() -> Dict[str, Any]:
     """
     PRIMES ARE THE EXPANSION OF THE UNIVERSE.
@@ -238,6 +240,7 @@ def explicit_formula_de_sitter() -> Dict[str, Any]:
 # ENGINE 2 — SIN/COS AS TWO COUNTER-ROTATING FREQUENCIES
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-023')
 def sin_cos_frequencies() -> Dict[str, Any]:
     """
     e^{iθ} AND e^{-iθ} ARE THE TWO COUNTER-ROTATING VORTICES.
@@ -380,6 +383,7 @@ def sin_cos_frequencies() -> Dict[str, Any]:
 # ENGINE 3 — GALAXY FORMATION FROM CONFORMAL INVERSION
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-023')
 def galaxy_formation() -> Dict[str, Any]:
     """
     GALAXY FORMATION = INSIDE-OUT NULL CONE.
@@ -516,6 +520,8 @@ def galaxy_formation() -> Dict[str, Any]:
 # ENGINE 4 — DARK MATTER IS GEOMETRY
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_retracted('ACA-023', 'oblique_gear (computed SPARC test)')
+@_report_with_narrative('ACA-023')
 def dark_matter_geometry() -> Dict[str, Any]:
     """
     DARK MATTER = THE GEOMETRIC SHADOW OF THE NULL CONE INVERSION.
@@ -623,12 +629,13 @@ def dark_matter_geometry() -> Dict[str, Any]:
             '3_ns_adjoint'  : 'Im(ψ) of gravitational field (dropped by NS)',
             'unified'       : 'All three are σ-facet projections of the same H_RB object',
         },
-        'sparc'             : {
+        'sparc'             : {'status': 'NOT COMPUTED HERE (ACA-023): no SPARC data enters this function. The computed test is oblique_gear (N = 97 galaxies; the result follows the assumed stellar M/L, ACA-009).'},
+        'sparc_retracted'   : {
             'prediction'    : f'V_flat/V_max = A_PI = {A_PI:.6f}',
-            'observed_mean' : sparc_obs_ratio,
+            'observed_mean' : sparc_obs_ratio,      # typed (0.57), never computed from data
             'residual'      : round(sparc_residual, 4),
-            'n_galaxies'    : 175,
-            'zero_free_params': True,
+            'n_galaxies'    : 175,                  # typed
+            'zero_free_params': True,               # literal; the pairing of A_PI with V_flat/V_max is an assigned identification
         },
         'chladni_cavity'    : cavity,
         'ns_adjoint'        : ns_adjoint,
@@ -639,12 +646,12 @@ def dark_matter_geometry() -> Dict[str, Any]:
             'summary'       : 'The missing mass is the geometric shadow of the inversion.',
         },
         'testable_predictions': [
-            f'V_flat = {A_PI:.4f} × V_max (SPARC test, 175 galaxies)',
+            f'V_flat = {A_PI:.4f} × V_max (RETRACTED as stated, ACA-023: the computed SPARC test is oblique_gear, N = 97)',
             f'r_transition = {D_STAR} × R_virial (scale radius)',
             'Tully-Fisher L ∝ v⁴ (4D cavity dimensionality)',
             'NFW scale radius = D_STAR × R_virial (same node, independent test)',
         ],
-        'confidence'        : 'THEORETICAL (σ≈2-3) — SPARC test pending full analysis',
+        'confidence'        : 'OPEN — no SPARC analysis is performed in this function (ACA-023); the Chladni, inversion and adjoint identifications are narrative',
         'latex'             : r'\rho_{\rm DM}(r)=\frac{\rho_0 R_H^2}{r^2},\;V_{\rm flat}=\Omega_{\zeta\Sigma}V_{\max}',
     }
 
@@ -653,6 +660,7 @@ def dark_matter_geometry() -> Dict[str, Any]:
 # ENGINE 5 — NAVIER-STOKES: CLASSICAL FAILURE → SEDENION REVISION
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-023')
 def navier_stokes_sedenion() -> Dict[str, Any]:
     """
     NAVIER-STOKES: THE MISSING i, THE SEDENION REVISION, AND THE UNIVERSE.
@@ -785,6 +793,7 @@ def navier_stokes_sedenion() -> Dict[str, Any]:
 # ENGINE 6 — BLACK HOLE BOUNDARY CROSSING SIMULATION
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-023')
 def black_hole_crossing() -> Dict[str, Any]:
     """
     WHAT ACTUALLY HAPPENS WHEN YOU CROSS THE EVENT HORIZON.
@@ -947,6 +956,7 @@ def black_hole_crossing() -> Dict[str, Any]:
 # ENGINE 7 — LAMBDA-CDM + A_PI ATTRACTOR
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-023')
 def lambda_cdm_omega_zs() -> Dict[str, Any]:
     """
     THE FRIEDMANN EQUATIONS WITH THE A_PI CONSTRAINT.
@@ -1076,6 +1086,8 @@ def lambda_cdm_omega_zs() -> Dict[str, Any]:
 # ENGINE 8 — FLT = NOETHER CONSERVATION LAW (COMPLETE TREATMENT)
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_retracted('ACA-023', None)
+@_report_with_narrative('ACA-023')
 def flt_noether_deepened() -> Dict[str, Any]:
     """
     FERMAT'S LAST THEOREM IS A NOETHER CONSERVATION LAW.
@@ -1163,8 +1175,8 @@ def flt_noether_deepened() -> Dict[str, Any]:
         {'theorem': 'R̂†=B̂ (THEORETICAL)',     'status': 'THEORETICAL',
          'content': 'The functional equation ξ(s)=ξ(1-s) as operator identity.',
          'role'   : 'FLT certifies this is exact. Not an approximation.'},
-        {'theorem': 'Noether J=0 (ESTABLISHED)', 'status': 'ESTABLISHED (in code)',
-         'content': 'J_R+J_G+J_B=0 at σ=½. Verified in 4.6M lookups.',
+        {'theorem': 'Noether J=0 (RETRACTED, ACA-012/ACA-023)', 'status': 'NOT ESTABLISHED: the 4.6M-lookup check compared a number with its conjugate',
+         'content': 'J_R+J_G+J_B=0 at σ=½. ["Verified in 4.6M lookups": retracted, ACA-012.]',
          'role'   : 'The conservation law that R̂†=B̂ forces.'},
     ]
 
@@ -1217,6 +1229,7 @@ def flt_noether_deepened() -> Dict[str, Any]:
 # ENGINE 9 — LEECH LATTICE DEFINES THE SEDENION
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-023')
 def leech_lattice_sedenion() -> Dict[str, Any]:
     """
     THE LEECH LATTICE (24D) DEFINES THE SEDENION ZERO-DIVISORS (16D).
@@ -1357,6 +1370,7 @@ def leech_lattice_sedenion() -> Dict[str, Any]:
 # ENGINE 10 — GUE RANDOM MATRIX THEORY: PRIME GAPS = QUANTUM CHAOS
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-023')
 def gue_random_matrix() -> Dict[str, Any]:
     """
     PRIME GAPS = GUE STATISTICS = QUANTUM CHAOS.
@@ -1487,6 +1501,7 @@ def gue_random_matrix() -> Dict[str, Any]:
 # ENGINE 11 — E-7-1: SMMIP STANDARD MODEL (L_SMMIP ↔ L_SM TERM-FOR-TERM)
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-023')
 def smmip_standard_model() -> Dict[str, Any]:
     """
     THE STANDARD MODEL LAGRANGIAN DROPS OUT OF H_RB TERM FOR TERM.
@@ -1660,6 +1675,7 @@ def smmip_standard_model() -> Dict[str, Any]:
 # ENGINE 12 — E-7-2: GAUGE GROUPS FROM CD TOWER (DERIVED, NOT POSTULATED)
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-023')
 def gauge_group_cd_tower() -> Dict[str, Any]:
     """
     U(1) × SU(2) × SU(3) DROPS OUT OF ℂ × ℍ × 𝕆 — DERIVED, NOT POSTULATED.
@@ -1856,6 +1872,8 @@ def gauge_group_cd_tower() -> Dict[str, Any]:
 # ENGINE 13 — E-7-3: HYDROGEN SPECTRAL SERIES FROM CD STRATA
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_retracted('ACA-023', None)
+@_report_with_narrative('ACA-023')
 def hydrogen_spectral_cd() -> Dict[str, Any]:
     """
     HYDROGEN SPECTRAL SERIES FROM CAYLEY-DICKSON STRATA TRANSITIONS.
@@ -1999,7 +2017,7 @@ def hydrogen_spectral_cd() -> Dict[str, Any]:
             'R_inf_m_inv'   : R_INF,
             'E_Rydberg_eV'  : E_RYD,
             'bk_ground_state': round(E_bk_ground, 6),
-            'bridge_eV_per_BK': round(bridge_eV_per_BK, 4),
+            'bridge_eV_per_BK': round(bridge_eV_per_BK, 4),   # ASSIGNED CONVERSION, fitted by construction: E_Rydberg / (d*/2); not a prediction (ACA-023, Prime Directive #1)
         },
         'physical_insight'  : (
             'The hydrogen atom is a Cayley-Dickson atom. '
@@ -2007,7 +2025,7 @@ def hydrogen_spectral_cd() -> Dict[str, Any]:
             'The degeneracy n² counts the number of states in the n-th CD level. '
             'Transitions = movements between CD levels = photons = Riemann zeros in disguise.'
         ),
-        'confidence'        : 'ESTABLISHED (hydrogen spectrum, Rydberg formula) + THEORETICAL (CD identification)',
+        'confidence'        : 'CITED (Rydberg formula and constants, typed from CODATA; the Balmer lines are computed from them) + RETRACTED (the identification of n with the n-th Cayley-Dickson algebra: the degeneracy n² is 1, 4, 9, 16, 25 and the algebra dimensions are 1, 2, 4, 8, 16, so "the n² degeneracy IS the dimension of the n-th CD algebra" is false as stated; ACA-023)',
         'latex'             : (r'\frac{1}{\lambda}=R_\infty\!\left(\frac{1}{n_1^2}-\frac{1}{n_2^2}\right),'
                                r'\;n_k\leftrightarrow\text{CD level }k'),
     }
@@ -2017,6 +2035,7 @@ def hydrogen_spectral_cd() -> Dict[str, Any]:
 # ENGINE 14 — E-7-4: PAULI EXCLUSION FROM FERMAT + SEDENION ZERO-DIVISORS
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-023')
 def pauli_exclusion_fermat() -> Dict[str, Any]:
     r"""
     PAULI EXCLUSION PRINCIPLE = FLT + SEDENION ZERO-DIVISOR THEOREM.
@@ -2227,6 +2246,7 @@ def pauli_exclusion_fermat() -> Dict[str, Any]:
 # ENGINE 15 — SLINGSHOT LIGHT
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-023')
 def slingshot_light() -> Dict[str, Any]:
     """
     SLINGSHOT LIGHT: PHOTONS GAIN ENERGY FROM COSMIC GRAVITATIONAL STRUCTURES.
@@ -2386,6 +2406,7 @@ def slingshot_light() -> Dict[str, Any]:
 # ENGINE 16 — STANDARD CANDLE USELESSNESS
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-023')
 def standard_candle_uselessness() -> Dict[str, Any]:
     """
     STANDARD CANDLES ARE FUNDAMENTALLY BROKEN BY THE SLINGSHOT EFFECT.
@@ -2579,6 +2600,7 @@ def standard_candle_uselessness() -> Dict[str, Any]:
 # ENGINE 17 — LAMBDA-CDM CMB IS THE GOLD STANDARD
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-023')
 def lambda_cdm_cmb_gold_standard() -> Dict[str, Any]:
     """
     THE CMB IS THE GOLD STANDARD COSMOLOGICAL MEASUREMENT.
@@ -2774,6 +2796,7 @@ def lambda_cdm_cmb_gold_standard() -> Dict[str, Any]:
 # ENGINE 18 — HALOCLINE: NAVIER-STOKES SURFACE = TWO-DENSITY INTERFACE
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-023')
 def halocline_ns_surface() -> Dict[str, Any]:
     """
     THE HALOCLINE IS THE NAVIER-STOKES σ=½ SURFACE.
@@ -3021,6 +3044,7 @@ def halocline_ns_surface() -> Dict[str, Any]:
 # ENGINE 20 — SEDENION HOLE PUNCH
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-023')
 def sedenion_hole_punch() -> Dict[str, Any]:
     """
     BLACK HOLES ARE CAVITATION OF THE NON-SHEAR SPACETIME MEDIUM.
@@ -3272,6 +3296,7 @@ def sedenion_hole_punch() -> Dict[str, Any]:
 # ENGINE 19 — N-BALL TRANSFORMER: THE LAYER-CROSSING MEASURE
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-023')
 def nball_transformer() -> Dict[str, Any]:
     r"""
     V(n) = π^(n/2) / Γ(n/2 + 1)  IS THE TRANSFORMER BETWEEN CD LAYERS.
@@ -3578,6 +3603,7 @@ def nball_transformer() -> Dict[str, Any]:
 # MASTER FUNCTION
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-023')
 def full_cosmos() -> Dict[str, Any]:
     """Run all 18 Tier 7 engines (10 cosmology + 4 SM from H_RB + 3 slingshot/CMB + 1 halocline)."""
     return {

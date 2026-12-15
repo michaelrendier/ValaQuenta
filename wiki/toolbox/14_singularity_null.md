@@ -1,5 +1,8 @@
 # Singularity-NULL Engine — The Singularity IS Identity. Tower Collapses.
 
+> **RETRACTED IN PART 2026-12-15 (ACA-025).** "Exactly 1 fundamental mode of NULL" was a string literal (computed: 168 zero-divisor pairs in the sedenions, 0 in dimensions 4 and 8) and the "FLT sieve" returned the primes of the sieve of Eratosthenes. Autopsy, replacement and tests: https://github.com/michaelrendier/ValaQuenta/blob/main/archive/ACA-025_singularity_null_turing_diagonal/README.md . The text below is kept as written.
+
+
 **Module:** `ValaQuenta.engines.operators.singularity_null`
 **Import:** `from ValaQuenta.engines.operators.singularity_null.tools import SingularityNullModule`
 **Theory page:** [`../singularity_null.md`](../singularity_null.md)

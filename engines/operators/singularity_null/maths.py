@@ -36,6 +36,7 @@ import cmath
 import numpy as np
 from fractions import Fraction
 from typing import Dict, List, Any, Tuple, Optional
+from ValaQuenta.engine.aca_labels import report_with_narrative as _report_with_narrative, retracted as _retracted   # falsifiability sweep 2026-12-15
 
 
 # ── Ainulindale constants ──────────────────────────────────────────────────────
@@ -58,6 +59,8 @@ RIEMANN_ZEROS = [
 # ENGINE 1 — CIRCLE NULL MODES
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_retracted('ACA-025', 'zero_divisor_pair_count')
+@_report_with_narrative('ACA-025')
 def circle_null_modes() -> Dict[str, Any]:
     """
     HOW MANY WAYS CAN CIRCLE SAY NULL?
@@ -195,7 +198,9 @@ def circle_null_modes() -> Dict[str, Any]:
     ]
 
     return {
-        'claim'            : ('Circle says NULL exactly ONE way: the Ptolemy inversion. '
+        'claim'            : ('RETRACTED (ACA-025): the statement that the circle says NULL "exactly ONE way" was typed prose, not a count. Computed: see count_answer. '
+                              'Every zero-divisor pair being "this word" is an interpretation with no code.'),
+        'claim_retracted'  : ('Circle says NULL exactly ONE way: the Ptolemy inversion. '
                               'Every zero-divisor pair is this word, spoken in a different subspace.'),
         'ptolemy_inversion': {
             'map'          : 'z → R_H²/z̄',
@@ -212,7 +217,8 @@ def circle_null_modes() -> Dict[str, Any]:
             'sample_pairs' : zd_results,
             'all_verified' : all(r['is_zd'] for r in zd_results),
             'one_word'     : 'All zero-divisors speak the same Ptolemy word in their local subspace.',
-            'count_answer' : ('EXACTLY 1 fundamental mode of NULL. '
+            'count_answer' : {'computed': 'unordered pairs {a, b} of two-term elements e_i +- e_j (1 <= i < j < dim) with a*b = 0, by brute force', 'by_dimension': {d: zero_divisor_pair_count(d) for d in (2, 4, 8, 16)}},
+            'count_answer_retracted': ('EXACTLY 1 fundamental mode of NULL. '
                               'Infinitely many zero-divisor pairs, but one algebraic mechanism. '
                               'The circle has a vocabulary of size 1.'),
         },
@@ -242,6 +248,7 @@ def circle_null_modes() -> Dict[str, Any]:
 # ENGINE 2 — TOWER COLLAPSE SNAKES
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-025')
 def tower_collapse_snakes(n_max: int = 30) -> Dict[str, Any]:
     r"""
     SNAKES AND LADDERS IS THE CAYLEY-DICKSON TOWER.
@@ -433,6 +440,7 @@ def tower_collapse_snakes(n_max: int = 30) -> Dict[str, Any]:
 # ENGINE 3 — BERRY-KEATING SINGULARITY
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-025')
 def berry_keating_singularity(max_t: float = 50.0) -> Dict[str, Any]:
     """
     THE SINGULARITY IS THE REPULSIVE FIXED POINT OF H_BK = xp.
@@ -624,6 +632,8 @@ def berry_keating_singularity(max_t: float = 50.0) -> Dict[str, Any]:
 # ENGINE 4 — FLT PRIME EXTINCTION SIEVE
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_retracted('ACA-025', 'nightmare_group.pythagorean_and_survival')
+@_report_with_narrative('ACA-025')
 def flt_prime_extinction_sieve(N: int = 100) -> Dict[str, Any]:
     """
     FERMAT'S LAST THEOREM DEFINES PRIMES BY EXTINCTION.
@@ -834,6 +844,7 @@ def flt_prime_extinction_sieve(N: int = 100) -> Dict[str, Any]:
 # MASTER FUNCTION
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-025')
 def full_singularity_null() -> Dict[str, Any]:
     """Run all 4 Singularity-NULL engines."""
     return {
@@ -843,3 +854,39 @@ def full_singularity_null() -> Dict[str, Any]:
         'berry_keating_singularity': berry_keating_singularity(),
         'flt_prime_extinction'   : flt_prime_extinction_sieve(),
     }
+
+
+def zero_divisor_pair_count(dim: int) -> int:
+    """The number of unordered pairs {a, b} of two-term elements a, b in {e_i + s e_j : 1 <= i < j < dim, s = +-1} of the Cayley-Dickson algebra of dimension ``dim`` with a * b = 0.
+
+    Computed by brute force with the recursive doubling rule (a, b)(c, d) = (ac - d* b, da + b c*); it replaces the retracted literal "exactly 1 fundamental mode of NULL"
+    (ACA-025). 0 for dimensions 1, 2, 4, 8 (division algebras) and 168 for the sedenions.
+
+    :param dim: a power of two
+    :returns: the number of unordered zero-product pairs
+    """
+    def conj(v):
+        return [v[0]] + [-x for x in v[1:]]
+
+    def mul(a, b):
+        n = len(a)
+        if n == 1:
+            return [a[0] * b[0]]
+        h = n // 2
+        a1, a2, b1, b2 = a[:h], a[h:], b[:h], b[h:]
+        c1 = [x - y for x, y in zip(mul(a1, b1), mul(conj(b2), a2))]
+        c2 = [x + y for x, y in zip(mul(b2, a1), mul(a2, conj(b1)))]
+        return c1 + c2
+    els = []
+    for i in range(1, dim):
+        for j in range(i + 1, dim):
+            for sgn in (1, -1):
+                v = [0.0] * dim
+                v[i], v[j] = 1.0, float(sgn)
+                els.append(((i, j, sgn), v))
+    pairs = set()
+    for ka, a in els:
+        for kb, b in els:
+            if all(abs(x) < 1e-12 for x in mul(a, b)):
+                pairs.add(frozenset((ka, kb)))
+    return len(pairs)

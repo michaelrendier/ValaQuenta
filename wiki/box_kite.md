@@ -264,7 +264,7 @@ that axis — static `i`-rotation (the spin) plus tilt-precession (the sweep) �
 the 3-D lemniscate is an **electron orbital probability cloud**: `l = 1` (the
 `p` orbital, the crossing-at-origin dumbbell) is the `b = a` lemniscate of
 revolution; higher `l` are the higher Cassini lobes. Consistent with
-[[spherical]] (`J_N` period 2π → `l = 1` → `Y₁⁰` → `Re(s) = ½`) and the
+[[spherical]] (a standing-wave mode identification; the step to `Re(s) = ½` is retracted, ACA-027) and the
 hydrogen native space (separates in spherical, never in Cartesian).
 
 ## Confidence

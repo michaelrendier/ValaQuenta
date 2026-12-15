@@ -1,5 +1,8 @@
 # Engine: Tier 7 — Cosmology + Mathematics + Standard Model from H_RB
 
+> **RETRACTED IN PART 2026-12-15 (ACA-023).** The typed "SPARC confirmation", the identification of the n-squared degeneracy with the Cayley-Dickson algebra dimension, the fitted unit bridge and the "ESTABLISHED (in code)" Noether label in this function are withdrawn; the function is a report with narrative, not a result. Autopsy, replacement and tests: https://github.com/michaelrendier/ValaQuenta/blob/main/archive/ACA-023_tier7_cosmos/README.md . The text below is kept as written.
+
+
 <!-- engine-facts:begin -->
 **Version:** 0.110 · **Confidence floor:** THEORETICAL · **Equations:** 15 · **Toolbox:** [every equation with its parameters](toolbox/19_tier7_cosmos.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->

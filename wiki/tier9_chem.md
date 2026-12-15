@@ -1,5 +1,8 @@
 # Engine: Tier 9 — D-CHEM: idea-stage cancer-targeting sketch (nothing established; ACA-022)
 
+> **RETRACTED IN PART 2026-12-15 (ACA-022).** Nothing in this notebook is established or medical advice: the cancer vector is seeded noise, the inversion identity holds for every vector, the staging table is an assigned progression and the drug statuses are withdrawn. The idea has not been developed beyond one letter. Autopsy, replacement and tests: https://github.com/michaelrendier/ValaQuenta/blob/main/archive/ACA-022_tier9_chem_cancer_claims/README.md . The text below is kept as written.
+
+
 <!-- engine-facts:begin -->
 **Version:** 0.100 · **Confidence floor:** THEORETICAL · **Equations:** 6 · **Toolbox:** [every equation with its parameters](toolbox/21_tier9_chem.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->

@@ -49,6 +49,7 @@ import math
 import cmath
 from fractions import Fraction
 from typing import Dict, List, Any
+from ValaQuenta.engine.aca_labels import report_with_narrative as _report_with_narrative   # falsifiability sweep 2026-12-15
 
 from ....engine.constants import (
     ALPHA_FS, A_PI, D_STAR, D_STAR_TAUT, D_STAR_GAP, dstar_faces,
@@ -68,6 +69,7 @@ _PHI = (1.0 + math.sqrt(5.0)) / 2.0
 
 # ── 1.  i  —  Cayley-Dickson closure ─────────────────────────────────────────
 
+@_report_with_narrative('ACA-003')
 def derive_i() -> Dict[str, Any]:
     """
     Derivation of i — the imaginary unit.
@@ -155,6 +157,7 @@ def derive_i() -> Dict[str, Any]:
 
 # ── 2.  √  —  σ = ½ IS the square root ───────────────────────────────────────
 
+@_report_with_narrative('ACA-003')
 def derive_sqrt() -> Dict[str, Any]:
     """
     Derivation of √ — the square root operation.
@@ -267,6 +270,7 @@ def derive_sqrt() -> Dict[str, Any]:
 
 # ── 3.  e  —  Berry-Keating canonical equations ───────────────────────────────
 
+@_report_with_narrative('ACA-003')
 def derive_e() -> Dict[str, Any]:
     """
     Derivation of e — Euler's number / the natural base.
@@ -394,6 +398,7 @@ def _emergent_pi_record() -> Dict[str, Any]:
     return {'value': d['value'], 'error_vs_reference': d['error'], 'kind': d['kind'], 'inputs': d['inputs']}
 
 
+@_report_with_narrative('ACA-003')
 def derive_pi() -> Dict[str, Any]:
     """
     Derivation of π — the circle constant.   [corrected 2026-11-28, ACA-003; the original wording is in ContextPlease/INFRACTIONS.md]
@@ -508,6 +513,7 @@ def derive_pi() -> Dict[str, Any]:
 
 # ── 5.  φ  —  Cayley-Dickson recursion eigenvalue ────────────────────────────
 
+@_report_with_narrative('ACA-003')
 def derive_phi() -> Dict[str, Any]:
     """
     Derivation of φ — the golden ratio.
@@ -642,6 +648,7 @@ def derive_phi() -> Dict[str, Any]:
 
 # ── Euler's identity — theorem of complex analysis ─────────────────────────────────
 
+@_report_with_narrative('ACA-003')
 def euler_identity() -> Dict[str, Any]:
     """
     Euler's identity  e^{iπ} + 1 = 0  — a theorem of complex analysis (ESTABLISHED), read here at three σ-facets.
@@ -727,6 +734,7 @@ def euler_identity() -> Dict[str, Any]:
 
 # ── 6.  A_PI  —  Thermal Information Ceiling ─────────────────────────────
 
+@_report_with_narrative('ACA-003')
 def derive_omega_zs() -> Dict[str, Any]:
     r"""
     Derivation of A_PI = W(1) = 0.56714329...
@@ -820,6 +828,7 @@ def derive_omega_zs() -> Dict[str, Any]:
 
 # ── 7.  Alpha_Fermat  —  Causality Ceiling ───────────────────────────────────
 
+@_report_with_narrative('ACA-003')
 def derive_alpha_fermat() -> Dict[str, Any]:
     """
     Derivation of α = 1/137.035999...
@@ -925,6 +934,7 @@ def derive_alpha_fermat() -> Dict[str, Any]:
 
 # ── 8.  d*  —  the four faces ────────────────────────────────────────────────
 
+@_report_with_narrative('ACA-003')
 def derive_d_star() -> Dict[str, Any]:
     r"""
     d\* — the four named faces, read from :mod:`ValaQuenta.engine.constants` (single source).
@@ -1008,6 +1018,7 @@ def derive_d_star() -> Dict[str, Any]:
 
 # ── 9.  Λ  —  Einstein's Cosmological Constant ───────────────────────────────
 
+@_report_with_narrative('ACA-003')
 def derive_lambda() -> Dict[str, Any]:
     r"""
     Derivation of Λ — Einstein's cosmological constant.
@@ -1286,6 +1297,7 @@ def derive_lambda() -> Dict[str, Any]:
 
 # ── Master: all constants ─────────────────────────────────────────────────────
 
+@_report_with_narrative('ACA-003')
 def all_constants() -> Dict[str, Any]:
     r"""
     Run all nine Tier 0 derivations and assemble the complete table.

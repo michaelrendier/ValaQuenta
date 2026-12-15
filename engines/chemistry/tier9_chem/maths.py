@@ -28,6 +28,7 @@ import cmath
 import numpy as np
 _trapz = getattr(np, 'trapezoid', None) or np.trapz   # np.trapz was removed in NumPy 2.0
 from typing import Dict, List, Any, Tuple
+from ValaQuenta.engine.aca_labels import report_with_narrative as _report_with_narrative, retracted as _retracted   # falsifiability sweep 2026-12-15
 
 # ── Ainulindale constants ──────────────────────────────────────────────────────
 A_PI  = 0.5671432904097838
@@ -115,6 +116,7 @@ RADIOLYSIS_G = {
 # ENGINE 1 — PERIODIC TABLE FROM H_RB
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-022')
 def periodic_table() -> Dict[str, Any]:
     """
     THE PERIODIC TABLE FROM H_RB AT THE CD STRATA.
@@ -289,6 +291,7 @@ def periodic_table() -> Dict[str, Any]:
 # ENGINE 2 — COSIC EIIP RESONANT RECOGNITION
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-022')
 def cosic_eiip() -> Dict[str, Any]:
     """
     COSIC RESONANT RECOGNITION MODEL (RRM) + AINULINDALE.
@@ -442,6 +445,7 @@ def cosic_eiip() -> Dict[str, Any]:
 # ENGINE 3 — CANCER AS ZERO-DIVISOR COLLAPSE
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-022')
 def cancer_zero_divisor() -> Dict[str, Any]:
     """
     CANCER = LOCAL ZERO-DIVISOR COLLAPSE.
@@ -641,6 +645,7 @@ def cancer_zero_divisor() -> Dict[str, Any]:
 # ENGINE 4 — DRUG TARGETING
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-022')
 def drug_targeting() -> Dict[str, Any]:
     """
     DRUG = CONFORMAL INVERSION OF CANCER ALGEBRAIC ADDRESS.
@@ -835,6 +840,7 @@ def drug_targeting() -> Dict[str, Any]:
 # ENGINE 5 — HYDRO-RADIOLYSIS CHROMATOGRAPHY (NEW — E-9-5)
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-022')
 def hydro_radiolysis_chromatography() -> Dict[str, Any]:
     """
     HYDRO-RADIOLYSIS CHROMATOGRAPHY: PROBING THE MOLECULAR NOETHER STRUCTURE.
@@ -1112,6 +1118,7 @@ def conformal_inversion_identity(n_vectors: int = 200, seed: int = 0, dim: int =
     return {'n_vectors': n_vectors, 'fraction_passing': passing / n_vectors, 'max_deviation': worst}
 
 
+@_report_with_narrative('ACA-022')
 def full_chem() -> Dict[str, Any]:
     """Run all 5 Tier 9 D-CHEM engines."""
     return {

@@ -1,0 +1,13 @@
+# ACA-023 · `tier7_cosmos`: a typed "SPARC confirmation", a false degeneracy identification, a fitted unit bridge and an "ESTABLISHED (in code)" Noether label
+
+**Status: RETRACTED IN PART, PRESERVED.** `tier7_cosmos_maths_as_found.py` is the file at commit `541a5dd` (frozen, not registered). Specimen tests: `tests/test_aca_023_tier7_cosmos.py`. The module has 24 public functions; 21 take no input and return dictionaries of typed constants, a few computed numbers and prose; all 21 now carry `aca_kind: REPORT WITH NARRATIVE` (see `engine/aca_labels.py`): their `claim`, `reading`, `confidence` and `status` strings are not test results. Three functions are retracted outright.
+
+| function | what the code did | type |
+|---|---|---|
+| `dark_matter_geometry` | `sparc_obs_ratio = 0.57  # observed mean` is typed, `n_galaxies: 175` is typed, `zero_free_params: True` is a literal; the "residual" is |0.57 − A_PI| of two typed numbers; no SPARC data enters. The computed SPARC test is `oblique_gear` (N = 97, ACA-009: the result follows the assumed stellar M/L) | T3, T4, T7 (the same claim as ACA-009, still carried here) |
+| `hydrogen_spectral_cd` | the Balmer/Lyman lines are the Rydberg formula on typed CODATA constants (correct, textbook). The identification "n-th shell = n-th Cayley-Dickson algebra; the n² degeneracy IS the dimension of the CD algebra" is false as stated: the degeneracies are 1, 4, 9, 16, 25 and the algebra dimensions 1, 2, 4, 8, 16 (the function prints both columns). `bridge_eV_per_BK = E_Ryd / (d*/2)` defines a unit by requiring the ground state to match: a fitted conversion, not a prediction (Prime Directive #1) | T5, T1 |
+| `flt_noether_deepened` | `'status': 'ESTABLISHED (in code)'` and "Verified in 4.6M lookups" for J_R + J_G + J_B = 0; the 4.6M-lookup check compares a number with its conjugate (ACA-012). The two Wiles lines are CITED theorems, not computed | T4, T9 |
+
+**What is computed in the other functions.** Examples: the GUE gap statistics from computed zeros (`gue_random_matrix`), the Friedmann survey (`lambda_cdm_omega_zs`: `above_attractor` is False in 6 of 10 rows beside text that says otherwise), the n-ball volumes (`nball_transformer`: `phase_crossing` False in 10 rows). A False that the code computes next to prose that contradicts it is a T5 finding that is *kept*: it is data.
+
+**Replacement and record.** The typed SPARC dictionary is returned as `sparc_retracted` (with comments) and `sparc` now says it is not computed here; the confidence strings are replaced; the originals of every replaced line are in `INFRACTIONS.md`. A `retracted` key names this entry on the three functions.

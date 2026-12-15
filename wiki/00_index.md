@@ -23,8 +23,8 @@ Computed from the repository by `tools/doc_facts.py` (every value is `:CALCULATE
 | engine galleries (no Clay) | 17 engines, 121 pages | `python3 gallery/build_gallery.py` |
 | Clay Millennium Problems gallery (its own gallery) | 35 pages | `ls gallery/clay_millennium/canvas2d_*.html | wc -l` |
 | papers | 1 engineering paper (28 numbered sections, 22 of them engine sections) and 7 Clay problem papers | `grep -c '^## [0-9]' paper/*.md; grep -c '^## [0-9]*[.] Engine' paper/*.md; ls paper/clay/*/PAPER.md` |
-| test files | 39 | `ls tests/test_*.py | wc -l` |
-| tests collected | 782 | `python3 -m pytest --collect-only -q` |
+| test files | 46 | `ls tests/test_*.py | wc -l` |
+| tests collected | 817 | `python3 -m pytest --collect-only -q` |
 
 <!-- facts:end -->
 
@@ -74,7 +74,7 @@ The engines README leads with. Notebooks: [notebooks/engines/](../notebooks/engi
 | [d_star_rg.md](d_star_rg.md) | `engine/d_star_rg.py` (deferred) | THEORETICAL | The CD doubling IS the Wilson RG step; fixed point d*_RG is dimensionally **8** (persistent octonion), numerically 0.24631, closed form OPEN. Flow is a σ=½ saddle (λ≈6) → approach on the stable manifold. **Renormalization is the machine, not a move** — the void is projected (exact resummation), never subtracted. Windows of order ARE renormalization (Feigenbaum). Full spec: `FourthAgePapers/DStarRG/` |
 | [inversion.md](inversion.md) | `engines/operators/inversion/` | THEORETICAL | J_N involution; r=1 is four horizons; Z₄ |
 | [three_ring_scale.md](three_ring_scale.md) | (proposal, `engines/foundations/scale/three_ring_chart`) | THEORETICAL | The Scale = a 3-ring Smith chart = the `(T,R)` section of a Penrose diagram; matched load `Γ=0` = the Cauchy "now"; `z→1/z` = `J_N` = time reversal; `{4:8:4}` sedenion grading as a spectral refinement of conformal infinity — **can't land at 4 (past/future), can land at 8 (now), for opposite reasons**: past = gain-0 = full but write-once (Hands / long-term memory), future = gain-√2 = empty & forward-divergent (Mind's Eye / working memory; geostrophic chaos), now = gain-1 = `𝕆 = CD(ℍ_past, ℍ_future)`, the merge into action; academic, offered to the conformal-infinity literature |
-| [spherical.md](spherical.md) | `engines/physics/spherical/` | maths-only | J_N period 2π → l=1 → Y₁⁰ → Re(s)=½ |
+| [spherical.md](spherical.md) | `engines/physics/spherical/` | maths-only | standing-wave mode on S² (the further steps to Re(s)=½ are retracted, ACA-027) |
 | [lagrangian.md](lagrangian.md) | `engines/physics/lagrangian/` | THEORETICAL | L_NN; 6/8 equations parameterised |
 | [t32_nilpotency.md](t32_nilpotency.md) | `engines/foundations/t32_nilpotency/` | ESTABLISHED | Hyperwebster address + T32/GF(2) multiplication + nilpotency test, one implementation |
 | [prime_gauge_field.md](prime_gauge_field.md) | `engines/operators/prime_gauge_field/` | THEORETICAL | Weyl-shaped local-scale connection from Γ(s) = (s−1)/(s+1); F = 2·Im(dΓ/ds), zero on the real axis and on σ = −1 |

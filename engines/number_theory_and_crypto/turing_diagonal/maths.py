@@ -34,6 +34,7 @@ import hashlib
 import numpy as np
 from fractions import Fraction
 from typing import Dict, List, Any, Tuple
+from ValaQuenta.engine.aca_labels import report_with_narrative as _report_with_narrative, retracted as _retracted   # falsifiability sweep 2026-12-15
 
 
 # ── Ainulindale constants ──────────────────────────────────────────────────────
@@ -47,6 +48,7 @@ E_RECIP     = 1.0 / math.e   # derangement probability limit
 # ENGINE 1 — PREDICTION DIAGONAL TEST
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-025')
 def prediction_diagonal_test(prediction: str = "this statement is false") -> Dict[str, Any]:
     """
     APPLY THE TURING DIAGONAL TO A PREDICTION.
@@ -240,6 +242,7 @@ def prediction_diagonal_test(prediction: str = "this statement is false") -> Dic
 # ENGINE 2 — ENIGMA DERANGEMENT
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-025')
 def enigma_derangement(n: int = 26) -> Dict[str, Any]:
     """
     THE ENIGMA AS A TURING PROOF OF CONCEPT.
@@ -420,6 +423,7 @@ def enigma_derangement(n: int = 26) -> Dict[str, Any]:
 # ENGINE 3 — HYPERCOMPLEX IDENTITY DIAGONAL
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-025')
 def hypercomplex_identity_diagonal() -> Dict[str, Any]:
     """
     THE DIAGONAL FLIP IS i² = -1 = [[-1, 0], [0, -1]].
@@ -603,6 +607,7 @@ def hypercomplex_identity_diagonal() -> Dict[str, Any]:
 # ENGINE 4 — TURING HALTING DIAGONAL
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-025')
 def turing_halting_diagonal(n_programs: int = 50) -> Dict[str, Any]:
     """
     D(D): THE PROGRAM THAT DEFEATS HALT.

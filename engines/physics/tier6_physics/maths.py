@@ -36,6 +36,7 @@ import cmath
 import numpy as np
 _trapz = getattr(np, 'trapezoid', None) or np.trapz   # np.trapz was removed in NumPy 2.0
 from typing import Dict, List, Any, Tuple
+from ValaQuenta.engine.aca_labels import report_with_narrative as _report_with_narrative, retracted as _retracted   # falsifiability sweep 2026-12-15
 
 # ── Physical constants (SI) ────────────────────────────────────────────────────
 HBAR      = 1.054571817e-34     # J·s   (Planck reduced)
@@ -140,6 +141,7 @@ def build_multiplication_table(dim: int = 16) -> np.ndarray:
 # ENGINE 1 — SEDENION ARITHMETIC: Zero Divisors = Addition, CD Tower = Subtraction
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-024')
 def sedenion_arithmetic() -> Dict[str, Any]:
     """
     FOUNDATION CLAIM: Zero Divisors = Addition. CD Tower = Subtraction.
@@ -320,6 +322,7 @@ def sedenion_arithmetic() -> Dict[str, Any]:
 # ENGINE 2 — FULL QUANTUM MECHANICS
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-024')
 def quantum_mechanics() -> Dict[str, Any]:
     """
     FULL QUANTUM MECHANICS derived from H_RB at σ=½.
@@ -530,6 +533,7 @@ def quantum_mechanics() -> Dict[str, Any]:
 # ENGINE 3 — FULL STANDARD MODEL LAGRANGIAN
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-024')
 def standard_model() -> Dict[str, Any]:
     """
     FULL STANDARD MODEL LAGRANGIAN from SMMIP (term-for-term).
@@ -727,6 +731,7 @@ def standard_model() -> Dict[str, Any]:
 # ENGINE 4 — DIRAC EQUATION
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-024')
 def dirac_equation() -> Dict[str, Any]:
     """
     FULL DIRAC EQUATION from the CD tower.
@@ -882,6 +887,7 @@ def dirac_equation() -> Dict[str, Any]:
 # ENGINE 5 — GAUGE UNIFICATION
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-024')
 def gauge_unification() -> Dict[str, Any]:
     """
     GAUGE UNIFICATION: U(1) × SU(2) × SU(3) from ℂ × ℍ × 𝕆  (Dixon 1994).
@@ -992,7 +998,8 @@ def gauge_unification() -> Dict[str, Any]:
         actual_sign = int(np.sign(prod[actual_k]))
         octonion_triples.append({
             'triple': f'e{i}·e{j}',
-            'result': f'{"+", "-"}[actual_sign > 0]e{actual_k}',
+            'result': f"{'+' if actual_sign > 0 else '-'}e{actual_k}",
+            'result_before_2026_12_15': f'{"+", "-"}[actual_sign > 0]e{actual_k}',   # kept: the f-string formatted a tuple and printed "('+', '-')[actual_sign > 0]e3" (ACA-024)
             'k_idx' : actual_k,
             'sign'  : actual_sign,
         })
@@ -1000,6 +1007,8 @@ def gauge_unification() -> Dict[str, Any]:
     # ── Running coupling constants ────────────────────────────────────────
     # 1-loop RGE: α_i(μ) = α_i(M_Z) / (1 + b_i·α_i(M_Z)·ln(μ/M_Z)/2π)
     # b-coefficients (1-loop, SM):
+    # RETRACTED (ACA-024): the three coefficients below have the wrong sign for the formula used (and b1 the non-GUT magnitude): alpha_3 rose with energy in the printed table, alpha_1 fell.
+    # Replaced by sm_beta_coefficients() (computed from the Standard Model field content) and running_couplings_one_loop(); the old table is returned as running_couplings_retracted.
     b1 = -41/6; b2 = 19/6; b3 = 7.0   # (for α₁, α₂, α₃ in GUT normalisation)
 
     alpha_MZ = {'alpha_1': 0.0170, 'alpha_2': 0.0338, 'alpha_3': 0.118}
@@ -1021,6 +1030,8 @@ def gauge_unification() -> Dict[str, Any]:
             'unified': (abs(a1-a2) < 0.005 and abs(a2-a3) < 0.005) if isinstance(a1, float) and isinstance(a2, float) and isinstance(a3, float) else False,
         })
 
+    running_retracted = running
+    running = running_couplings_one_loop()['rows']
     # Find approximate unification scale
     gut_scale = None
     for row in running:
@@ -1040,7 +1051,12 @@ def gauge_unification() -> Dict[str, Any]:
             'interpretation': 'Fano plane = octonion multiplication = color charge structure of SU(3)',
         },
         'running_couplings' : running,
-        'gut_scale'         : gut_scale or '~10¹⁵-10¹⁶ GeV (approximate unification)',
+        'running_couplings_retracted': running_retracted,
+        'beta_coefficients' : sm_beta_coefficients(),
+        'crossings'         : running_couplings_one_loop()['crossings'],
+        'closest_approach'  : running_couplings_one_loop()['closest_approach'],
+        'gut_scale'         : gut_scale or 'none: the three one-loop couplings do not meet within the 0.005 tolerance at any sampled energy (see crossings for the pairwise scales)',
+        'gut_scale_retracted': '~10¹⁵-10¹⁶ GeV (approximate unification)',
         'sedenion_map'      : {
             'e0'    : 'identity (no force)',
             'e1'    : 'U(1) hypercharge generator',
@@ -1058,6 +1074,7 @@ def gauge_unification() -> Dict[str, Any]:
 # ENGINE 6 — HIGGS MECHANISM
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-024')
 def higgs_mechanism() -> Dict[str, Any]:
     r"""
     HIGGS MECHANISM = Spontaneous Symmetry Breaking at the Brim.
@@ -1187,6 +1204,7 @@ def higgs_mechanism() -> Dict[str, Any]:
 # ENGINE 7 — PARTICLE SPECTRUM: All 17 SM particles from 16 sedenion strata
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-024')
 def particle_spectrum() -> Dict[str, Any]:
     """
     ALL 17 STANDARD MODEL PARTICLES from the 16 sedenion strata.
@@ -1285,6 +1303,7 @@ def particle_spectrum() -> Dict[str, Any]:
 # ENGINE 8 — FEYNMAN PATH INTEGRAL
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-024')
 def feynman_path_integral() -> Dict[str, Any]:
     r"""
     FEYNMAN PATH INTEGRAL from the BK action (Tier 5 ln engine).
@@ -1429,6 +1448,7 @@ def feynman_path_integral() -> Dict[str, Any]:
 # ENGINE 9 — HYPERCOMPLEX EULER IDENTITY
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-024')
 def hypercomplex_euler() -> Dict[str, Any]:
     """
     THE HYPERCOMPLEX EULER IDENTITY.
@@ -1767,6 +1787,7 @@ def hypercomplex_euler() -> Dict[str, Any]:
 # MASTER FUNCTION
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-024')
 def full_physics() -> Dict[str, Any]:
     """Run all 9 Tier 6 physics engines. Returns the complete physics layer."""
     return {
@@ -1783,3 +1804,76 @@ def full_physics() -> Dict[str, Any]:
         'feynman_path_integral' : feynman_path_integral(),
         'hypercomplex_euler'    : hypercomplex_euler(),
     }
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# ACA-024 replacements: one-loop running from the Standard Model field content
+# ══════════════════════════════════════════════════════════════════════════════
+
+def sm_beta_coefficients(n_generations: int = 3, n_higgs: int = 1) -> Dict[str, Any]:
+    """The one-loop beta coefficients b_i of SU(3), SU(2) and U(1) (GUT normalisation) computed from the Standard Model field content, not typed.
+
+    b = -(11/3) C2(adjoint) + (2/3) sum over Weyl fermions of T(R) + (1/3) sum over complex scalars of T(R), with T = 1/2 for a fundamental of SU(N) and T = dim_other * Y^2
+    for U(1) (hypercharge normalised so that Q = T3 + Y), multiplied by 3/5 for the GUT normalisation of the U(1). Convention: d(1/alpha_i)/d ln mu = -b_i / (2 pi), so b > 0 grows.
+
+    :param n_generations: number of fermion generations
+    :param n_higgs: number of Higgs doublets
+    :returns: dict with b1, b2, b3 as Fractions (strings) and the per-generation sums used
+    """
+    from fractions import Fraction as F
+    # one generation of left-handed Weyl fermions: (dim SU3, dim SU2, Y)
+    ferm = [(3, 2, F(1, 6)), (3, 1, F(-2, 3)), (3, 1, F(1, 3)), (1, 2, F(-1, 2)), (1, 1, F(1, 1))]
+    t3 = sum(F(1, 2) * d2 for d3, d2, _ in ferm if d3 == 3)           # SU(3): each triplet contributes T = 1/2 times the SU(2) multiplicity
+    t2 = sum(F(1, 2) * d3 for d3, d2, _ in ferm if d2 == 2)           # SU(2): each doublet contributes T = 1/2 times the SU(3) multiplicity
+    t1 = sum(d3 * d2 * y * y for d3, d2, y in ferm)                   # U(1): dim_other * Y^2 summed
+    b3 = F(-11, 1) + F(2, 3) * t3 * n_generations
+    b2 = F(-22, 3) + F(2, 3) * t2 * n_generations + F(1, 3) * F(1, 2) * n_higgs
+    b1 = F(3, 5) * (F(2, 3) * t1 * n_generations + F(1, 3) * 2 * F(1, 4) * n_higgs)
+    return {'b1': str(b1), 'b2': str(b2), 'b3': str(b3), 'per_generation_sums': {'T_su3': str(t3), 'T_su2': str(t2), 'sum_Y2': str(t1)},
+            'n_generations': n_generations, 'n_higgs': n_higgs}
+
+
+def running_couplings_one_loop(alpha_mz: Dict[str, float] = None, energies_GeV: List[float] = None, n_generations: int = 3, n_higgs: int = 1) -> Dict[str, Any]:
+    """One-loop running of alpha_1 (GUT normalised), alpha_2, alpha_3 with the computed coefficients, and the pairwise crossing scales.
+
+    1/alpha_i(mu) = 1/alpha_i(M_Z) - (b_i / 2 pi) ln(mu / M_Z). The starting values are ASSIGNED inputs (typed, not re-read from the PDG in this module). The output follows
+    every input: the starting couplings and the number of Higgs doublets move the crossing scales; the number of generations does NOT move them (each generation adds the same 4/3
+    to b1, b2 and b3 because it fills complete SU(5) multiplets), it only moves the absolute values, so the spread at closest approach changes while the crossings do not.
+
+    :param alpha_mz: starting values at M_Z for 'alpha_1', 'alpha_2', 'alpha_3' (default 0.0170, 0.0338, 0.118)
+    :param energies_GeV: the energies tabulated
+    :param n_generations: number of generations
+    :param n_higgs: number of Higgs doublets
+    :returns: dict with the rows, the pairwise crossing scales (GeV) and the spread of the three couplings at the closest approach
+    """
+    a0 = alpha_mz or {'alpha_1': 0.0170, 'alpha_2': 0.0338, 'alpha_3': 0.118}
+    Ms = 91.1876
+    energies = energies_GeV or [Ms, 1e3, 1e6, 1e9, 1e12, 1e15, 1e16]
+    b = {k: float(__import__('fractions').Fraction(v)) for k, v in sm_beta_coefficients(n_generations, n_higgs).items() if k in ('b1', 'b2', 'b3')}
+    idx = {'alpha_1': 'b1', 'alpha_2': 'b2', 'alpha_3': 'b3'}
+
+    def inv(name, E):
+        return 1.0 / a0[name] - b[idx[name]] / (2 * math.pi) * math.log(E / Ms)
+    rows = []
+    for E in energies:
+        vals = {n: 1.0 / inv(n, E) if inv(n, E) > 0 else float('nan') for n in a0}
+        ok = all(v == v for v in vals.values())
+        spread = (max(vals.values()) - min(vals.values())) / (sum(vals.values()) / 3) if ok else float('nan')
+        rows.append({'E_GeV': f'{E:.2e}', **{n: round(v, 6) for n, v in vals.items()}, 'relative_spread': spread,
+                     'unified': bool(ok and spread < 0.01)})     # ASSIGNED tolerance: the three couplings within 1 % of their mean
+    cross = {}
+    for x, y in (('alpha_1', 'alpha_2'), ('alpha_2', 'alpha_3'), ('alpha_1', 'alpha_3')):
+        db = (b[idx[x]] - b[idx[y]]) / (2 * math.pi)
+        cross[f'{x}={y}'] = Ms * math.exp((1.0 / a0[x] - 1.0 / a0[y]) / db) if db != 0 else None
+    ls = [math.log10(v) for v in cross.values() if v]
+    best = (float('inf'), None)
+    for k in range(200, 1900):                       # log10 E / GeV from 2.00 to 18.99 in steps of 0.01
+        E = 10 ** (k / 100.0)
+        v = [1.0 / inv(n, E) for n in a0 if inv(n, E) > 0]
+        if len(v) == 3:
+            sp = (max(v) - min(v)) / (sum(v) / 3)
+            if sp < best[0]:
+                best = (sp, E)
+    return {'rows': rows, 'crossings': cross, 'log10_spread_of_crossings': (max(ls) - min(ls)) if ls else None, 'b': b,
+            'closest_approach': {'relative_spread': best[0], 'E_GeV': best[1]}}
+

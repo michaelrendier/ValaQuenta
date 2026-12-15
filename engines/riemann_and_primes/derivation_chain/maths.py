@@ -63,6 +63,7 @@ It is a computer-science engine; its functions compute the quantities named. The
 import math
 import cmath
 from typing import Dict, List, Any
+from ValaQuenta.engine.aca_labels import report_with_narrative as _report_with_narrative   # falsifiability sweep 2026-12-15
 
 from ...operators.h_rb_hat.maths import (
     PRIMES, RIEMANN_ZEROS,
@@ -84,6 +85,7 @@ PHI      = (1.0 + math.sqrt(5.0)) / 2.0
 # TIER 1 — Riemann = Fermat
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-008')
 def riemann_equals_fermat() -> Dict[str, Any]:
     """
     RETRACTED 2026-11-29 (ACA-008, T2/T4/T8): "functional_eq_verified" compares a number with its conjugate; "frey_smooth" takes no Fermat input; the
@@ -198,6 +200,7 @@ def riemann_equals_fermat() -> Dict[str, Any]:
 # TIER 2 — What Drops Out
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-008')
 def yang_mills_dropout() -> Dict[str, Any]:
     r"""
     RETRACTED 2026-11-29 (ACA-008, ACA-001 family): "mass gap" is |A_PI − 0.246·ln 10|, the rounding of d* to three digits; with d* = A_PI/ln 10 it is 0.
@@ -278,6 +281,7 @@ def yang_mills_dropout() -> Dict[str, Any]:
     }
 
 
+@_report_with_narrative('ACA-008')
 def berry_keating_dropout() -> Dict[str, Any]:
     """
     RETRACTED 2026-11-29 (ACA-008, T4; ACA-007 for the ladder): any function of the product xp is scale invariant, so xp is not unique; the uniqueness
@@ -354,6 +358,7 @@ def berry_keating_dropout() -> Dict[str, Any]:
     }
 
 
+@_report_with_narrative('ACA-008')
 def noether_dropout() -> Dict[str, Any]:
     """
     RETRACTED 2026-11-29 (ACA-008, T2/T5): J_G is defined as −(J_R+J_B), so the balance is 0 for any J_R, J_B; the σ scan has no minimum at ½ and its
@@ -430,6 +435,7 @@ def noether_dropout() -> Dict[str, Any]:
     }
 
 
+@_report_with_narrative('ACA-008')
 def navier_stokes_dropout() -> Dict[str, Any]:
     r"""
     RETRACTED 2026-11-29 (ACA-008, T5): the "standing wave" is a travelling phase wave, |ψ| = 1 everywhere, no node; the dark-matter reading and
@@ -516,6 +522,7 @@ def navier_stokes_dropout() -> Dict[str, Any]:
     }
 
 
+@_report_with_narrative('ACA-008')
 def langlands_dropout() -> Dict[str, Any]:
     """
     RETRACTED 2026-11-29 (ACA-008, T4): 'verified': True is a literal and e_k ↔ GL(k+1) is a label; CLAIM DC-7. The modularity theorem is one instance of
@@ -582,6 +589,7 @@ def langlands_dropout() -> Dict[str, Any]:
     }
 
 
+@_report_with_narrative('ACA-008')
 def bsd_dropout() -> Dict[str, Any]:
     """
     RETRACTED 2026-11-29 (ACA-008, T7/T8): the curve y²=x³−x²−2x is listed as rank 1; PARI gives conductor 96, rank 0, analytic rank 0 (rank 1 is the curve
@@ -643,6 +651,7 @@ def bsd_dropout() -> Dict[str, Any]:
 # TIER 3 — H_RB Emergence
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-008')
 def h_rb_emergence() -> Dict[str, Any]:
     """
     RETRACTED 2026-11-29 (ACA-008, T4): 'not_postulated': True is a literal; the assembly below is a definition (DC-3); R_vals is x·(1/x) = 1 for every prime.
@@ -752,6 +761,7 @@ def h_rb_emergence() -> Dict[str, Any]:
 # TIER 4 — Geometries → Geometric Observer
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-008')
 def geometry_definition() -> Dict[str, Any]:
     """
     2026-11-29 (ACA-008): the equidistance statement |s|=|s−1| ⇔ Re s = ½ is computed and holds. "The zeros settle at σ = ½ because it is the equator" is the
@@ -852,6 +862,7 @@ def geometry_definition() -> Dict[str, Any]:
     }
 
 
+@_report_with_narrative('ACA-008')
 def geometric_observer() -> Dict[str, Any]:
     """
     RETRACTED 2026-11-29 (ACA-008, T1): "spec(H_obs) = {γ_n}" is the list RIEMANN_ZEROS handed back (shift the list and the "spectrum" shifts); no operator is
@@ -980,6 +991,7 @@ def geometric_observer() -> Dict[str, Any]:
 # TIER 5 — D-LN: ln(x) as Natural Unit
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-008')
 def ln_natural_unit() -> Dict[str, Any]:
     r"""
     2026-11-29 (ACA-008): d(ln x)/dt = 1 for ẋ = x is an identity and holds; the explicit formula is checked in explicit_formula_check(). RETRACTED: "one decade = one
@@ -1079,6 +1091,7 @@ def ln_natural_unit() -> Dict[str, Any]:
     }
 
 
+@_report_with_narrative('ACA-008')
 def d_star_tower_ln10() -> Dict[str, Any]:
     r"""
     2026-11-29 (ACA-008): the three residuals are computed and the closest is log₂(dim+1) (0.316), not the linear weight (1.387) as the derivation text said (corrected);
@@ -1181,6 +1194,7 @@ def d_star_tower_ln10() -> Dict[str, Any]:
     }
 
 
+@_report_with_narrative('ACA-008')
 def planck_ln_connection() -> Dict[str, Any]:
     """
     2026-11-29 (ACA-008): E_Planck and T_Planck are computed and agree with scipy.constants; "ratio" is ln 2 identically (k_B cancels); "ħ × ln 2 = one Planck energy" is
@@ -1284,6 +1298,7 @@ def planck_ln_connection() -> Dict[str, Any]:
 # MASTER — Full derivation chain
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_report_with_narrative('ACA-008')
 def full_derivation_chain() -> Dict[str, Any]:
     """
     Run all tiers in order. Returns the complete derivation chain.
@@ -1457,6 +1472,7 @@ def phase_wave_has_no_node() -> Dict[str, Any]:
             'note': 'T = 2L/c with L = 50,000 ly is 100,000 yr (arithmetic holds); nothing links ω = 1 in the wave to that period.'}
 
 
+@_report_with_narrative('ACA-008')
 def bsd_curve_table() -> Dict[str, Any]:
     """
     Rank and analytic rank of four curves from PARI (cypari), against the ranks the engine typed.

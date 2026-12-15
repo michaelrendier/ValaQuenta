@@ -1,5 +1,8 @@
 # Engine: Tier 6 — Full Physics: QM + Standard Model
 
+> **RETRACTED IN PART 2026-12-15 (ACA-024).** The running couplings and the "approximate unification at 10^15 to 10^16 GeV" in this module had beta coefficients of the wrong sign; computed from the field content the three one-loop couplings do not meet (crossings 8.7e12, 2.2e14, 9.7e16 GeV). Autopsy, replacement and tests: https://github.com/michaelrendier/ValaQuenta/blob/main/archive/ACA-024_tier6_physics_running_couplings/README.md . The text below is kept as written.
+
+
 <!-- engine-facts:begin -->
 **Version:** 0.100 · **Confidence floor:** THEORETICAL · **Equations:** 10 · **Toolbox:** [every equation with its parameters](toolbox/18_tier6_physics.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->

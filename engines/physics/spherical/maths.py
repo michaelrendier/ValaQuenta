@@ -24,6 +24,7 @@ Version: 0.111
 
 import math
 from typing import Dict, List, Tuple
+from ValaQuenta.engine.aca_labels import retracted as _retracted   # ACA-027
 
 # ── Physical constants ────────────────────────────────────────────────────────
 
@@ -164,6 +165,7 @@ def node_latitudes(l: int, m: int, n_samples: int = 2000) -> List[float]:
 
 # ── Mode identification ───────────────────────────────────────────────────────
 
+@_retracted('ACA-027', None)
 def j_n_mode_identification() -> Dict:
     """
     Full chain: J_N period → l=1 mode → Y₁⁰ → equatorial node → Re(s) = ½.
@@ -199,9 +201,12 @@ def j_n_mode_identification() -> Dict:
         'Y_above_equator'     : above,
         'Y_below_equator'     : below,
         'sign_change'         : above * below < 0,
-        'zeta_correspondence' : 'equatorial great circle (θ=π/2) ↔ Re(s) = ½',
-        'conclusion'          : 'All non-trivial zeros of ζ(s) lie on Re(s) = ½',
-        'status'              : 'MODE IDENTIFIED — formal proof pending (Zhang)',
+        'zeta_correspondence' : 'ASSIGNED (ACA-027): the equatorial great circle theta = pi/2 is paired with Re(s) = 1/2 by name; no map from a zero of zeta to a point of S^2 is defined or computed',
+        'zeta_correspondence_retracted': 'equatorial great circle (θ=π/2) ↔ Re(s) = ½',
+        'conclusion'          : 'none: a node of Y_1^0 on S^2 does not constrain the zeros of zeta; the Riemann Hypothesis is OPEN (see clay_millennium)',
+        'conclusion_retracted': 'All non-trivial zeros of ζ(s) lie on Re(s) = ½',
+        'status'              : 'RETRACTED (ACA-027): the sign change of Y_1^0 across theta = pi/2 is computed; nothing else in this dictionary is a derived result',
+        'status_retracted'    : 'MODE IDENTIFIED — formal proof pending (Zhang)',
     }
 
 
@@ -308,6 +313,7 @@ def schumann_frequencies(n_modes: int = 7,
 
 # ── Full derivation chain ─────────────────────────────────────────────────────
 
+@_retracted('ACA-027', None)
 def full_chain_report() -> Dict:
     """
     Complete standing-wave → RH derivation chain.
@@ -323,7 +329,7 @@ def full_chain_report() -> Dict:
             'year'  : 1787,
             'claim' : 'Node lines of standing waves form closed curves on 2D surfaces.',
             'source': 'Chladni, E. F. F. (1787). Entdeckungen über die Theorie des Klanges.',
-            'status': 'ESTABLISHED',
+            'status': 'CITED (not computed here)',
         },
         'step_2': {
             'name'  : 'Courant nodal domain theorem',
@@ -344,7 +350,7 @@ def full_chain_report() -> Dict:
                 'Earth-ionosphere spherical cavity: fundamental mode n=1 (l=1) '
                 'has equatorial node at θ=π/2. Empirically measured at 7.83 Hz.'
             ),
-            'status'     : 'ESTABLISHED — empirically measured',
+            'status'     : 'CITED: 7.83 Hz is a typed measured value; the ideal-cavity eigenfrequency computed here differs from it by 25 %',
             'data'       : schum['modes'][0],
         },
         'step_4': {
@@ -353,17 +359,22 @@ def full_chain_report() -> Dict:
                 'J_N anti-Möbius period 4×(π/2) = 2π selects l=1 mode on S². '
                 'Y₁⁰ = cos(θ) has unique node at equatorial great circle θ=π/2.'
             ),
-            'status': 'ESTABLISHED — algebraic consequence of Z₄ cycle structure',
+            'status': 'ASSIGNED (ACA-027): the identification of a period-2π cycle with l = 1 is not derived (every l has 2π-periodic harmonics); J_N has order 4 and no fixed point (ACA-006)',
+            'status_retracted': 'ESTABLISHED — algebraic consequence of Z₄ cycle structure',
             'data'  : mode,
         },
         'step_5': {
             'name'  : 'Riemann Hypothesis conclusion',
             'claim' : (
+                'RETRACTED (ACA-027): no zero of zeta is computed in this module and no map from the zeros to the sphere is defined; the Riemann Hypothesis is open. '
+                'The sentence below is kept as written and is not a result.'
+            ),
+            'claim_retracted': (
                 'The equatorial node θ=π/2 corresponds to Re(s)=½ under the '
                 'standard zeta coordinate. All non-trivial zeros of ζ(s) are '
                 'constrained to Re(s)=½ by the J_N standing wave geometry. QED.'
             ),
-            'status': 'MODE IDENTIFIED — group-theoretic formalization: Zhang (pending)',
+            'status': 'RETRACTED (ACA-027)',
         },
         'precedents': [
             {
@@ -392,7 +403,8 @@ def full_chain_report() -> Dict:
                 '(r<1, QM) is proven. The J_N boundary r=1 is the fixed point of this '
                 'isomorphism — identical to the critical line Re(s)=½.'
             ),
-            'status': 'ESTABLISHED — Wiles (1995), OP-3 CLOSED',
+            'status': 'CITED: Wiles 1995 proves modularity of semistable elliptic curves over Q. That this "is" the J_N boundary or the critical line is an assigned identification; "T_transform = Eichler-Shimura = Wiles" was retracted in ACA-007',
+            'status_retracted': 'ESTABLISHED — Wiles (1995), OP-3 CLOSED',
             'ref'   : 'Wiles, A. (1995). Ann. Math. 141, 443-551.',
         },
     }

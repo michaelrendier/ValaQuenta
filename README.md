@@ -8,6 +8,8 @@
 Ainulindale (the Music) → ValaQuenta (the engines) → VAPMIP (the world)
 ```
 
+> **State of the code (2026-12-15).** Not every engine here can say no. A falsifiability sweep rated each engine A to D with its evidence, and found retracted or contradicted content in several (register entries ACA-021 to ACA-027, in addition to ACA-001 to ACA-020): [Ainulindale wiki 155](https://github.com/michaelrendier/Ainulindale/blob/main/wiki/155_falsifiability_sweep_valaquenta_and_udeo.md) is the one place that lists every engine, its grade, its tests and what was found; each retraction has its original in [`archive/`](archive/) with an autopsy and specimen tests; the register is [AI_CONSTRUCTION_ARTEFACTS.md](https://github.com/michaelrendier/ContextPlease/blob/main/AI_CONSTRUCTION_ARTEFACTS.md). Retracted text is kept, labelled, and never deleted.
+
 Python ≥ 3.9 · License **GPL-3.0-only** ([LICENSE](LICENSE)) · the version, the engine and equation counts and every other number about the repository are in the table below, computed from the code.
 
 ValaQuenta is a Python package of exact mathematical engines. Each engine is a
@@ -34,8 +36,8 @@ Computed from the repository by `tools/doc_facts.py` (every value is `:CALCULATE
 | engine galleries (no Clay) | 17 engines, 121 pages | `python3 gallery/build_gallery.py` |
 | Clay Millennium Problems gallery (its own gallery) | 35 pages | `ls gallery/clay_millennium/canvas2d_*.html | wc -l` |
 | papers | 1 engineering paper (28 numbered sections, 22 of them engine sections) and 7 Clay problem papers | `grep -c '^## [0-9]' paper/*.md; grep -c '^## [0-9]*[.] Engine' paper/*.md; ls paper/clay/*/PAPER.md` |
-| test files | 39 | `ls tests/test_*.py | wc -l` |
-| tests collected | 782 | `python3 -m pytest --collect-only -q` |
+| test files | 46 | `ls tests/test_*.py | wc -l` |
+| tests collected | 817 | `python3 -m pytest --collect-only -q` |
 
 <!-- facts:end -->
 
