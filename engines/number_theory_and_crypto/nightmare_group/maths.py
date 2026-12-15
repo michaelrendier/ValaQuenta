@@ -13,7 +13,7 @@ Labels: ESTABLISHED (literature), the suffix :CALCULATED for what this code repr
 from __future__ import annotations
 
 from itertools import combinations
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from ValaQuenta.engines.number_theory_and_crypto.nightmare_group import data as D
 from ValaQuenta.engines.sedenion_algebra.hypergon_constructibility import maths as HG
@@ -267,7 +267,8 @@ def monster_order_from_degrees() -> Dict[str, Any]:
             m //= p
             fac[p] = fac.get(p, 0) + 1
     return {'degrees': len(deg), 'distinct_degrees': len(set(deg)), 'order': n, 'factorisation': fac, 'primes': sorted(fac), 'closed': m == 1,
-            'twenty_digit_check': len(str(n)) == 54}
+            'twenty_digit_check': len(str(n)) == 54,   # RETRACTED NAME (2026-12-15, ACA-021): the key says twenty digits and tests 54; kept for old callers, see fifty_four_digit_check
+            'fifty_four_digit_check': len(str(n)) == 54}
 
 
 def class_number(disc: int) -> int:
@@ -365,14 +366,15 @@ D_ADE_PRIMES = [2, 3, 5, 7, 13]
 
 # ── the Fermat reading: the gap and its fill (imported, then measured against a control) ───────────────────────────────────────────────────
 
-def gap_and_fill() -> Dict[str, Any]:
+def gap_and_fill(fill_primes: Optional[List[int]] = None) -> Dict[str, Any]:
     """The Niemeier gap {1, 11, 15} modulo 16 and what the supersingular primes do to it, with the exact control: all subsets of 15 of the 20 primes up to 71, counted, for how often they too
     reach the gap residues. The Niemeier part and the typed prime list are those of ``hypergon_constructibility`` (single source); the primes used here are the computed ones.
 
+    :param fill_primes: the primes whose residues are tested against the gap; None uses the supersingular primes computed by genus (``supersingular_primes_by_genus``). Passing another list shows the result follows the input (ACA-021: the retracted engine returned full coverage for any list).
     :returns: the gap, the residues reached by the Niemeier Coxeter numbers and by the supersingular primes, their overlap and union, and the control counts
     """
     gap = HG.niemeier_gap_theorem()
-    ss = supersingular_primes_by_genus(100)['primes']
+    ss = sorted(fill_primes) if fill_primes is not None else supersingular_primes_by_genus(100)['primes']   # ACA-021: the output must follow this input
     nres = set(gap['residues_reached'])
     pres = {p % 16 for p in ss}
     pool = [p for p in range(2, 72) if all(p % q for q in range(2, int(p ** 0.5) + 1))]
