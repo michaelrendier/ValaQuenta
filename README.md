@@ -34,7 +34,8 @@ Computed from the repository by `tools/doc_facts.py` (every value is `:CALCULATE
 | engine galleries (no Clay) | 17 engines, 121 pages | `python3 gallery/build_gallery.py` |
 | Clay Millennium Problems gallery (its own gallery) | 35 pages | `ls gallery/clay_millennium/canvas2d_*.html | wc -l` |
 | papers | 1 engineering paper (28 numbered sections, 22 of them engine sections) and 7 Clay problem papers | `grep -c '^## [0-9]' paper/*.md; grep -c '^## [0-9]*[.] Engine' paper/*.md; ls paper/clay/*/PAPER.md` |
-| test files | 38 | `ls tests/test_*.py | wc -l` |
+| test files | 39 | `ls tests/test_*.py | wc -l` |
+| tests collected | 782 | `python3 -m pytest --collect-only -q` |
 
 <!-- facts:end -->
 
@@ -163,7 +164,7 @@ every equation with its parameters, confidence and a worked call.
 | `tier6_physics` | Tier 6 — Full Physics: QM + Standard Model | 10 | THEORETICAL | [toolbox](wiki/toolbox/18_tier6_physics.md) · [wiki](wiki/tier6_physics.md) |
 | `tier7_cosmos` | Tier 7 — Cosmology + Mathematics + Standard Model from H_RB | 15 | THEORETICAL | [toolbox](wiki/toolbox/19_tier7_cosmos.md) · [wiki](wiki/tier7_cosmos.md) |
 | `tier8_sedenion` | Tier 8 — D-CS: Sedenion Self-Organisation Paper | 10 | THEORETICAL | [toolbox](wiki/toolbox/20_tier8_sedenion.md) · [wiki](wiki/tier8_sedenion.md) |
-| `tier9_chem` | Tier 9 — D-CHEM: Cancer Drugs from Algebraic Signature (Erika Schafer) | 6 | THEORETICAL | [toolbox](wiki/toolbox/21_tier9_chem.md) · [wiki](wiki/tier9_chem.md) |
+| `tier9_chem` | Tier 9 — D-CHEM: idea-stage cancer-targeting sketch (nothing established; ACA-022) | 6 | THEORETICAL | [toolbox](wiki/toolbox/21_tier9_chem.md) · [wiki](wiki/tier9_chem.md) |
 | `translator_discocat` | The Translator v1 — DisCoCat (pregroup . tensor) | 5 | OPEN | [toolbox](wiki/toolbox/26_translator_discocat.md) · [wiki](wiki/translator_discocat.md) |
 | `translator_vsa` | The Translator v2 — VSA / hyperdimensional (bind.bundle.permute) | 6 | OPEN | [toolbox](wiki/toolbox/27_translator_vsa.md) · [wiki](wiki/translator_vsa.md) |
 | `udeo_crypto` | UDEO RSA Key-Recovery — Five Candidate Mechanisms, Honestly Scored | 8 | OPEN | [toolbox](wiki/toolbox/38_udeo_crypto.md) · — |

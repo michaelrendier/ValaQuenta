@@ -3,8 +3,10 @@ ValaQuenta.engines.chemistry.tier9_chem.maths
 =============================================
 Tier 9 — D-CHEM: CHEMISTRY, BIOCHEMISTRY, AND CANCER TARGETING.
 
-Collaborator: Erika Schafer
-(World-class chemist — only person to synthesize super-oxide reductase in stable form.)
+RETRACTED IN PART 2026-12-15 (ACA-022). This module is an IDEA-STAGE sketch. No drug, target frequency, diagnostic or clinical statement in it is established, tested or
+medical advice, and no 'ESTABLISHED' label below applies to anything this module computes. Erika Schafer received the initial email that proposed the idea (a localized
+mitochondrial disruption); no collaboration, synthesis, validation or endorsement by her is claimed or implied. Autopsy, computed replacements and specimen tests:
+ValaQuenta/archive/ACA-022_tier9_chem_cancer_claims/README.md, tests/test_aca_022_tier9_chem.py. The frozen original is in that directory.
 
 Core direction: Derive drugs to treat cancer FROM the cancer itself.
 The inside-out of the cancer's algebraic signature IS the therapeutic molecule.
@@ -17,7 +19,7 @@ Engines::
     drug_targeting()                  Drug = conformal inversion of cancer algebraic address
     hydro_radiolysis_chromatography() Radiolysis probes J_B (forbidden bonds). Life ratio G:A:V=6:3:1.
 
-Author:  O Captain My Captain / Erika Schafer (synthesis & validation)
+Author:  O Captain My Captain (the idea; no synthesis or validation exists)
 Version: 0.100 — Third Age: Tier 9 D-CHEM
 """
 
@@ -419,7 +421,9 @@ def cosic_eiip() -> Dict[str, Any]:
             'dominant_freq' : round(dna_freq, 4),
             'helix_repeat'  : helix_repeat_f,
             'matches_helix' : dna_freq_matches_helix,
-            'reading'       : 'DNA dominant EIIP frequency = helix repeat frequency. The double helix IS its own resonance.',
+            'reading'       : (f'computed (ACA-022): dominant frequency {round(dna_freq, 4)} per base against a helix repeat of {helix_repeat_f}; match = {dna_freq_matches_helix}. '
+                               'The model sequence is ATGC repeated, period 4, not 10; nothing here shows that the double helix is its own resonance.'),
+            'reading_retracted': 'DNA dominant EIIP frequency = helix repeat frequency. The double helix IS its own resonance.',
         },
         'noether_reading'   : {
             'J_R'           : 'Kinetic EIIP modes (fast oscillation)',
@@ -427,7 +431,8 @@ def cosic_eiip() -> Dict[str, Any]:
             'J_G'           : 'Resonant EIIP modes (function frequency)',
             'balance'       : 'J_R + J_G + J_B = 0: the Noether protein balance',
         },
-        'confidence'        : 'ESTABLISHED (Cosic RRM, 1994) + THEORETICAL (Riemann zero identification)',
+        'confidence'        : 'CITED (Cosic RRM, 1994: the method; not tested here) + OPEN (the Riemann-zero mapping is gamma = 2 pi x DFT bin, an assigned grid with no null: the median distance to the nearest zero over bins 3 to 12 is 0.46, the reported 0.12 is not special)',
+        'retracted'         : 'ACA-022: the DNA-resonance sentence (reading_retracted) contradicted the computed match flag; the zero identification has no null.',
         'latex'             : (r'f^*({\rm protein})=\gamma_n/(2\pi L),'
                                r'\;\text{EIIP DFT peak}=\text{Riemann zero }n'),
     }
@@ -769,21 +774,24 @@ def drug_targeting() -> Dict[str, Any]:
             'cancer_marker' : 'FLT3 kinase (EIIP freq ~0.172, growth factor hijack)',
             'drug_principle': 'FLT3 inhibitor at complementary frequency',
             'eiip_target'   : round(drug_eiip_freq, 4),
-            'status'        : 'Prototype (quizartinib has this freq — discovered empirically, now derived)',
+            'status'        : 'NOT ESTABLISHED (ACA-022): no frequency of any drug was computed or compared; the marker frequency ~0.172 is a typed illustrative number',
+            'status_retracted': 'Prototype (quizartinib has this freq — discovered empirically, now derived)',
         },
         {
             'cancer_type'   : 'HER2+ breast cancer',
             'cancer_marker' : 'HER2 oncoprotein (EIIP freq ~0.172)',
             'drug_principle': 'Trastuzumab (Herceptin) = complementary frequency binder',
             'eiip_target'   : round(drug_eiip_freq, 4),
-            'status'        : 'ESTABLISHED — Herceptin works, Ainulindale explains WHY',
+            'status'        : 'NOT ESTABLISHED (ACA-022): trastuzumab is a licensed antibody; nothing in this module explains how it works or computes a frequency for it',
+            'status_retracted': 'ESTABLISHED — Herceptin works, Ainulindale explains WHY',
         },
         {
             'cancer_type'   : 'ROS-driven cancers (pancreatic, etc.)',
             'cancer_marker' : 'Superoxide excess (O₂⁻ → uncontrolled J_B)',
             'drug_principle': 'SOR (superoxide reductase) — restores J_B balance',
             'eiip_target'   : 'EIIP of SOR motif (active site)',
-            'status'        : 'ERIKA SCHAFER: SOR synthesised. Clinical potential.',
+            'status'        : 'NOT ESTABLISHED (ACA-022): no clinical potential is shown here; the initial email to Erika Schafer is the only contact on record',
+            'status_retracted': 'ERIKA SCHAFER: SOR synthesised. Clinical potential.',
         },
     ]
 
@@ -816,7 +824,8 @@ def drug_targeting() -> Dict[str, Any]:
             'reading'       : 'G:A:V=6:3:1 is the unique ratio stable at the Hagedorn ceiling.',
         },
         'drug_table'        : drug_table,
-        'confidence'        : 'THEORETICAL (algebraic model) + ESTABLISHED (SOR, Herceptin precedents)',
+        'confidence'        : 'IDEA STAGE. The inversion identity below holds for every vector (see conformal_inversion_identity) and carries no information about any drug.',
+        'retracted'         : 'ACA-022: brim_restored is an identity of every Cayley-Dickson algebra, not a drug property; the cancer vector is np.random.seed(2026) noise; the complementary-zero rule is an assigned pairing; the three status strings are withdrawn.',
         'latex'             : (r'c_{\rm drug}=\frac{R_H^2\,c_{\rm cancer}^\dagger}{|c_{\rm cancer}|^2},'
                                r'\;c_{\rm drug}\cdot c_{\rm cancer}=R_H^2\,e_0'),
     }
@@ -1013,6 +1022,7 @@ def hydro_radiolysis_chromatography() -> Dict[str, Any]:
     # Combined: a single scan diagnoses cancer type and stage algebraically.
 
     cancer_stages = [
+        # RETRACTED (ACA-022): this table is an assigned progression (JR_JB = A_PI x 1, 1.5, 2, 2.5, 3; H2O2 and G:A:V typed). No tissue, assay or measurement produced it; it is not a staging scheme.
         {'stage': 'Healthy',   'JR_JB': round(A_PI, 4),       'H2O2_mM': 0.01, 'GAV': '6:3:1'},
         {'stage': 'Stage I',   'JR_JB': round(A_PI*1.5, 4),   'H2O2_mM': 0.05, 'GAV': '5:3:1'},
         {'stage': 'Stage II',  'JR_JB': round(A_PI*2.0, 4),   'H2O2_mM': 0.12, 'GAV': '4:3:2'},
@@ -1047,7 +1057,8 @@ def hydro_radiolysis_chromatography() -> Dict[str, Any]:
             'stable_solution': 'G:A:V is the unique ratio that survives T_H radiolysis intact',
             'reading'        : 'Life is defined by what survives radiolysis. The universe chose the ratio.',
         },
-        'confidence'        : 'ESTABLISHED (radiolysis G-values, SOR chemistry) + THEORETICAL (Noether identification)',
+        'confidence'        : 'CITED (water-radiolysis G-values, typed from the literature and not re-read here) + OPEN (cancer_staging is an assigned progression, not a measurement; the Noether identification is not computed)',
+        'retracted'         : 'ACA-022: cancer_staging (J_R/J_B = A_PI x 1 .. 3, typed H2O2 and G:A:V) is withdrawn as a diagnostic.',
         'latex'             : (r'\frac{A_R}{A_B}=\Omega_{\zeta\Sigma}\;(\text{healthy}),'
                                r'\;G:A:V=6:3:1,\;\text{SOR}:\;O_2^-\to H_2O_2'),
     }
@@ -1057,11 +1068,55 @@ def hydro_radiolysis_chromatography() -> Dict[str, Any]:
 # MASTER FUNCTION
 # ══════════════════════════════════════════════════════════════════════════════
 
+def eiip_periodogram(sequence: str, eiip: Dict[str, float] = None) -> Dict[str, Any]:
+    """The dominant EIIP period of ANY nucleotide sequence (the honest replacement for the retracted ``dna_resonance`` reading, ACA-022).
+
+    The EIIP values are those of ``cosic_eiip`` (cited from Cosic's papers, not re-derived here). The mean is removed so the DC term cannot win.
+
+    :param sequence: letters A, T, G, C
+    :param eiip: optional table of values per letter
+    :returns: dict with the length, the dominant frequency in cycles per base, its period in bases and its power
+    """
+    table = eiip or {'A': 0.1260, 'T': 0.1335, 'G': 0.0806, 'C': 0.1183}
+    x = np.array([table[b] for b in sequence.upper()], dtype=float)
+    x = x - x.mean()
+    p = np.abs(np.fft.rfft(x)) ** 2
+    f = np.fft.rfftfreq(len(x))
+    k = int(np.argmax(p[1:]) + 1)
+    return {'length': len(x), 'dominant_freq': float(f[k]), 'dominant_period': float(1.0 / f[k]), 'power': float(p[k])}
+
+
+def conformal_inversion_identity(n_vectors: int = 200, seed: int = 0, dim: int = 16) -> Dict[str, Any]:
+    """The check ``drug_targeting`` reported as 'balance restored', run on random vectors (ACA-022).
+
+    For c a vector of the Cayley-Dickson algebra of the given dimension, c_drug = R_H^2 conj(c) / |c|^2 satisfies c_drug * c = R_H^2 e_0 because x * conj(x) = |x|^2 in every
+    such algebra (the zero divisors included). So the check passes for every vector and says nothing about cancer or any drug; this function shows that it cannot fail.
+
+    :param n_vectors: how many random vectors
+    :param seed: seed of the generator
+    :param dim: algebra dimension (16 = sedenions)
+    :returns: dict with the fraction passing and the largest deviation from R_H^2 e_0
+    """
+    rng = np.random.default_rng(seed)
+    worst, passing = 0.0, 0
+    for _ in range(n_vectors):
+        c = rng.normal(size=dim)
+        c = c / np.linalg.norm(c)
+        conj = c.copy()
+        conj[1:] = -conj[1:]
+        drug = conj * (R_H ** 2 / float(np.dot(c, c)))
+        prod = cd_mul(drug, c)
+        dev = float(np.linalg.norm(prod - np.eye(dim)[0] * R_H ** 2))
+        worst = max(worst, dev)
+        passing += dev < 1e-9
+    return {'n_vectors': n_vectors, 'fraction_passing': passing / n_vectors, 'max_deviation': worst}
+
+
 def full_chem() -> Dict[str, Any]:
     """Run all 5 Tier 9 D-CHEM engines."""
     return {
         'tier'                          : 9,
-        'theme'                         : 'D-CHEM: Cancer drugs from cancer\'s algebraic signature (Erika Schafer)',
+        'theme'                         : 'D-CHEM: idea-stage sketch of a cancer-targeting model (ACA-022: nothing here is established)',
         'periodic_table'                : periodic_table(),
         'cosic_eiip'                    : cosic_eiip(),
         'cancer_zero_divisor'           : cancer_zero_divisor(),

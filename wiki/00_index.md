@@ -23,7 +23,8 @@ Computed from the repository by `tools/doc_facts.py` (every value is `:CALCULATE
 | engine galleries (no Clay) | 17 engines, 121 pages | `python3 gallery/build_gallery.py` |
 | Clay Millennium Problems gallery (its own gallery) | 35 pages | `ls gallery/clay_millennium/canvas2d_*.html | wc -l` |
 | papers | 1 engineering paper (28 numbered sections, 22 of them engine sections) and 7 Clay problem papers | `grep -c '^## [0-9]' paper/*.md; grep -c '^## [0-9]*[.] Engine' paper/*.md; ls paper/clay/*/PAPER.md` |
-| test files | 38 | `ls tests/test_*.py | wc -l` |
+| test files | 39 | `ls tests/test_*.py | wc -l` |
+| tests collected | 782 | `python3 -m pytest --collect-only -q` |
 
 <!-- facts:end -->
 

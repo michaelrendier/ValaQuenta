@@ -1,4 +1,4 @@
-# Tier 9 — D-CHEM: Cancer Drugs from Algebraic Signature (Erika Schafer)
+# Tier 9 — D-CHEM: idea-stage cancer-targeting sketch (nothing established; ACA-022)
 
 **Module:** `ValaQuenta.engines.chemistry.tier9_chem`
 **Import:** `from ValaQuenta.engines.chemistry.tier9_chem.tools import Tier9ChemModule`
@@ -8,7 +8,7 @@
 
 `tier9_chem` · v0.100 · confidence floor **THEORETICAL**
 
-D-CHEM paper (Erika Schafer collaboration). 5 engines: periodic table from CD strata, Cosic EIIP protein resonance, cancer = zero-divisor collapse, drug = conformal inversion of cancer address, hydro-radiolysis chromatography (J_R/J_B probe, G:A:V=6:3:1).
+D-CHEM sketch (idea stage, ACA-022: no collaboration, synthesis or validation exists; an initial email is the only contact). 5 engines: periodic table from CD strata, Cosic EIIP protein resonance, cancer = zero-divisor collapse, drug = conformal inversion of cancer address, hydro-radiolysis chromatography (J_R/J_B probe, G:A:V=6:3:1).
 
 ### Equations (`formulary()`)
 

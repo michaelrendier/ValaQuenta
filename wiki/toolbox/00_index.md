@@ -61,7 +61,7 @@ in the order found.
 | [18_tier6_physics.md](18_tier6_physics.md) | Tier 6 — Full Physics: QM + Standard Model | 2026-09-27 | `engines/physics/tier6_physics/` |
 | [19_tier7_cosmos.md](19_tier7_cosmos.md) | Tier 7 — Cosmology + Mathematics + Standard Model from H_RB | 2026-09-27 | `engines/physics/tier7_cosmos/` |
 | [20_tier8_sedenion.md](20_tier8_sedenion.md) | Tier 8 — D-CS: Sedenion Self-Organisation Paper | 2026-09-27 | `engines/sedenion_algebra/tier8_sedenion/` |
-| [21_tier9_chem.md](21_tier9_chem.md) | Tier 9 — D-CHEM: Cancer Drugs from Algebraic Signature | 2026-09-27 | `engines/chemistry/tier9_chem/` |
+| [21_tier9_chem.md](21_tier9_chem.md) | Tier 9 — D-CHEM: idea-stage cancer-targeting sketch (nothing established; ACA-022) | 2026-09-27 | `engines/chemistry/tier9_chem/` |
 | [22_jwst.md](22_jwst.md) | JWST  Spectral Pixel → 𝕆 | 2026-09-27 | `engines/physics/jwst/` |
 | [23_desitter_cavitation.md](23_desitter_cavitation.md) | De Sitter Cavitation Engine — No Singularity | 2026-09-27 | `engines/physics/desitter_cavitation/` |
 | [24_emerger.md](24_emerger.md) | The Emerger (Sedenion Bracketing & Firing Order) | 2026-09-27 | `engines/sedenion_algebra/emerger/` |

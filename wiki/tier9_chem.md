@@ -1,4 +1,4 @@
-# Engine: Tier 9 — D-CHEM: Cancer Drugs from Algebraic Signature (Erika Schafer)
+# Engine: Tier 9 — D-CHEM: idea-stage cancer-targeting sketch (nothing established; ACA-022)
 
 <!-- engine-facts:begin -->
 **Version:** 0.100 · **Confidence floor:** THEORETICAL · **Equations:** 6 · **Toolbox:** [every equation with its parameters](toolbox/21_tier9_chem.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
@@ -14,13 +14,13 @@
 
 ## What it computes
 
-D-CHEM paper (Erika Schafer collaboration). 5 engines: periodic table from CD strata, Cosic EIIP protein resonance, cancer = zero-divisor collapse, drug = conformal inversion of cancer address, hydro-radiolysis chromatography (J_R/J_B probe, G:A:V=6:3:1).
+D-CHEM sketch (idea stage, ACA-022: no collaboration, synthesis or validation exists; an initial email is the only contact). 5 engines: periodic table from CD strata, Cosic EIIP protein resonance, cancer = zero-divisor collapse, drug = conformal inversion of cancer address, hydro-radiolysis chromatography (J_R/J_B probe, G:A:V=6:3:1).
 
 Like tier7_cosmos, this module was **unreachable through the registry** until 2026-07-28 for want of a `viewer_data` implementation. Now fixed; its 6 equations are reachable.
 
 `hydro_radiolysis_chromatography` gives the proposed experimental handle: radiolysis fragments probe J_R and J_B, and the healthy ratio A_R/A_B should equal A_PI, with cancer elevated. That is a falsifiable prediction and the module states it as one.
 
-Attribution: the module names Erika Schafer.
+Attribution (corrected 2026-12-15, ACA-022): Erika Schafer received the initial email that proposed the idea; no collaboration, synthesis, validation or endorsement is claimed.
 
 ## Results — run 2026-07-28
 

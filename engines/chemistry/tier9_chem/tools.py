@@ -12,9 +12,9 @@ from .maths import (
 
 class Tier9ChemModule(EquationModule):
     """
-    Tier 9 — D-CHEM: Cancer Drugs from Algebraic Signature (Erika Schafer)
+    Tier 9 — D-CHEM: idea-stage cancer-targeting sketch (nothing established; ACA-022)
 
-    D-CHEM paper (Erika Schafer collaboration). 5 engines: periodic table from
+    D-CHEM sketch (idea stage, ACA-022: no collaboration, synthesis or validation exists; an initial email is the only contact). 5 engines: periodic table from
     CD strata, Cosic EIIP protein resonance, cancer = zero-divisor collapse,
     drug = conformal inversion of cancer address, hydro-radiolysis
     chromatography (J_R/J_B probe, G:A:V=6:3:1).
@@ -24,13 +24,13 @@ class Tier9ChemModule(EquationModule):
     @property
     def name(self): return 'tier9_chem'
     @property
-    def display_name(self): return 'Tier 9 — D-CHEM: Cancer Drugs from Algebraic Signature (Erika Schafer)'
+    def display_name(self): return 'Tier 9 — D-CHEM: idea-stage cancer-targeting sketch (nothing established; ACA-022)'
     @property
     def version(self): return '0.100'
     @property
     def description(self):
         return (
-            'D-CHEM paper (Erika Schafer collaboration). '
+            'D-CHEM sketch (idea stage, ACA-022: no collaboration, synthesis or validation exists; an initial email is the only contact). '
             '5 engines: periodic table from CD strata, Cosic EIIP protein resonance, '
             'cancer = zero-divisor collapse, drug = conformal inversion of cancer address, '
             'hydro-radiolysis chromatography (J_R/J_B probe, G:A:V=6:3:1).'

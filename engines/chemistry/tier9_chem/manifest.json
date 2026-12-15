@@ -4,9 +4,9 @@
   "id": "org.ainulindale.tier9_chem",
   "type": "engine",
   "name": "tier9_chem",
-  "display": "Tier 9 — D-CHEM: Cancer Drugs from Algebraic Signature (Erika Schafer)",
+  "display": "Tier 9 — D-CHEM: idea-stage cancer-targeting sketch (nothing established; ACA-022)",
   "version": "0.100",
-  "summary": "D-CHEM paper (Erika Schafer collaboration).",
+  "summary": "D-CHEM sketch (idea stage, ACA-022: no collaboration, synthesis or validation exists; an initial email is the only contact).",
   "confidence_floor": "THEORETICAL",
   "license": "GPL-3.0-only",
   "entry": {
@@ -41,10 +41,10 @@
   },
   "ui": {
     "menu": {
-      "label": "Tier 9 — D-CHEM: Cancer Drugs from Algebraic Signature (Erika Schafer)",
+      "label": "Tier 9 — D-CHEM: idea-stage cancer-targeting sketch (nothing established; ACA-022)",
       "group": "Cosmology · physics",
       "order": 100,
-      "blurb": "D-CHEM paper (Erika Schafer collaboration)."
+      "blurb": "D-CHEM sketch (idea stage, ACA-022: no collaboration, synthesis or validation exists; an initial email is the only contact)."
     },
     "tools": [
       {
