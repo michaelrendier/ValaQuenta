@@ -4,8 +4,8 @@ ValaQuenta.engines.chemistry.tier9_chem.maths
 Tier 9 — D-CHEM: CHEMISTRY, BIOCHEMISTRY, AND CANCER TARGETING.
 
 RETRACTED IN PART 2026-12-15 (ACA-022). This module is an IDEA-STAGE sketch. No drug, target frequency, diagnostic or clinical statement in it is established, tested or
-medical advice, and no 'ESTABLISHED' label below applies to anything this module computes. Erika Schafer received the initial email that proposed the idea (a localized
-mitochondrial disruption); no collaboration, synthesis, validation or endorsement by her is claimed or implied. Autopsy, computed replacements and specimen tests:
+medical advice, and no 'ESTABLISHED' label below applies to anything this module computes. a letter to Erika Schafer was written (2026-06-08) outlining a possible pathway (a localized
+mitochondrial disruption); whether it was sent is not recorded here; no collaboration, synthesis, validation or endorsement by her is claimed or implied. Autopsy, computed replacements and specimen tests:
 ValaQuenta/archive/ACA-022_tier9_chem_cancer_claims/README.md, tests/test_aca_022_tier9_chem.py. The frozen original is in that directory.
 
 Core direction: Derive drugs to treat cancer FROM the cancer itself.
@@ -795,7 +795,7 @@ def drug_targeting() -> Dict[str, Any]:
             'cancer_marker' : 'Superoxide excess (O₂⁻ → uncontrolled J_B)',
             'drug_principle': 'SOR (superoxide reductase) — restores J_B balance',
             'eiip_target'   : 'EIIP of SOR motif (active site)',
-            'status'        : 'NOT ESTABLISHED (ACA-022): no clinical potential is shown here; the initial email to Erika Schafer is the only contact on record',
+            'status'        : 'NOT ESTABLISHED (ACA-022): no clinical potential is shown here; a letter written to Erika Schafer (2026-06-08) is the only document, and it is an outline of a possible pathway',
             'status_retracted': 'ERIKA SCHAFER: SOR synthesised. Clinical potential.',
         },
     ]

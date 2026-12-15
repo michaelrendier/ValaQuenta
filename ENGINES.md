@@ -271,7 +271,7 @@ Equations (19): `tone_higgs`, `tone_photon`, `tone_electron`, `tone_W_plus`, `to
 ## chemistry: Algebraic signatures of molecules
 
 ### `tier9_chem` v0.100 (THEORETICAL)
-**Tier 9 — D-CHEM: idea-stage cancer-targeting sketch (nothing established; ACA-022).** D-CHEM sketch (idea stage, ACA-022: no collaboration, synthesis or validation exists; an initial email is the only contact).
+**Tier 9 — D-CHEM: idea-stage cancer-targeting sketch (nothing established; ACA-022).** D-CHEM sketch (idea stage, ACA-022: no collaboration, synthesis or validation exists; a letter written to her (2026-06-08), outlining a possible pathway, is the only document).
 
 Equations (6): `full_chem`, `periodic_table`, `cosic_eiip`, `cancer_zero_divisor`, `drug_targeting`, `hydro_radiolysis_chromatography`
 
