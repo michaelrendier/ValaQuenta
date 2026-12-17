@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="../vq_lib/vq.css"><link rel="stylesheet" href="dm.css"><body>
+<header class="pg"><img src="favicon.png" alt=""><h1></h1><nav></nav></header>
+<div class="wrap"><div><div id="ctl"></div><canvas id="c"></canvas></div><div class="panel" id="info"></div></div>
+<script src="dm_data.js"></script><script src="dm.js"></script><script>
+chrome('The projective tetrahedron: 15 points, 35 lines', 'The fifteen imaginary units placed by their bits: corners 1, 2, 4, 8; edge midpoints two bits; face centres three; body centre 15. Every line is a triplet i, j, i XOR j (drawn through its three points). The placement is the one the paper names; the straightness of a line is a drawing matter.', 'math/0011260 p.9 and p.44');
+const c = $('#c'), cam = camera(c, () => redraw()); let kite = 1, only = 'all';
+const V = {1: [-1, -.7, .6], 2: [1, -.7, .6], 4: [0, -.7, -1.15], 8: [0, 1.2, 0]};
+const pos = i => { const b = [1, 2, 4, 8].filter(k => i & k); return [0, 1, 2].map(a => b.reduce((s, k) => s + V[k][a], 0) / b.length); };
+window.redraw = () => {
+  const [g, w, h] = fit(c), P = {}; g.font = '12px system-ui'; for (let i = 1; i < 16; i++) P[i] = cam.proj(pos(i), w, h, 1.35);
+  const k = kite ? DM.kites[kite] : null, ass = k ? Object.values(k.vertices) : [];
+  for (const t of DM.skeleton.lines) { const oct = Math.max(...t) < 8; if ((only === 'octonion' && !oct) || (only === 'sedenion' && oct)) continue; const m = [...t].sort((a, b) => [1, 2, 4, 8].filter(q => a & q).length - [1, 2, 4, 8].filter(q => b & q).length); const hasS = kite && t.includes(kite) && t.includes(8); g.strokeStyle = hasS ? '#e6550d' : oct ? '#2b7bd099' : '#8886'; g.lineWidth = hasS ? 3 : 1; g.beginPath(); g.moveTo(P[m[0]][0], P[m[0]][1]); g.lineTo(P[m[2]][0], P[m[2]][1]); g.lineTo(P[m[1]][0], P[m[1]][1]); g.stroke(); }
+  ass.forEach(([L, U]) => line(g, P[L], P[U], KC[kite], 2.5, [6, 4]));
+  for (let i = 1; i < 16; i++) dot(g, P[i], 6, k && ass.some(a => a.includes(i)) ? KC[kite] : i === 8 || i === kite || i === (8 ^ kite) ? css('--fg') : '#888', 'e' + i);
+  gizmo(g, cam, ['1', '2', '3'], w, h);
+  $('#info').replaceChildren(el('b', {}, kite ? `box-kite ${kite}` : 'skeleton only'), el('pre', {}, (kite ? `dashed: its six assessors (lower, upper)\nabsent from it: e${kite}, e8, e${8 ^ kite} (and e0)\norange: the line {${kite}, 8, ${8 ^ kite}}\n\n` : '') + 'lines:\n' + DM.skeleton.lines.map(t => '(' + t + ')').join(' ')));
+};
+$('#ctl').append(chooser([0, 1, 2, 3, 4, 5, 6, 7], kite, v => { kite = v; redraw(); }, v => v ? 'kite ' + v : 'none'), chooser(['all', 'octonion', 'sedenion'], only, v => { only = v; redraw(); }, v => v + ' lines'));
+redraw(); onresize = redraw;
+</script></body></html>

@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="../vq_lib/vq.css"><link rel="stylesheet" href="dm.css"><body>
+<header class="pg"><img src="favicon.png" alt=""><h1></h1><nav></nav></header>
+<div class="wrap"><div><div id="ctl"></div><canvas id="c"></canvas></div><div class="panel" id="info"></div></div>
+<script src="dm_data.js"></script><script src="dm.js"></script><script>
+chrome('Probe: put values in, read what comes out', 'Set x and y (16 numbers each). Out: x·y, how far each of the 84 diagonals is from making zero with x, and the 16 stretch factors of "multiply by x". Flip the sign of units to see which structure depends on the chosen table. Floating point; "0" means below 1e-9.', 'math/0011260 p.44');
+let x = dvec([3, 10, 1]), y = dvec([6, 15, -1]), flips = new Set(), turn = 0, turnAxis = 1;
+const c = $('#c'), T = () => DM.table.map((r, i) => r.map(([s, k], j) => [s * (flips.has(i) ? -1 : 1) * (flips.has(j) ? -1 : 1) * (flips.has(k) ? -1 : 1), k]));
+const DS = []; for (let s = 1; s <= 7; s++) DM.kites[s].diagonals.forEach(d => DS.push([s, d]));
+function eff() { if (!turn) return x; const a = turn * Math.PI / 180, n = len(x) || 1; let w = vec([1, turnAxis]); const k = x[turnAxis] / (n * n); w = w.map((v, i) => v - k * x[i]); const m = len(w); if (!m) return x; return x.map((v, i) => Math.cos(a) * v + Math.sin(a) * w[i] * n / m); }
+function bars(g, v, X, Y, W, H, title, max) { const m = max || Math.max(1, ...v.map(Math.abs)); g.fillStyle = css('--fg'); g.fillText(`${title}   (scale ±${m.toFixed(2)})`, X, Y - 6); line(g, [X, Y + H / 2], [X + W, Y + H / 2], css('--line')); v.forEach((a, i) => { g.fillStyle = a >= 0 ? '#2b7bd0' : '#d0502b'; g.fillRect(X + i * W / 16 + 2, Y + H / 2 - Math.max(0, a) / m * H / 2, W / 16 - 4, Math.abs(a) / m * H / 2); g.fillStyle = css('--mut'); g.fillText(i, X + i * W / 16 + 4, Y + H + 10); }); }
+window.redraw = () => {
+  const t = T(), a = eff(), xy = mul(a, y, t), [g, w] = fit(c, 900); g.font = '11px system-ui'; const W = w - 30;
+  bars(g, a, 14, 22, W, 70, 'x'); bars(g, y, 14, 130, W, 70, 'y'); bars(g, xy, 14, 238, W, 90, `x·y   length ${len(xy).toExponential(3)}${len(xy) < 1e-9 ? '  = ZERO' : ''}`);
+  bars(g, gains(a, t), 14, 366, W, 90, 'stretch factors of y ↦ x·y, divided by |x| (ascending; a 0 means x is a zero divisor)', 2);
+  const na = len(a) || 1, cw = W / 12; g.fillStyle = css('--fg'); g.fillText('|x·d| / (|x||d|) for every diagonal d (rows: box-kites; dark = zero)', 14, 492);
+  DS.forEach(([s, d], n) => { const v = len(mul(a, dvec(d), t)) / (na * Math.SQRT2), X = 14 + (n % 12) * cw, Y = 500 + (s - 1) * 30; g.fillStyle = v < 1e-9 ? '#000' : `hsl(${220 - 180 * Math.min(1, v / 1.5)},70%,${40 + 20 * v}%)`; g.fillRect(X + 1, Y + 1, cw - 2, 27); g.fillStyle = '#fff'; g.fillText(dname(d), X + 4, Y + 12); g.fillText(v < 1e-9 ? '0' : v.toFixed(2), X + 4, Y + 24); });
+  g.fillStyle = css('--fg'); g.fillText('edge signs of each box-kite under the current table (red = differs from the standard table; "0" = both or neither slope)', 14, 730);
+  for (let s = 1; s <= 7; s++) { const k = DM.kites[s]; let X = 90; g.fillStyle = KC[s]; g.fillText('kite ' + s, 14, 730 + 20 * s);
+    for (const [e, sg] of Object.entries(k.edges)) { const P = k.vertices[e[0]], R = k.vertices[e[1]]; const hit = new Set(); for (const p of [1, -1]) for (const q of [1, -1]) if (mul(dvec([...P, p]), dvec([...R, q]), t).every(v => !v)) hit.add(p * q); const now = hit.size === 1 ? (hit.has(1) ? '+' : '−') : '0'; g.fillStyle = now === (sg === '+' ? '+' : '−') ? css('--fg') : '#d62728'; g.fillText(e + now, X, 730 + 20 * s); X += Math.max(34, (w - 100) / 12); } }
+};
+const info = $('#info'), sx = [], sy = [];
+function sync() { sx.forEach((e, i) => e.value = x[i]); sy.forEach((e, i) => e.value = y[i]); $('#vals').textContent = `x = [${x}]\ny = [${y}]`; redraw(); }
+const sliders = (v, store, set) => el('div', {}, ...[...Array(16)].map((_, i) => { const s = el('input', {type: 'range', min: -2, max: 2, step: 0.05, value: v[i], oninput: e => { set(i, +e.target.value); sync(); }}); store.push(s); return el('div', {class: 'row'}, el('span', {style: 'width:2.5em'}, 'e' + i), s); }));
+const pick = which => { const s = el('select', {onchange: e => { const v = e.target.value === 'zero' ? Array(16).fill(0) : e.target.value[0] === 'e' ? vec([1, +e.target.value.slice(1)]) : dvec(DS[+e.target.value][1]); if (which === 'x') x = v; else y = v; sync(); }}); s.append(el('option', {value: ''}, `${which} = preset…`), el('option', {value: 'zero'}, '0')); for (let i = 0; i < 16; i++) s.append(el('option', {value: 'e' + i}, 'e' + i)); DS.forEach(([k, d], n) => s.append(el('option', {value: n}, `kite ${k}  ${dname(d)}`))); return s; };
+const ta = el('select', {onchange: e => { turnAxis = +e.target.value; redraw(); }}); for (let i = 0; i < 16; i++) ta.append(el('option', {value: i}, 'e' + i)); ta.value = 1;
+const tl = el('span', {}, '0°');
+$('#ctl').append(el('div', {class: 'row'}, pick('x'), pick('y'), el('button', {onclick: () => { [x, y] = [y, x]; sync(); }}, 'swap'), 'turn x towards', ta, el('input', {type: 'range', min: -180, max: 180, value: 0, oninput: e => { turn = +e.target.value; tl.textContent = turn + '°'; redraw(); }}), tl));
+info.append(el('h3', {}, 'flip the sign of units'), el('div', {class: 'row'}, ...[...Array(15)].map((_, i) => el('button', {onclick: e => { flips.has(i + 1) ? flips.delete(i + 1) : flips.add(i + 1); e.target.className = flips.has(i + 1) ? 'on' : ''; redraw(); }}, 'e' + (i + 1)))), el('pre', {id: 'vals'}), el('h3', {}, 'x'), sliders(x, sx, (i, v) => x[i] = v), el('h3', {}, 'y'), sliders(y, sy, (i, v) => y[i] = v));
+sync(); onresize = redraw;
+</script></body></html>

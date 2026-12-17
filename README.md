@@ -25,19 +25,19 @@ Computed from the repository by `tools/doc_facts.py` (every value is `:CALCULATE
 | fact | value | reproduce |
 |---|---|---|
 | package version | 0.159 | `python3 -c 'import ValaQuenta; print(ValaQuenta.__version__)'` |
-| registered engines | 53 | `python3 -c 'from ValaQuenta.__main__ import _register_all; print(len(_register_all().list_modules()))'` |
-| registered equations | 616 | `sum of len(registry.list_equations(m)) over registry.list_modules()` |
-| confidence floors of the engines | CONJECTURE 1, ESTABLISHED 17, OPEN 12, THEORETICAL 23 | `registry.get_module(m).confidence_floor over registry.list_modules()` |
-| module directories with a manifest | 53 | `ls engines/*/*/manifest.json | wc -l` |
+| registered engines | 54 | `python3 -c 'from ValaQuenta.__main__ import _register_all; print(len(_register_all().list_modules()))'` |
+| registered equations | 641 | `sum of len(registry.list_equations(m)) over registry.list_modules()` |
+| confidence floors of the engines | CONJECTURE 1, ESTABLISHED 18, OPEN 12, THEORETICAL 23 | `registry.get_module(m).confidence_floor over registry.list_modules()` |
+| module directories with a manifest | 54 | `ls engines/*/*/manifest.json | wc -l` |
 | library directories (no manifest, imported by engines) | `sigma_cavitation`, `spherical`, `translator_common` | `directories of modules/ without manifest.json` |
 | wiki pages | 83 | `ls wiki/*.md | wc -l` |
 | toolbox pages (one per engine, generated) | 53 | `ls wiki/toolbox/*.md | wc -l, less the index` |
-| notebooks | 112; last recorded execution: 108 of 112 ran clean (727 code cells), 2 unrunnable here (external data), 2 archived (frozen retracted originals, not meant to run), 0 failed | `python3 tools/notebook_catalog.py; python3 tools/run_notebooks.py (docs/NOTEBOOK_RUN.json)` |
+| notebooks | 113; last recorded execution: 108 of 112 ran clean (727 code cells), 2 unrunnable here (external data), 2 archived (frozen retracted originals, not meant to run), 0 failed | `python3 tools/notebook_catalog.py; python3 tools/run_notebooks.py (docs/NOTEBOOK_RUN.json)` |
 | engine galleries (no Clay) | 17 engines, 121 pages | `python3 gallery/build_gallery.py` |
 | Clay Millennium Problems gallery (its own gallery) | 35 pages | `ls gallery/clay_millennium/canvas2d_*.html | wc -l` |
 | papers | 1 engineering paper (28 numbered sections, 22 of them engine sections) and 7 Clay problem papers | `grep -c '^## [0-9]' paper/*.md; grep -c '^## [0-9]*[.] Engine' paper/*.md; ls paper/clay/*/PAPER.md` |
 | test files | 46 | `ls tests/test_*.py | wc -l` |
-| tests collected | 817 | `python3 -m pytest --collect-only -q` |
+| tests collected | 919 | `python3 -m pytest --collect-only -q` |
 
 <!-- facts:end -->
 

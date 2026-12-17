@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="../vq_lib/vq.css"><link rel="stylesheet" href="dm.css"><body>
+<header class="pg"><img src="favicon.png" alt=""><h1></h1><nav></nav></header>
+<div class="wrap"><div><div id="ctl"></div><canvas id="c"></canvas></div><div class="panel" id="info"></div></div>
+<script src="dm_data.js"></script><script src="dm.js"></script><script>
+chrome('Twists: how box-kites connect', 'Swap lower indices along an edge and the zero product moves to another box-kite. Three views: the seven kites and where the chosen one twists; the brocade (all 42 assessors reached from one kite); the Royal Hunt diagram of one square.', 'math/0804.3416 Figures 1-2 and Table 1, math/0603281 p.15');
+const c = $('#c'); const cam = camera(c, () => redraw(), 0.35, 0.45);
+let s = +Q.get('s') || 1, view = Q.get('view') || 'ring', st = 'AF';
+window.redraw = () => {
+  const [g, w, h] = fit(c), k = DM.kites[s], cx = w / 2, cy = h / 2, R = Math.min(w, h) * .38; g.font = '12px system-ui';
+  let text = '';
+  if (view === 'ring') {
+    const at = t => [cx + R * Math.sin(2 * Math.PI * (t - 1) / 7), cy - R * Math.cos(2 * Math.PI * (t - 1) / 7)], used = {};
+    for (const [e, t] of Object.entries(DM.twists[s])) { const n = used[t] = (used[t] || 0) + 1, a = at(s), b = at(t), mx = (a[0] + b[0]) / 2 + (n - 1.5) * 34, my = (a[1] + b[1]) / 2 + (n - 1.5) * 34; g.strokeStyle = k.edges[e] === '+' ? '#1f77b4' : '#d62728'; g.lineWidth = 2; g.beginPath(); g.moveTo(...a); g.quadraticCurveTo(mx, my, ...b); g.stroke(); g.fillStyle = css('--fg'); g.fillText(e, (a[0] + 2 * mx + b[0]) / 4, (a[1] + 2 * my + b[1]) / 4); }
+    for (let t = 1; t <= 7; t++) { dot(g, at(t), t === s ? 20 : 15, KC[t]); g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(t, at(t)[0], at(t)[1] + 4); g.textAlign = 'left'; }
+    text = 'red: "−" edge, blue: "+" edge\n\n' + Object.entries(DM.twists[s]).map(([e, t]) => `edge ${e} → kite ${t}: ${k.brocade.edge_twists[e].assessors.map(a => '(' + a + ')').join(' ')}`).join('\n');
+  } else if (view === 'brocade') {
+    const P = {}; for (const v in OCT) P[v] = cam.proj(OCT[v], w, h, 1.0);
+    const lab = (p, a, col) => { g.fillStyle = col; g.fillText(`(${a})`, p[0] - 16, p[1]); };
+    for (const e in k.edges) { const a = P[e[0]], b = P[e[1]], x = k.brocade.edge_twists[e]; line(g, a, b, '#8886', 1); [0, 1].forEach(j => { const f = j ? .66 : .34, p = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; dot(g, p, 3, KC[x.to_s]); lab([p[0], p[1] - 6], x.assessors[j], KC[x.to_s]); }); }
+    for (const v in P) { line(g, [cx, cy], P[v], '#8884', 1, [3, 4]); k.brocade.centre_twists[v].forEach((a, j) => { const f = j ? .62 : .3, p = [cx + (P[v][0] - cx) * f, cy + (P[v][1] - cy) * f]; const to = a[0] ^ a[1] ^ 8; dot(g, p, 3, KC[to]); lab([p[0], p[1] + 12], a, KC[to]); }); dot(g, P[v], 7, KC[s]); g.fillStyle = css('--fg'); g.fillText(`${v} (${k.vertices[v]})`, P[v][0] + 9, P[v][1] - 9); }
+    dot(g, [cx, cy], 6, css('--fg'), `(S,X) = (${s},${8 ^ s})`);
+    text = `6 own + 24 on the edges + 12 on the struts = ${k.brocade.total_distinct} distinct assessors\n(colour = the box-kite each belongs to)`;
+  } else {
+    const sq = k.strut_data[st].square, rev = {AF: 'DE', BE: 'FD', CD: 'EF'}[st], side = R * .62;
+    const box = (x0, y0, verts, col, title) => { const P = [[x0, y0], [x0 + side, y0], [x0 + side, y0 + side], [x0, y0 + side]]; P.forEach((p, i) => line(g, p, P[(i + 1) % 4], col, 2)); verts.forEach((v, i) => { dot(g, P[i], 5, col); g.fillStyle = css('--fg'); g.fillText(v, P[i][0] - 20, P[i][1] + (i < 2 ? -9 : 17)); }); g.fillText(title, x0, y0 + side + 32); return P; };
+    const i0 = [0, 1, 2, 3].find(i => [sq[i], sq[(i + 1) % 4]].sort().join('') === [...rev].sort().join(''));
+    const order = [0, 1, 2, 3].map(j => sq[(i0 + j) % 4]);
+    box(40, 50, order.map(v => `${v} (${k.vertices[v]})`), KC[s], `square ${sq}, mast ${st}`);
+    const edgeTw = (i) => k.brocade.edge_twists[[order[i], order[(i + 1) % 4]].sort().join('')];
+    [[0, 2, w / 2, 50, 'twist top/bottom edges'], [1, 3, 40, h / 2 + 30, 'twist left/right edges']].forEach(([a, b, X, Y, t]) => { const A = edgeTw(a), B = edgeTw(b); box(X + 10, Y, [...A.assessors, ...B.assessors].map(q => `(${q})`), KC[A.to_s], `${t} → kite ${A.to_s}`); });
+    text = `edge with reversed flow: ${rev}\n\n` + order.map((v, i) => { const e = [v, order[(i + 1) % 4]].sort().join(''); return `edge ${e} (${k.edges[e]}) → kite ${DM.twists[s][e]}`; }).join('\n');
+  }
+  $('#info').replaceChildren(el('b', {}, `box-kite ${s}`), el('pre', {}, text));
+};
+$('#ctl').append(chooser([1, 2, 3, 4, 5, 6, 7], s, v => { s = v; redraw(); }, v => 'kite ' + v), chooser(['ring', 'brocade', 'royal hunt'], view, v => { view = v; redraw(); }), chooser(['AF', 'BE', 'CD'], st, v => { st = v; redraw(); }, v => 'mast ' + v));
+redraw(); onresize = redraw;
+</script></body></html>

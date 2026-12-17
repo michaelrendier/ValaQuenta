@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="../vq_lib/vq.css"><link rel="stylesheet" href="dm.css"><body>
+<header class="pg"><img src="favicon.png" alt=""><h1></h1><nav></nav></header>
+<div class="wrap"><div><div id="ctl"></div><canvas id="c"></canvas></div><div class="panel" id="info"></div></div>
+<script src="dm_data.js"></script><script src="dm.js"></script><script>
+chrome('PSL(2,7): the 168 relabellings', 'The seven lower indices on de Marrais’s triangle (strut constant in the centre is one of them). Each of the 168 keeps the seven lines. Left: before. Right: after. Below: where each box-kite and its vertex letters go; signs are the units that must flip for the multiplication table to survive.', 'math/0011260 pp.45-47, math/0804.3416 Lemma 4');
+const c = $('#c'); let n = 1, timer = null, power = 1;
+const POS = {4: [0, 0], 7: [0, -1], 6: [-.866, .5], 5: [.866, .5], 1: [-.433, -.25], 2: [.433, -.25], 3: [0, .5]};
+const LINES = [[1, 2, 3], [1, 4, 5], [2, 4, 6], [3, 4, 7], [1, 6, 7], [2, 5, 7], [3, 5, 6]], LC = ['#e6550d', '#2ca02c', '#1f77b4', '#9467bd', '#d62728', '#b8860b', '#17a2b8'];
+function tri(g, cx, cy, R, p) {
+  const at = i => [cx + POS[i][0] * R, cy + POS[i][1] * R];
+  LINES.forEach((l, k) => { const inv = l.map(i => p.indexOf(i)); g.strokeStyle = LC[LINES.findIndex(m => inv.every(i => m.includes(i)))]; g.lineWidth = 3; g.beginPath();
+    if (k === 0) g.arc(cx, cy, R / 2, 0, 7); else { const e = [[0, 1], [0, 2], [1, 2]].map(([a, b]) => [l[a], l[b]]).sort(([a, b], [c2, d]) => Math.hypot(...[0, 1].map(i => at(c2)[i] - at(d)[i])) - Math.hypot(...[0, 1].map(i => at(a)[i] - at(b)[i])))[0].reverse(); g.moveTo(...at(e[0])); g.lineTo(...at(e[1])); } g.stroke(); });
+  for (let pos = 1; pos < 8; pos++) { const lab = p.indexOf(pos), q = at(pos); dot(g, q, 13, css('--card')); g.strokeStyle = css('--fg'); g.lineWidth = 1.5; g.stroke(); g.fillStyle = css('--fg'); g.textAlign = 'center'; g.fillText(lab, q[0], q[1] + 4); g.textAlign = 'left'; }
+}
+window.redraw = () => {
+  const G = DM.psl[n]; let p = [0, 1, 2, 3, 4, 5, 6, 7]; for (let k = 0; k < power; k++) p = p.map(i => G.p[i]);
+  const [g, w] = fit(c, 640); g.font = '13px system-ui'; const R = Math.min(w / 4.6, 150);
+  tri(g, w * .26, R + 30, R, [0, 1, 2, 3, 4, 5, 6, 7]); tri(g, w * .74, R + 30, R, p);
+  const y0 = 2 * R + 60; g.fillStyle = css('--fg'); g.fillText(`relabelling applied ${power} time(s): ` + [1, 2, 3, 4, 5, 6, 7].map(i => `${i}→${p[i]}`).join('  '), 14, y0);
+  const cw = (w - 20) / 7;
+  for (let s = 1; s <= 7; s++) { const t = p[s], X = 10 + (s - 1) * cw, Y = y0 + 20; let letters = {}; for (const v of 'ABCDEF') { let q = v, at = s; for (let k = 0; k < power; k++) { q = G.letters[at][q]; at = G.p[at]; } letters[v] = q; }
+    g.fillStyle = KC[s]; g.fillRect(X + 4, Y, cw - 8, 26); g.fillStyle = '#fff'; g.fillText(`kite ${s}`, X + 10, Y + 17); g.fillStyle = css('--fg'); g.fillText(t === s ? 'stays' : '↓', X + 10, Y + 48); g.fillStyle = KC[t]; g.fillRect(X + 4, Y + 58, cw - 8, 26); g.fillStyle = '#fff'; g.fillText(`kite ${t}`, X + 10, Y + 75);
+    g.fillStyle = css('--fg'); [...'ABCDEF'].forEach((v, i) => g.fillText(`${v} → ${letters[v]}`, X + 14, Y + 110 + 18 * i)); }
+  $('#info').replaceChildren(el('b', {}, `element ${n + 1} of 168, order ${G.order}`), el('pre', {}, `units to flip (one sign choice of 8): ${G.eta.map((e, i) => e < 0 ? 'e' + i : '').filter(Boolean).join(' ') || 'none'}\nbox-kites left in place: ${[1, 2, 3, 4, 5, 6, 7].filter(s => G.p[s] === s).join(' ') || 'none'}\n\nconjugacy classes (order: how many, kites fixed):\n` + DM.classes.map(k => `  order ${k.order}: ${k.size}, fixes ${k.fixed_kites.length}`).join('\n')));
+};
+const slider = el('input', {type: 'range', min: 0, max: 167, value: n, style: 'width:100%', oninput: e => { n = +e.target.value; power = 1; redraw(); }});
+$('#ctl').append(slider, el('div', {class: 'row'}, ...[1, 2, 3, 4, 7].map(o => el('button', {onclick: () => { const all = DM.psl.map((g, i) => [g, i]).filter(([g]) => g.order === o).map(a => a[1]); n = all[(all.indexOf(n) + 1) % all.length]; slider.value = n; power = 1; redraw(); }}, `next of order ${o}`)), el('button', {onclick: () => { power = power % DM.psl[n].order + 1; redraw(); }}, 'apply again'), el('button', {onclick: e => { if (timer) { clearInterval(timer); timer = null; } else timer = setInterval(() => { n = (n + 1) % 168; slider.value = n; power = 1; redraw(); }, 800); e.target.className = timer ? 'on' : ''; }}, 'run through all')));
+redraw(); onresize = redraw;
+</script></body></html>

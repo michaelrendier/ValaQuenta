@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="../vq_lib/vq.css"><link rel="stylesheet" href="dm.css"><body>
+<header class="pg"><img src="favicon.png" alt=""><h1></h1><nav></nav></header>
+<div class="wrap"><div><div id="ctl"></div><canvas id="c"></canvas></div><div class="panel" id="info"></div></div>
+<script src="dm_data.js"></script><script src="dm.js"></script><script>
+chrome('The tables, as pictures', 'His tables recomputed by the engine and drawn as coloured grids. Colour = which unit or line comes out, hatched = negative, black = zero. Hover for the cell. Each was compared cell by cell with the printed one by the tests.', 'math/0207003 p.12, math/0704.0026 p.11, math/0403113 p.3, math/0804.3416 Table 1');
+const c = $('#c'); let which = Q.get('t') || 'multiplication', s = +Q.get('s') || 1, grid = null;
+function make() {
+  const k = DM.kites[s];
+  if (which === 'multiplication') return {h: [...Array(16).keys()], cells: DM.table.map(r => r.map(([g, i]) => ({t: (g < 0 ? '−' : '') + i, hue: i * 22.5, neg: g < 0})))};
+  if (which === 'emanation') return {h: k.emanation.labels, cells: k.emanation.cells.map(r => r.map(v => v === null ? {t: '', blank: true} : {t: (v < 0 ? '−' : '') + Math.abs(v), hue: Math.abs(v) * 51, neg: v < 0}))};
+  if (which === 'brocade') return {h: [1, 2, 3, 4, 5, 6, 7], v: [9, 10, 11, 12, 13, 14, 15], cells: [9, 10, 11, 12, 13, 14, 15].map(U => [1, 2, 3, 4, 5, 6, 7].map(L => { const q = DM.brocade[U][L]; return q ? {t: q, col: KC[+q[0]]} : {t: '', blank: true}; }))};
+  const T = which === 'switching yard' ? k.yard : k.mock;
+  return {h: T.order, cells: T.table.map(r => r.map(v => { if (v === '0') return {t: '0', col: '#000'}; const b = v.replace('-', ''); return {t: v.replace('-', '−'), hue: T.order.indexOf(b) * 360 / T.order.length, neg: v[0] === '-'}; }))};
+}
+window.redraw = () => {
+  grid = make(); const k = DM.kites[s], n = grid.h.length, m = grid.cells.length, [g, w, h] = fit(c), S = Math.min((w - 40) / n, (h - 30) / m, 60); grid.S = S; g.font = `${Math.min(13, S * .36)}px system-ui`; g.textAlign = 'center';
+  grid.h.forEach((t, i) => { g.fillStyle = css('--fg'); g.fillText(t, 30 + i * S + S / 2, 16); }); (grid.v || grid.h).forEach((t, i) => { g.fillStyle = css('--fg'); g.fillText(t, 14, 24 + i * S + S / 2 + 4); });
+  grid.cells.forEach((r, j) => r.forEach((q, i) => { const X = 30 + i * S, Y = 24 + j * S; g.fillStyle = q.blank ? css('--line') : q.col || `hsl(${q.hue},65%,45%)`; g.fillRect(X + 1, Y + 1, S - 2, S - 2); if (q.neg) { g.strokeStyle = '#0006'; g.lineWidth = 2; g.beginPath(); for (let d = 6; d < 2 * S; d += 7) { g.moveTo(X + Math.min(d, S), Y + Math.max(0, d - S)); g.lineTo(X + Math.max(0, d - S), Y + Math.min(d, S)); } g.stroke(); } g.fillStyle = '#fff'; g.fillText(q.t, X + S / 2, Y + S / 2 + 4); }));
+  g.textAlign = 'left';
+  $('#info').replaceChildren(el('b', {}, which + (['multiplication', 'brocade'].includes(which) ? '' : `, box-kite ${s}`)), el('pre', {id: 'hov'}), el('h3', {}, 'hyperplane cases (all kites)'), el('pre', {}, k.seinfeld.map(x => `${x.all_zero ? '✓' : '✗'} ${x.case}: {${x.left.map(a => a[0] + (a[1] > 0 ? '+' : '−'))}} × {${x.right.map(a => a[0] + (a[1] > 0 ? '+' : '−'))}} = 0`).join('\n')), el('h3', {}, 'all 144 products in the kite'), el('pre', {}, Object.entries(k.products).map(([a, b]) => `${a}: ${b.pairs} pairs, ${b.zero} zero, ${b.outside_eight_ball} leave {1,S,8,X}`).join('\n')), el('p', {class: 'mut'}, 'The last line is a finding: the 2000 paper’s lemma says none leave.'));
+};
+c.onmousemove = e => { const i = Math.floor((e.offsetX - 30) / grid.S), j = Math.floor((e.offsetY - 24) / grid.S), q = grid.cells[j] && grid.cells[j][i]; const p = $('#hov'); if (p) p.textContent = q ? `row ${(grid.v || grid.h)[j]} × column ${grid.h[i]} = ${q.t || '(blank)'}` : ''; };
+$('#ctl').append(chooser(['multiplication', 'emanation', 'switching yard', 'mock octonion', 'brocade'], which, v => { which = v; redraw(); }), chooser([1, 2, 3, 4, 5, 6, 7], s, v => { s = v; redraw(); }, v => 'kite ' + v));
+redraw(); onresize = redraw;
+</script></body></html>

@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="../vq_lib/vq.css"><link rel="stylesheet" href="dm.css"><title>De Marrais box-kites: gallery</title>
+<style>.card{padding:0;margin:0}main{max-width:none;display:grid;grid-template-columns:220px 1fr;gap:14px;padding:14px}@media(max-width:800px){main{grid-template-columns:1fr}}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;align-content:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}.card img{width:100%;display:block;cursor:zoom-in;border-bottom:1px solid var(--line)}.cardbody{padding:8px 10px}textarea{width:100%;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px}
+aside button{display:block;width:100%;margin:4px 0;text-align:left}#lb{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;cursor:zoom-out}#lb[hidden]{display:none}#lb img{max-width:96vw;max-height:94vh}</style><body>
+<header class="pg"><img src="favicon.png" alt=""><h1>De Marrais box-kites</h1><input id="q" placeholder="search"><button id="th">light / dark</button><button id="copy">copy my publish decisions</button><span id="msg" class="mut"></span></header>
+<p class="about">Local proof copy. Nothing here is published. Open a page to work with it; tick the ones to publish and write what to change. Each picture is a chosen projection of the data, not evidence.</p>
+<main><aside id="groups"></aside><section id="grid"></section></main><div id="lb" hidden><img id="big" alt=""></div>
+<footer>Engine: ValaQuenta/engines/sedenion_algebra/demarrais_boxkite (GPL-3.0-only) · github.com/michaelrendier/ValaQuenta · R. P. C. de Marrais, arXiv math/0011260, math/0207003, math/0403113, math/0603281, math/0703745, 0704.0026, 0704.0112, 0804.3416</footer>
+<script>
+const ITEMS = [
+ ['space16', 'space16.html', 'The space', '16-D space', 'The 84 diagonals under a projection you set: axes, rotations in any plane, random frames, a tour, saved views.'],
+ ['slices', 'slices.html', 'The space', 'Slices', 'Flat cuts through the space, coloured by distance from zero-dividing.'],
+ ['probe', 'probe.html', 'The space', 'Probe', 'Put values in; read the product, the 84 diagonals and the stretch factors. Flip table signs.'],
+ ['octahedron', 'octahedron.html', 'One box-kite', 'Box-kite', 'Vertices, sails, vents, struts; click for everything inside.'],
+ ['zoom', 'zoom.html?node=kite1', 'One box-kite', 'Zoom', 'From the whole structure down to the bits and back.'],
+ ['lanyards', 'lanyards.html?class=box_kite', 'One box-kite', 'Lanyards', 'All 1,742 closed zero-product chains of a box-kite, animated.'],
+ ['links_ring', 'links.html', 'Between box-kites', 'Twists: seven kites', 'Which box-kite each edge twists into.'],
+ ['links_brocade', 'links.html?view=brocade', 'Between box-kites', 'Brocade', 'All 42 assessors on one box-kite.'],
+ ['links_hunt', 'links.html?view=royal%20hunt', 'Between box-kites', 'Royal Hunt', 'One square and its two twists.'],
+ ['psl27', 'psl27.html', 'Symmetry and skeleton', 'PSL(2,7)', 'All 168 relabellings and where each sends every box-kite.'],
+ ['tetrahedron', 'tetrahedron.html', 'Symmetry and skeleton', 'Tetrahedron', '15 points, 35 lines, with a box-kite picked out.'],
+ ['tables_mult', 'tables.html', 'Tables as pictures', 'Multiplication', '16×16, matched cell for cell with the printed table.'],
+ ['tables_yard', 'tables.html?t=switching%20yard', 'Tables as pictures', 'Switching yard', 'Zeros in black; also emanation, mock octonion, brocade.']];
+const $ = q => document.querySelector(q), KEY = 'demarrais_publish';
+const saved = JSON.parse(localStorage.getItem(KEY) || '{}'); let group = 'All';
+const keep = () => localStorage.setItem(KEY, JSON.stringify(saved));
+function draw() {
+  const q = $('#q').value.toLowerCase(); $('#grid').replaceChildren();
+  for (const [id, url, g, name, desc] of ITEMS) {
+    if ((group !== 'All' && g !== group) || !(name + desc + g).toLowerCase().includes(q)) continue;
+    const s = saved[id] || (saved[id] = {publish: false, note: ''}), d = document.createElement('div'); d.className = 'card';
+    d.innerHTML = `<img src="thumbs/${id}.png" alt="${name}"><div class="cardbody"><a href="${url}"><b>${name} ↗</b></a><div class="mut">${desc}</div><label><input type="checkbox"> publish</label><textarea rows="2" placeholder="what to change"></textarea></div>`;
+    d.querySelector('img').onclick = () => { $('#big').src = 'thumbs/' + id + '.png'; $('#lb').hidden = false; };
+    const c = d.querySelector('input'), t = d.querySelector('textarea'); c.checked = s.publish; t.value = s.note;
+    c.onchange = () => { s.publish = c.checked; keep(); }; t.oninput = () => { s.note = t.value; keep(); }; $('#grid').append(d);
+  }
+}
+for (const g of ['All', ...new Set(ITEMS.map(i => i[2]))]) { const b = document.createElement('button'); b.textContent = g; b.onclick = () => { group = g; draw(); }; $('#groups').append(b); }
+$('#q').oninput = draw; $('#lb').onclick = () => $('#lb').hidden = true;
+$('#th').onclick = () => { const r = document.documentElement; r.dataset.theme = getComputedStyle(r).getPropertyValue('--bg').trim() === '#0d1020' ? 'light' : 'dark'; };
+$('#copy').onclick = () => { const out = ITEMS.map(([id, , , name]) => `${saved[id]?.publish ? 'PUBLISH' : 'hold   '}  ${name}${saved[id]?.note ? ' : ' + saved[id].note : ''}`).join('\n'); navigator.clipboard.writeText(out).then(() => $('#msg').textContent = 'copied: paste it to me', () => prompt('copy this', out)); };
+draw();
+</script></body></html>

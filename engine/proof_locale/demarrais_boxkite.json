@@ -1,0 +1,170 @@
+{
+ "engine": "demarrais_boxkite",
+ "display": "De Marrais Box-Kites (sedenion zero-divisors)",
+ "descriptive": "The sedenions are built by doubling the reals four times. Planes of two imaginary units whose diagonals multiply to zero are collected into seven octahedral box-kites, and everything inside and between them is computed.",
+ "operators": [
+  {
+   "symbol": "e0 .. e15",
+   "english": "the sixteen basis units; e0 is 1",
+   "role": "the sixteen basis units; e0 is 1",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "(L,U)",
+   "english": "an assessor: the plane of a lower and an upper unit",
+   "role": "an assessor: the plane of a lower and an upper unit",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "(L,U,±)",
+   "english": "a diagonal e_L ± e_U",
+   "role": "a diagonal e_L ± e_U",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "s",
+   "english": "the strut constant: the lower index missing from a box-kite",
+   "role": "the strut constant: the lower index missing from a box-kite",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "A..F",
+   "english": "the six vertices of a box-kite; AF, BE, CD are struts",
+   "role": "the six vertices of a box-kite; AF, BE, CD are struts",
+   "tier": "ESTABLISHED"
+  },
+  {
+   "symbol": "+ / -",
+   "english": "edge sign: same slopes or opposite slopes make zero",
+   "role": "edge sign: same slopes or opposite slopes make zero",
+   "tier": "ESTABLISHED"
+  }
+ ],
+ "ordering": [
+  {
+   "n": 1,
+   "op": "table",
+   "english": "Given a power of two, doubles the reals up to that dimension and returns every signed unit product."
+  },
+  {
+   "n": 2,
+   "op": "skeleton",
+   "english": "Given the table, lists the index triplets and the planes they lie in."
+  },
+  {
+   "n": 3,
+   "op": "counts",
+   "english": "Counts the assessors, box-kites and their parts found by searching the table."
+  },
+  {
+   "n": 4,
+   "op": "zero_pairs",
+   "english": "Searches all 105 planes of two imaginary units for diagonals with a zero product."
+  },
+  {
+   "n": 5,
+   "op": "box_kite",
+   "english": "Given a strut constant, letters the six assessors and lists struts, edge signs, sails, vents and squares."
+  },
+  {
+   "n": 6,
+   "op": "sail",
+   "english": "Given three vertex letters, returns edge signs and, for a sail, its four quaternion copies."
+  },
+  {
+   "n": 7,
+   "op": "strut",
+   "english": "Given a strut, returns both ends, every product between them and the three index identities."
+  },
+  {
+   "n": 8,
+   "op": "assessor",
+   "english": "Given an assessor, returns its diagonals, their partners, its sails and its strut opposite."
+  },
+  {
+   "n": 9,
+   "op": "emanation",
+   "english": "Given two diagonals with a zero product, returns the cancelling copies of the third assessor."
+  },
+  {
+   "n": 10,
+   "op": "emanation_table",
+   "english": "Given a strut constant, tabulates which assessor each pair of the kite emanates and the edge sign."
+  },
+  {
+   "n": 11,
+   "op": "product_classes",
+   "english": "Sorts every product of two diagonals of a kite by relation, zero or not, inside the zero-free quaternion or not."
+  },
+  {
+   "n": 12,
+   "op": "classify",
+   "english": "Enumerates every simple closed chain of the 12 diagonals and groups them by length and signs."
+  },
+  {
+   "n": 13,
+   "op": "named_lanyards",
+   "english": "Picks the named chains out of the full enumeration by their definitions."
+  },
+  {
+   "n": 14,
+   "op": "annihilator",
+   "english": "Given an element, solves exactly for every element whose product with it is zero."
+  },
+  {
+   "n": 15,
+   "op": "seinfeld",
+   "english": "Tests each printed case of a sum of diagonals annihilating another sum."
+  },
+  {
+   "n": 16,
+   "op": "mock_octonions",
+   "english": "Multiplies the eight oriented lines of a strut and the zero-free quaternion."
+  },
+  {
+   "n": 17,
+   "op": "switching_yard",
+   "english": "Multiplies the sixteen oriented lines belonging to one box-kite."
+  },
+  {
+   "n": 18,
+   "op": "twist",
+   "english": "Given a zero pair, swaps lower indices to get a zero pair in another box-kite."
+  },
+  {
+   "n": 19,
+   "op": "brocade",
+   "english": "Reaches every assessor from one box-kite by twisting its edges and its centre."
+  },
+  {
+   "n": 20,
+   "op": "goto_listing",
+   "english": "For one octonion triplet, lists its twelve assessors and four zero-dividing trios."
+  },
+  {
+   "n": 21,
+   "op": "psl27",
+   "english": "Finds every permutation of the seven lower indices that keeps the seven triplet lines."
+  },
+  {
+   "n": 22,
+   "op": "conjugacy_classes",
+   "english": "Sorts the 168 relabellings into conjugacy classes with the box-kites each leaves in place."
+  },
+  {
+   "n": 23,
+   "op": "probe_pair",
+   "english": "Given two elements, returns both products and how far each is from zero."
+  },
+  {
+   "n": 24,
+   "op": "probe_single",
+   "english": "Given one element, returns what multiplying by it does to every direction and to the 84 diagonals."
+  },
+  {
+   "n": 25,
+   "op": "node",
+   "english": "Given an address, returns what the part contains and what contains it."
+  }
+ ]
+}

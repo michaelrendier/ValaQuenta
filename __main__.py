@@ -40,6 +40,7 @@ from .engines.sedenion_algebra.hypergon_constructibility import HypergonConstruc
 from .engines.physics.l_io_photon_path import LIOPhotonPathModule
 from .engines.riemann_and_primes.archimedes_screw import ArchimedesScrewModule
 from .engines.sedenion_algebra.box_kite import BoxKiteModule
+from .engines.sedenion_algebra.demarrais_boxkite import DeMarraisBoxKiteModule
 from .engines.operators.inductive_onset_residual import InductiveOnsetResidualModule
 from .engines.sedenion_algebra.angular_rank import AngularRankModule
 from .engines.foundations.scale import ScaleModule
@@ -97,6 +98,7 @@ def _register_all():
     register(LIOPhotonPathModule())
     register(ArchimedesScrewModule())
     register(BoxKiteModule())
+    register(DeMarraisBoxKiteModule())
     register(AngularRankModule())
     register(ScaleModule())
     register(UnitsModule())

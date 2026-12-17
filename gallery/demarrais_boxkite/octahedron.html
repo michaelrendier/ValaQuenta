@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="../vq_lib/vq.css"><link rel="stylesheet" href="dm.css"><body>
+<header class="pg"><img src="favicon.png" alt=""><h1></h1><nav></nav></header>
+<div class="wrap"><div><div id="ctl"></div><canvas id="c"></canvas></div><div class="panel" id="info"></div></div>
+<script src="dm_data.js"></script><script src="dm.js"></script><script>
+chrome('One box-kite', 'Six assessors on an octahedron. Flattened: each vertex is really a plane, and the six together span 12 dimensions. Orange sail = zigzag, red / gold / blue = trefoils; solid edge "−", dashed "+"; grey lines are struts (no zero products). Drag to turn, wheel to zoom, click a vertex.', 'math/0011260 p.27-30, math/0603281 p.11');
+let s = +Q.get('s') || 1, sel = {kind: 'kite'}, vents = false;
+const c = $('#c'), cam = camera(c, () => redraw());
+const info = $('#info');
+function show() {
+  const k = DM.kites[s]; info.replaceChildren();
+  info.append(el('b', {}, `Box-kite ${s} (strut constant ${s}); zero-free quaternion {1, ${s}, 8, ${8 ^ s}}`));
+  info.append(el('h3', {}, 'Vertices'), chooser([...'ABCDEF'], sel.kind === 'v' ? sel.id : '', v => { sel = {kind: 'v', id: v}; show(); redraw(); }, v => `${v} ${k.vertices[v]}`));
+  info.append(el('h3', {}, 'Sails and vents'), chooser([...k.sails, ...k.vents], sel.id, v => { sel = {kind: 'f', id: v}; show(); redraw(); }));
+  info.append(el('h3', {}, 'Struts'), chooser(k.struts, sel.id, v => { sel = {kind: 't', id: v}; show(); redraw(); }));
+  const p = el('pre');
+  if (sel.kind === 'v') {
+    const [L, U] = k.vertices[sel.id], i = k.diagonals.findIndex(d => d[0] === L && d[1] === U);
+    p.textContent = `assessor ${sel.id} = plane (e${L}, e${U})\nbits  ${L.toString(2).padStart(4, '0')}  ${U.toString(2).padStart(4, '0')}\n\n` + [i, i + 1].map(j => `${dname(k.diagonals[j])} makes zero with\n   ` + k.graph[j].map(n => dname(k.diagonals[n])).join('  ')).join('\n') + `\n\nsails through it: ${k.sails.filter(f => f.includes(sel.id)).join(' ')}`;
+  } else if (sel.kind === 'f') {
+    const f = k.sail_data[sel.id];
+    p.textContent = `${f.kind}\nedge signs ${f.edge_signs.join(' ')}\nassessors ${f.assessors.map(a => '(' + a + ')').join(' ')}\n` + (f.L_trip ? `quaternion copies:\n  ${f.quaternion_copies.map(t => '(' + t + ')').join('\n  ')}` : '');
+  } else if (sel.kind === 't') {
+    const t = k.strut_data[sel.id];
+    p.textContent = `strut ${sel.id}: ends ${Object.entries(t.ends).map(([a, b]) => a + '=(' + b + ')').join('  ')}\nzigzag end z=e${t.units.z} Z=e${t.units.Z}\nvent end   v=e${t.units.v} V=e${t.units.V}\nG=e${t.generator}  X=e${t.X}\n\nThree Viziers [sign, index]:\n` + Object.entries(t.viziers).map(([a, b]) => `  ${a} = ${b[0] > 0 ? '+' : '−'}e${b[1]}`).join('\n') + `\n\nproducts between the ends (none is zero):\n` + Object.entries(t.diagonal_products).map(([a, b]) => `  ${a.replaceAll('-', '−')} = ` + b.map((x, i) => x ? (x > 0 ? '+' : '') + x + 'e' + i : '').filter(Boolean).join(' ')).join('\n') + `\n\nsquare orthogonal to it: ${t.square}`;
+  } else p.textContent = `edges\n` + Object.entries(k.edges).map(([e, g]) => `  ${e} ${g === '-' ? '−' : '+'}`).join('\n');
+  info.append(p);
+}
+window.redraw = () => {
+  const [g, w, h] = fit(c), k = DM.kites[s], P = {}; g.font = '12px system-ui';
+  for (const v in OCT) P[v] = cam.proj(OCT[v], w, h, 1.15);
+  const faces = [...k.sails, ...(vents ? k.vents : [])].sort((a, b) => [...a].reduce((z, v) => z + P[v][2], 0) - [...b].reduce((z, v) => z + P[v][2], 0));
+  faces.forEach(f => { g.beginPath(); [...f].forEach((v, i) => g[i ? 'lineTo' : 'moveTo'](P[v][0], P[v][1])); g.closePath(); g.fillStyle = SAILC[f] || '#888'; g.globalAlpha = sel.id === f ? 0.85 : (SAILC[f] ? 0.45 : 0.18); g.fill(); g.globalAlpha = 1; });
+  for (const t of k.struts) line(g, P[t[0]], P[t[1]], sel.id === t ? css('--acc') : '#8888', sel.id === t ? 4 : 1);
+  for (const e in k.edges) line(g, P[e[0]], P[e[1]], css('--fg'), 1.6, k.edges[e] === '+' ? [6, 5] : []);
+  for (const v in P) dot(g, P[v], sel.id === v ? 9 : 5, KC[s], `${v} (${k.vertices[v]})`);
+  gizmo(g, cam, ['1', '2', '3'], w, h);
+};
+c.addEventListener('click', e => { const [w, h] = [c.clientWidth, c.clientHeight]; for (const v in OCT) { const p = cam.proj(OCT[v], w, h, 1.15); if (Math.hypot(p[0] - e.offsetX, p[1] - e.offsetY) < 14) { sel = {kind: 'v', id: v}; show(); redraw(); } } });
+$('#ctl').append(el('div', {class: 'row'}, 'box-kite'), chooser([1, 2, 3, 4, 5, 6, 7], s, v => { s = v; sel = {kind: 'kite'}; show(); redraw(); }), el('button', {onclick: e => { vents = !vents; e.target.className = vents ? 'on' : ''; redraw(); }}, 'show vents'));
+show(); redraw(); onresize = redraw;
+</script></body></html>

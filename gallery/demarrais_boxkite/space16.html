@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="../vq_lib/vq.css"><link rel="stylesheet" href="dm.css"><body>
+<header class="pg"><img src="favicon.png" alt=""><h1></h1><nav></nav></header>
+<div class="wrap"><div><div id="ctl"></div><canvas id="c"></canvas></div><div class="panel" id="info"></div></div>
+<script src="dm_data.js"></script><script src="dm.js"></script><script>
+chrome('The 16-D space, projected as you choose', 'The 84 diagonals drawn as lines through the origin (both ends: 168 points). Screen x, y, depth are three rows of a 3×16 matrix that you control; everything outside them is flattened away. e0 and e8 carry no assessor. Links join two diagonals whose product is zero (drawn between their + ends, a drawing choice). It opens on three random directions (fixed seed, so it opens the same way each time). No view here is the true one.', 'math/0011260 sections I-III');
+const c = $('#c'), cam = camera(c, () => redraw());
+let kite = 0, links = false, tour = false, ax = [1, 2, 3], rots = [], frame = null, phase = 0;
+const basis = i => vec([1, i]);
+function rotate(r, i, j, t) { const a = r[i], b = r[j]; r[i] = Math.cos(t) * a - Math.sin(t) * b; r[j] = Math.sin(t) * a + Math.cos(t) * b; }
+function matrix() {
+  let M = frame ? frame.map(r => r.slice()) : ax.map(basis);
+  for (const [i, j, t] of rots) M.forEach(r => rotate(r, i, j, t * Math.PI / 180));
+  if (phase) M.forEach(r => { for (let i = 0; i < 16; i++) for (let j = i + 1; j < 16; j++) if (i && i !== 8 && j !== 8) rotate(r, i, j, phase * 0.013 * Math.sin(i * 1.618 + j * 2.414)); });
+  return M;
+}
+const PTS = []; for (let s = 1; s <= 7; s++) DM.kites[s].diagonals.forEach((d, k) => PTS.push({s, k, d, v: dvec(d)}));
+window.redraw = () => {
+  const M = matrix(), [g, w, h] = fit(c); g.font = '11px system-ui';
+  const pr = v => cam.proj(M.map(r => r.reduce((a, x, i) => a + x * v[i], 0)), w, h, 1.5);
+  const O = pr(Array(16).fill(0)), show = PTS.filter(p => !kite || p.s === kite);
+  show.forEach(p => { p.a = pr(p.v); p.b = pr(p.v.map(x => -x)); });
+  if (links) for (let s = 1; s <= 7; s++) if (!kite || s === kite) { const k = DM.kites[s], mine = PTS.filter(p => p.s === s); k.graph.forEach((n, i) => n.forEach(j => { if (j > i && mine[i].a) line(g, mine[i].a, mine[j].a, KC[s] + '66', 1); })); }
+  show.forEach(p => { line(g, p.a, p.b, KC[p.s], 1); dot(g, p.a, 3, KC[p.s], kite ? dname(p.d) : ''); dot(g, p.b, 2, KC[p.s]); });
+  dot(g, O, 3, css('--fg'));
+  for (let i = 1; i < 16; i++) { const e = pr(basis(i).map(x => x * 1.45)); if (Math.hypot(e[0] - O[0], e[1] - O[1]) > 12) { line(g, O, e, '#8885', 1, [2, 3]); g.fillStyle = css('--mut'); g.fillText('e' + i, e[0], e[1]); } }
+  gizmo(g, cam, ['row1', 'row2', 'row3'], w, h);
+  $('#mat').textContent = M.map((r, n) => 'row' + (n + 1) + '  ' + r.map((x, i) => Math.abs(x) > 0.005 ? `${x >= 0 ? '+' : ''}${x.toFixed(2)}e${i}` : '').filter(Boolean).join(' ')).join('\n');
+};
+const info = $('#info');
+const sel = (n) => { const s = el('select', {onchange: e => { ax[n] = +e.target.value; frame = null; redraw(); }}); for (let i = 0; i < 16; i++) s.append(el('option', {value: i}, 'e' + i)); s.value = ax[n]; return s; };
+const rotbox = el('div');
+function drawRots() { rotbox.replaceChildren(...rots.map((r, n) => { const lab = el('span', {}, ` ${r[2]}°`); return el('div', {class: 'row'}, `plane e${r[0]}–e${r[1]}`, el('input', {type: 'range', min: -180, max: 180, value: r[2], oninput: e => { r[2] = +e.target.value; lab.textContent = ` ${r[2]}°`; redraw(); }}), lab, el('button', {onclick: () => { rots.splice(n, 1); drawRots(); redraw(); }}, '×')); })); }
+const pi = el('select'), pj = el('select'); for (let i = 0; i < 16; i++) { pi.append(el('option', {value: i}, 'e' + i)); pj.append(el('option', {value: i}, 'e' + i)); } pi.value = 1; pj.value = 9;
+function state() { return btoa(JSON.stringify({ax, rots, frame, phase, kite, links, y: cam.yaw, p: cam.pitch, z: cam.zoom})); }
+function load(h) { const o = JSON.parse(atob(h)); ({ax, rots, frame, phase, kite, links} = o); cam.yaw = o.y; cam.pitch = o.p; cam.zoom = o.z; drawRots(); redraw(); }
+function randomFrame(rand = Math.random) { const r = () => Array.from({length: 16}, (_, i) => (i === 0 || i === 8) ? 0 : Math.sqrt(-2 * Math.log(rand() + 1e-12)) * Math.cos(6.283 * rand())); const F = []; while (F.length < 3) { let v = r(); F.forEach(u => { const k = v.reduce((a, x, i) => a + x * u[i], 0); v = v.map((x, i) => x - k * u[i]); }); const n = len(v); F.push(v.map(x => x / n)); } return F; }
+const code = el('input', {style: 'width:100%', placeholder: 'saved view code'});
+let timer = null;
+info.append(el('h3', {}, 'screen axes = basis units (picking one replaces the random frame)'), el('div', {class: 'row'}, 'x', sel(0), 'y', sel(1), 'depth', sel(2)),
+  el('h3', {}, 'turn in any coordinate plane'), el('div', {class: 'row'}, pi, pj, el('button', {onclick: () => { rots.push([+pi.value, +pj.value, 0]); drawRots(); }}, 'add rotation')), rotbox,
+  el('h3', {}, 'or wander'), el('div', {class: 'row'}, el('button', {onclick: () => { frame = randomFrame(); redraw(); }}, 'random 3 directions'), el('button', {onclick: e => { if (timer) { clearInterval(timer); timer = null; } else timer = setInterval(() => { phase++; redraw(); }, 60); e.target.className = timer ? 'on' : ''; }}, 'tour: play / pause'), el('button', {onclick: () => { frame = null; rots = []; phase = 0; drawRots(); redraw(); }}, 'reset')),
+  el('h3', {}, 'keep a view you want back'), el('div', {class: 'row'}, el('button', {onclick: () => { code.value = state(); location.hash = code.value; code.select(); }}, 'save'), el('button', {onclick: () => load(code.value)}, 'load')), code,
+  el('h3', {}, 'the matrix now'), el('pre', {id: 'mat'}));
+$('#ctl').append(chooser([0, 1, 2, 3, 4, 5, 6, 7], kite, v => { kite = v; redraw(); }, v => v ? 'kite ' + v : 'all seven'), el('button', {onclick: e => { links = !links; e.target.className = links ? 'on' : ''; redraw(); }}, 'zero-product links'));
+let seed = 1; const seeded = () => (seed = seed * 16807 % 2147483647) / 2147483647;     // opening view: three random directions, seed 1
+if (location.hash.length > 1) load(location.hash.slice(1)); else { frame = randomFrame(seeded); redraw(); } onresize = redraw;
+</script></body></html>

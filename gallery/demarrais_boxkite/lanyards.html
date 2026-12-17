@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="../vq_lib/vq.css"><link rel="stylesheet" href="dm.css"><body>
+<header class="pg"><img src="favicon.png" alt=""><h1></h1><nav></nav></header>
+<div class="wrap"><div><div id="ctl"></div><canvas id="c"></canvas></div><div class="panel" id="info"></div></div>
+<script src="dm_data.js"></script><script src="dm.js"></script><script>
+chrome('Lanyards: closed chains of zero products', 'Every simple closed chain in one box-kite, found by exhaustive search; de Marrais’s named ones are picked out by definition. Each vertex shows which diagonal the chain is on: / or \. The octahedron is a chosen flattening.', 'math/0011260 section III, math/0703745 section 6, math/0603281 p.16');
+let s = +Q.get('s') || 1, cls = Q.get('class') || 'zigzag', i = 0, step = +Q.get('step') || 0, timer = null;
+const c = $('#c'), cam = camera(c, () => redraw());
+const list = () => DM.kites[s].cycles.filter(([v, t]) => cls[0] === 'L' ? v.length === +cls.slice(1) : cls === 'all' ? true : t.includes(cls));
+const CL = ['zigzag', 'trefoil', 'vent', 'catamaran', 'blues', 'bow_tie', 'quincunx', 'box_kite', 'L4', 'L6', 'L8', 'L10', 'L12', 'all'];
+const slider = el('input', {type: 'range', min: 0, value: 0, style: 'width:100%', oninput: e => { i = +e.target.value; step = 0; redraw(); }});
+window.redraw = () => {
+  const L = list(); slider.max = L.length - 1; i = Math.min(i, L.length - 1); slider.value = i;
+  const [cyc, tags] = L[i], k = DM.kites[s], n = cyc.length; step %= n;
+  const [g, w, h] = fit(c), P = {}; g.font = '12px system-ui';
+  for (const v in OCT) P[v] = cam.proj(OCT[v], w, h, 1.25);
+  for (const e in k.edges) line(g, P[e[0]], P[e[1]], '#8886', 1, k.edges[e] === '+' ? [5, 5] : []);
+  const letter = d => Object.keys(k.vertices).find(v => k.vertices[v][0] === d[0] && k.vertices[v][1] === d[1]);
+  const at = j => { const d = k.diagonals[cyc[j % n]], p = P[letter(d)]; return [p[0] + d[2] * 7, p[1] - 7 * d[2], p[2]]; };
+  for (let j = 0; j < n; j++) line(g, at(j), at(j + 1), `hsl(${360 * j / n},80%,${j === step ? 50 : 55}%)`, j === step ? 6 : 2);
+  for (const v in P) dot(g, P[v], 4, KC[s], v);
+  for (let j = 0; j < n; j++) { const p = at(j), d = k.diagonals[cyc[j]]; g.fillStyle = css('--fg'); g.fillText((d[2] > 0 ? '/' : '\\') + (j + 1), p[0] + d[2] * 6, p[1] - 6 * d[2]); }
+  gizmo(g, cam, ['1', '2', '3'], w, h);
+  const a = k.diagonals[cyc[step]], b = k.diagonals[cyc[(step + 1) % n]];
+  $('#info').replaceChildren(el('b', {}, `${L.length} chains in "${cls}" of ${k.cycles.length}; showing ${i + 1}`), el('p', {class: 'mut'}, `length ${n}; named: ${tags.join(', ') || 'no name in the papers'}`),
+    el('pre', {}, `word   ${cyc.map(j => k.diagonals[j][2] > 0 ? '/' : '\\').join('')}\nchain  ${cyc.map(j => dname(k.diagonals[j])).join(' → ')}\n\nstep ${step + 1}:  (${dname(a)}) × (${dname(b)}) = ${mul(dvec(a), dvec(b)).every(x => !x) ? '0' : 'NOT ZERO'}`));
+};
+$('#ctl').append(chooser([1, 2, 3, 4, 5, 6, 7], s, v => { s = v; i = 0; redraw(); }, v => 'kite ' + v), chooser(CL, cls, v => { cls = v; i = 0; step = 0; redraw(); }), slider,
+  el('div', {class: 'row'}, el('button', {onclick: e => { if (timer) { clearInterval(timer); timer = null; } else timer = setInterval(() => { step++; redraw(); }, 900); e.target.className = timer ? 'on' : ''; }}, 'play / pause'), el('button', {onclick: () => { step++; redraw(); }}, 'step')));
+redraw(); onresize = redraw;
+</script></body></html>

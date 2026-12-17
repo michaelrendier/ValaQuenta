@@ -1,0 +1,300 @@
+{
+  "schema": "valaquenta.plugin/1",
+  "format_version": 1,
+  "id": "org.ainulindale.demarrais_boxkite",
+  "type": "engine",
+  "name": "demarrais_boxkite",
+  "display": "De Marrais Box-Kites (sedenion zero-divisors)",
+  "version": "1.0",
+  "summary": "Derives the sedenion box-kites from the Cayley-Dickson doubling rule and exposes every part of them at every scale, with PSL(2,7) acting on them and a probe for any element. Checked against de Marrais's printed tables.",
+  "confidence_floor": "ESTABLISHED",
+  "license": "GPL-3.0-only",
+  "entry": {
+    "module": "ValaQuenta.engines.sedenion_algebra.demarrais_boxkite",
+    "class": "DeMarraisBoxKiteModule"
+  },
+  "permissions": [],
+  "dependencies": {},
+  "provenance": {
+    "origin": "Requested by Cody Michael Allison, 2026-12-16: a core derivation engine for de Marrais's box-kite object, built from first principles and checked against his papers.",
+    "authors": [
+      "Cody Michael Allison"
+    ],
+    "created": "2026-12-17",
+    "status_label": "ESTABLISHED",
+    "predecessors": [],
+    "citations": [
+      "arXiv:math/0011260",
+      "arXiv:math/0207003v2",
+      "arXiv:math/0403113v1",
+      "arXiv:math/0603281v1",
+      "arXiv:math/0703745v3",
+      "arXiv:0704.0026v3",
+      "arXiv:0704.0112v3",
+      "arXiv:0804.3416v2"
+    ],
+    "wiki": {
+      "ainulindale": "Ainulindale/wiki/157_the_demarrais_box_kite_engine.md",
+      "valaquenta": "ValaQuenta/wiki/demarrais_boxkite.md"
+    },
+    "notebook": "ValaQuenta/notebooks/engines/35_demarrais_boxkite.ipynb",
+    "proof_locale": "engine/proof_locale/demarrais_boxkite.json"
+  },
+  "environment": {
+    "constants": [],
+    "native_space": "the 16-dimensional sedenion basis; no drawing coordinates",
+    "arithmetic": "int and fractions.Fraction exact; float only for lengths, angles and singular values, tolerance 1e-10",
+    "requires_engines": [],
+    "external": []
+  },
+  "ui": {
+    "menu": {
+      "label": "De Marrais Box-Kites (sedenion zero-divisors)",
+      "group": "Sedenion · ZD geometry",
+      "order": 101,
+      "blurb": "Derives the sedenion box-kites from the Cayley-Dickson doubling rule and exposes every part of them at every scale, with PSL(2,7) acting on them and a probe for any element. Checked against de Marrais's printed tables."
+    },
+    "tools": [
+      {
+        "name": "table",
+        "equation": "table",
+        "label": "Cayley-Dickson multiplication table",
+        "desc": "Given a power of two, doubles the reals up to that dimension and returns every signed unit product.",
+        "params": [
+          "dim"
+        ]
+      },
+      {
+        "name": "skeleton",
+        "equation": "skeleton",
+        "label": "15 points, 35 triplets, 15 planes",
+        "desc": "Given the table, lists the index triplets and the planes they lie in.",
+        "params": []
+      },
+      {
+        "name": "counts",
+        "equation": "counts",
+        "label": "Sizes of everything derived",
+        "desc": "Counts the assessors, box-kites and their parts found by searching the table.",
+        "params": []
+      },
+      {
+        "name": "zero_pairs",
+        "equation": "zero_pairs",
+        "label": "Every pair of diagonals that multiplies to zero",
+        "desc": "Searches all 105 planes of two imaginary units for diagonals with a zero product.",
+        "params": []
+      },
+      {
+        "name": "box_kite",
+        "equation": "box_kite",
+        "label": "One box-kite",
+        "desc": "Given a strut constant, letters the six assessors and lists struts, edge signs, sails, vents and squares.",
+        "params": [
+          "s"
+        ]
+      },
+      {
+        "name": "sail",
+        "equation": "sail",
+        "label": "One sail or vent",
+        "desc": "Given three vertex letters, returns edge signs and, for a sail, its four quaternion copies.",
+        "params": [
+          "s",
+          "name"
+        ]
+      },
+      {
+        "name": "strut",
+        "equation": "strut",
+        "label": "Inside one strut",
+        "desc": "Given a strut, returns both ends, every product between them and the three index identities.",
+        "params": [
+          "s",
+          "name"
+        ]
+      },
+      {
+        "name": "assessor",
+        "equation": "assessor",
+        "label": "One assessor",
+        "desc": "Given an assessor, returns its diagonals, their partners, its sails and its strut opposite.",
+        "params": [
+          "L",
+          "U"
+        ]
+      },
+      {
+        "name": "emanation",
+        "equation": "emanation",
+        "label": "Third assessor of a zero pair",
+        "desc": "Given two diagonals with a zero product, returns the cancelling copies of the third assessor.",
+        "params": [
+          "d1",
+          "d2"
+        ]
+      },
+      {
+        "name": "emanation_table",
+        "equation": "emanation_table",
+        "label": "Emanation table",
+        "desc": "Given a strut constant, tabulates which assessor each pair of the kite emanates and the edge sign.",
+        "params": [
+          "s"
+        ]
+      },
+      {
+        "name": "product_classes",
+        "equation": "product_classes",
+        "label": "All 144 products inside a kite",
+        "desc": "Sorts every product of two diagonals of a kite by relation, zero or not, inside the zero-free quaternion or not.",
+        "params": [
+          "s"
+        ]
+      },
+      {
+        "name": "classify",
+        "equation": "classify",
+        "label": "All closed zero-product chains",
+        "desc": "Enumerates every simple closed chain of the 12 diagonals and groups them by length and signs.",
+        "params": [
+          "s"
+        ]
+      },
+      {
+        "name": "named_lanyards",
+        "equation": "named_lanyards",
+        "label": "Named lanyards",
+        "desc": "Picks the named chains out of the full enumeration by their definitions.",
+        "params": [
+          "s"
+        ]
+      },
+      {
+        "name": "annihilator",
+        "equation": "annihilator",
+        "label": "Everything an element makes zero with",
+        "desc": "Given an element, solves exactly for every element whose product with it is zero.",
+        "params": [
+          "x"
+        ]
+      },
+      {
+        "name": "seinfeld",
+        "equation": "seinfeld",
+        "label": "Zero-dividing planes and solids",
+        "desc": "Tests each printed case of a sum of diagonals annihilating another sum.",
+        "params": [
+          "s"
+        ]
+      },
+      {
+        "name": "mock_octonions",
+        "equation": "mock_octonions",
+        "label": "Mock Octonion lariat",
+        "desc": "Multiplies the eight oriented lines of a strut and the zero-free quaternion.",
+        "params": [
+          "s",
+          "strut"
+        ]
+      },
+      {
+        "name": "switching_yard",
+        "equation": "switching_yard",
+        "label": "16x16 switching yard",
+        "desc": "Multiplies the sixteen oriented lines belonging to one box-kite.",
+        "params": [
+          "s"
+        ]
+      },
+      {
+        "name": "twist",
+        "equation": "twist",
+        "label": "Twist product",
+        "desc": "Given a zero pair, swaps lower indices to get a zero pair in another box-kite.",
+        "params": [
+          "d1",
+          "d2"
+        ]
+      },
+      {
+        "name": "brocade",
+        "equation": "brocade",
+        "label": "All 42 assessors on one kite",
+        "desc": "Reaches every assessor from one box-kite by twisting its edges and its centre.",
+        "params": [
+          "s"
+        ]
+      },
+      {
+        "name": "goto_listing",
+        "equation": "goto_listing",
+        "label": "GoTo listing",
+        "desc": "For one octonion triplet, lists its twelve assessors and four zero-dividing trios.",
+        "params": [
+          "n"
+        ]
+      },
+      {
+        "name": "psl27",
+        "equation": "psl27",
+        "label": "The 168 relabellings",
+        "desc": "Finds every permutation of the seven lower indices that keeps the seven triplet lines.",
+        "params": []
+      },
+      {
+        "name": "conjugacy_classes",
+        "equation": "conjugacy_classes",
+        "label": "Classes of PSL(2,7)",
+        "desc": "Sorts the 168 relabellings into conjugacy classes with the box-kites each leaves in place.",
+        "params": []
+      },
+      {
+        "name": "probe_pair",
+        "equation": "probe_pair",
+        "label": "Two elements in",
+        "desc": "Given two elements, returns both products and how far each is from zero.",
+        "params": [
+          "x",
+          "y"
+        ]
+      },
+      {
+        "name": "probe_single",
+        "equation": "probe_single",
+        "label": "One element in",
+        "desc": "Given one element, returns what multiplying by it does to every direction and to the 84 diagonals.",
+        "params": [
+          "x"
+        ]
+      },
+      {
+        "name": "node",
+        "equation": "node",
+        "label": "One part and its neighbours in scale",
+        "desc": "Given an address, returns what the part contains and what contains it.",
+        "params": [
+          "address"
+        ]
+      }
+    ],
+    "display_modes": [
+      "text"
+    ],
+    "analysis_lenses": [
+      "emerge",
+      "lineage"
+    ],
+    "proof": {
+      "guided": false,
+      "academic": false
+    },
+    "desktop": {
+      "window": "PDesktopWindow",
+      "surface": "svg",
+      "opengl": true,
+      "pgui_widgets": []
+    }
+  },
+  "engine": "demarrais_boxkite"
+}

@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="../vq_lib/vq.css"><link rel="stylesheet" href="dm.css"><body>
+<header class="pg"><img src="favicon.png" alt=""><h1></h1><nav></nav></header>
+<div class="wrap"><div><div id="ctl"></div><canvas id="c"></canvas></div><div class="panel" id="info"></div></div>
+<script src="dm_data.js"></script><script src="dm.js"></script><script>
+chrome('Zoom through the scales', 'atlas → box-kite → strut / sail / vent / square → assessor → diagonal → unit → bits. Click any box to go there. The row above holds what contains the current part, the rows below what it contains. In 16 dimensions this is the bottom: there is no further level under the bits.', 'math/0011260, math/0703745');
+let cur = Q.get('node') || 'atlas'; const c = $('#c'); let hits = [];
+function label(a) { return a.replace('diagonal', '').replace('assessor', '(').replace(/^\((.*)$/, '($1)').replace('kite', 'kite '); }
+function go(a) { cur = a; history.replaceState(null, '', '?node=' + encodeURIComponent(a)); redraw(); show(); }
+function extra(a) {
+  const n = DM.tree[a]; let m;
+  if (n.kind === 'diagonal') { const d = [n.data.L, n.data.U, n.data.sign]; const x = dvec(d); return `element e${d[0]} ${d[2] > 0 ? '+' : '−'} e${d[1]}\nsquare: ${fmt(mul(x, x))}\nmakes zero with: ` + DM.kites[n.data.L ^ n.data.U ^ 8].diagonals.filter(e => mul(x, dvec(e)).every(v => !v)).map(dname).join(' '); }
+  if (n.kind === 'unit') return [...Array(16)].map((_, j) => { const [s, k] = DM.table[n.data.index][j]; return `e${n.data.index}·e${j} = ${s > 0 ? '+' : '−'}e${k}`; }).join('\n');
+  if (m = a.match(/^kite(\d)\/strut(..)$/)) return Object.entries(DM.kites[m[1]].strut_data[m[2]].viziers).map(([k, v]) => `${k} = ${v[0] > 0 ? '+' : '−'}e${v[1]}`).join('\n');
+  if (m = a.match(/^kite(\d)\/(sail|vent)(...)$/)) { const f = DM.kites[m[1]].sail_data[m[3]]; return `${f.kind}, edge signs ${f.edge_signs.join(' ')}\n` + f.quaternion_copies.map(t => '(' + t + ')').join(' '); }
+  return JSON.stringify(n.data, null, 1) || '';
+}
+const fmt = v => v.map((x, i) => x ? (x > 0 ? '+' : '−') + Math.abs(x) + 'e' + i : '').filter(Boolean).join(' ') || '0';
+function show() { const n = DM.tree[cur]; $('#info').replaceChildren(el('b', {}, `${n.kind}: ${label(cur)}`), el('p', {class: 'mut'}, `${n.parents.length} containing, ${n.parts.length} contained`), el('pre', {}, extra(cur))); }
+window.redraw = () => {
+  const n = DM.tree[cur], w = c.clientWidth, perRow = Math.max(3, Math.floor(w / 118));
+  const rows = l => Math.ceil(l / perRow);
+  const h = 130 + 46 * (rows(n.parents.length) + rows(n.parts.length)) + 120; const [g] = fit(c, h); g.font = '12px system-ui'; g.textAlign = 'center'; hits = [];
+  const box = (a, x, y, col) => { g.fillStyle = css('--bg'); g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.rect(x - 54, y - 16, 108, 32); g.fill(); g.stroke(); g.fillStyle = css('--fg'); g.fillText(label(a).slice(-18), x, y + 4); hits.push([x, y, a]); };
+  const place = (list, y0) => list.map((a, i) => { const row = Math.floor(i / perRow), m = Math.min(perRow, list.length - row * perRow); return [a, w / 2 + (i % perRow - (m - 1) / 2) * 114, y0 + row * 46]; });
+  const up = place(n.parents, 40), mid = 70 + 46 * rows(n.parents.length) + 30, down = place(n.parts, mid + 90);
+  [...up, ...down].forEach(([a, x, y]) => line(g, [w / 2, mid], [x, y], css('--line'), 1));
+  up.forEach(([a, x, y]) => box(a, x, y, css('--mut'))); down.forEach(([a, x, y]) => box(a, x, y, css('--acc'))); box(cur, w / 2, mid, '#e6550d');
+};
+c.onclick = e => { const h = hits.find(([x, y]) => Math.abs(x - e.offsetX) < 54 && Math.abs(y - e.offsetY) < 16); if (h) go(h[2]); };
+$('#ctl').append(el('div', {class: 'row'}, el('button', {onclick: () => go('atlas')}, 'top'), ...[...Array(16)].map((_, i) => el('button', {onclick: () => go('e' + i)}, 'e' + i))));
+show(); redraw(); onresize = redraw;
+</script></body></html>

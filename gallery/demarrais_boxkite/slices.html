@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="../vq_lib/vq.css"><link rel="stylesheet" href="dm.css"><body>
+<header class="pg"><img src="favicon.png" alt=""><h1></h1><nav></nav></header>
+<div class="wrap"><div><div id="ctl"></div><canvas id="c"></canvas></div><div class="panel" id="info"></div></div>
+<script src="dm_data.js"></script><script src="dm.js"></script><script>
+chrome('Slices: a flat cut through the space', 'x = base + a·u + b·v, with a and b across and down. Colour is a number computed at every point of the cut: either the smallest stretch factor of x (dark where x is a zero divisor) or the length of x·d for one chosen diagonal d. You choose u, v and the base; all other directions are held fixed.', 'math/0011260');
+const c = $('#c'), DS = []; for (let s = 1; s <= 7; s++) DM.kites[s].diagonals.forEach(d => DS.push([s, d]));
+const vecs = [...Array(16)].map((_, i) => ['e' + i, vec([1, i])]).concat(DS.map(([s, d]) => [`kite ${s} ${dname(d)}`, dvec(d)]));
+let U = 3, V = 10, field = 'gain', di = 2, span = 2, N = 72; const base = Array(16).fill(0); let data = null, rng = [0, 1];
+function compute() {
+  const u = vecs[U][1], v = vecs[V][1], d = dvec(DS[di][1]); data = [];
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = span * (2 * i / (N - 1) - 1), b = span * (1 - 2 * j / (N - 1)), x = base.map((q, k) => q + a * u[k] + b * v[k]); data.push(len(x) < 1e-12 ? 0 : field === 'gain' ? gains(x)[0] : len(mul(x, d)) / (len(x) * len(d))); }
+  rng = [Math.min(...data), Math.max(...data)]; redraw(); $('#busy').textContent = '';
+}
+window.redraw = () => {
+  if (!data) return; const [g, w, h] = fit(c), S = Math.min(w - 90, h - 40), m = rng[1] || 1;
+  data.forEach((z, n) => { g.fillStyle = z < 1e-7 ? '#000' : `hsl(${260 - 220 * z / m},75%,${18 + 55 * z / m}%)`; g.fillRect(30 + (n % N) * S / N, 10 + Math.floor(n / N) * S / N, S / N + 1, S / N + 1); });
+  for (let k = 0; k <= 100; k++) { g.fillStyle = `hsl(${260 - 2.2 * k},75%,${18 + .55 * k}%)`; g.fillRect(S + 45, 10 + (100 - k) * S / 101, 14, S / 100 + 1); }
+  g.fillStyle = css('--fg'); g.font = '12px system-ui'; g.fillText(m.toFixed(2), S + 62, 18); g.fillText('0', S + 62, 10 + S); g.fillText(`a along ${vecs[U][0]}  (±${span})`, 30, S + 28); g.save(); g.translate(16, 10 + S / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillText(`b along ${vecs[V][0]}`, 0, 0); g.restore();
+};
+let t = null; const later = () => { $('#busy').textContent = 'computing…'; clearTimeout(t); t = setTimeout(compute, 120); };
+const sel = (v, set) => { const s = el('select', {onchange: e => { set(+e.target.value); later(); }}); vecs.forEach(([n], i) => s.append(el('option', {value: i}, n))); s.value = v; return s; };
+const dsel = el('select', {onchange: e => { di = +e.target.value; later(); }}); DS.forEach(([s, d], i) => dsel.append(el('option', {value: i}, `kite ${s} ${dname(d)}`))); dsel.value = di;
+$('#ctl').append(el('div', {class: 'row'}, 'u', sel(U, v => U = v), 'v', sel(V, v => V = v), 'colour', chooser(['gain', 'product'], field, v => { field = v; later(); }, v => v === 'gain' ? 'smallest stretch' : '|x·d|'), 'd', dsel, 'range', el('input', {type: 'range', min: 0.25, max: 4, step: 0.25, value: span, oninput: e => { span = +e.target.value; later(); }}), el('span', {id: 'busy'})));
+$('#info').append(el('h3', {}, 'base point (the other directions)'), ...[...Array(16)].map((_, i) => { const lab = el('span', {}, '0'); return el('div', {class: 'row'}, el('span', {style: 'width:2.5em'}, 'e' + i), el('input', {type: 'range', min: -2, max: 2, step: 0.05, value: 0, oninput: e => { base[i] = +e.target.value; lab.textContent = e.target.value; later(); }}), lab); }));
+compute(); onresize = redraw;
+</script></body></html>
