@@ -1,0 +1,2 @@
+# Files every release (sdist) must carry beside the code: the licence, the notice of third-party software, how to cite, the changelog and the AI-use statement.
+include LICENSE NOTICE CITATION.cff CHANGELOG.md AI_USE.md CODE_OF_CONDUCT.md CONTRIBUTING.md README.md

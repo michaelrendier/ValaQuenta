@@ -3,7 +3,7 @@ Copyright (c) 2026 Cody Michael Allison (Michael Rendier). Licensed under the GN
 
 THIRD-PARTY SOFTWARE
 This repository does not contain or redistribute the packages below; pip installs them. Licences were read from the installed package metadata
-(pip show, 2026-12-18) and are the packages' own, not legal advice. All are compatible with GPL-3.0-only as used here.
+(pip show, 2026-12-17) and are the packages' own, not legal advice. All are compatible with GPL-3.0-only as used here.
 
   numpy 2.5.5          BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 (as declared by the package)
   scipy 1.18.1         BSD-style licence (Enthought, Inc. 2001-2002; SciPy Developers 2003-)

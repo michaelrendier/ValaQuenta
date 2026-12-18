@@ -6,6 +6,21 @@
 
 ---
 
+## JOSS SPEC (standing, 2026-12-17; wiki 158 in Ainulindale)
+
+Every OSI-licensed repository is kept to the Journal of Open Source Software's spec (`python3 tools/joss_check.py REPO`); a release carries its licence (`--release TAG`, `.github/workflows/release.yml`). Open:
+
+- [ ] **Tag a release** (the author's decision). Before it: `python3 tools/joss_check.py . --release TAG` must pass; CITATION.cff `version` must equal the tag; regenerate CHANGELOG.md.
+- [ ] **AI-use attestation** in `AI_USE.md` (here and in every repository the scaffold touched): the author's to write.
+- [ ] **Per-file licence notices**: 203 of 222 engine files have none; decide (GenerationalLineage enforces one by test).
+- [ ] **Research impact**: 0 stars, 0 forks, no external citation; JOSS does not accept aspirational use.
+- [ ] **Failing gates elsewhere** (wiki 158): tests/CI in repositories that are software without them; the six-month history clock for the newer repositories (GenerationalLineage reaches it 2027-01-17).
+- [ ] **Uniqueness checks** (OEIS, LMFDB, PSLQ) of our own integer outputs and constants: none run. Candidates: 84, 168, 42, 7,936, 496.
+- [ ] **`irrational_constants.py`**: irrationality statuses are "from memory" (aca_lint L1); verify against sources.
+- [ ] **VAPMIP and POE** are meant to be private; GitHub shows both PUBLIC. The author changes it in repository settings.
+
+---
+
 ## AFTER CLEAN HOUSE (added 2026-11-29, at the author's instruction)
 
 Work to take up once the Clean House pass over every engine is finished. The scope of each is the author's to set; what is listed is only what the passes already logged.

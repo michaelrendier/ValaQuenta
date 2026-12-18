@@ -1,0 +1,31 @@
+name: release
+
+# A release (a pushed tag) must carry its licence. The tag is refused if its tree lacks the licence, the third-party notice, the citation file,
+# the changelog or the AI-use statement, or if the CITATION.cff version differs from the tag; and the built source archive must carry them too.
+# The same check runs locally:  python3 tools/joss_check.py . --release TAG
+on:
+  push:
+    tags: ["v*", "[0-9]*"]
+
+permissions:
+  contents: read
+
+jobs:
+  licence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: The tag carries its licence, notice, citation, changelog and AI-use statement
+        run: python tools/joss_check.py . --release "$GITHUB_REF_NAME"
+      - name: The source archive carries them too
+        run: |
+          pip install build
+          python -m build --sdist --outdir dist .
+          for f in LICENSE NOTICE CITATION.cff CHANGELOG.md AI_USE.md; do
+            tar tzf dist/*.tar.gz | grep -q "/$f\$" || { echo "the release archive lacks $f"; exit 1; }
+          done

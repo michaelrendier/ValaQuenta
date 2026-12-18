@@ -1,6 +1,6 @@
 # AI use in this repository
 
-*Written 2026-12-18 from the git history of this repository. The facts below are counted, not remembered; the attestation at the end is the author's to write.*
+*Written 2026-12-17 from the git history of this repository. The facts below are counted, not remembered; the attestation at the end is the author's to write.*
 
 **Tools and models.** Claude (Anthropic), run through Claude Code. The commit trailers record the model per commit: of 199 commits (2026-05-04 to 2026-12-17),
 148 carry `Co-Authored-By: Claude Sonnet 5.5`, 26 `Claude Sonnet 5`, 13 `Claude Opus 5` and 10 `Claude Sonnet 4.6`; 2 have no trailer. Every commit is
