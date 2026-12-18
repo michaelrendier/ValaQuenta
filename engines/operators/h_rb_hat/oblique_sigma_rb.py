@@ -18,7 +18,7 @@ and ANOMALY_CHASE.md; strut-blindness and the rectifier law from Ainulindale/wik
 Tested in tests/test_h_rb_hat_oblique.py. Status: ESTABLISHED (algebra, by construction), the flow saddle: measured, see ANOMALY_CHASE.md.
 Measured 2026-12-17 (supersedes 'saddle'): the gear flow is eight independent pendula, dφ_k/dt = (g·E_k/2) sin 2φ_k; it changes phase volume by
 prod_k (1 + g·d2_k) per step (d2_k = |ψ_k|² − |ψ_{k⊕4}|²), so it is not volume preserving. The balanced state this module builds has every d2_k > 0
-(a source, growth rates d2_k; the recorded 6.1 is the largest); a generic ψ flows to a state with every d2_k < 0. See VAPMIP/Currentwork/EulerTop.
+(a source; continuous growth rates d2_k, for the midpoint step log(1 + g·d2_k + (g·d2_k)²/2)/g; the recorded 6.141 is the largest of the latter, d2_max = 6.147); a generic ψ flows to a state with every d2_k < 0. See VAPMIP/Currentwork/EulerTop.
 Not to be confused with sigma16.py, which holds two exploratory lifts that are NOT the documented map.
 
 d* faces (all four are needed to chart ln(10) in Universal Native Space):
