@@ -382,3 +382,22 @@ Built from the author's request for the Two Trees engine (with `riemann.txt` = t
 | saddle-flow page could hang the browser | found by the driver: an overflowed tilt made the axis-tick loop endless; `nice()` guarded, the run stops past 1e8 | page R9 | 2026-12-17 |
 
 | R9 / 2026-08-31 record: "σ_self = ½ is a saddle of the gear flow, Lyapunov rate ≈ 6.1" | FAILS (wording): the balanced state is a SOURCE (all eight pairs repelling); the recorded 6.141 is the largest growth rate of the midpoint step, log(1 + g·d2_k + (g·d2_k)²/2)/g (exact to 5e-7), the continuous value being d2_max = 6.147; a generic ψ flows to a sink; the flow changes phase volume by Π(1 + g·d2_k) (derived first, matches to 1.6e-9) | `tests/test_h_rb_hat_claims.py::test_gear_flow_volume_change_and_the_balanced_state_is_a_source`, VAPMIP `Currentwork/EulerTop` | 2026-12-17 |
+
+## Literature and publication audit (2026-12-18): the Gemini deep-research report on ThePlace
+The report could not read the repositories; it says so. It is a generic literature map. Its bibliographic entries were checked against Crossref / arXiv and are correct; its prose about this code is nil.
+
+| item | outcome | evidence | date |
+|---|---|---|---|
+| "H_hat_RB: no public match" | NOT EVIDENCE of novelty or of its absence: a search of a name we coined says nothing about the mathematics; the report says so itself | the report | 2026-12-18 |
+| JOSS gate: OSI-approved licence file | HOLDS (GPL-3.0-only, `LICENSE`; GitHub reports GPL-3.0) | `LICENSE`, repo metadata | 2026-12-18 |
+| JOSS gate: more than six months of public history | HOLDS for ValaQuenta (public since 2026-05-04, 199 commits over 2026-05-04 .. 2026-12-17); GenerationalLineage from 2026-07-17 does not yet | GitHub `created_at`, `git log` | 2026-12-18 |
+| JOSS gate: tests, CI, documentation | HOLDS (607 tests, `docs` workflow, Sphinx, README, INSTALL) | CI, `pytest` | 2026-12-18 |
+| JOSS gate: CONTRIBUTING and governance | ADDED `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` (the wording GenerationalLineage already uses) | the files | 2026-12-18 |
+| JOSS gate: tagged releases or a changelog | FAILS: no tags; only `RESTRUCTURE_CHANGELOG.md`. Cutting a release is the author's decision | `git tag` | 2026-12-18 |
+| JOSS gate: demonstrated research impact | FAILS: 0 stars, 0 forks, no external citation known; "aspirational use" is explicitly insufficient | GitHub, JOSS submission page | 2026-12-18 |
+| JOSS gate: AI-use disclosure | DRAFTED `AI_USE.md` from the commit trailers (Sonnet 5.5 148, Sonnet 5 26, Opus 5 13, Sonnet 4.6 10 of 199 commits); the attestation that the author reviewed and decided is left for the author to write | `AI_USE.md` | 2026-12-18 |
+| third-party licences | ADDED `NOTICE` (read from installed metadata); the ledger's `[MEMORY]` tags for numpy/scipy/sympy replaced by `[SEEN]` | `NOTICE`, `~/.clauderc_licenses` | 2026-12-18 |
+| citing the software and what it uses | ADDED `CITATION.cff` (SymPy, NumPy, SciPy, mpmath, Bailey-Borwein) | the file; Crossref | 2026-12-18 |
+| per-file licence notice | NOT DONE, decision needed: 203 of 222 engine source files have none; GenerationalLineage enforces one by test | scan | 2026-12-18 |
+| uniqueness checks (OEIS, LMFDB, PSLQ on our invariants) | NOT RUN: the report's workflow is sound but needs our objects; none has been looked up | - | 2026-12-18 |
+| `irrational_constants.py` statuses "from memory" | OPEN, unchanged by the report: aca_lint L1 still flags it; the report lists nothing that verifies those statuses | `aca_lint.py` | 2026-12-18 |
