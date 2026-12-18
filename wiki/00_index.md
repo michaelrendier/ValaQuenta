@@ -20,11 +20,11 @@ Computed from the repository by `tools/doc_facts.py` (every value is `:CALCULATE
 | wiki pages | 84 | `ls wiki/*.md | wc -l` |
 | toolbox pages (one per engine, generated) | 54 | `ls wiki/toolbox/*.md | wc -l, less the index` |
 | notebooks | 113; last recorded execution: 108 of 112 ran clean (727 code cells), 2 unrunnable here (external data), 2 archived (frozen retracted originals, not meant to run), 0 failed | `python3 tools/notebook_catalog.py; python3 tools/run_notebooks.py (docs/NOTEBOOK_RUN.json)` |
-| engine galleries (no Clay) | 18 engines, 131 pages | `python3 gallery/build_gallery.py` |
+| engine galleries (no Clay) | 18 engines, 129 pages | `python3 gallery/build_gallery.py` |
 | Clay Millennium Problems gallery (its own gallery) | 35 pages | `ls gallery/clay_millennium/canvas2d_*.html | wc -l` |
 | papers | 1 engineering paper (28 numbered sections, 22 of them engine sections) and 7 Clay problem papers | `grep -c '^## [0-9]' paper/*.md; grep -c '^## [0-9]*[.] Engine' paper/*.md; ls paper/clay/*/PAPER.md` |
-| test files | 47 | `ls tests/test_*.py | wc -l` |
-| tests collected | 923 | `python3 -m pytest --collect-only -q` |
+| test files | 48 | `ls tests/test_*.py | wc -l` |
+| tests collected | 928 | `python3 -m pytest --collect-only -q` |
 
 <!-- facts:end -->
 

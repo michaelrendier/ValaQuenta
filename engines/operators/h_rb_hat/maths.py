@@ -222,6 +222,10 @@ def blue_energy_weierstrass(x: float, g2: float = 1.0, g3: float = 0.0) -> float
     :param g2: Weierstrass invariant g₂
     :param g3: Weierstrass invariant g₃
     :returns: ℘(x; g₂, g₃)
+
+    Measured 2026-12-17 (Clean House; supersedes the statement above where it differs):
+    the code is the four-term Laurent series only, so it has ONE pole, at x = 0; it is finite at every other x,
+    including the lattice points of the true ℘ (for g₂ = 1, g₃ = 0 the real period is about 2.62).
     """
     if abs(x) < 1e-9:
         return float('inf')

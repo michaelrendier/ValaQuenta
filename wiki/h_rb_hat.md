@@ -1,7 +1,7 @@
 # Engine: Σ_RB  RedBlue Summed Integral
 
 <!-- engine-facts:begin -->
-**Version:** 0.120 · **Confidence floor:** THEORETICAL · **Equations:** 16 · **Paper:** [section 4 of the engineering paper (engine 1)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [35 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/hrb/index.html) · **Toolbox:** [every equation with its parameters](toolbox/05_h_rb_hat.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
+**Version:** 0.120 · **Confidence floor:** THEORETICAL · **Equations:** 16 · **Paper:** [section 4 of the engineering paper (engine 1)](../paper/ValaQuenta_Engineering_Whitepaper_DRAFT.md) · **Gallery:** [33 interactive pages](https://michaelrendier.github.io/ValaQuenta/gallery/hrb/index.html) · **Toolbox:** [every equation with its parameters](toolbox/05_h_rb_hat.md) · `:CALCULATED` from the registry, the paper and the galleries by `tools/doc_facts.py`
 <!-- engine-facts:end -->
 
 > d* faces (all four are needed to chart ln(10) in Universal Native Space):  

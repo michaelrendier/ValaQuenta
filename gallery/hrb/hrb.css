@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-3.0-only. The rules of this engine gallery only; the standard style is ../vq_lib/vq.css. */
+/* SPDX-License-Identifier: GPL-3.0-only. The rules of this gallery only; the standard style is ../vq_lib/vq.css. */
 header{padding-top:18px}
 h2{font-size:1.15rem;margin:1.4em 0 .4em}
 p.lead{margin:.2em 0 1em;color:var(--mut);max-width:80ch}
@@ -19,3 +19,20 @@ pre.dstar{background:var(--card);border:1px solid var(--line);border-radius:8px;
 button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:5px 12px;font:inherit;cursor:pointer}
 input[type=range]{width:min(520px,90%)}
 @media(max-width:700px){h1{font-size:1.3rem}}
+.ctl{display:inline-flex;gap:8px;align-items:center;margin:4px 14px 4px 0;font-size:.92rem}
+.ctl span{white-space:nowrap}
+.ctl input[type=range]{width:150px}
+.ctl b{min-width:5ch;font-variant-numeric:tabular-nums}
+.ctls{margin:6px 0 10px}
+button.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.tip{position:absolute;display:none;pointer-events:none;background:var(--bg);color:var(--fg);border:1px solid var(--fg);border-radius:6px;padding:4px 8px;font-size:.82rem;max-width:230px;z-index:5}
+details.about,details.src{border:1px solid var(--line);border-radius:8px;padding:6px 12px;background:var(--card);margin:8px 0;max-width:90ch}
+details.about dt{font-weight:700;margin-top:6px}
+details.about dd{margin:0 0 0 1em;color:var(--mut)}
+details summary{cursor:pointer;font-weight:600}
+.thumb body>*:not(main):not(script),.thumb p.lead{display:none!important}
+.thumb .ct-bar,.thumb header,.thumb details.about,.thumb .sc,.thumb .ctls,.thumb details.src,.thumb .ct-foot,.thumb .vq-hd,.thumb .note,.thumb h2{display:none!important}
+.card img{width:100%;border-radius:8px;display:block;margin-bottom:6px}
+.sc{font-size:.85rem;border-radius:6px;padding:4px 10px;margin:6px 0;max-width:120ch}
+.sc.pass{background:#143d25;color:#c8f5d8}
+.sc.fail{background:#5a1616;color:#ffd7d7}

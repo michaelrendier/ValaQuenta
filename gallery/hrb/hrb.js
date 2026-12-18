@@ -13,9 +13,10 @@
     return { g, W: w, H: w * aspect };
   }
   function nice(lo, hi, n) {
+    if (!isFinite(lo) || !isFinite(hi)) return [];   // a non-finite range (an overflowed run) must not loop forever
     const span = hi - lo || 1, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
     const f = step0 / mag, step = (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * mag, out = [];
-    for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-12; v += step) out.push(+v.toPrecision(12));
+    for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-12 && out.length < 200; v += step) out.push(+v.toPrecision(12));
     return out;
   }
   function frame(o) {
@@ -34,7 +35,9 @@
     if (o.xlabel) g.fillText(o.xlabel, (m.l + W - m.r) / 2, H - 8);
     if (o.title) { g.textAlign = 'left'; g.fillText(o.title, m.l, 18); }
     if (o.ylabel) { g.save(); g.translate(14, (m.t + H - m.b) / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillText(o.ylabel, 0, 0); g.restore(); }
-    return { g, W, H, m, px, py, fx, fy };
+    const ix = (X) => { const v = x0 + (X - m.l) / (W - m.l - m.r) * (x1 - x0); return lx ? Math.pow(10, v) : v; };
+    const iy = (Y) => { const v = y0 + (H - m.b - Y) / (H - m.t - m.b) * (y1 - y0); return ly ? Math.pow(10, v) : v; };
+    const F = { g, W, H, m, px, py, fx, fy, ix, iy }; o.cv._F = F; return F;
   }
   function legend(F, names, x, y) {
     const g = F.g; g.font = '12px system-ui,sans-serif'; g.textAlign = 'left';
@@ -89,15 +92,122 @@
       const F = frame(Object.assign({ cv, xmin: 0, xmax: items.length, ymin: lo, ymax: hi, aspect: 0.5, noxt: true }, o)), bw = (F.W - F.m.l - F.m.r) / items.length;
       items.forEach((it, i) => { F.g.fillStyle = css(it.colour || PAL[i % 6]); const y = F.py(it.v), y0 = F.py(0); F.g.fillRect(F.m.l + i * bw + bw * 0.15, Math.min(y, y0), bw * 0.7, Math.abs(y0 - y));
         F.g.fillStyle = css('--fg'); F.g.textAlign = 'center'; F.g.font = '11px system-ui,sans-serif'; F.g.fillText(it.label, F.m.l + i * bw + bw / 2, F.H - F.m.b + 15); F.g.fillText(+it.v.toPrecision(4), F.m.l + i * bw + bw / 2, Math.min(y, y0) - 4); });
+      if (o.after) o.after(F);
     };
     run(); reg(cv, run);
   }
   function table(el, head, rows) {
     el.innerHTML = '<table><thead><tr>' + head.map((h) => `<th>${h}</th>`).join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + r.map((c) => `<td>${c}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
   }
+
+  /* ───────── controls, hover, checks (added 2026-12-17) ───────── */
+  const $ = (id) => document.getElementById(id);
+  function h(tag, attrs, kids) { const e = document.createElement(tag); Object.entries(attrs || {}).forEach(([k, v]) => { if (k === 'text') e.textContent = v; else e.setAttribute(k, v); }); (kids || []).forEach((c) => e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c)); return e; }
+  /* slider: {label,min,max,step,value,fmt,log,input}. log:true moves along the exponent and get() returns 10^t. */
+  function slider(host, o) {
+    const lab = h('label', { class: 'ctl' }), inp = h('input', { type: 'range', min: o.min, max: o.max, step: o.step, value: o.log ? Math.log10(o.value) : o.value }), val = h('b');
+    const cur = () => (o.log ? Math.pow(10, +inp.value) : +inp.value), fmt = o.fmt || ((v) => (+v).toPrecision(4));
+    const upd = () => { const v = cur(); val.textContent = fmt(v); return v; };
+    inp.addEventListener('input', () => { const v = upd(); if (o.input) o.input(v); });
+    lab.append(h('span', { text: o.label + ' ' }), inp, val); host.appendChild(lab); upd();
+    return { get: cur, set: (v) => { inp.value = o.log ? Math.log10(v) : v; upd(); }, el: inp };
+  }
+  /* choice: {label, options:[[value,text],...], value, change} as a row of buttons, one on */
+  function choice(host, o) {
+    const row = h('span', { class: 'ctl' }), btns = []; let cur = o.value;
+    if (o.label) row.appendChild(h('span', { text: o.label + ' ' }));
+    o.options.forEach(([v, t]) => { const b = h('button', { type: 'button', text: t }); b.addEventListener('click', () => { cur = v; sync(); if (o.change) o.change(v); }); btns.push([v, b]); row.appendChild(b); });
+    const sync = () => btns.forEach(([v, b]) => b.classList.toggle('on', v === cur)); sync(); host.appendChild(row);
+    return { get: () => cur, set: (v) => { cur = v; sync(); } };
+  }
+  function button(host, text, fn) { const b = h('button', { type: 'button', text }); b.addEventListener('click', fn); host.appendChild(b); return b; }
+  function tipFor(cv) { let t = cv.parentElement.querySelector('.tip'); if (!t) { t = h('div', { class: 'tip' }); cv.parentElement.appendChild(t); } return t; }
+  /* hover(cv, fn(x, y, X, Y) -> html|null): x,y in data coordinates of the last frame, X,Y in css px */
+  function hover(cv, fn) {
+    const t = tipFor(cv);
+    cv.addEventListener('pointermove', (ev) => {
+      const F = cv._F; if (!F) return; const r = cv.getBoundingClientRect(), X = ev.clientX - r.left, Y = ev.clientY - r.top;
+      if (X < F.m.l || X > F.W - F.m.r || Y < F.m.t || Y > F.H - F.m.b) { t.style.display = 'none'; return; }
+      const html = fn(F.ix(X), F.iy(Y), X, Y); if (!html) { t.style.display = 'none'; return; }
+      t.innerHTML = html; t.style.display = 'block'; t.style.left = Math.min(cv.offsetLeft + X + 14, cv.offsetLeft + r.width - 230) + 'px'; t.style.top = (cv.offsetTop + Y + 12) + 'px';
+    });
+    cv.addEventListener('pointerleave', () => { t.style.display = 'none'; });
+  }
+  /* press(cv, fn(x, y, X, Y, kind)) on pointerdown and while dragging; kind 'down' | 'move' */
+  function press(cv, fn) {
+    let down = false; cv.style.touchAction = 'none';
+    const go = (ev, kind) => { const F = cv._F; const r = cv.getBoundingClientRect(), X = ev.clientX - r.left, Y = ev.clientY - r.top; fn(F ? F.ix(X) : X, F ? F.iy(Y) : Y, X, Y, kind); };
+    cv.addEventListener('pointerdown', (ev) => { down = true; cv.setPointerCapture(ev.pointerId); go(ev, 'down'); });
+    cv.addEventListener('pointermove', (ev) => { if (down) go(ev, 'move'); });
+    cv.addEventListener('pointerup', () => { down = false; }); cv.addEventListener('pointercancel', () => { down = false; });
+  }
+  /* draw(cv, aspect, fn(g, W, H)): a plain canvas that redraws on resize and theme change */
+  function draw(cv, aspect, fn) { const run = () => { const S = setup(cv, aspect); fn(S.g, S.W, S.H); }; run(); reg(cv, run); return run; }
+  /* scatter: series = [{name, x:[], y:[], colour?, r?}] */
+  function scatter(cv, series, o) {
+    const run = () => {
+      const all = series.flatMap((s) => s.y.filter((v) => isFinite(v) && (!o.logy || v > 0))), allx = series.flatMap((s) => s.x);
+      const op = Object.assign({ cv, xmin: Math.min(...allx), xmax: Math.max(...allx), ymin: Math.min(...all), ymax: Math.max(...all) }, o);
+      const F = frame(op);
+      series.forEach((s, i) => { F.g.fillStyle = css(s.colour || PAL[i % 6]); s.x.forEach((xv, k) => { const yv = s.y[k]; if (!isFinite(yv) || (op.logy && yv <= 0)) return; F.g.beginPath(); F.g.arc(F.px(xv), F.py(yv), s.r || 2.2, 0, 7); F.g.fill(); }); });
+      if (o.legend !== false && series.length > 1) legend(F, series.map((s) => s.name), F.m.l + 10, F.m.t + 18);
+      if (o.after) o.after(F);
+    };
+    run(); reg(cv, run);
+  }
+  /* barEditor: draggable bars on vals (edited in place). o: {lim, labels, onChange, title} */
+  function barEditor(cv, vals, o) {
+    const lim = o.lim || 1, n = vals.length;
+    const run = () => {
+      const F = frame({ cv, xmin: 0, xmax: n, ymin: -lim, ymax: lim, aspect: o.aspect || 0.32, noxt: true, title: o.title });
+      const bw = (F.W - F.m.l - F.m.r) / n; vals.forEach((v, i) => { F.g.fillStyle = css(PAL[i % 6]); const y = F.py(v), y0 = F.py(0); F.g.fillRect(F.m.l + i * bw + bw * 0.15, Math.min(y, y0), bw * 0.7, Math.abs(y0 - y)); F.g.fillStyle = css('--fg'); F.g.textAlign = 'center'; F.g.font = '11px system-ui,sans-serif'; F.g.fillText(o.labels ? o.labels[i] : '' + i, F.m.l + i * bw + bw / 2, F.H - F.m.b + 15); });
+    };
+    run(); reg(cv, run);
+    press(cv, (x, y, X) => { const F = cv._F, i = Math.floor((X - F.m.l) / ((F.W - F.m.l - F.m.r) / n)); if (i < 0 || i >= n) return; vals[i] = Math.max(-lim, Math.min(lim, y)); run(); if (o.onChange) o.onChange(vals); });
+    return run;
+  }
+  /* psiEditor: the 16 complex components of psi as bars (real left, imaginary right), ⊕4 partners side by side; drag to set */
+  const PSI_ORDER = [0, 4, 1, 5, 2, 6, 3, 7, 8, 12, 9, 13, 10, 14, 11, 15];
+  function psiEditor(cv, psi, onChange) {
+    const lim = 2.5;
+    const run = () => {
+      const F = frame({ cv, xmin: 0, xmax: 16, ymin: -lim, ymax: lim, aspect: 0.3, noxt: true, title: 'psi: 16 complex components, drag a bar (left = real, right = imaginary); ⊕4 partners are side by side' });
+      const bw = (F.W - F.m.l - F.m.r) / 16, g = F.g;
+      PSI_ORDER.forEach((k, i) => {
+        const x0 = F.m.l + i * bw, y0 = F.py(0);
+        [[psi[k][0], '--c1', 0], [psi[k][1], '--c2', 1]].forEach(([v, c, side]) => { g.fillStyle = css(c); const y = F.py(v); g.fillRect(x0 + bw * (0.08 + side * 0.44), Math.min(y, y0), bw * 0.4, Math.abs(y0 - y)); });
+        g.fillStyle = css('--fg'); g.textAlign = 'center'; g.font = '11px system-ui,sans-serif'; g.fillText('e' + k, x0 + bw / 2, F.H - F.m.b + 15);
+        if (i % 2 === 0) { g.strokeStyle = css('--mut'); g.beginPath(); g.moveTo(x0 + 3, F.H - F.m.b + 22); g.lineTo(x0 + 2 * bw - 3, F.H - F.m.b + 22); g.stroke(); }
+      });
+    };
+    run(); reg(cv, run);
+    press(cv, (x, y, X) => {
+      const F = cv._F, bw = (F.W - F.m.l - F.m.r) / 16, i = Math.floor((X - F.m.l) / bw); if (i < 0 || i > 15) return;
+      const side = ((X - F.m.l) / bw - i) < 0.5 ? 0 : 1; psi[PSI_ORDER[i]][side] = Math.max(-lim, Math.min(lim, y)); run(); if (onChange) onChange(psi);
+    });
+    return run;
+  }
+  /* psi carried between pages in the URL hash: #psi=re0,im0,re1,im1,... */
+  const psiState = {
+    get(dflt) { const m = /psi=([^&]+)/.exec(location.hash); if (m) { const v = m[1].split(',').map(Number); if (v.length === 32 && v.every(isFinite)) return Array.from({ length: 16 }, (_, k) => [v[2 * k], v[2 * k + 1]]); } return dflt.map((z) => z.slice()); },
+    put(psi) { const t = '#psi=' + psi.flatMap((z) => [+z[0].toFixed(4), +z[1].toFixed(4)]).join(','); history.replaceState(null, '', t); document.querySelectorAll('a[data-psi]').forEach((a) => { a.href = a.getAttribute('data-psi') + t; }); },
+    links(host, pages) { pages.forEach(([f, t]) => { host.appendChild(h('a', { href: f, 'data-psi': f, text: t })); host.appendChild(document.createTextNode('  ')); }); psiState.put(psiState.get(window.HRB.doc.psi)); },
+  };
+  /* self-check: the page recomputes something in JavaScript and compares it with the engine's own numbers in data/hrb_data.js */
+  const checks = [];
+  function check(name, diff, tol) { checks.push({ name, ok: isFinite(diff) && diff <= tol, diff, tol }); }
+  function report() {
+    const el = $('sc'); if (!el) return; if (!checks.length) { el.className = 'sc'; el.innerHTML = '<b>no self-check on this page</b>: it has no JavaScript recomputation; its data is computed by experiments.py.'; return; }
+    const bad = checks.filter((c) => !c.ok);
+    el.className = 'sc ' + (bad.length ? 'fail' : 'pass');
+    el.innerHTML = `<b>${bad.length ? 'self-check FAILED' : 'self-check passed'}</b>: ${checks.length} comparison${checks.length === 1 ? '' : 's'} of this page's JavaScript with the engine's numbers. ` + checks.map((c) => `${c.ok ? '✓' : '✗'} ${c.name} (max diff ${c.diff.toExponential(1)}, tolerance ${c.tol})`).join(' · ');
+  }
+  function fail(e) { const el = $('sc'); if (el) { el.className = 'sc fail'; el.innerHTML = '<b>this page\'s script failed</b>: ' + String(e && e.message || e).replace(/</g, '&lt;'); } }
+  window.addEventListener('error', (ev) => fail(ev.error || ev.message));
+  if (/[?&]thumb/.test(location.search)) document.documentElement.classList.add('thumb');   // charts only, for the index thumbnails
   const redrawAll = () => redraws.forEach((f) => f());
   window.addEventListener('resize', redrawAll);
   if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => setTimeout(redrawAll, 30));
-  window.HRBLIB = { lines, heat, bars, table, vline, hline, redrawAll, css };
+  window.HRBLIB = { lines, heat, bars, table, vline, hline, redrawAll, css, frame, setup, reg, legend, slider, choice, button, hover, press, draw, scatter, barEditor, psiEditor, psi: psiState, check, report, fail, h, nice };
   window.hrbTheme = function (t) { document.documentElement.setAttribute('data-theme', t); setTimeout(redrawAll, 30); };
 })();

@@ -184,8 +184,15 @@ D["sigma_rb_tilt_axis"] = {"re": sr.real.round(5).tolist(), "im": sr.imag.round(
 
 # E11 -- census aggregate (docs/HRB_REFERENCE_CENSUS.md source rows)
 with open(os.path.join(OUT, "census_snapshot.json"), encoding="utf-8") as fh:  # dated snapshot; a missing file must stop the run
-    D["census"] = json.load(fh)["census"]
-D["deps"] = {"h_rb_hat": ["clay_millennium", "constants", "derivation_chain", "oblique_gear", "inductive_onset_residual"], "downstream_repos": ["Ainulindale", "VAPMIP", "FourthAgePapers", "GenerationalLineage", "PtolemyDesktop", "RiemannHypothesisProof", "SedenionSpectralRelativity", "TuringStack"]}
+    _cs = json.load(fh); D["census"] = _cs["census"]; D["census_snapshot_of"] = _cs["snapshot_of"]
+import subprocess
+_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+def _grep(paths, skip):
+    out = subprocess.run(["grep", "-rl", "--include=*.py", "--exclude-dir=.venv", "--exclude-dir=build", "--exclude-dir=_build", "--exclude-dir=.git", "--exclude-dir=archive", "h_rb_hat"] + paths, capture_output=True, text=True, cwd=_ROOT).stdout.split()
+    return [p for p in out if not any(k in p for k in skip)]
+_up = sorted({p.split("/")[3] for p in _grep(["ValaQuenta/engines"], ("/h_rb_hat/",)) if len(p.split("/")) > 4})
+_down = sorted({p.split("/")[0] for p in _grep([d for d in sorted(os.listdir(_ROOT)) if os.path.isdir(os.path.join(_ROOT, d)) and d != "ValaQuenta" and not d.startswith((".", "_", "zips"))], ())})
+D["deps"] = {"h_rb_hat": _up, "downstream_repos": _down, "computed_by": "grep -rl h_rb_hat over ValaQuenta/engines and the sibling repositories (*.py)"}
 
 
 # E12 -- the DOCUMENTED sigma_rb map (engines/operators/h_rb_hat/oblique_sigma_rb.py): psi (16) in, sigma_rb (16) out
@@ -228,14 +235,14 @@ doc["balance_sweep"] = sweep
 Dl = O.onset_residual(); rr = _r.Random(0); dist = []
 for tr in range(3):
     tt = [rr.uniform(-0.3, 0.3) for _ in range(8)]; m_ = sum(tt) / 8; tt = [x + Dl - m_ for x in tt]
-    dist.append({"spread": float(np.std(tt)), "sigma_self": O.sigma_self(O.embed_tilt(tt, 1.0))[0], "half_plus_delta": 0.5 + Dl})
+    dist.append({"spread": float(np.std(tt)), "sigma_self": O.sigma_self(O.embed_tilt(tt, 1.0))[0], "half_plus_delta": 0.5 + Dl, "tilt": [float(x) for x in tt]})
 doc["strut_blind"] = {"delta": Dl, "trials": dist, "by_energy": [[E_, 0.5 + Dl / E_] for E_ in (0.5, 1.0, 2.0, 10.0)]}
 # rectifier law
 ur = np.random.default_rng(0).normal(size=8); ur -= ur.mean(); ur /= np.linalg.norm(ur); lams = np.logspace(-6, 5, 45); rect = []
 for lam in lams:
     tt = Dl + lam * ur; a_ = np.sign(tt) * np.sqrt(np.abs(tt)); b_ = np.sqrt(np.abs(tt)); red = np.sum(np.abs(a_ + b_) ** 2) / 2; blue = np.sum(np.abs(a_ - b_) ** 2) / 2
     rect.append([float(lam), float(red / (red + blue)), float(O.rectifier_sigma_self(list(tt)))])
-doc["rectifier"] = rect
+doc["rectifier"] = rect; doc["rectifier_u"] = [float(x) for x in ur]; doc["delta"] = Dl
 # flow: balanced+perturbation (saddle, grows) and generic (converges to balance); |axis| conserved
 def _drive(q): return O.tilt_axis(q)[0]
 def _step(p, g):
@@ -251,9 +258,15 @@ for lab, p0 in (("balanced + 1e-9 noise", None), ("generic psi", _rpsi(3))):
     p = p0; g = 0.0125; tr_, axn, ts = [], [], []
     for n in range(400):
         tq, aq, _ = O.tilt_axis(p); tr_.append(max(abs(x) for x in tq)); axn.append(_m.hypot(*aq)); ts.append(sum(tq)); p = _step(p, g)
-    flows[lab] = {"gain": g, "max_abs_tilt": tr_, "axis_norm": axn, "sum_tilt": ts}
+    flows[lab] = {"gain": g, "max_abs_tilt": tr_, "axis_norm": axn, "sum_tilt": ts, "p0": [[z.real, z.imag] for z in p0]}
 doc["flow"] = flows
 h = flows["balanced + 1e-9 noise"]["max_abs_tilt"]; doc["lambda"] = (_m.log(h[40]) - _m.log(h[10])) / (30 * 0.0125)
+doc["psi"] = [[z.real, z.imag] for z in PSI]; doc["psi7"] = [[z.real, z.imag] for z in _rpsi(7)]
+parity = []
+for i in range(5):
+    q = _rpsi(50 + i); tq, aq, _ = O.tilt_axis(q); ss, pr, pb = O.sigma_self(q)
+    parity.append({"psi": [[z.real, z.imag] for z in q], "tilt": tq, "axis": aq, "sigma_self": ss, "p_red": pr, "p_blue": pb})
+doc["parity"] = parity
 D["doc"] = doc
 D["sigma_rb_tilt_axis"] = {"re": tl, "im": ax, "conj_pair_resid": doc["pair_residual"], "sigma_self": doc["sigma_self"]}
 

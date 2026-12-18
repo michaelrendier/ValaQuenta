@@ -18,3 +18,10 @@ def test_red_and_blue_totals_differ_at_one_half():
 
 def test_kappa_is_not_used():
     assert M.facet_general_relativity(1.0) == M.facet_general_relativity(99.0)
+
+
+def test_the_weierstrass_series_has_one_pole():
+    # the docstring said "poles at x = 0 and lattice points"; the four-term series is finite everywhere but 0
+    for x in (0.5, 1.0, 1.31, 2.62, 5.24):
+        assert M.blue_energy_weierstrass(x) < float("inf")
+    assert M.blue_energy_weierstrass(0.0) == float("inf")

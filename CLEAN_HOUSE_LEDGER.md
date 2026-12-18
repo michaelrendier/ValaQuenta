@@ -366,3 +366,17 @@ Built from the author's request for the Two Trees engine (with `riemann.txt` = t
 | `gallery/hrb/experiments.py` could not run (TuringStack file moved) | fixed; all numbers reproduce | `data/hrb_data.json` comparison | 2026-12-17 |
 | gallery F1 census read from a `/tmp` file of an old session | per-file rows lost; aggregate kept as `data/census_snapshot.json` | `experiments.py` | 2026-12-17 |
 | `build_gallery.py` then `gallery/standardize.py` | standardize crashed on pages with no <head> (demarrais_boxkite); fixed; the pair reproduces the published pages to 7 changed lines | scratch worktree run | 2026-12-17 |
+
+## H_RB gallery rebuilt (2026-12-17)
+
+| claim / item | outcome | evidence | date |
+|---|---|---|---|
+| `blue_energy_weierstrass`: "poles at x = 0 and lattice points" (also page A4 text) | FAILS: the four-term Laurent series has one pole, at 0; docstring note added, page text corrected | `tests/test_h_rb_hat_claims.py::test_the_weierstrass_series_has_one_pole` | 2026-12-17 |
+| D1: "7,440 zero-divisor bonds" against our 7,936 ("difference not traced") | RESOLVED: 7,936 = 7,440 off-diagonal + 496 diagonal (every composite squares to zero); only popcounts 0 and 4 occur | page D1, `test_hrb_math.js` | 2026-12-17 |
+| D2: dimension-16 mean nullity | the engine's number uses the first 300 elements only (biased); the page shows it beside a larger sample | page D2 | 2026-12-17 |
+| A6: y label "20 primes" | FAILS: the engine takes 15 primes for the product; label corrected; the stored table is capped at 1e4 (true value 2.6e19 at σ = 0.021) | `test_hrb_math.js` (Euler magnitude, exact grid) | 2026-12-17 |
+| F2: "feeds five engines" (typed list) | FAILS: computed by grep it is eight (angular_rank, pi_derivations, sigma_cavitation were missing); lists now computed | `experiments.py` | 2026-12-17 |
+| A2: partial sum at σ = ½ "grows like 2√x/ln x" | the ratio actual / (2√x/ln x) at 168 primes is 1.38, not 1; asymptotic claim only, the page now shows the ratio | page A2 | 2026-12-17 |
+| C2: tanh "shear-layer reference" | removed: a straw man, and sliders on it would be fitting; replaced by a computed concentration ratio | page C2 | 2026-12-17 |
+| 36 pages: 3 interactive, 5 table-only | 33 pages, every one with controls, an About panel and a self-check against the engine data; pages S2 and S3 merged, `pending` moved to `PENDING.md` | `node gallery/hrb` runner: 33 / 33 load and survive every slider, button, drag and hover | 2026-12-17 |
+| saddle-flow page could hang the browser | found by the driver: an overflowed tilt made the axis-tick loop endless; `nice()` guarded, the run stops past 1e8 | page R9 | 2026-12-17 |
