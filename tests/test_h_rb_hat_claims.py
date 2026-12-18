@@ -25,3 +25,28 @@ def test_the_weierstrass_series_has_one_pole():
     for x in (0.5, 1.0, 1.31, 2.62, 5.24):
         assert M.blue_energy_weierstrass(x) < float("inf")
     assert M.blue_energy_weierstrass(0.0) == float("inf")
+
+
+def test_gear_flow_volume_change_and_the_balanced_state_is_a_source():
+    """The explicit gear step changes phase volume by det = prod_k (1 + g·d2_k); the balanced state has all eight pairs repelling (d2_k > 0)."""
+    import random
+
+    import numpy as np
+
+    from ValaQuenta.engines.operators.h_rb_hat import oblique_sigma_rb as O
+
+    r = random.Random(7)
+    base = [complex(r.gauss(0, 1), r.gauss(0, 1)) for _ in range(16)]
+    b = O.balanced(base)
+    d2 = [abs(b[k]) ** 2 - abs(b[k ^ 4]) ** 2 for k in O.REP]
+    assert all(x > 0 for x in d2) and max(abs(t) for t in O.tilt_axis(b)[0]) < 1e-12
+
+    g = 0.0125
+    to_x = lambda p: np.array([z.real for z in p] + [z.imag for z in p])
+    to_c = lambda x: [complex(x[k], x[16 + k]) for k in range(16)]
+    x0, h, J = to_x(b), 1e-6, np.zeros((32, 32))
+    for i in range(32):
+        e = np.zeros(32)
+        e[i] = h
+        J[:, i] = (to_x(O.run_train(to_c(x0 + e), g, 1)) - to_x(O.run_train(to_c(x0 - e), g, 1))) / (2 * h)
+    assert abs(np.linalg.det(J) - np.prod([1 + g * x for x in d2])) < 1e-6

@@ -16,6 +16,9 @@ For a real ψ the output is real (tilt only) and still has eight independent val
 Provenance: ported 2026-11-25 from ContextPlease/claude/scratchpad/2026-08-31_oblique-gear/oblique_gear_test.py (7/7 pass, 2026-08-31)
 and ANOMALY_CHASE.md; strut-blindness and the rectifier law from Ainulindale/wiki/123_sigma_rb_mass_gap_calibration.md (Listing 1).
 Tested in tests/test_h_rb_hat_oblique.py. Status: ESTABLISHED (algebra, by construction), the flow saddle: measured, see ANOMALY_CHASE.md.
+Measured 2026-12-17 (supersedes 'saddle'): the gear flow is eight independent pendula, dφ_k/dt = (g·E_k/2) sin 2φ_k; it changes phase volume by
+prod_k (1 + g·d2_k) per step (d2_k = |ψ_k|² − |ψ_{k⊕4}|²), so it is not volume preserving. The balanced state this module builds has every d2_k > 0
+(a source, growth rates d2_k; the recorded 6.1 is the largest); a generic ψ flows to a state with every d2_k < 0. See VAPMIP/Currentwork/EulerTop.
 Not to be confused with sigma16.py, which holds two exploratory lifts that are NOT the documented map.
 
 d* faces (all four are needed to chart ln(10) in Universal Native Space):
