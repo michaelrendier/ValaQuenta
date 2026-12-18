@@ -8,3 +8,4 @@ canvas{width:100%;background:var(--card);border:1px solid var(--line);border-rad
 .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0}.mut{color:var(--mut)}
 footer{padding:10px 14px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
 table{border-collapse:collapse;font-size:12px}td,th{border:1px solid var(--line);padding:1px 5px;text-align:center}
+.only .note{font-size:12px;border:1px dashed var(--acc);border-radius:6px;padding:1px 7px;color:var(--fg)}.only.off>:not(.note){opacity:.4}.only>.row{margin:0}

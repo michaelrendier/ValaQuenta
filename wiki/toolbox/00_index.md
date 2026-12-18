@@ -94,6 +94,7 @@ in the order found.
 | [51_two_trees.md](51_two_trees.md) | The Two Trees: Telperion (the primes) and Laurelin (the factors) | 2026-11-30 | `engines/riemann_and_primes/two_trees/` |
 | [52_phase_operator.md](52_phase_operator.md) | The Phase Operator: the offset and the gate of one object | 2026-12-02 | `modules/phase_operator/` |
 | [53_uns.md](53_uns.md) | Universal Native Space: the arena | 2026-12-10 | `engines/foundations/uns/` |
+| [54_demarrais_boxkite.md](54_demarrais_boxkite.md) | De Marrais Box-Kites (sedenion zero-divisors) | 2026-12-17 | `engines/sedenion_algebra/demarrais_boxkite/` |
 
 **Not carried here** (no `tools.py`, so no tool-level API to document —
 see each one's own theory page for the maths): `hamiltonian.py`,

@@ -17,10 +17,10 @@ Computed from the repository by `tools/doc_facts.py` (every value is `:CALCULATE
 | confidence floors of the engines | CONJECTURE 1, ESTABLISHED 18, OPEN 12, THEORETICAL 23 | `registry.get_module(m).confidence_floor over registry.list_modules()` |
 | module directories with a manifest | 54 | `ls engines/*/*/manifest.json | wc -l` |
 | library directories (no manifest, imported by engines) | `sigma_cavitation`, `spherical`, `translator_common` | `directories of modules/ without manifest.json` |
-| wiki pages | 83 | `ls wiki/*.md | wc -l` |
-| toolbox pages (one per engine, generated) | 53 | `ls wiki/toolbox/*.md | wc -l, less the index` |
+| wiki pages | 84 | `ls wiki/*.md | wc -l` |
+| toolbox pages (one per engine, generated) | 54 | `ls wiki/toolbox/*.md | wc -l, less the index` |
 | notebooks | 113; last recorded execution: 108 of 112 ran clean (727 code cells), 2 unrunnable here (external data), 2 archived (frozen retracted originals, not meant to run), 0 failed | `python3 tools/notebook_catalog.py; python3 tools/run_notebooks.py (docs/NOTEBOOK_RUN.json)` |
-| engine galleries (no Clay) | 17 engines, 121 pages | `python3 gallery/build_gallery.py` |
+| engine galleries (no Clay) | 18 engines, 131 pages | `python3 gallery/build_gallery.py` |
 | Clay Millennium Problems gallery (its own gallery) | 35 pages | `ls gallery/clay_millennium/canvas2d_*.html | wc -l` |
 | papers | 1 engineering paper (28 numbered sections, 22 of them engine sections) and 7 Clay problem papers | `grep -c '^## [0-9]' paper/*.md; grep -c '^## [0-9]*[.] Engine' paper/*.md; ls paper/clay/*/PAPER.md` |
 | test files | 46 | `ls tests/test_*.py | wc -l` |
@@ -197,4 +197,5 @@ Engines where this convention is load-bearing:
 | [bell_curve.md](bell_curve.md) | `engines/statistics_and_signal/bell_curve/` | ESTABLISHED | The Bell Curve: one statistics, probability and statistical-mechanics engine (moments, distributions, n-sigma, tests, effect sizes, resampling, information, Bayes, canonical ensemble, circular), verified against scipy (45 tests) |
 | [aizawa_attractor.md](aizawa_attractor.md) | `engines/riemann_and_primes/aizawa_attractor/` | ESTABLISHED | The Aizawa attractor as a rotation (constant rate d) with a radial driver dr/dt = (z-b) r: exact cylindrical form, axisymmetric reduction, fixed points on the axis, Lyapunov exponent (9 tests) |
 | [zeta_uns_path.md](zeta_uns_path.md) | `engines/riemann_and_primes/zeta_uns_path/` | ESTABLISHED | zeta(1/2 + it) in Universal Native Space: rotation at -theta'(t) with a signed radius, the spring, the driver Z'/Z as a sum over zero poles, the primes (prime spring, resonance heights, zero-spectrum spikes at ln p^k); 20 tests |
+| [demarrais_boxkite.md](demarrais_boxkite.md) | `engines/sedenion_algebra/demarrais_boxkite/` | ESTABLISHED | de Marrais's box-kites from the doubling rule: 42 assessors, 7 box-kites, every closed zero-product chain, twists, PSL(2,7), a probe; matched to his printed tables |
 | [AI_Construction_Artefacts.md](AI_Construction_Artefacts.md) | (standard page, every repository) | RECORD | what an AI construction artefact is, the rule (Prime Directive #5), the entries that affect ValaQuenta (ACA-001 archived engine, ACA-002 tier8, ACA-003 derive_pi, ACA-004 relativity note, ACA-005) |

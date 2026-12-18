@@ -20,7 +20,8 @@ window.redraw = () => {
 let t = null; const later = () => { $('#busy').textContent = 'computing…'; clearTimeout(t); t = setTimeout(compute, 120); };
 const sel = (v, set) => { const s = el('select', {onchange: e => { set(+e.target.value); later(); }}); vecs.forEach(([n], i) => s.append(el('option', {value: i}, n))); s.value = v; return s; };
 const dsel = el('select', {onchange: e => { di = +e.target.value; later(); }}); DS.forEach(([s, d], i) => dsel.append(el('option', {value: i}, `kite ${s} ${dname(d)}`))); dsel.value = di;
-$('#ctl').append(el('div', {class: 'row'}, 'u', sel(U, v => U = v), 'v', sel(V, v => V = v), 'colour', chooser(['gain', 'product'], field, v => { field = v; later(); }, v => v === 'gain' ? 'smallest stretch' : '|x·d|'), 'd', dsel, 'range', el('input', {type: 'range', min: 0.25, max: 4, step: 0.25, value: span, oninput: e => { span = +e.target.value; later(); }}), el('span', {id: 'busy'})));
+const dwrap = only('d used only with |x·d|:', dsel); dwrap.on(field === 'product');
+$('#ctl').append(el('div', {class: 'row'}, 'u', sel(U, v => U = v), 'v', sel(V, v => V = v), 'colour', chooser(['gain', 'product'], field, v => { field = v; dwrap.on(v === 'product'); later(); }, v => v === 'gain' ? 'smallest stretch' : '|x·d|'), dwrap, 'range', el('input', {type: 'range', min: 0.25, max: 4, step: 0.25, value: span, oninput: e => { span = +e.target.value; later(); }}), el('span', {id: 'busy'})));
 $('#info').append(el('h3', {}, 'base point (the other directions)'), ...[...Array(16)].map((_, i) => { const lab = el('span', {}, '0'); return el('div', {class: 'row'}, el('span', {style: 'width:2.5em'}, 'e' + i), el('input', {type: 'range', min: -2, max: 2, step: 0.05, value: 0, oninput: e => { base[i] = +e.target.value; lab.textContent = e.target.value; later(); }}), lab); }));
 compute(); onresize = redraw;
 </script></body></html>

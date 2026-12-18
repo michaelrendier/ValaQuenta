@@ -28,6 +28,7 @@ Each module has ``maths.py`` (the mathematics as plain functions) and, when regi
    modules/circle_atlas
    modules/clay_millennium
    modules/constants
+   modules/demarrais_boxkite
    modules/derivation_chain
    modules/desitter_cavitation
    modules/emerger

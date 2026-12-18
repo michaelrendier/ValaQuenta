@@ -46,6 +46,7 @@ jobs:
           cp -r gallery/t32_nilpotency docs/_build/html/gallery/
           cp -r gallery/hypergon_constructibility docs/_build/html/gallery/
           cp -r gallery/box_kite docs/_build/html/gallery/
+          cp -r gallery/demarrais_boxkite docs/_build/html/gallery/
           cp -r gallery/add_scale_sign docs/_build/html/gallery/
           cp -r gallery/bracketing_firing_order docs/_build/html/gallery/
           cp -r gallery/relativity docs/_build/html/gallery/

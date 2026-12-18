@@ -21,6 +21,8 @@ function chrome(title, about, sources) {
   f.append(el('span', {id: 'check'}, selfCheck()));
   document.body.append(f);
 }
+// a control that acts only in some mode: say which, and dim it while it does nothing
+const only = (text, node) => { const d = el('div', {class: 'row only'}, el('span', {class: 'note'}, text), node); d.on = yes => d.classList.toggle('off', !yes); return d; };
 // the doubling rule again, in the browser, against the engine's export
 function cdTable() {
   let t = [[[1, 0]]], n = 1;

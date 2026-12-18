@@ -6,6 +6,7 @@ chrome('Twists: how box-kites connect', 'Swap lower indices along an edge and th
 const c = $('#c'); const cam = camera(c, () => redraw(), 0.35, 0.45);
 let s = +Q.get('s') || 1, view = Q.get('view') || 'ring', st = 'AF';
 window.redraw = () => {
+  mast.on(view === 'royal hunt');
   const [g, w, h] = fit(c), k = DM.kites[s], cx = w / 2, cy = h / 2, R = Math.min(w, h) * .38; g.font = '12px system-ui';
   let text = '';
   if (view === 'ring') {
@@ -32,6 +33,7 @@ window.redraw = () => {
   }
   $('#info').replaceChildren(el('b', {}, `box-kite ${s}`), el('pre', {}, text));
 };
-$('#ctl').append(chooser([1, 2, 3, 4, 5, 6, 7], s, v => { s = v; redraw(); }, v => 'kite ' + v), chooser(['ring', 'brocade', 'royal hunt'], view, v => { view = v; redraw(); }), chooser(['AF', 'BE', 'CD'], st, v => { st = v; redraw(); }, v => 'mast ' + v));
+const mast = only('Royal Hunt view only:', chooser(['AF', 'BE', 'CD'], st, v => { st = v; redraw(); }, v => 'mast ' + v));
+$('#ctl').append(chooser([1, 2, 3, 4, 5, 6, 7], s, v => { s = v; redraw(); }, v => 'kite ' + v), chooser(['ring', 'brocade', 'royal hunt'], view, v => { view = v; redraw(); }), mast);
 redraw(); onresize = redraw;
 </script></body></html>

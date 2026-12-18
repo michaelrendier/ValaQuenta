@@ -10,7 +10,7 @@ function show() {
   const k = DM.kites[s]; info.replaceChildren();
   info.append(el('b', {}, `Box-kite ${s} (strut constant ${s}); zero-free quaternion {1, ${s}, 8, ${8 ^ s}}`));
   info.append(el('h3', {}, 'Vertices'), chooser([...'ABCDEF'], sel.kind === 'v' ? sel.id : '', v => { sel = {kind: 'v', id: v}; show(); redraw(); }, v => `${v} ${k.vertices[v]}`));
-  info.append(el('h3', {}, 'Sails and vents'), chooser([...k.sails, ...k.vents], sel.id, v => { sel = {kind: 'f', id: v}; show(); redraw(); }));
+  info.append(el('h3', {}, 'Sails and vents'), el('div', {class: 'only'}, el('span', {class: 'note'}, 'vents ABD ACE BCF DEF are drawn only with "show vents" on')), chooser([...k.sails, ...k.vents], sel.id, v => { sel = {kind: 'f', id: v}; show(); redraw(); }));
   info.append(el('h3', {}, 'Struts'), chooser(k.struts, sel.id, v => { sel = {kind: 't', id: v}; show(); redraw(); }));
   const p = el('pre');
   if (sel.kind === 'v') {
