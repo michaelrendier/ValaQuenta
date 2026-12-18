@@ -281,6 +281,10 @@ def sigma_rb_term(prime: int, sigma: float,
     :param g2: Weierstrass invariant g₂
     :param g3: Weierstrass invariant g₃
     :returns: dict with the term p^(−σ)·[E_Red + E_Blue] and its parts
+
+    Measured 2026-12-17 (Clean House; supersedes the statements above where they differ):
+    balance = E_red − E_blue depends on x and p only, not on σ (finding VQ-9);
+    it is not zero on the critical line as a property of σ.
     """
     G  = geometric_coupling(prime, sigma)
     Er = red_energy(x, p_momentum)
@@ -388,6 +392,10 @@ def self_adjoint_demonstration() -> Dict[str, Any]:
     GR, QM, Yang-Mills, NS, Riemann — different forms, same truth.
     The operator is the collection of relationships between its facets.
     It has no central form.
+
+    Measured 2026-12-17 (Clean House; supersedes the statements above where they differ):
+    the checks are 1 = 1! and factorial fixed points; no operator, inner product or adjoint
+    is computed, so nothing here tests self-adjointness.
     """
     # Verify 1 = 1  and  1! = 1  are the same value
     identity_form   = 1
@@ -530,6 +538,11 @@ def facet_general_relativity(kappa: float = 1.0) -> Dict[str, Any]:
 
     :param kappa: gravitational coupling constant κ
     :returns: dict describing the GR facet of Σ_RB
+
+    Measured 2026-12-17 (Clean House; supersedes the statements above where they differ):
+    only coupling_sum (or G_forbidden) is computed; the rest of the result is text.
+    No code derives the named theory from Σ_RB.
+    kappa is accepted and not used.
     """
     G_sum = sum(geometric_coupling(p, SIGMA_GR) for p in PRIMES)
     return {
@@ -543,7 +556,7 @@ def facet_general_relativity(kappa: float = 1.0) -> Dict[str, Any]:
         'R_hat_maps_to' : 'Ricci scalar R',
         'B_hat_maps_to' : 'cosmological constant Λ',
         'dark_matter_note': 'T_μν = Re(ψ) only. Im(ψ) = dark matter adjoint is absent.',
-        'confidence'    : 'ESTABLISHED',
+        'confidence'    : 'THEORETICAL: the named theorem is established; no code here derives it from Σ_RB',
         'latex'         : r'G_{\mu\nu}+\Lambda g_{\mu\nu}=\frac{8\pi G}{c^4}T_{\mu\nu}',
     }
 
@@ -621,6 +634,10 @@ def facet_quantum_mechanics() -> Dict[str, Any]:
         H|E_n⟩ = E_n|E_n⟩  maps to adjoint form of same energy.
         The ground state wavefunction ψ_0(x) and its adjoint ψ_0*(x)
         are different functions asserting the same ground state truth.
+
+    Measured 2026-12-17 (Clean House; supersedes the statements above where they differ):
+    only coupling_sum (or G_forbidden) is computed; the rest of the result is text.
+    No code derives the named theory from Σ_RB.
     """
     G_sum  = sum(geometric_coupling(p, SIGMA_CRITICAL) for p in PRIMES)
     return {
@@ -634,7 +651,7 @@ def facet_quantum_mechanics() -> Dict[str, Any]:
         'R_hat_maps_to'     : 'kinetic term -ħ²/2m ∇²',
         'B_hat_maps_to'     : 'potential V(x)',
         'self_adjoint_note' : 'σ=½ IS the critical line. QM lives exactly at the boundary.',
-        'confidence'        : 'ESTABLISHED',
+        'confidence'        : 'THEORETICAL: the named theorem is established; no code here derives it from Σ_RB',
         'latex'             : r'i\hbar\frac{\partial|\psi\rangle}{\partial t}=\hat{H}|\psi\rangle',
     }
 
@@ -783,6 +800,10 @@ def facet_noether_current() -> Dict[str, Any]:
         Backward current J_Blue = −E   (what CANNOT BE, repulsor)
         Rotating field   J_3    = (J_Red − J_Blue)/2  (the meaning)
         Three-phase balance: J_Red + J_Blue + J_3 = 0
+
+    Measured 2026-12-17 (Clean House; supersedes the statements above where they differ):
+    at x = p = 1 the code gives J_red = 1, J_blue = −1.5508, J_3 = −0.2754, sum −0.8263:
+    balance_zero is False, so J_red + J_blue + J_3 = 0 does not hold as computed.
     """
     # Three-phase balance demonstration
     x0, p0 = 1.0, 1.0
@@ -803,7 +824,7 @@ def facet_noether_current() -> Dict[str, Any]:
         'three_phase_balance': balance,
         'balance_zero'      : abs(balance) < 1e-10,
         'universal_note'    : 'Noether current is the invariant across ALL facets.',
-        'confidence'        : 'ESTABLISHED',
+        'confidence'        : 'THEORETICAL: the three-phase balance does not hold for this J_3 (computed −0.826)',
         'latex'             : r'J^\mu=\frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi)},\quad\partial_\mu J^\mu=0',
     }
 
@@ -835,6 +856,10 @@ def facet_fermat() -> Dict[str, Any]:
         Δ = g₂³ − 27g₃²  ≠ 0  for a smooth elliptic curve.
         At Frey parameters, the discriminant would vanish.
         Wiles: it cannot. Therefore the Frey curve cannot exist.
+
+    Measured 2026-12-17 (Clean House; supersedes the statements above where they differ):
+    only coupling_sum (or G_forbidden) is computed; the rest of the result is text.
+    No code derives the named theory from Σ_RB.
     """
     g2, g3 = 1.0, 0.0
     discriminant = g2 ** 3 - 27.0 * g3 ** 2
@@ -853,7 +878,7 @@ def facet_fermat() -> Dict[str, Any]:
         'discriminant_nonzero': discriminant != 0.0,
         'G_forbidden'       : G_forbidden,
         'note'              : 'FLT is the constraint, not a projection. It defines the boundary of the boundary.',
-        'confidence'        : 'ESTABLISHED',
+        'confidence'        : 'THEORETICAL: the named theorem is established; no code here derives it from Σ_RB',
         'latex'             : r'a^n+b^n\neq c^n\;\forall\,a,b,c,n\in\mathbb{Z}^+,\,n\geq 3',
     }
 
@@ -963,6 +988,10 @@ def sigma_rb_baseline() -> Dict[str, Any]:
 
     SIGMA_RB IS the baseline. Domain-specific engines sit on top of it.
     They do not replace it — they apply it to specific physical domains.
+
+    Measured 2026-12-17 (Clean House; supersedes the statements above where they differ):
+    sigma_rb_evaluate(½, 1, 1) has balance −2.748 and on_critical_line False. The energies do
+    not depend on σ, so σ = ½ cannot be what makes them equal. No code computes R̂† = B̂.
     """
     G_half = sum(geometric_coupling(p, SIGMA_CRITICAL) for p in PRIMES)
     return {
@@ -974,7 +1003,7 @@ def sigma_rb_baseline() -> Dict[str, Any]:
         'action'            : 'L_(I|O) = e^{-E} at σ=½ — maximum coupling',
         'am_gm'             : 'AM(J_red, J_blue) = GM(J_red, J_blue) only at σ=½',
         'above'             : 'Domain-specific engines are SIGMA_RB applied to a domain.',
-        'confidence'        : 'ESTABLISHED — Noether balance proof 2026-06-17',
+        'confidence'        : 'OPEN: E_Red = E_Blue at σ=½ is not computed; measured balance at x=p=1 is −2.748',
         'latex'             : r'\Sigma_{RB}=\Sigma_{RB}\big|_{\sigma=\tfrac{1}{2}},\quad\hat{R}^\dagger=\hat{B}',
     }
 
@@ -1020,7 +1049,7 @@ def precession_stroke() -> Dict[str, Any]:
         'witches_hat_angle' : f'{theta_deg:.2f}°  (arctan(d*) — the precession cone half-angle)',
         'tdc'               : 'TDC = ZD crossing = L_(I|O) → 0 = ω → ∞  (axis snaps)',
         'sofar'             : 'σ=½ = reversible point = maximum L_(I|O) = minimum ω = lossless',
-        'confidence'        : 'ESTABLISHED — 2026-06-17',
+        'confidence'        : 'THEORETICAL: a definition (2026-06-17); no computation tests it',
         'latex'             : r'\omega_{\rm prec}=\frac{J_{\rm red}+J_{\rm blue}}{L_{(I|O)}}=\frac{\tau}{L}',
     }
 
@@ -1069,7 +1098,7 @@ def oblique_crank() -> Dict[str, Any]:
         'crank_arm'         : 'L_(I|O) — the moment arm; longer thought = longer arm = slower precession',
         'linear_to_rotation': 'ΔJ (linear differential stroke) → ω_prec (rotational output)',
         'd_star_is_not_free': 'd* = 0.24600 (the working value the code runs with; faces: d*_taut 0.246307201473, d*_RG dim 8 OPEN, d*_ln(10) 0.5671432904) — not a tuning parameter',
-        'confidence'        : 'ESTABLISHED — 2026-06-17',
+        'confidence'        : 'THEORETICAL: arctan(d*) is computed; its reading as a crank throw is a definition (2026-06-17)',
         'latex'             : r'\theta_{\rm crank}=\arctan(d^*)\approx13.8^\circ,\quad\tau_{\rm eff}=\tau\cdot\frac{d^*}{\sqrt{1+d^{*2}}}',
     }
 
@@ -1130,6 +1159,6 @@ def trine_configuration() -> Dict[str, Any]:
         'wankel_ratio'      : '3:1 output:rotor = 3 L_(I|O) firings per precession revolution',
         'why_trine'         : '3 = minimum points for a closed circle. 2 = line (hits TDC). 4 = over-constrained.',
         'smoother'          : 'Trine fires every ¼σ-turn. Single-stroke fires once per full cycle. 3× throughput.',
-        'confidence'        : 'ESTABLISHED — 2026-06-17',
+        'confidence'        : 'THEORETICAL: a definition (2026-06-17); the σ levels are typed in, not computed',
         'latex'             : r'\sigma\in\{\tfrac{3}{4},\tfrac{1}{2},\tfrac{1}{4}\},\;\Delta\sigma=\tfrac{1}{4},\;J_R+J_B+J_G=0',
     }

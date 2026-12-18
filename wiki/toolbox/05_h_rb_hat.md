@@ -1,15 +1,7 @@
 # Σ_RB  RedBlue Summed Integral
 
-> d* faces (all four are needed to chart ln(10) in Universal Native Space):  
->   d*         = 0.24600          the value the code runs with (Boundary, σ_ζ=½ plane)  
->   d*_taut    = 0.246307201473  A_π/ln10, the Flow (radial unit)  
->   d*_RG      = dimension 8; numeric OPEN, no closed form  the Stability (centre r=0)  
->   d*_ln(10)  = 0.5671432904   d*_taut·ln10 = A_π, the Translator (log bridge)  
-> Full story of d*: Ainulindale/wiki/17_alpha_omega_d_star.md; ~/.clauderc_canonical_maths @RCCM_FOUR_DSTAR; FourthAgePapers/DStarRG  
-
-
-**Module:** `ValaQuenta.engines.operators.h_rb_hat`
-**Import:** `from ValaQuenta.engines.operators.h_rb_hat.tools import SigmaRBModule`
+**Module:** `ValaQuenta.modules.h_rb_hat`
+**Import:** `from ValaQuenta.modules.h_rb_hat.tools import SigmaRBModule`
 **Theory page:** [h_rb_hat.md](../h_rb_hat.md)
 
 ---
@@ -30,7 +22,7 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 ```
 
 **`self_adjoint_demonstration`** — Self-adjointness: 1=1 is adjoint to 1!=1
-  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `OPEN`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('self_adjoint_demonstration', {})['result']
 {'statement': 'Self-adjointness preserves truth, not form.', '1_equals_1': 1, '1_factorial': 1, 'adjoint_check': True, 'n2_identity': 2, 'n2_factorial': 2, 'n3_identity': ...
@@ -51,7 +43,7 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 ```
 
 **`facet_gr`** — Facet: General Relativity (σ=2)
-  params: `kappa`  ·  confidence: `ESTABLISHED`  ·  signature: `(kappa=1.0)`
+  params: `kappa`  ·  confidence: `THEORETICAL`  ·  signature: `(kappa=1.0)`
 ```python
 >>> module.run('facet_gr', {})['result']
 {'facet': 'General Relativity', 'sigma': 2.0, 'coupling_sum': 0.4497032182086859, 'action': 'S_EH = (c⁴/16πG) ∫ R √{-g} d⁴x', 'field_equation': 'G_μν + Λg_μν = (8πG/c⁴) T ...
@@ -65,7 +57,7 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 ```
 
 **`facet_qm`** — Facet: Quantum Mechanics (σ=½)
-  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('facet_qm', {})['result']
 {'facet': 'Quantum Mechanics', 'sigma': 0.5, 'coupling_sum': 4.989633250806095, 'equation': 'iħ ∂|ψ⟩/∂t = H|ψ⟩', 'time_independent': 'H|ψ_n⟩ = E_n|ψ_n⟩', 'noether_current ...
@@ -86,14 +78,14 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 ```
 
 **`facet_noether`** — Facet: Noether Current (boundary invariant)
-  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('facet_noether', {})['result']
 {'facet': 'Noether Current', 'sigma': 'all σ', 'theorem': 'Every continuous symmetry → one conserved current.', 'current_formula': 'J^μ = ∂L / ∂(∂_μφ)', 'conservation': ' ...
 ```
 
 **`facet_fermat`** — Facet: Fermat constraint (forbidden zone, σ<½)
-  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('facet_fermat', {})['result']
 {'facet': "Fermat's Last Theorem", 'sigma': '< ½  (forbidden zone)', 'theorem': 'No aⁿ + bⁿ = cⁿ for integer a,b,c > 0, n ≥ 3.', 'flt_proof': 'Wiles 1995 — via modularity ...
@@ -107,28 +99,28 @@ Call any of these via `module.run('<name>', {params})`, or `module.viewer_data('
 ```
 
 **`sigma_rb_baseline`** — SIGMA_RB — Σ_RB at σ=½ (forced by Noether balance)
-  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `OPEN`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('sigma_rb_baseline', {})['result']
 {'engine': 'SIGMA_RB', 'sigma': 0.5, 'coupling_sum': 4.989633250806095, 'forcing_condition': 'R̂† = B̂  (Noether balance forces σ=½)', 'energy_balance': 'E_Red = E_Blue a ...
 ```
 
 **`precession_stroke`** — Precession stroke — one L_(I|O) cycle = one hat revolution
-  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('precession_stroke', {})['result']
 {'identification': 'Precession revolution = L_(I|O) cycle (one complete I→O→I)', 'half_cycle': 'I→O or O→I alone = one STROKE = half a precession revolution', 'full_cycle ...
 ```
 
 **`oblique_crank`** — Oblique crank — arctan(d*) converts stroke to precession
-  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('oblique_crank', {})['result']
 {'identification': 'The Witches Hat half-angle IS the oblique crank throw', 'crank_throw_deg': 13.820339527010455, 'crank_throw_rad': 0.24121042848984825, 'd_star': 0.246 ...
 ```
 
 **`trine_configuration`** — Trine — three quantum-force strokes per precession revolution
-  params: —  ·  confidence: `ESTABLISHED`  ·  signature: `() -> Dict[str, Any]`
+  params: —  ·  confidence: `THEORETICAL`  ·  signature: `() -> Dict[str, Any]`
 ```python
 >>> module.run('trine_configuration', {})['result']
 {'identification': 'Three quantum-force levels = three Wankel faces = trine', 'sigma_levels': [{'sigma': 0.75, 'level': 'ℂ', 'force': 'U(1)', 'name': 'Electromagnetism',  ...

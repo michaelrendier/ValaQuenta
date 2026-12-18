@@ -353,3 +353,16 @@ Built from the author's request for the Two Trees engine (with `riemann.txt` = t
 | silver leaves (primes at the Niemeier-gap residues) | HOLDS as a property of mod 16: share 3/8 | `test_silver_leaves_gap_comes_from_niemeier_not_typed` |
 | "Fermat's Nightmare shakes every composite loose"; a prime has no zero-divisor pair; the shakeable-leaf conjecture | NO-MACHINERY / OPEN: no map from an integer to a zero-divisor pair is defined | `two_trees()['not_built']` |
 | old `RIEMANN_GAMMA` table typed from memory (20 zeros) | replaced: zeros are computed by mpmath | `zero_unfold_residual` (T7 caught) |
+
+## h_rb_hat, second pass (2026-12-17)
+
+| claim / item | outcome | evidence | date |
+|---|---|---|---|
+| `facet_noether_current`: J_red + J_blue + J_3 = 0, labelled ESTABLISHED | FAILS (T5): sum −0.8263; relabelled | `tests/test_h_rb_hat_claims.py` | 2026-12-17 |
+| `sigma_rb_term` / `sigma_rb_baseline`: balance zero, E_Red = E_Blue at σ=½, "ESTABLISHED, Noether balance proof" | FAILS (T9): balance has no σ in it; −2.748; relabelled OPEN | same | 2026-12-17 |
+| `self_adjoint_demonstration` | NO-MACHINERY; relabelled OPEN | read of the code | 2026-12-17 |
+| facet_gr/qm/fermat labelled ESTABLISHED | NO-MACHINERY for the derivation; relabelled THEORETICAL | same | 2026-12-17 |
+| every registry equation says `code_verified=True` | literal (T4), registry-wide convention: NOT changed, needs a decision | `tools.py` | 2026-12-17 |
+| `gallery/hrb/experiments.py` could not run (TuringStack file moved) | fixed; all numbers reproduce | `data/hrb_data.json` comparison | 2026-12-17 |
+| gallery F1 census read from a `/tmp` file of an old session | per-file rows lost; aggregate kept as `data/census_snapshot.json` | `experiments.py` | 2026-12-17 |
+| `build_gallery.py` then `gallery/standardize.py` | standardize crashed on pages with no <head> (demarrais_boxkite); fixed; the pair reproduces the published pages to 7 changed lines | scratch worktree run | 2026-12-17 |

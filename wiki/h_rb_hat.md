@@ -21,6 +21,20 @@
 
 ---
 
+## Clean House 2026-12-17 (supersedes the tier column and the two statements below where they differ)
+
+Labels now: `euler_product` ESTABLISHED; `self_adjoint_demonstration`, `sigma_rb_baseline` OPEN; every other equation THEORETICAL.
+
+| Claim | Outcome | Measured |
+|---|---|---|
+| J_red + J_blue + J_3 = 0 (`facet_noether`) | FAILS | −0.8263 at x = p = 1; `balance_zero` False |
+| the balance is zero on the critical line (`sigma_rb_term`) | FAILS | the balance does not depend on σ |
+| E_Red = E_Blue at σ = ½ (`sigma_rb_baseline`) | FAILS as stated | −2.748 at x = p = 1 |
+| `self_adjoint_demonstration` shows self-adjointness preserves truth | NO-MACHINERY | no operator or inner product is computed |
+| the facet theories project out of Σ_RB | NO-MACHINERY | only the coupling sums are computed; `kappa` is unused |
+
+Tests: `tests/test_h_rb_hat_claims.py`.
+
 ## What it computes
 
 Σ_RB = Σ_p p^{-σ} [R̂_p ⊗ ∂̂_∂M + ∂̂_∂M† ⊗ B̂_p]. The RedBlue Summed Integral. The Boundary Generator. The Σ is the summation sign. The RB is Red-Blue. The existence of a distinction. Facet projections: GR (σ=2), Yang-Mills (σ=1), QM/RH (σ=½), NS (σ=1, Im=0), Noether (boundary invariant), Fermat (forbidden zone). All six open Clay Millennium Problems project from this operator.

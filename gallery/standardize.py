@@ -54,6 +54,7 @@ def page(f, base=None, extra_nav=None, d=None):
     d = d or os.path.basename(os.path.dirname(f)); isidx = os.path.basename(f) == "index.html"
     m = re.search(r"<header[^>]*>(.*?)</header>", s, re.S)
     if not m or "<h1" not in m.group(1): return False
+    if "<head>" not in s: return False   # pages with no <head> element (demarrais_boxkite) have their own standard header
     hd = m.group(1); h1 = re.search(r"<h1[^>]*>(.*?)</h1>", hd, re.S).group(1).strip()
     sub = " ".join(re.findall(r'<(?:div class="sub"|p class="lead")[^>]*>(.*?)</(?:div|p)>', hd, re.S))
     backs = [(h, t) for h, t in re.findall(r'<a href="([^"#]*index\.html[^"]*)"[^>]*>(.*?)</a>', hd, re.S) if "←" in t or "gallery" in t.lower()][:1]

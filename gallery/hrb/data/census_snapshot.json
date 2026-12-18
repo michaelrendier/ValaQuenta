@@ -1,0 +1,237 @@
+{
+ "snapshot_of": "2026-11-25",
+ "note": "aggregate kept from hrb_data.json; the per-file rows it was built from were in /tmp and are gone",
+ "census": {
+  ".claude": {
+   "H": 88,
+   "Z": 83,
+   "S": 49,
+   "J": 150,
+   "files": 29,
+   "code": 12,
+   "doc": 17,
+   "notebook": 0,
+   "html": 0
+  },
+  "AbrikosovTree": {
+   "H": 0,
+   "Z": 0,
+   "S": 0,
+   "J": 96,
+   "files": 10,
+   "code": 7,
+   "doc": 2,
+   "notebook": 1,
+   "html": 0
+  },
+  "Ainulindale": {
+   "H": 531,
+   "Z": 204,
+   "S": 70,
+   "J": 635,
+   "files": 106,
+   "code": 2,
+   "doc": 102,
+   "notebook": 1,
+   "html": 1
+  },
+  "ArdaQuenta": {
+   "H": 8,
+   "Z": 0,
+   "S": 0,
+   "J": 79,
+   "files": 9,
+   "code": 7,
+   "doc": 2,
+   "notebook": 0,
+   "html": 0
+  },
+  "BulletCluster": {
+   "H": 0,
+   "Z": 4,
+   "S": 0,
+   "J": 12,
+   "files": 2,
+   "code": 0,
+   "doc": 2,
+   "notebook": 0,
+   "html": 0
+  },
+  "ContextPlease": {
+   "H": 909,
+   "Z": 587,
+   "S": 265,
+   "J": 1268,
+   "files": 310,
+   "code": 34,
+   "doc": 275,
+   "notebook": 0,
+   "html": 1
+  },
+  "FourthAgePapers": {
+   "H": 129,
+   "Z": 43,
+   "S": 18,
+   "J": 289,
+   "files": 83,
+   "code": 15,
+   "doc": 47,
+   "notebook": 21,
+   "html": 0
+  },
+  "GenerationalLineage": {
+   "H": 34,
+   "Z": 60,
+   "S": 70,
+   "J": 36,
+   "files": 40,
+   "code": 16,
+   "doc": 24,
+   "notebook": 0,
+   "html": 0
+  },
+  "PDesktop": {
+   "H": 12,
+   "Z": 8,
+   "S": 10,
+   "J": 60,
+   "files": 4,
+   "code": 0,
+   "doc": 4,
+   "notebook": 0,
+   "html": 0
+  },
+  "POE": {
+   "H": 6,
+   "Z": 0,
+   "S": 0,
+   "J": 6,
+   "files": 2,
+   "code": 0,
+   "doc": 2,
+   "notebook": 0,
+   "html": 0
+  },
+  "PTorrent": {
+   "H": 22,
+   "Z": 0,
+   "S": 0,
+   "J": 0,
+   "files": 14,
+   "code": 5,
+   "doc": 9,
+   "notebook": 0,
+   "html": 0
+  },
+  "Ptolemy2": {
+   "H": 3,
+   "Z": 0,
+   "S": 0,
+   "J": 0,
+   "files": 1,
+   "code": 0,
+   "doc": 1,
+   "notebook": 0,
+   "html": 0
+  },
+  "PtolemyDesktop": {
+   "H": 86,
+   "Z": 0,
+   "S": 46,
+   "J": 8,
+   "files": 22,
+   "code": 10,
+   "doc": 12,
+   "notebook": 0,
+   "html": 0
+  },
+  "RiemannHypothesisProof": {
+   "H": 14,
+   "Z": 51,
+   "S": 36,
+   "J": 8,
+   "files": 21,
+   "code": 5,
+   "doc": 13,
+   "notebook": 3,
+   "html": 0
+  },
+  "SedenionSpectralRelativity": {
+   "H": 40,
+   "Z": 3,
+   "S": 12,
+   "J": 30,
+   "files": 13,
+   "code": 7,
+   "doc": 4,
+   "notebook": 0,
+   "html": 2
+  },
+  "SemanticWordEngine": {
+   "H": 2,
+   "Z": 0,
+   "S": 0,
+   "J": 0,
+   "files": 1,
+   "code": 0,
+   "doc": 1,
+   "notebook": 0,
+   "html": 0
+  },
+  "TuringStack": {
+   "H": 23,
+   "Z": 18,
+   "S": 8,
+   "J": 26,
+   "files": 12,
+   "code": 4,
+   "doc": 8,
+   "notebook": 0,
+   "html": 0
+  },
+  "UniversalSynth": {
+   "H": 10,
+   "Z": 8,
+   "S": 0,
+   "J": 15,
+   "files": 5,
+   "code": 0,
+   "doc": 5,
+   "notebook": 0,
+   "html": 0
+  },
+  "VAPMIP": {
+   "H": 280,
+   "Z": 291,
+   "S": 187,
+   "J": 1077,
+   "files": 212,
+   "code": 94,
+   "doc": 92,
+   "notebook": 26,
+   "html": 0
+  },
+  "ValaQuenta": {
+   "H": 383,
+   "Z": 92,
+   "S": 316,
+   "J": 420,
+   "files": 168,
+   "code": 64,
+   "doc": 78,
+   "notebook": 26,
+   "html": 0
+  },
+  "ZeroTree": {
+   "H": 0,
+   "Z": 0,
+   "S": 0,
+   "J": 8,
+   "files": 1,
+   "code": 0,
+   "doc": 1,
+   "notebook": 0,
+   "html": 0
+  }
+ }
+}

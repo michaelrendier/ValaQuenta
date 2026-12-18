@@ -149,7 +149,7 @@ D["reflection"] = [[s, float(sum(float(p) ** (-s) for p in P20)), float(sum(floa
 
 # E9 -- the TuringStack Chladni / hypercomplex Laplacian data (imported read-only from ../../../TuringStack)
 import sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "TuringStack"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "TuringStack", "udeo_crypto"))
 import hypercomplex_laplacian as HL
 tab = np.zeros((32, 32), dtype=np.int64)
 for i in range(32):
@@ -183,14 +183,8 @@ D["sigma_rb_tilt_axis"] = {"re": sr.real.round(5).tolist(), "im": sr.imag.round(
                            "sigma_self": float(0.5 + sr.real.sum() / 2 / (abs(psi) ** 2).sum() * 2) if False else float(0.5 + sr.real.sum() / (abs(psi) ** 2).sum())}
 
 # E11 -- census aggregate (docs/HRB_REFERENCE_CENSUS.md source rows)
-cen = os.path.join("/tmp/claude-1000/-home-rendier-Projects-ThePlace/9e44fe44-fdda-4cfe-a4db-5e9db4d183f5/scratchpad", "hrb_rows.json")
-if os.path.exists(cen):
-    rows = [r for r in json.load(open(cen)) if "/build/lib/" not in r[0] and "/docs/_build/" not in r[0]]
-    agg = {}
-    for p, h, z, s, j in rows:
-        repo = p.split("/")[0]; k = "code" if p.endswith((".py", ".c", ".h", ".scad")) else "notebook" if p.endswith(".ipynb") else "html" if p.endswith(".html") else "doc"
-        a = agg.setdefault(repo, {"H": 0, "Z": 0, "S": 0, "J": 0, "files": 0, "code": 0, "doc": 0, "notebook": 0, "html": 0}); a["H"] += h; a["Z"] += z; a["S"] += s; a["J"] += j; a["files"] += 1; a[k] += 1
-    D["census"] = agg
+with open(os.path.join(OUT, "census_snapshot.json"), encoding="utf-8") as fh:  # dated snapshot; a missing file must stop the run
+    D["census"] = json.load(fh)["census"]
 D["deps"] = {"h_rb_hat": ["clay_millennium", "constants", "derivation_chain", "oblique_gear", "inductive_onset_residual"], "downstream_repos": ["Ainulindale", "VAPMIP", "FourthAgePapers", "GenerationalLineage", "PtolemyDesktop", "RiemannHypothesisProof", "SedenionSpectralRelativity", "TuringStack"]}
 
 
